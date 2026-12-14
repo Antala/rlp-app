@@ -21,6 +21,39 @@
       }
     }
   },
+  "badgeEarned": "{count} items: earned",
+  "@badgeEarned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeNotYet": "{count} items: not yet",
+  "@badgeNotYet": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeAllEarned": "All {count} items: earned",
+  "@badgeAllEarned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeAllNotYet": "All {count} items: not yet",
+  "@badgeAllNotYet": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeAll": "All",
   "milestoneThanks": "You have recorded {count} items. Thank you!",
   "@milestoneThanks": {
     "placeholders": {

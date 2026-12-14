@@ -68,4 +68,17 @@ void main() {
       expect(milestoneBetween(before: 0, after: 0, total: 0), isNull);
     });
   });
+
+  group('milestonesFor', () {
+    test('is the milestones below the total, then the total', () {
+      expect(milestonesFor(653), [10, 25, 50, 100, 250, 500, 653]);
+      expect(milestonesFor(20), [10, 20]);
+      expect(milestonesFor(10), [10]);
+      expect(milestonesFor(8), [8]);
+    });
+
+    test('is empty when there is nothing to record', () {
+      expect(milestonesFor(0), isEmpty);
+    });
+  });
 }

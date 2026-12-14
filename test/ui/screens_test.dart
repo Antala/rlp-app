@@ -426,6 +426,27 @@ void main() {
     expect(tester.widget<Badge>(find.descendant(of: doctor, matching: find.byType(Badge))).isLabelVisible, isFalse);
   });
 
+  testWidgets('after choosing a speaker, record shows only their count and badges', (tester) async {
+    await register(tester, speaker('spk-aaaaaa'));
+    await register(tester, speaker('spk-bbbbbb'));
+    for (final (index, prompt) in pack.prompts.take(25).indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await addRecording(tester, recording('b1', 'spk-bbbbbb'));
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    expect(find.textContaining('items recorded'), findsNothing);
+
+    await tester.tap(find.text('spk-aaaaaa'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('25 of 653 items recorded'), findsOneWidget);
+    expect(find.byTooltip('10 items: earned'), findsOneWidget);
+    expect(find.byTooltip('25 items: earned'), findsOneWidget);
+    expect(find.byTooltip('50 items: not yet'), findsOneWidget);
+    expect(find.byTooltip('All 653 items: not yet'), findsOneWidget);
+    expect(find.text('1 of 653 items recorded'), findsNothing);
+  });
+
   testWidgets('record asks for a speaker, then a mode, then a phrase', (tester) async {
     await register(tester, speaker('spk-aaaaaa'));
     await tester.pumpWidget(app(const RecordStartScreen()));
