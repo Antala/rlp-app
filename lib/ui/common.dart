@@ -102,7 +102,7 @@ class BigTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colours = Theme.of(context).colorScheme;
     return Card.filled(
-      color: colours.primaryContainer,
+      color: colours.surfaceContainerHigh,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -111,12 +111,12 @@ class BigTile extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 56, color: colours.onPrimaryContainer),
+              Icon(icon, size: 56, color: colours.primary),
               const SizedBox(height: 8),
               Text(
                 label,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colours.onPrimaryContainer),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colours.onSurface),
               ),
             ],
           ),

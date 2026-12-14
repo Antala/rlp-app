@@ -81,4 +81,18 @@ void main() {
     expect(text, contains('Badge 1: Drum by C. Maker'));
     expect(text, contains('Completion badge: Pole by D. Carver'));
   });
+
+  testWidgets('a big tile is a soft surface with an icon in the primary colour', (tester) async {
+    final theme = ThemeData(colorSchemeSeed: const Color(0xFF00696E));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: theme,
+        home: BigTile(icon: Icons.mic, label: 'Record', onTap: () {}),
+      ),
+    );
+    final colours = theme.colorScheme;
+    expect(tester.widget<Card>(find.byType(Card)).color, colours.surfaceContainerHigh);
+    expect(tester.widget<Icon>(find.byIcon(Icons.mic)).color, colours.primary);
+    expect(tester.widget<Text>(find.text('Record')).style?.color, colours.onSurface);
+  });
 }
