@@ -445,8 +445,7 @@
       "english": "I am from ...",
       "keywords": [
         "origin",
-        "country",
-        "come"
+        "country"
       ],
       "text": {
         "Kali": "",
@@ -461,8 +460,7 @@
       "english": "How are you?",
       "keywords": [
         "hello",
-        "greeting",
-        "well"
+        "greeting"
       ],
       "text": {
         "Kali": "",
@@ -477,7 +475,6 @@
       "english": "I am fine, thank you",
       "keywords": [
         "good",
-        "well",
         "okay",
         "great"
       ],
@@ -512,7 +509,6 @@
       "keywords": [
         "origin",
         "country",
-        "come",
         "born"
       ],
       "text": {
@@ -560,7 +556,6 @@
       "english": "Please sit down",
       "keywords": [
         "seat",
-        "take",
         "chair"
       ],
       "text": {
@@ -1578,7 +1573,6 @@
       "english": "I have a cough",
       "keywords": [
         "cold",
-        "flu",
         "chest",
         "phlegm"
       ],
@@ -1856,7 +1850,6 @@
         "sad",
         "mental",
         "low",
-        "anxious",
         "unhappy"
       ],
       "text": {
@@ -1992,9 +1985,7 @@
       "english": "Do I need a prescription for this?",
       "keywords": [
         "script",
-        "medicine",
-        "over",
-        "counter"
+        "medicine"
       ],
       "text": {
         "Kali": "",
@@ -2688,8 +2679,6 @@
       "topic": "body",
       "english": "My ... is tingling",
       "keywords": [
-        "pins",
-        "needles",
         "numb"
       ],
       "text": {
@@ -4304,9 +4293,7 @@
       "keywords": [
         "council",
         "state",
-        "social",
-        "kainga",
-        "ora"
+        "social"
       ],
       "text": {
         "Kali": "",
@@ -5196,7 +5183,6 @@
       "keywords": [
         "shop",
         "purchase",
-        "get",
         "store"
       ],
       "text": {
@@ -5229,9 +5215,7 @@
       "keywords": [
         "shop",
         "store",
-        "groceries",
-        "countdown",
-        "pak"
+        "groceries"
       ],
       "text": {
         "Kali": "",
@@ -5378,8 +5362,7 @@
       "keywords": [
         "browsing",
         "browse",
-        "fine",
-        "no"
+        "fine"
       ],
       "text": {
         "Kali": "",
@@ -5426,9 +5409,7 @@
       "english": "This is broken",
       "keywords": [
         "faulty",
-        "damaged",
-        "not",
-        "working"
+        "damaged"
       ],
       "text": {
         "Kali": "",
@@ -5859,8 +5840,7 @@
         "drink",
         "cuppa",
         "hot",
-        "beverage",
-        "coffee"
+        "beverage"
       ],
       "text": {
         "Kali": "",
@@ -5926,7 +5906,6 @@
       "topic": "food",
       "english": "Noodles",
       "keywords": [
-        "pasta",
         "ramen",
         "instant"
       ],
@@ -6027,7 +6006,6 @@
       "english": "Butter",
       "keywords": [
         "dairy",
-        "margarine",
         "spread"
       ],
       "text": {
@@ -6174,7 +6152,6 @@
       "english": "Potatoes",
       "keywords": [
         "spuds",
-        "kumara",
         "chips"
       ],
       "text": {
@@ -6430,8 +6407,7 @@
       "english": "Oranges",
       "keywords": [
         "fruit",
-        "citrus",
-        "mandarin"
+        "citrus"
       ],
       "text": {
         "Kali": "",
@@ -6774,9 +6750,7 @@
       "english": "I want to open a bank account",
       "keywords": [
         "new",
-        "savings",
-        "kiwibank",
-        "anz"
+        "savings"
       ],
       "text": {
         "Kali": "",
@@ -6916,8 +6890,7 @@
         "transfer",
         "remittance",
         "family",
-        "international",
-        "western"
+        "international"
       ],
       "text": {
         "Kali": "",
@@ -7130,8 +7103,7 @@
       "keywords": [
         "begin",
         "commence",
-        "job",
-        "first"
+        "job"
       ],
       "text": {
         "Kali": "",
@@ -7148,8 +7120,7 @@
         "shift",
         "schedule",
         "roster",
-        "time",
-        "working"
+        "time"
       ],
       "text": {
         "Kali": "",
@@ -8224,7 +8195,6 @@
       "keywords": [
         "nurse",
         "baby",
-        "well",
         "child",
         "midwife"
       ],
@@ -8514,9 +8484,7 @@
       "english": "I need a taxi",
       "keywords": [
         "cab",
-        "uber",
-        "ride",
-        "ola"
+        "ride"
       ],
       "text": {
         "Kali": "",
@@ -8958,7 +8926,6 @@
       "keywords": [
         "cops",
         "pulled",
-        "over",
         "traffic",
         "officer"
       ],
@@ -9269,7 +9236,6 @@
       "keywords": [
         "mail",
         "contact",
-        "gmail",
         "online"
       ],
       "text": {
@@ -9805,7 +9771,6 @@
       "keywords": [
         "directions",
         "route",
-        "way",
         "travel",
         "go"
       ],
@@ -9878,7 +9843,6 @@
         "point",
         "location",
         "directions",
-        "google",
         "draw"
       ],
       "text": {
@@ -9895,8 +9859,7 @@
       "keywords": [
         "turn",
         "direction",
-        "side",
-        "way"
+        "side"
       ],
       "text": {
         "Kali": "",
@@ -9912,8 +9875,7 @@
       "keywords": [
         "turn",
         "direction",
-        "side",
-        "way"
+        "side"
       ],
       "text": {
         "Kali": "",
@@ -9930,7 +9892,6 @@
         "ahead",
         "forward",
         "direction",
-        "way",
         "continue"
       ],
       "text": {
@@ -10000,7 +9961,6 @@
       "keywords": [
         "floor",
         "level",
-        "first",
         "above",
         "stairs"
       ],
@@ -10016,9 +9976,6 @@
       "topic": "directions",
       "english": "Follow me",
       "keywords": [
-        "come",
-        "this",
-        "way",
         "lead",
         "behind"
       ],
@@ -11274,7 +11231,6 @@
         "cost",
         "charge",
         "gratis",
-        "no",
         "admission"
       ],
       "text": {
@@ -11668,8 +11624,7 @@
         "telephone",
         "translator",
         "remote",
-        "translate",
-        "over"
+        "translate"
       ],
       "text": {
         "Kali": "",
@@ -11757,7 +11712,6 @@
       "keywords": [
         "comprehend",
         "know",
-        "get",
         "follow",
         "clear"
       ],
@@ -11811,9 +11765,7 @@
       "keywords": [
         "hi",
         "hey",
-        "greeting",
-        "kia",
-        "ora"
+        "greeting"
       ],
       "text": {
         "Kali": "",
@@ -11898,8 +11850,7 @@
       "keywords": [
         "nope",
         "disagree",
-        "negative",
-        "not"
+        "negative"
       ],
       "text": {
         "Kali": "",
