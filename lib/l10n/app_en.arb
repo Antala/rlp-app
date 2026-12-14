@@ -10,6 +10,25 @@
   "topicAll": "All",
   "search": "Search",
   "noMatches": "Nothing matches",
+  "recordedProgress": "{done} of {total} phrases recorded",
+  "@recordedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneThanks": "You have recorded {count} phrases. Thank you!",
+  "@milestoneThanks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noText": "No text yet",
   "noRecordingYet": "No recording yet",
   "play": "Play",

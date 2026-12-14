@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'Nothing matches'**
   String get noMatches;
 
+  /// No description provided for @recordedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} phrases recorded'**
+  String recordedProgress(int done, int total);
+
+  /// No description provided for @milestoneThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'You have recorded {count} phrases. Thank you!'**
+  String milestoneThanks(int count);
+
   /// No description provided for @noText.
   ///
   /// In en, this message translates to:
