@@ -83,8 +83,15 @@ class CollectionStore {
     if (consentAudio != null) {
       await _move(consentAudio, consentAudioFile(speaker.id));
     }
+    try {
+      await _saveSpeakers([..._speakers, speaker]);
+    } catch (_) {
+      if (consentAudio != null) {
+        await _move(consentAudioFile(speaker.id), consentAudio);
+      }
+      rethrow;
+    }
     _speakers.add(speaker);
-    await _saveSpeakers();
   }
 
   /// Adds [recording], moving [audio] into the collection.
@@ -97,8 +104,13 @@ class CollectionStore {
       throw ConsentException('${recording.speaker} has not consented to be recorded');
     }
     await _move(audio, audioFile(recording.id));
+    try {
+      await _saveRecordings([..._recordings, recording]);
+    } catch (_) {
+      await _move(audioFile(recording.id), audio);
+      rethrow;
+    }
     _recordings.add(recording);
-    await _saveRecordings();
   }
 
   /// Recordings that [validatorId] may still check: not their own, not yet
@@ -137,8 +149,8 @@ class CollectionStore {
     }
     _recordings[index] = applyValidation(_recordings[index], validation);
     _validations.add(validation);
-    await _saveRecordings();
-    await _saveValidations();
+    await _saveRecordings(_recordings);
+    await _saveValidations(_validations);
   }
 
   /// Withdraws [speakerId]: marks them withdrawn, then deletes their
@@ -152,8 +164,9 @@ class CollectionStore {
     }
     // Persist the withdrawal first, so an interrupted deletion still leaves
     // the speaker excluded from playback and export.
-    _speakers[index] = _speakers[index].withdraw();
-    await _saveSpeakers();
+    final withdrawn = _speakers[index].withdraw();
+    await _saveSpeakers([..._speakers]..[index] = withdrawn);
+    _speakers[index] = withdrawn;
 
     final removed = await _dropWithdrawnContributions();
     for (final id in removed) {
@@ -182,8 +195,8 @@ class CollectionStore {
     if (removed.isEmpty && _validations.length == validationCount) {
       return removed;
     }
-    await _saveRecordings();
-    await _saveValidations();
+    await _saveRecordings(_recordings);
+    await _saveValidations(_validations);
     return removed;
   }
 
@@ -204,11 +217,13 @@ class CollectionStore {
     }
   }
 
-  Future<void> _saveSpeakers() => _writeLines(File('${root.path}/$speakersFileName'), _speakers);
+  Future<void> _saveSpeakers(List<Speaker> speakers) => _writeLines(File('${root.path}/$speakersFileName'), speakers);
 
-  Future<void> _saveRecordings() => _writeLines(File('${root.path}/$manifestFileName'), _recordings);
+  Future<void> _saveRecordings(List<Recording> recordings) =>
+      _writeLines(File('${root.path}/$manifestFileName'), recordings);
 
-  Future<void> _saveValidations() => _writeLines(File('${root.path}/$validationsFileName'), _validations);
+  Future<void> _saveValidations(List<Validation> validations) =>
+      _writeLines(File('${root.path}/$validationsFileName'), validations);
 }
 
 /// Encodes one JSON object per line.

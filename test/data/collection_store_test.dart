@@ -320,4 +320,57 @@ void main() {
       expect(root.listSync().where((entry) => entry.path.endsWith('.tmp')), isEmpty);
     });
   });
+
+  group('a list write that fails', () {
+    // A read-only collection folder refuses the list's temporary file, as a full disk would.
+    Future<void> lockLists() => Process.run('chmod', ['555', root.path]);
+    Future<void> unlockLists() => Process.run('chmod', ['755', root.path]);
+
+    tearDown(unlockLists);
+
+    test('leaves a withdrawal undone, so it can be tried again', () async {
+      await store.registerSpeaker(speaker('spk-000001'));
+      await store.addRecording(recording('r1', 'spk-000001'), await wav('a'));
+
+      await lockLists();
+      await expectLater(store.withdraw('spk-000001'), throwsA(isA<FileSystemException>()));
+      await unlockLists();
+
+      expect(store.speaker('spk-000001')!.withdrawn, isFalse);
+      await store.withdraw('spk-000001');
+      final reopened = await CollectionStore.open(root);
+      expect(reopened.speaker('spk-000001')!.withdrawn, isTrue);
+      expect(reopened.recordings, isEmpty);
+    });
+
+    test('leaves a registration undone, with the consent audio where it was', () async {
+      final consent = await wav('consent');
+
+      await lockLists();
+      await expectLater(
+        store.registerSpeaker(speaker('spk-000001', consentAudio: true), consentAudio: consent),
+        throwsA(isA<FileSystemException>()),
+      );
+      await unlockLists();
+
+      expect(store.speaker('spk-000001'), isNull);
+      expect(consent.existsSync(), isTrue);
+      await store.registerSpeaker(speaker('spk-000001', consentAudio: true), consentAudio: consent);
+      expect(store.consentAudioFile('spk-000001').existsSync(), isTrue);
+    });
+
+    test('leaves a recording unsaved, with its audio where it was', () async {
+      await store.registerSpeaker(speaker('spk-000001'));
+      final audio = await wav('a');
+
+      await lockLists();
+      await expectLater(store.addRecording(recording('r1', 'spk-000001'), audio), throwsA(isA<FileSystemException>()));
+      await unlockLists();
+
+      expect(store.recordings, isEmpty);
+      expect(audio.existsSync(), isTrue);
+      await store.addRecording(recording('r1', 'spk-000001'), audio);
+      expect(store.recordings.single.id, 'r1');
+    });
+  });
 }
