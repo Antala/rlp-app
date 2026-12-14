@@ -2494,7 +2494,7 @@
       "picture": {
         "file": "assets/pictures/photos/police-car.jpg",
         "source": "wikimedia-commons",
-        "credit": "\"Reefton Police Car.JPG\" by Mattinbgn (talk · contribs), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Reefton_Police_Car.JPG"
+        "credit": "\"Reefton Police Car.JPG\" by Mattinbgn, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Reefton_Police_Car.JPG"
       }
     },
     {
@@ -3110,7 +3110,7 @@
       "picture": {
         "file": "assets/pictures/photos/table.jpg",
         "source": "wikimedia-commons",
-        "credit": "\"American - Pier Table - Walters 65113.jpg\" by Anonymous (United States)Unknown author, Public domain, https://commons.wikimedia.org/wiki/File:American_-_Pier_Table_-_Walters_65113.jpg"
+        "credit": "\"American - Pier Table - Walters 65113.jpg\" by Anonymous (United States), Public domain, https://commons.wikimedia.org/wiki/File:American_-_Pier_Table_-_Walters_65113.jpg"
       }
     },
     {
@@ -3559,22 +3559,6 @@
         "file": "assets/pictures/photos/mop.jpg",
         "source": "wikimedia-commons",
         "credit": "\"Broom, dustpan and mop - (20251231 224621).jpg\" by Nagae Iku, CC0, https://commons.wikimedia.org/wiki/File:Broom,_dustpan_and_mop_-_(20251231_224621).jpg"
-      }
-    },
-    {
-      "id": "bucket",
-      "topic": "housing",
-      "english": "Bucket",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/photos/bucket.jpg",
-        "source": "wikimedia-commons",
-        "credit": "\"Bucket, milk (AM 1997.72.11).jpg\" by Unknown authorUnknown author, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bucket,_milk_(AM_1997.72.11).jpg"
       }
     },
     {
@@ -4590,7 +4574,7 @@
       "picture": {
         "file": "assets/pictures/photos/bananas.jpg",
         "source": "wikimedia-commons",
-        "credit": "\"Banana bunch.jpeg\" by NW Indian Language Institute (NW Indian Language Institute (talk)), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg"
+        "credit": "\"Banana bunch.jpeg\" by NW Indian Language Institute, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg"
       }
     },
     {
@@ -5029,7 +5013,7 @@
       "picture": {
         "file": "assets/pictures/photos/wallet.jpg",
         "source": "wikimedia-commons",
-        "credit": "\"Bifold Wallet - NARA - 7268451 (page 1).jpg\" by Unknown authorUnknown author or not provided, Public domain, https://commons.wikimedia.org/wiki/File:Bifold_Wallet_-_NARA_-_7268451_(page_1).jpg"
+        "credit": "\"Bifold Wallet - NARA - 7268451 (page 1).jpg\" by Unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Bifold_Wallet_-_NARA_-_7268451_(page_1).jpg"
       }
     },
     {
@@ -6331,7 +6315,7 @@
       "picture": {
         "file": "assets/pictures/photos/car.jpg",
         "source": "wikimedia-commons",
-        "credit": "\"Fiat 524 L Series2 Sedan 1933.jpg\" by Unknown authorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Fiat_524_L_Series2_Sedan_1933.jpg"
+        "credit": "\"Fiat 524 L Series2 Sedan 1933.jpg\" by Unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Fiat_524_L_Series2_Sedan_1933.jpg"
       }
     },
     {
@@ -7929,7 +7913,7 @@
       "picture": {
         "file": "assets/pictures/photos/park.jpg",
         "source": "wikimedia-commons",
-        "credit": "\"Richmond NZ War Memorial Park.JPG\" by Mattinbgn (talk · contribs), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Richmond_NZ_War_Memorial_Park.JPG"
+        "credit": "\"Richmond NZ War Memorial Park.JPG\" by Mattinbgn, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Richmond_NZ_War_Memorial_Park.JPG"
       }
     },
     {

@@ -54,7 +54,7 @@ class PackSource {
 class PromptPicture {
   const PromptPicture({required this.file, required this.source, this.credit});
 
-  /// Asset path of an SVG bundled with the app.
+  /// Asset path of a photo bundled with the app.
   final String file;
 
   /// The id of one of the pack's sources.

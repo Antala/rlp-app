@@ -338,6 +338,23 @@ void main() {
     expect(find.byType(PlayButton), findsOneWidget);
   });
 
+  testWidgets('a picture plays no recording from a speaker who did not allow phrasebook use', (tester) async {
+    await register(tester, speaker('spk-bbbbbb', scopes: {ConsentScope.training}));
+    await addRecording(tester, recording('r2', 'spk-bbbbbb', text: 'ꤊꤢ'));
+    useEditedPack((json) {
+      final doctor = (json['prompts'] as List).firstWhere((prompt) => (prompt as Map)['id'] == 'need-doctor') as Map;
+      doctor['picture'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+    });
+    await tester.pumpWidget(app(const PointScreen()));
+
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400);
+    await tester.tap(find.byKey(const ValueKey('need-doctor')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PlayButton), findsNothing);
+    expect(find.text('ꤊꤢ'), findsNothing);
+  });
+
   testWidgets('phrasebook offers playback only of speakers who allowed it', (tester) async {
     await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));
     await register(tester, speaker('spk-bbbbbb', scopes: {ConsentScope.training}));

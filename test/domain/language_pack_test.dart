@@ -242,6 +242,18 @@ void main() {
       expect(pack.pictureSources.map((source) => source.id), ['wikimedia-commons']);
     });
 
+    test('credits every CC BY picture with its title, a named author, its licence and its page', () {
+      final credit = RegExp(r'^"[^"]+" by (.+), CC BY \d\.\d, https://commons\.wikimedia\.org/wiki/File:\S+$');
+      final uncredited = [
+        for (final prompt in pack.prompts)
+          if (prompt.picture?.credit case final text? when text.contains('CC BY'))
+            if (credit.firstMatch(text)?.group(1) case final author
+                when author == null || author.contains('Unknown') || author.contains('(talk'))
+              prompt.id,
+      ];
+      expect(uncredited, isEmpty);
+    });
+
     test('declares the three Karenni varieties and three scripts', () {
       expect(pack.languages.map((language) => language.code), ['kyu', 'eky', 'pdu']);
       expect(pack.scripts.map((script) => script.code), ['Kali', 'Latn', 'Mymr']);
