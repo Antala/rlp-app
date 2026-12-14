@@ -15,11 +15,11 @@ class PhrasebookScreen extends StatefulWidget {
 }
 
 class _PhrasebookScreenState extends State<PhrasebookScreen> {
-  PromptCategory? _category;
+  String? _topic;
   var _query = '';
 
   bool _matches(Prompt prompt, String text) {
-    if (_category != null && prompt.category != _category) return false;
+    if (_topic != null && prompt.topic != _topic) return false;
     final query = _query.trim().toLowerCase();
     return query.isEmpty || prompt.english.toLowerCase().contains(query) || text.toLowerCase().contains(query);
   }
@@ -58,7 +58,11 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
               onChanged: (value) => setState(() => _query = value),
             ),
           ),
-          _CategoryChips(selected: _category, onSelected: (category) => setState(() => _category = category)),
+          _TopicChips(
+            topics: services.pack.topics,
+            selected: _topic,
+            onSelected: (topic) => setState(() => _topic = topic),
+          ),
           Expanded(
             child: ListView.separated(
               itemCount: shown.length,
@@ -73,11 +77,12 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
   }
 }
 
-class _CategoryChips extends StatelessWidget {
-  const _CategoryChips({required this.selected, required this.onSelected});
+class _TopicChips extends StatelessWidget {
+  const _TopicChips({required this.topics, required this.selected, required this.onSelected});
 
-  final PromptCategory? selected;
-  final ValueChanged<PromptCategory?> onSelected;
+  final List<PromptTopic> topics;
+  final String? selected;
+  final ValueChanged<String?> onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -89,12 +94,12 @@ class _CategoryChips extends StatelessWidget {
         spacing: 8,
         children: [
           ChoiceChip(label: Text(strings.categoryAll), selected: selected == null, onSelected: (_) => onSelected(null)),
-          for (final category in PromptCategory.values)
+          for (final topic in topics)
             ChoiceChip(
-              avatar: Icon(categoryIcon(category)),
-              label: Text(categoryLabel(strings, category)),
-              selected: selected == category,
-              onSelected: (_) => onSelected(category),
+              avatar: Icon(topicIcon(topic)),
+              label: Text(topic.english),
+              selected: selected == topic.id,
+              onSelected: (_) => onSelected(topic.id),
             ),
         ],
       ),
@@ -116,7 +121,7 @@ class _PhraseTile extends StatelessWidget {
     final theme = Theme.of(context);
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      leading: Icon(categoryIcon(prompt.category), size: 32),
+      leading: Icon(topicIcon(services.pack.topic(prompt.topic)), size: 32),
       title: Text(prompt.english, style: theme.textTheme.titleMedium),
       subtitle: text.isEmpty
           ? Text(context.strings.noText, style: TextStyle(color: theme.disabledColor))

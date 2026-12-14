@@ -110,7 +110,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
         itemBuilder: (context, index) {
           final prompt = prompts[index];
           return ListTile(
-            leading: Icon(categoryIcon(prompt.category), size: 32),
+            leading: Icon(topicIcon(context.services.pack.topic(prompt.topic)), size: 32),
             title: Text(prompt.english, style: Theme.of(context).textTheme.titleMedium),
             trailing: said.contains(prompt.id)
                 ? const Icon(Icons.check_circle, color: Colors.green)

@@ -93,7 +93,15 @@ void main() {
     }
   });
 
-  testWidgets('phrasebook filters prompts by category', (tester) async {
+  testWidgets('phrasebook offers a chip per pack topic, in pack order', (tester) async {
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+    final labels = [
+      for (final chip in tester.widgetList<ChoiceChip>(find.byType(ChoiceChip))) ((chip.label as Text).data!),
+    ];
+    expect(labels, ['All', 'Health', 'School', 'Government', 'Everyday']);
+  });
+
+  testWidgets('phrasebook filters prompts by topic', (tester) async {
     await tester.pumpWidget(app(const PhrasebookScreen()));
     expect(find.text('I need to see a doctor'), findsOneWidget);
 

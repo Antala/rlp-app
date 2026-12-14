@@ -12,7 +12,21 @@ class LanguagePackException implements Exception {
   String toString() => 'LanguagePackException: $message';
 }
 
-enum PromptCategory { health, school, government, everyday }
+/// A group of prompts, such as health or shopping, in the order the pack lists them.
+class PromptTopic {
+  const PromptTopic({required this.id, required this.english, required this.icon, required this.text});
+
+  final String id;
+  final String english;
+
+  /// One of the icon names the app knows; any other shows a default icon.
+  final String icon;
+
+  /// The topic's name keyed by script code.
+  final Map<String, String> text;
+
+  String textIn(String script) => text[script] ?? '';
+}
 
 class PackLanguage {
   const PackLanguage({required this.code, required this.name});
@@ -70,10 +84,12 @@ class AsrModelInfo {
 }
 
 class Prompt {
-  const Prompt({required this.id, required this.category, required this.english, required this.text});
+  const Prompt({required this.id, required this.topic, required this.english, required this.text});
 
   final String id;
-  final PromptCategory category;
+
+  /// The id of one of the pack's topics.
+  final String topic;
   final String english;
 
   /// Text keyed by script code.
@@ -94,6 +110,7 @@ class LanguagePack {
     required this.languages,
     required this.scripts,
     required this.asrModels,
+    required this.topics,
     required this.prompts,
   });
 
@@ -113,6 +130,7 @@ class LanguagePack {
         languages: reader.list('languages').map(_language).toList(),
         scripts: reader.list('scripts').map(_script).toList(),
         asrModels: reader.list('asr_models').map(_asrModel).toList(),
+        topics: reader.list('topics').map(_topic).toList(),
         prompts: reader.list('prompts').map(_prompt).toList(),
       ),
     );
@@ -123,6 +141,7 @@ class LanguagePack {
   final List<PackLanguage> languages;
   final List<PackScript> scripts;
   final List<AsrModelInfo> asrModels;
+  final List<PromptTopic> topics;
   final List<Prompt> prompts;
 
   List<String> get languageCodes => [for (final language in languages) language.code];
@@ -130,6 +149,8 @@ class LanguagePack {
   String languageName(String code) => languages.where((language) => language.code == code).firstOrNull?.name ?? code;
 
   PackScript script(String code) => scripts.firstWhere((script) => script.code == code);
+
+  PromptTopic topic(String id) => topics.firstWhere((topic) => topic.id == id);
 }
 
 PackLanguage _language(_Reader reader) => PackLanguage(code: reader.string('code'), name: reader.string('name'));
@@ -163,18 +184,19 @@ ModelFile _modelFile(_Reader reader) {
   return ModelFile(name: reader.string('name'), bytes: bytes, sha256: sha256);
 }
 
-Prompt _prompt(_Reader reader) {
-  final category = reader.string('category');
-  return Prompt(
-    id: reader.string('id'),
-    category: PromptCategory.values.firstWhere(
-      (value) => value.name == category,
-      orElse: () => throw LanguagePackException('${reader.path}: unknown category "$category"'),
-    ),
-    english: reader.string('english'),
-    text: reader.stringMap('text'),
-  );
-}
+PromptTopic _topic(_Reader reader) => PromptTopic(
+  id: reader.string('id'),
+  english: reader.string('english'),
+  icon: reader.optionalString('icon') ?? '',
+  text: reader.optionalStringMap('text') ?? const {},
+);
+
+Prompt _prompt(_Reader reader) => Prompt(
+  id: reader.string('id'),
+  topic: reader.string('topic'),
+  english: reader.string('english'),
+  text: reader.stringMap('text'),
+);
 
 LanguagePack _validated(LanguagePack pack) {
   if (pack.languages.isEmpty) {
@@ -188,6 +210,28 @@ LanguagePack _validated(LanguagePack pack) {
     throw LanguagePackException('Reserved language code: ${reserved.first}');
   }
   final scriptCodes = {for (final script in pack.scripts) script.code};
+  if (pack.topics.isEmpty) {
+    throw LanguagePackException('A pack needs at least one topic');
+  }
+  final topicIds = <String>{};
+  for (final topic in pack.topics) {
+    if (!topicIds.add(topic.id)) {
+      throw LanguagePackException('Duplicate topic id: ${topic.id}');
+    }
+    final unknownScripts = topic.text.keys.where((script) => !scriptCodes.contains(script));
+    if (unknownScripts.isNotEmpty) {
+      throw LanguagePackException('Topic ${topic.id} uses undeclared script ${unknownScripts.first}');
+    }
+  }
+  final usedTopics = {for (final prompt in pack.prompts) prompt.topic};
+  final unknownTopic = usedTopics.where((id) => !topicIds.contains(id)).firstOrNull;
+  if (unknownTopic != null) {
+    throw LanguagePackException('A prompt names undeclared topic $unknownTopic');
+  }
+  final emptyTopic = topicIds.where((id) => !usedTopics.contains(id)).firstOrNull;
+  if (emptyTopic != null) {
+    throw LanguagePackException('Topic $emptyTopic has no prompts');
+  }
   final promptIds = <String>{};
   for (final prompt in pack.prompts) {
     if (!promptIds.add(prompt.id)) {
@@ -260,5 +304,12 @@ class _Reader {
       throw LanguagePackException('$path.$key: expected an object of text');
     }
     return value.cast<String, String>();
+  }
+
+  Map<String, String>? optionalStringMap(String key) {
+    if (_json[key] == null) {
+      return null;
+    }
+    return stringMap(key);
   }
 }

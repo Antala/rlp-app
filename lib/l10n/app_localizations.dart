@@ -139,30 +139,6 @@ abstract class AppLocalizations {
   /// **'All'**
   String get categoryAll;
 
-  /// No description provided for @categoryHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'Health'**
-  String get categoryHealth;
-
-  /// No description provided for @categorySchool.
-  ///
-  /// In en, this message translates to:
-  /// **'School'**
-  String get categorySchool;
-
-  /// No description provided for @categoryGovernment.
-  ///
-  /// In en, this message translates to:
-  /// **'Government'**
-  String get categoryGovernment;
-
-  /// No description provided for @categoryEveryday.
-  ///
-  /// In en, this message translates to:
-  /// **'Everyday'**
-  String get categoryEveryday;
-
   /// No description provided for @search.
   ///
   /// In en, this message translates to:
