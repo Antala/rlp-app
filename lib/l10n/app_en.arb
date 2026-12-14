@@ -1,0 +1,195 @@
+{
+  "@@locale": "en",
+  "appTitle": "Refugee Language Project",
+  "homePhrasebook": "Phrasebook",
+  "homeRecord": "Record",
+  "homeValidate": "Check",
+  "homeSpeakers": "Speakers",
+  "homeExport": "Export",
+  "homeSettings": "Settings",
+  "categoryAll": "All",
+  "categoryHealth": "Health",
+  "categorySchool": "School",
+  "categoryGovernment": "Government",
+  "categoryEveryday": "Everyday",
+  "search": "Search",
+  "noText": "No text yet",
+  "noRecordingYet": "No recording yet",
+  "play": "Play",
+  "stop": "Stop",
+  "save": "Save",
+  "cancel": "Cancel",
+  "discard": "Discard",
+  "next": "Next",
+  "done": "Done",
+  "registerSpeaker": "New speaker",
+  "speakerNumber": "Speaker number",
+  "writeIdOnForm": "Write this number on the paper consent form.",
+  "formSignedConfirm": "The paper form is signed and shows this number",
+  "varietyHeading": "Which language do they speak?",
+  "varietyOther": "Other",
+  "varietyUnknown": "Not sure",
+  "scopesHeading": "Their recordings may be:",
+  "scopePhrasebook": "Played to others in the phrasebook",
+  "scopeTraining": "Used to train speech and translation tools",
+  "scopeShare": "Shared outside the project",
+  "consentAudioHeading": "Spoken consent (optional)",
+  "noSpeakers": "No speakers yet.",
+  "withdraw": "Withdraw",
+  "withdrawTitle": "Withdraw a speaker",
+  "withdrawConfirm": "Withdraw {id}? This deletes {count, plural, =1{1 recording} other{{count} recordings}} and the spoken consent from this phone. It cannot be undone.",
+  "@withdrawConfirm": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawn": "Withdrawn",
+  "withdrawDone": "{id} withdrawn. Their recordings are deleted.",
+  "@withdrawDone": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidSpeakerNumber": "That is not a speaker number",
+  "unknownSpeaker": "No speaker has that number",
+  "chooseSpeaker": "Who is speaking?",
+  "chooseValidator": "Who is checking?",
+  "chooseMode": "What will they record?",
+  "modePhrase": "Say a phrase",
+  "modeRead": "Read aloud",
+  "modeTranslate": "Translate",
+  "modeFree": "Free speech",
+  "englishSentence": "English sentence",
+  "nothingToRead": "Nothing to read in {script} yet.",
+  "@nothingToRead": {
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "record": "Record",
+  "recordAgain": "Record again",
+  "secondsLeft": "{seconds} s left",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "textLabel": "Text in {script} (optional)",
+  "@textLabel": {
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "transcribe": "Transcribe",
+  "transcribeNote": "A draft from a model trained on {languages}. Please correct it.",
+  "@transcribeNote": {
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      }
+    }
+  },
+  "transcribeFailed": "Transcription failed: {error}",
+  "@transcribeFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "saved": "Saved",
+  "microphoneDenied": "Allow the microphone to record.",
+  "recordingFailed": "Recording failed: {error}",
+  "@recordingFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToValidate": "Nothing to check.",
+  "verdictOk": "Good",
+  "verdictBad": "Bad",
+  "correctText": "Correct the text (optional)",
+  "exportSummary": "{recordings} recordings · {speakers} speakers · {withdrawn} withdrawn",
+  "@exportSummary": {
+    "placeholders": {
+      "recordings": {
+        "type": "int"
+      },
+      "speakers": {
+        "type": "int"
+      },
+      "withdrawn": {
+        "type": "int"
+      }
+    }
+  },
+  "exportButton": "Export zip",
+  "exportNote": "Give the zip only to the community's data keeper.",
+  "exportFailed": "Export failed: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scriptHeading": "Script",
+  "languageHeading": "Language",
+  "speechModelHeading": "Speech recognition",
+  "modelTrainedOn": "Trained on {languages} only.",
+  "@modelTrainedOn": {
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDetails": "{licence} · {size} MB",
+  "@modelDetails": {
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "modelInstalled": "Installed",
+  "modelDownload": "Download",
+  "modelImport": "Import files",
+  "modelImportHint": "Choose these files: {files}",
+  "@modelImportHint": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRemove": "Remove",
+  "modelFailed": "Failed: {error}. Try again to continue.",
+  "@modelFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noModels": "No speech model for this language.",
+  "licences": "Licences"
+}

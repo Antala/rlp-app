@@ -1,0 +1,124 @@
+# rlp-app
+
+An offline phrasebook and speech collection app for refugee languages with no existing tools, from the [Refugee Language Project](../rlp-software). The first language is Karenni (Kayah).
+
+Every recording does double duty: a volunteer can play it in a doctor's visit today, and it becomes training data for speech recognition and translation later. The export feeds the sibling `rlp-asr` pipeline.
+
+## Features
+
+- **Language packs as data.** Each language is one JSON file in `assets/languages/`; the Dart code knows nothing about Karenni. Adding a language means adding a pack.
+- **Consent first.** Nobody can be recorded until registered. Registration issues a random speaker number (`spk-` and six hex digits from a secure random source) to write on the paper consent form, records the consent scopes and the speaker's variety, and can record spoken consent.
+- **Phrasebook.** Browse or search phrases by category (health, school, government, everyday), see the text in the chosen script with the bundled font, and play recordings from speakers who allowed phrasebook use.
+- **Collection.** Four modes: say an English phrase from the pack, read displayed text aloud, say an English sentence typed on the spot (translate), or speak freely. Clips are 16 kHz mono 16-bit WAV, capped at 30 s.
+- **Checking.** A registered speaker listens to others' recordings, marks them good or bad, and can correct the text.
+- **On-device transcription.** With the Omnilingual model installed, a recording can be transcribed to pre-fill its text for correction.
+- **Withdrawal.** Entering or tapping a speaker number marks the speaker withdrawn and deletes their recordings, their spoken consent and every check they took part in.
+- **Export.** A zip in the format below, handed to the system share sheet, from which it can be saved to Files or given to the data keeper. There is no server sync yet: where data is held is for the community to decide.
+
+The interface is English, with strings in `lib/l10n/app_en.arb`. Adding `app_kyu.arb` (or any other locale) next to it translates the interface without code changes.
+
+## Build and run
+
+Needs Flutter 3.47 or later. Android needs API 24 or later.
+
+```sh
+flutter pub get
+make test          # unit and widget tests
+make coverage      # tests with a line-coverage summary
+
+# Android
+flutter build apk --debug
+flutter run -d <android-device>
+
+# iOS simulator
+flutter build ios --simulator --debug
+xcrun simctl install booted build/ios/iphonesimulator/Runner.app
+xcrun simctl launch booted nz.co.antala.rlpApp
+
+# iOS device (needs a signing team set in Xcode)
+flutter run -d <ios-device>
+```
+
+## Speech model
+
+The app uses [Meta Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) 300M CTC, int8, as converted by [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/index.html). It is trained on **Western Kayah (`kyu_Kali`) only** and writes Kayah Li script; output for Eastern Kayah or Kayan speech is a rough draft at best. It is not bundled: it is about 350 MB.
+
+- **Download:** Settings, Speech recognition, Download. An interrupted download continues where it stopped.
+- **Offline setup:** download the two files once on a computer, copy them to the phone, then Settings, Import files and choose both.
+
+```sh
+base=https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main
+curl -LO $base/model.int8.onnx
+curl -LO $base/tokens.txt
+```
+
+`make test-model DEVICE=<simulator-id>` checks the model with real inference, on the host and inside the app on a booted simulator. It expects the unpacked release from the sherpa-onnx page in `~/.cache/rlp-app-dev/` (override with `RLP_ASR_MODEL_DIR`).
+
+## Export format
+
+A zip holding:
+
+| Path | Content |
+|---|---|
+| `manifest.jsonl` | One line per recording |
+| `speakers.jsonl` | One line per speaker, withdrawn ones included |
+| `validations.jsonl` | One line per check |
+| `audio/<id>.wav` | Recordings, 16 kHz mono 16-bit PCM |
+| `consent/<speaker>.wav` | Spoken consent, where recorded |
+
+`manifest.jsonl`:
+
+```json
+{"id": "uuid4", "audio": "audio/<id>.wav", "language": "kyu|eky|pdu|und", "script": "Kali|Latn|Mymr", "text": "", "text_status": "none|prompt|transcribed|validated", "english": "str or null", "mode": "phrase|read|translate|free", "prompt_id": "str or null", "speaker": "spk-xxxxxx", "duration_s": 2.5, "sample_rate": 16000, "recorded_on": "YYYY-MM-DD", "app_version": "1.0.0"}
+```
+
+`speakers.jsonl`:
+
+```json
+{"speaker": "spk-xxxxxx", "variety": "kyu|eky|pdu|other|unknown", "scopes": ["phrasebook", "training", "share"], "consent_audio": "consent/spk-xxxxxx.wav or null", "consented_on": "YYYY-MM-DD", "withdrawn": false}
+```
+
+`validations.jsonl`:
+
+```json
+{"recording": "uuid4", "validator": "spk-xxxxxx", "verdict": "ok|bad", "corrected_text": "str or null"}
+```
+
+- `language` is the speaker's variety when the pack lists it, otherwise `und`.
+- `text_status` is `prompt` for text the speaker read aloud, `transcribed` for text a person typed or confirmed (a model draft only counts once saved), and `validated` once another speaker confirms or corrects it. A correction replaces `text`; the check itself stays in `validations.jsonl`.
+- A withdrawn speaker keeps a line in `speakers.jsonl` with `withdrawn: true`, no scopes and no consent audio. None of their recordings, consent audio or checks are exported.
+- Every zip entry is dated midnight on the export day, so the zip carries no recording times.
+
+On the phone the same JSONL files and WAV folders live in the app's documents folder under `collections/<pack id>/`.
+
+## Data safety
+
+- The app stores no names, phone numbers, locations or device ids. Dates are days only.
+- Speaker numbers come from a secure random source and are never derived from anything about the person. Only the community's data keeper holds the paper forms linking numbers to people.
+- Recording needs a registered, non-withdrawn speaker. Phrasebook playback needs the `phrasebook` scope. Checking someone's recordings needs their `training` scope, since checking exists to build training data.
+- Recordings are excluded from Android and iCloud backup and never leave the phone except through an export the user starts.
+- Earlier export zips are deleted from the app's temporary folder when a new export is made.
+
+## Language packs
+
+```json
+{
+  "id": "karenni", "name": "Karenni",
+  "languages": [{"code": "kyu", "name": "Western Kayah"}],
+  "scripts": [{"code": "Kali", "name": "Kayah Li", "font": "NotoSansKayahLi"}],
+  "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": ["model.int8.onnx", "tokens.txt"], "licence": "Apache-2.0", "size_mb": 349}],
+  "prompts": [{"id": "need-doctor", "category": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook"}]
+}
+```
+
+A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved.
+
+The Karenni pack's 56 English prompts come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
+
+## Licences
+
+- App code: [AGPL-3.0](LICENSE).
+- Noto Sans Kayah Li font: SIL Open Font License 1.1, [assets/fonts/NotoSansKayahLi-OFL.txt](assets/fonts/NotoSansKayahLi-OFL.txt).
+- Omnilingual ASR model: Apache-2.0, downloaded separately and never bundled.
+- Refugee Phrasebook prompts: CC0.
+- Community recordings and text: under a licence the community will agree; see the `rlp-software` repository.

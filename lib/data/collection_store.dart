@@ -1,0 +1,193 @@
+import 'dart:convert';
+import 'dart:io';
+
+import '../domain/consent_policy.dart';
+import '../domain/recording.dart';
+import '../domain/speaker.dart';
+import '../domain/text_status_rules.dart';
+import '../domain/validation.dart';
+
+class ConsentException implements Exception {
+  ConsentException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => 'ConsentException: $message';
+}
+
+/// The collection on this device, kept as the same JSONL files and WAV
+/// folders as an export so it can be inspected directly.
+class CollectionStore {
+  CollectionStore._(this.root, this._speakers, this._recordings, this._validations);
+
+  /// Opens the collection in [root], creating its folders if needed.
+  static Future<CollectionStore> open(Directory root) async {
+    await Directory('${root.path}/audio').create(recursive: true);
+    await Directory('${root.path}/consent').create(recursive: true);
+    return CollectionStore._(
+      root,
+      await _readLines(File('${root.path}/$speakersFileName'), Speaker.fromJson),
+      await _readLines(File('${root.path}/$manifestFileName'), Recording.fromJson),
+      await _readLines(File('${root.path}/$validationsFileName'), Validation.fromJson),
+    );
+  }
+
+  static const manifestFileName = 'manifest.jsonl';
+  static const speakersFileName = 'speakers.jsonl';
+  static const validationsFileName = 'validations.jsonl';
+
+  final Directory root;
+  final List<Speaker> _speakers;
+  final List<Recording> _recordings;
+  final List<Validation> _validations;
+
+  List<Speaker> get speakers => List.unmodifiable(_speakers);
+  List<Recording> get recordings => List.unmodifiable(_recordings);
+  List<Validation> get validations => List.unmodifiable(_validations);
+
+  Map<String, Speaker> get speakersById => {for (final speaker in _speakers) speaker.id: speaker};
+
+  Speaker? speaker(String id) => speakersById[id];
+
+  File audioFile(String recordingId) => File('${root.path}/audio/$recordingId.wav');
+
+  File consentAudioFile(String speakerId) => File('${root.path}/consent/$speakerId.wav');
+
+  /// Adds [speaker], moving [consentAudio] into the collection when given.
+  Future<void> registerSpeaker(Speaker speaker, {File? consentAudio}) async {
+    if (speakersById.containsKey(speaker.id)) {
+      throw StateError('Speaker ${speaker.id} is already registered');
+    }
+    if (speaker.hasConsentAudio != (consentAudio != null)) {
+      throw ArgumentError('Consent audio must be given exactly when the speaker has some');
+    }
+    if (consentAudio != null) {
+      await _move(consentAudio, consentAudioFile(speaker.id));
+    }
+    _speakers.add(speaker);
+    await _saveSpeakers();
+  }
+
+  /// Adds [recording], moving [audio] into the collection.
+  ///
+  /// Throws [ConsentException] unless the speaker is registered and has not withdrawn.
+  Future<void> addRecording(Recording recording, File audio) async {
+    if (!mayRecord(speaker(recording.speaker))) {
+      throw ConsentException('${recording.speaker} has not consented to be recorded');
+    }
+    await _move(audio, audioFile(recording.id));
+    _recordings.add(recording);
+    await _saveRecordings();
+  }
+
+  /// Recordings that [validatorId] may still check: not their own, not yet
+  /// checked by them, and from speakers who allowed training.
+  List<Recording> recordingsToValidate(String validatorId) {
+    final speakers = speakersById;
+    final checked = {
+      for (final validation in _validations)
+        if (validation.validator == validatorId) validation.recording,
+    };
+    return [
+      for (final recording in _recordings)
+        if (recording.speaker != validatorId &&
+            !checked.contains(recording.id) &&
+            mayValidate(speakers[recording.speaker]))
+          recording,
+    ];
+  }
+
+  /// Records [validation] and applies any correction to its recording.
+  Future<void> addValidation(Validation validation) async {
+    if (!mayRecord(speaker(validation.validator))) {
+      throw ConsentException('${validation.validator} is not a consented speaker');
+    }
+    final index = _recordings.indexWhere((recording) => recording.id == validation.recording);
+    if (index < 0) {
+      throw ArgumentError('No recording ${validation.recording}');
+    }
+    if (_recordings[index].speaker == validation.validator) {
+      throw ArgumentError('A speaker may not validate their own recording');
+    }
+    if (!mayValidate(speaker(_recordings[index].speaker))) {
+      throw ConsentException('${_recordings[index].speaker} did not allow their recordings to be checked');
+    }
+    _recordings[index] = applyValidation(_recordings[index], validation);
+    _validations.add(validation);
+    await _saveRecordings();
+    await _saveValidations();
+  }
+
+  /// Withdraws [speakerId]: marks them withdrawn, then deletes their
+  /// recordings, consent audio and every validation they touched.
+  Future<void> withdraw(String speakerId) async {
+    final index = _speakers.indexWhere((speaker) => speaker.id == speakerId);
+    if (index < 0) {
+      throw ArgumentError('No speaker $speakerId');
+    }
+    // Persist the withdrawal first, so an interrupted deletion still leaves
+    // the speaker excluded from playback and export.
+    _speakers[index] = _speakers[index].withdraw();
+    await _saveSpeakers();
+
+    final removed = {
+      for (final recording in _recordings)
+        if (recording.speaker == speakerId) recording.id,
+    };
+    _recordings.removeWhere((recording) => removed.contains(recording.id));
+    _validations.removeWhere(
+      (validation) => validation.validator == speakerId || removed.contains(validation.recording),
+    );
+    await _saveRecordings();
+    await _saveValidations();
+
+    for (final id in removed) {
+      await _deleteIfPresent(audioFile(id));
+    }
+    await _deleteIfPresent(consentAudioFile(speakerId));
+  }
+
+  Future<void> _saveSpeakers() => _writeLines(File('${root.path}/$speakersFileName'), _speakers);
+
+  Future<void> _saveRecordings() => _writeLines(File('${root.path}/$manifestFileName'), _recordings);
+
+  Future<void> _saveValidations() => _writeLines(File('${root.path}/$validationsFileName'), _validations);
+}
+
+/// Encodes one JSON object per line.
+String encodeJsonLines(Iterable<Object> items) => items.map((item) => '${jsonEncode(item)}\n').join();
+
+Future<List<T>> _readLines<T>(File file, T Function(Map<String, dynamic> json) fromJson) async {
+  if (!await file.exists()) {
+    return [];
+  }
+  final lines = await file.readAsLines();
+  return [
+    for (final line in lines)
+      if (line.trim().isNotEmpty) fromJson(jsonDecode(line) as Map<String, dynamic>),
+  ];
+}
+
+/// Replaces [file] whole, through a temporary file, so a crash never leaves half a list.
+Future<void> _writeLines(File file, Iterable<Object> items) async {
+  final temporary = File('${file.path}.tmp');
+  await temporary.writeAsString(encodeJsonLines(items), flush: true);
+  await temporary.rename(file.path);
+}
+
+Future<void> _move(File source, File destination) async {
+  try {
+    await source.rename(destination.path);
+  } on FileSystemException {
+    // Rename fails across file systems, such as from a cache volume.
+    await source.copy(destination.path);
+    await source.delete();
+  }
+}
+
+Future<void> _deleteIfPresent(File file) async {
+  if (await file.exists()) {
+    await file.delete();
+  }
+}

@@ -1,0 +1,96 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rlp_app/domain/calendar_date.dart';
+import 'package:rlp_app/domain/consent_policy.dart';
+import 'package:rlp_app/domain/recording.dart';
+import 'package:rlp_app/domain/speaker.dart';
+
+Speaker speaker(String id, Set<ConsentScope> scopes, {bool withdrawn = false}) {
+  final consented = Speaker(
+    id: id,
+    variety: 'kyu',
+    scopes: scopes,
+    hasConsentAudio: false,
+    consentedOn: CalendarDate(2026, 12, 14),
+  );
+  return withdrawn ? consented.withdraw() : consented;
+}
+
+Recording recording(String id, String speakerId, {String? promptId = 'p1'}) => Recording(
+  id: id,
+  language: 'kyu',
+  script: 'Kali',
+  text: '',
+  textStatus: TextStatus.none,
+  english: 'Hello',
+  mode: RecordingMode.phrase,
+  promptId: promptId,
+  speaker: speakerId,
+  durationSeconds: 1,
+  recordedOn: CalendarDate(2026, 12, 14),
+  appVersion: '1.0.0',
+);
+
+void main() {
+  group('mayRecord', () {
+    test('needs a registered speaker', () {
+      expect(mayRecord(null), isFalse);
+    });
+
+    test('refuses a withdrawn speaker', () {
+      expect(mayRecord(speaker('spk-000001', {ConsentScope.training}, withdrawn: true)), isFalse);
+    });
+
+    test('allows a consented speaker whatever the scopes', () {
+      expect(mayRecord(speaker('spk-000001', {})), isTrue);
+    });
+  });
+
+  group('phrasebookRecordings', () {
+    final speakers = {
+      'spk-aaaaaa': speaker('spk-aaaaaa', {ConsentScope.phrasebook}),
+      'spk-bbbbbb': speaker('spk-bbbbbb', {ConsentScope.training, ConsentScope.share}),
+      'spk-cccccc': speaker('spk-cccccc', {ConsentScope.phrasebook}, withdrawn: true),
+    };
+
+    test('plays only speakers who allowed the phrasebook', () {
+      final playable = phrasebookRecordings(
+        promptId: 'p1',
+        recordings: [
+          recording('r1', 'spk-aaaaaa'),
+          recording('r2', 'spk-bbbbbb'),
+          recording('r3', 'spk-cccccc'),
+          recording('r4', 'spk-unknown'),
+        ],
+        speakers: speakers,
+      );
+      expect(playable.map((recording) => recording.id), ['r1']);
+    });
+
+    test('plays only recordings of that prompt', () {
+      final playable = phrasebookRecordings(
+        promptId: 'p1',
+        recordings: [
+          recording('r1', 'spk-aaaaaa', promptId: 'p2'),
+          recording('r2', 'spk-aaaaaa', promptId: null),
+        ],
+        speakers: speakers,
+      );
+      expect(playable, isEmpty);
+    });
+  });
+
+  group('mayValidate', () {
+    test('lets others check a recording only when its speaker allowed training', () {
+      expect(mayValidate(speaker('spk-000001', {ConsentScope.training})), isTrue);
+      expect(mayValidate(speaker('spk-000001', {ConsentScope.phrasebook})), isFalse);
+      expect(mayValidate(speaker('spk-000001', {ConsentScope.training}, withdrawn: true)), isFalse);
+      expect(mayValidate(null), isFalse);
+    });
+  });
+
+  test('recordingLanguage uses the variety when the pack knows it', () {
+    expect(recordingLanguage('eky', ['kyu', 'eky']), 'eky');
+    expect(recordingLanguage('other', ['kyu', 'eky']), 'und');
+    expect(recordingLanguage('unknown', ['kyu', 'eky']), 'und');
+  });
+}

@@ -1,0 +1,615 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refugee Language Project'**
+  String get appTitle;
+
+  /// No description provided for @homePhrasebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Phrasebook'**
+  String get homePhrasebook;
+
+  /// No description provided for @homeRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get homeRecord;
+
+  /// No description provided for @homeValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get homeValidate;
+
+  /// No description provided for @homeSpeakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Speakers'**
+  String get homeSpeakers;
+
+  /// No description provided for @homeExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get homeExport;
+
+  /// No description provided for @homeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get homeSettings;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// No description provided for @categorySchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get categorySchool;
+
+  /// No description provided for @categoryGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government'**
+  String get categoryGovernment;
+
+  /// No description provided for @categoryEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday'**
+  String get categoryEveryday;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @noText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text yet'**
+  String get noText;
+
+  /// No description provided for @noRecordingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No recording yet'**
+  String get noRecordingYet;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @registerSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'New speaker'**
+  String get registerSpeaker;
+
+  /// No description provided for @speakerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker number'**
+  String get speakerNumber;
+
+  /// No description provided for @writeIdOnForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Write this number on the paper consent form.'**
+  String get writeIdOnForm;
+
+  /// No description provided for @formSignedConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The paper form is signed and shows this number'**
+  String get formSignedConfirm;
+
+  /// No description provided for @varietyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Which language do they speak?'**
+  String get varietyHeading;
+
+  /// No description provided for @varietyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get varietyOther;
+
+  /// No description provided for @varietyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get varietyUnknown;
+
+  /// No description provided for @scopesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Their recordings may be:'**
+  String get scopesHeading;
+
+  /// No description provided for @scopePhrasebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Played to others in the phrasebook'**
+  String get scopePhrasebook;
+
+  /// No description provided for @scopeTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to train speech and translation tools'**
+  String get scopeTraining;
+
+  /// No description provided for @scopeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared outside the project'**
+  String get scopeShare;
+
+  /// No description provided for @consentAudioHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken consent (optional)'**
+  String get consentAudioHeading;
+
+  /// No description provided for @noSpeakers.
+  ///
+  /// In en, this message translates to:
+  /// **'No speakers yet.'**
+  String get noSpeakers;
+
+  /// No description provided for @withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdraw;
+
+  /// No description provided for @withdrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw a speaker'**
+  String get withdrawTitle;
+
+  /// No description provided for @withdrawConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw {id}? This deletes {count, plural, =1{1 recording} other{{count} recordings}} and the spoken consent from this phone. It cannot be undone.'**
+  String withdrawConfirm(String id, int count);
+
+  /// No description provided for @withdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get withdrawn;
+
+  /// No description provided for @withdrawDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} withdrawn. Their recordings are deleted.'**
+  String withdrawDone(String id);
+
+  /// No description provided for @invalidSpeakerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a speaker number'**
+  String get invalidSpeakerNumber;
+
+  /// No description provided for @unknownSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'No speaker has that number'**
+  String get unknownSpeaker;
+
+  /// No description provided for @chooseSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is speaking?'**
+  String get chooseSpeaker;
+
+  /// No description provided for @chooseValidator.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is checking?'**
+  String get chooseValidator;
+
+  /// No description provided for @chooseMode.
+  ///
+  /// In en, this message translates to:
+  /// **'What will they record?'**
+  String get chooseMode;
+
+  /// No description provided for @modePhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Say a phrase'**
+  String get modePhrase;
+
+  /// No description provided for @modeRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get modeRead;
+
+  /// No description provided for @modeTranslate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get modeTranslate;
+
+  /// No description provided for @modeFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free speech'**
+  String get modeFree;
+
+  /// No description provided for @englishSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'English sentence'**
+  String get englishSentence;
+
+  /// No description provided for @nothingToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to read in {script} yet.'**
+  String nothingToRead(String script);
+
+  /// No description provided for @record.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get record;
+
+  /// No description provided for @recordAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Record again'**
+  String get recordAgain;
+
+  /// No description provided for @secondsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s left'**
+  String secondsLeft(int seconds);
+
+  /// No description provided for @textLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text in {script} (optional)'**
+  String textLabel(String script);
+
+  /// No description provided for @transcribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribe'**
+  String get transcribe;
+
+  /// No description provided for @transcribeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A draft from a model trained on {languages}. Please correct it.'**
+  String transcribeNote(String languages);
+
+  /// No description provided for @transcribeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcription failed: {error}'**
+  String transcribeFailed(String error);
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @microphoneDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the microphone to record.'**
+  String get microphoneDenied;
+
+  /// No description provided for @recordingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording failed: {error}'**
+  String recordingFailed(String error);
+
+  /// No description provided for @nothingToValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check.'**
+  String get nothingToValidate;
+
+  /// No description provided for @verdictOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get verdictOk;
+
+  /// No description provided for @verdictBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get verdictBad;
+
+  /// No description provided for @correctText.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the text (optional)'**
+  String get correctText;
+
+  /// No description provided for @exportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{recordings} recordings · {speakers} speakers · {withdrawn} withdrawn'**
+  String exportSummary(int recordings, int speakers, int withdrawn);
+
+  /// No description provided for @exportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export zip'**
+  String get exportButton;
+
+  /// No description provided for @exportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the zip only to the community\'s data keeper.'**
+  String get exportNote;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String exportFailed(String error);
+
+  /// No description provided for @scriptHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get scriptHeading;
+
+  /// No description provided for @languageHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageHeading;
+
+  /// No description provided for @speechModelHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition'**
+  String get speechModelHeading;
+
+  /// No description provided for @modelTrainedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Trained on {languages} only.'**
+  String modelTrainedOn(String languages);
+
+  /// No description provided for @modelDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{licence} · {size} MB'**
+  String modelDetails(String licence, int size);
+
+  /// No description provided for @modelInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get modelInstalled;
+
+  /// No description provided for @modelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get modelDownload;
+
+  /// No description provided for @modelImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import files'**
+  String get modelImport;
+
+  /// No description provided for @modelImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose these files: {files}'**
+  String modelImportHint(String files);
+
+  /// No description provided for @modelRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get modelRemove;
+
+  /// No description provided for @modelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed: {error}. Try again to continue.'**
+  String modelFailed(String error);
+
+  /// No description provided for @noModels.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech model for this language.'**
+  String get noModels;
+
+  /// No description provided for @licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licences;
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
