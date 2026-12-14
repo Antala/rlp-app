@@ -16,9 +16,31 @@ extension LocalizationsOf on BuildContext {
 IconData topicIcon(PromptTopic topic) => _topicIcons[topic.icon] ?? Icons.chat_bubble;
 
 const _topicIcons = {
+  'greetings': Icons.waving_hand,
+  'numbers-time': Icons.schedule,
+  'emergency': Icons.emergency,
   'health': Icons.local_hospital,
-  'school': Icons.school,
+  'pharmacy': Icons.medication,
+  'body': Icons.accessibility_new,
+  'hospital': Icons.local_hotel,
+  'police': Icons.local_police,
   'government': Icons.account_balance,
+  'housing': Icons.home,
+  'shopping': Icons.shopping_cart,
+  'food': Icons.restaurant,
+  'money': Icons.payments,
+  'work': Icons.work,
+  'school': Icons.school,
+  'early-childhood': Icons.child_care,
+  'transport': Icons.directions_bus,
+  'driving': Icons.directions_car,
+  'phone': Icons.smartphone,
+  'post': Icons.local_post_office,
+  'directions': Icons.signpost,
+  'family': Icons.family_restroom,
+  'weather-clothing': Icons.checkroom,
+  'community': Icons.groups,
+  'interpreter': Icons.translate,
   'everyday': Icons.chat_bubble,
 };
 

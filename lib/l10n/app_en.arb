@@ -163,6 +163,7 @@
   },
   "scriptHeading": "Script",
   "languageHeading": "Language",
+  "regionHeading": "Country",
   "packSwitchFailed": "Could not open that language: {error}",
   "@packSwitchFailed": {
     "placeholders": {

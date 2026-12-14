@@ -29,6 +29,7 @@ class AppServices {
     this._recorder,
     this.sharer = const FileSharer(),
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
+       region = ValueNotifier(_validRegion(pack, settings.region)),
        _settings = settings;
 
   /// Loads every bundled pack and opens the collection for the chosen one.
@@ -67,6 +68,9 @@ class AppServices {
   /// The script text is shown and typed in.
   final ValueNotifier<String> script;
 
+  /// The country whose country-specific prompts are shown; null when the pack has none.
+  final ValueNotifier<String?> region;
+
   // Created on first use, as each binds a platform plugin.
   ClipRecorder? _recorder;
   ClipPlayer? _player;
@@ -78,6 +82,12 @@ class AppServices {
   Future<void> chooseScript(String code) async {
     script.value = code;
     _settings = _settings.copyWith(script: code);
+    await _settings.save(settingsFile);
+  }
+
+  Future<void> chooseRegion(String code) async {
+    region.value = code;
+    _settings = _settings.copyWith(region: code);
     await _settings.save(settingsFile);
   }
 
@@ -137,6 +147,9 @@ class AppServices {
 
 String _validScript(LanguagePack pack, String? code) =>
     pack.scripts.any((script) => script.code == code) ? code! : pack.scripts.first.code;
+
+String? _validRegion(LanguagePack pack, String? code) =>
+    pack.regions.any((region) => region.code == code) ? code : pack.regions.firstOrNull?.code;
 
 Future<List<LanguagePack>> _loadPacks() async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);

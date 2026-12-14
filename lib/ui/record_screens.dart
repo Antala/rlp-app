@@ -101,7 +101,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
       for (final recording in services.store.recordings)
         if (recording.speaker == widget.speaker.id) recording.promptId,
     };
-    final prompts = services.pack.prompts;
+    final prompts = services.pack.promptsIn(services.region.value);
     return Scaffold(
       appBar: AppBar(title: Text(context.strings.modePhrase)),
       body: ListView.separated(

@@ -111,14 +111,15 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
   "languages": [{"code": "kyu", "name": "Western Kayah"}],
   "scripts": [{"code": "Kali", "name": "Kayah Li", "font": "NotoSansKayahLi"}],
   "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": [{"name": "model.int8.onnx", "bytes": 365352120, "sha256": "<64 hex digits>"}], "licence": "Apache-2.0", "size_mb": 349}],
+  "regions": [{"code": "NZ", "name": "New Zealand"}],
   "topics": [{"id": "health", "english": "Health", "icon": "health", "text": {"Kali": ""}}],
   "prompts": [{"id": "need-doctor", "topic": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook"}]
 }
 ```
 
-Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` is one of `health`, `school`, `government` or `everyday`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
+A prompt with `"regions": ["NZ"]` only makes sense in the countries listed, by ISO 3166-1 code; one without suits anywhere. Settings chooses the country, starting with the first in `regions`. Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` names one of the icons in `topicIcon` (`lib/ui/common.dart`), such as `health`, `housing` or `transport`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
 
-The Karenni pack's 56 English prompts come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
+The Karenni pack's 498 English prompts, in 26 topics, come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
 
 ## Licences
 

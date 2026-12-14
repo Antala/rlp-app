@@ -13,7 +13,7 @@
       "id": "rlp",
       "name": "Refugee Language Project",
       "licence": "CC0-1.0",
-      "note": "Written for this pack where the phrasebook has no school or government phrase"
+      "note": "Written for this pack where the phrasebook has no phrase for a situation"
     }
   ],
   "languages": [
@@ -69,11 +69,147 @@
       "size_mb": 349
     }
   ],
+  "regions": [
+    {
+      "code": "NZ",
+      "name": "New Zealand"
+    }
+  ],
   "topics": [
+    {
+      "id": "greetings",
+      "english": "Greetings",
+      "icon": "greetings",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "numbers-time",
+      "english": "Numbers and time",
+      "icon": "numbers-time",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "emergency",
+      "english": "Emergencies",
+      "icon": "emergency",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
     {
       "id": "health",
       "english": "Health",
       "icon": "health",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "pharmacy",
+      "english": "Pharmacy",
+      "icon": "pharmacy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "body",
+      "english": "Body and symptoms",
+      "icon": "body",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "hospital",
+      "english": "Hospital",
+      "icon": "hospital",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "police",
+      "english": "Police",
+      "icon": "police",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "government",
+      "english": "Government",
+      "icon": "government",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "housing",
+      "english": "Housing",
+      "icon": "housing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "shopping",
+      "english": "Shopping",
+      "icon": "shopping",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "food",
+      "english": "Food",
+      "icon": "food",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "money",
+      "english": "Money and banking",
+      "icon": "money",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "work",
+      "english": "Work",
+      "icon": "work",
       "text": {
         "Kali": "",
         "Latn": "",
@@ -91,9 +227,99 @@
       }
     },
     {
-      "id": "government",
-      "english": "Government",
-      "icon": "government",
+      "id": "early-childhood",
+      "english": "Early childhood",
+      "icon": "early-childhood",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "transport",
+      "english": "Transport",
+      "icon": "transport",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "driving",
+      "english": "Driving",
+      "icon": "driving",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "phone",
+      "english": "Phone and internet",
+      "icon": "phone",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "post",
+      "english": "Post and addresses",
+      "icon": "post",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "directions",
+      "english": "Directions",
+      "icon": "directions",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "family",
+      "english": "Family",
+      "icon": "family",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "weather-clothing",
+      "english": "Weather and clothing",
+      "icon": "weather-clothing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "community",
+      "english": "Community and faith",
+      "icon": "community",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "interpreter",
+      "english": "Interpreter",
+      "icon": "interpreter",
       "text": {
         "Kali": "",
         "Latn": "",
@@ -112,6 +338,675 @@
     }
   ],
   "prompts": [
+    {
+      "id": "good-morning",
+      "topic": "greetings",
+      "english": "Good morning",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "good-evening",
+      "topic": "greetings",
+      "english": "Good evening",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "goodbye",
+      "topic": "greetings",
+      "english": "Goodbye",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "welcome",
+      "topic": "greetings",
+      "english": "Welcome",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "youre-welcome",
+      "topic": "greetings",
+      "english": "You're welcome",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "excuse-me",
+      "topic": "greetings",
+      "english": "Excuse me",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "im-from",
+      "topic": "greetings",
+      "english": "I am from ...",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "how-are-you",
+      "topic": "greetings",
+      "english": "How are you?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-fine",
+      "topic": "greetings",
+      "english": "I am fine, thank you",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "nice-to-meet-you",
+      "topic": "greetings",
+      "english": "Nice to meet you",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-are-you-from",
+      "topic": "greetings",
+      "english": "Where are you from?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "this-is-my-friend",
+      "topic": "greetings",
+      "english": "This is my friend",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "please-come-in",
+      "topic": "greetings",
+      "english": "Please come in",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "please-sit-down",
+      "topic": "greetings",
+      "english": "Please sit down",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "see-you-tomorrow",
+      "topic": "greetings",
+      "english": "See you tomorrow",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "see-you-next-week",
+      "topic": "greetings",
+      "english": "See you next week",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "welcome-to-new-zealand",
+      "topic": "greetings",
+      "english": "Welcome to New Zealand",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "kia-ora",
+      "topic": "greetings",
+      "english": "Kia ora means hello",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "what-time-is-it",
+      "topic": "numbers-time",
+      "english": "What time is it?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "one-to-ten",
+      "topic": "numbers-time",
+      "english": "One, two, three, four, five, six, seven, eight, nine, ten",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "days-of-week",
+      "topic": "numbers-time",
+      "english": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "months-january-june",
+      "topic": "numbers-time",
+      "english": "January, February, March, April, May, June",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "months-july-december",
+      "topic": "numbers-time",
+      "english": "July, August, September, October, November, December",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "today",
+      "topic": "numbers-time",
+      "english": "Today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "yesterday",
+      "topic": "numbers-time",
+      "english": "Yesterday",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "tomorrow",
+      "topic": "numbers-time",
+      "english": "Tomorrow",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "day-after-tomorrow",
+      "topic": "numbers-time",
+      "english": "The day after tomorrow",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "next-week",
+      "topic": "numbers-time",
+      "english": "Next week",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "one-hour",
+      "topic": "numbers-time",
+      "english": "One hour",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "one-month",
+      "topic": "numbers-time",
+      "english": "One month",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "very-soon",
+      "topic": "numbers-time",
+      "english": "Very soon",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "back-soon",
+      "topic": "numbers-time",
+      "english": "I will be back soon",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "you-have-to-wait",
+      "topic": "numbers-time",
+      "english": "You have to wait",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "what-day-today",
+      "topic": "numbers-time",
+      "english": "What day is it today?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-date-today",
+      "topic": "numbers-time",
+      "english": "What is the date today?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "in-the-morning",
+      "topic": "numbers-time",
+      "english": "In the morning",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "in-the-afternoon",
+      "topic": "numbers-time",
+      "english": "In the afternoon",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-many",
+      "topic": "numbers-time",
+      "english": "How many?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sorry-im-late",
+      "topic": "numbers-time",
+      "english": "Sorry, I am late",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "call-police",
+      "topic": "emergency",
+      "english": "Please call the police",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "call-emergency-number",
+      "topic": "emergency",
+      "english": "Please call the emergency number",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-emergency-number",
+      "topic": "emergency",
+      "english": "What is the emergency number?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "call-111",
+      "topic": "emergency",
+      "english": "Call 111 for police, fire or ambulance",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "fire",
+      "topic": "emergency",
+      "english": "Fire!",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "house-on-fire",
+      "topic": "emergency",
+      "english": "My house is on fire",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "get-out-now",
+      "topic": "emergency",
+      "english": "Get out of the building now",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "someone-hurt",
+      "topic": "emergency",
+      "english": "Someone is hurt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "not-breathing",
+      "topic": "emergency",
+      "english": "This person is not breathing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "unconscious",
+      "topic": "emergency",
+      "english": "This person is unconscious",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "come-quickly",
+      "topic": "emergency",
+      "english": "Please come quickly",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-happened",
+      "topic": "emergency",
+      "english": "What happened?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "child-missing",
+      "topic": "emergency",
+      "english": "My child is missing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "not-safe-where-staying",
+      "topic": "emergency",
+      "english": "I am not safe where I am staying",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "smell-gas",
+      "topic": "emergency",
+      "english": "I can smell gas",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "earthquake",
+      "topic": "emergency",
+      "english": "There is an earthquake",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "drop-cover-hold",
+      "topic": "emergency",
+      "english": "Drop, cover and hold on",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "go-high-ground",
+      "topic": "emergency",
+      "english": "Go to high ground now",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-scared",
+      "topic": "emergency",
+      "english": "I am scared",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "dont-worry",
+      "topic": "emergency",
+      "english": "Don't worry",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "help-is-coming",
+      "topic": "emergency",
+      "english": "Help is coming",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
     {
       "id": "need-doctor",
       "topic": "health",
@@ -366,103 +1261,978 @@
       "source": "refugee-phrasebook"
     },
     {
-      "id": "child-sick-no-school",
-      "topic": "school",
-      "english": "My child is sick and cannot come to school today",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "school-start-time",
-      "topic": "school",
-      "english": "What time does school start?",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "school-finish-time",
-      "topic": "school",
-      "english": "What time does school finish?",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "bring-lunch",
-      "topic": "school",
-      "english": "Does my child need to bring lunch?",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "meet-teacher",
-      "topic": "school",
-      "english": "I would like to meet my child's teacher",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "which-class",
-      "topic": "school",
-      "english": "Which class is my child in?",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "school-uniform",
-      "topic": "school",
-      "english": "Where can I buy the school uniform?",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "interpreter-for-meeting",
-      "topic": "school",
-      "english": "Please book an interpreter for the meeting",
-      "text": {
-        "Kali": "",
-        "Latn": "",
-        "Mymr": ""
-      },
-      "source": "rlp"
-    },
-    {
-      "id": "write-that-down",
-      "topic": "school",
-      "english": "Can you write that down for me, please?",
+      "id": "not-feeling-well",
+      "topic": "health",
+      "english": "I am not feeling well",
       "text": {
         "Kali": "",
         "Latn": "",
         "Mymr": ""
       },
       "source": "refugee-phrasebook"
+    },
+    {
+      "id": "im-pregnant",
+      "topic": "health",
+      "english": "I am pregnant",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "how-many-weeks-pregnant",
+      "topic": "health",
+      "english": "How many weeks pregnant are you?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "have-asthma",
+      "topic": "health",
+      "english": "I have asthma",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "feel-depressed",
+      "topic": "health",
+      "english": "I feel depressed",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "gp-appointment",
+      "topic": "health",
+      "english": "I need an appointment with my doctor",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "enrol-with-doctor",
+      "topic": "health",
+      "english": "I want to enrol with a doctor here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "woman-doctor",
+      "topic": "health",
+      "english": "I would like to see a woman doctor",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "healthline",
+      "topic": "health",
+      "english": "Call Healthline on 0800 611 116 for health advice",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "where-pharmacy",
+      "topic": "pharmacy",
+      "english": "Where is the pharmacy?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-prescription",
+      "topic": "pharmacy",
+      "english": "I need a prescription",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "repeat-prescription",
+      "topic": "pharmacy",
+      "english": "I need a repeat prescription",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-prescription-for-this",
+      "topic": "pharmacy",
+      "english": "Do I need a prescription for this?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-something-for-pain",
+      "topic": "pharmacy",
+      "english": "I need something for pain",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-many-tablets",
+      "topic": "pharmacy",
+      "english": "How many tablets do I take?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-many-times-day",
+      "topic": "pharmacy",
+      "english": "How many times a day?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "one-tablet-twice-day",
+      "topic": "pharmacy",
+      "english": "Take one tablet two times a day",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "take-with-food",
+      "topic": "pharmacy",
+      "english": "Take this with food",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "take-before-bed",
+      "topic": "pharmacy",
+      "english": "Take this before bed",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "finish-all-tablets",
+      "topic": "pharmacy",
+      "english": "Take all the tablets until they are finished",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "forgot-medicine",
+      "topic": "pharmacy",
+      "english": "I forgot to take my medicine",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "side-effects",
+      "topic": "pharmacy",
+      "english": "Does this medicine have side effects?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "safe-when-pregnant",
+      "topic": "pharmacy",
+      "english": "Is this safe when I am pregnant?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "safe-for-child",
+      "topic": "pharmacy",
+      "english": "Is this safe for my child?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "allergic-to-medicines",
+      "topic": "pharmacy",
+      "english": "I am allergic to some medicines",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "need-insulin",
+      "topic": "pharmacy",
+      "english": "I need insulin",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "keep-from-children",
+      "topic": "pharmacy",
+      "english": "Keep this away from children",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "prescription-cost",
+      "topic": "pharmacy",
+      "english": "How much is the prescription?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "my-x-hurts",
+      "topic": "body",
+      "english": "My ... hurts",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pain-scale",
+      "topic": "body",
+      "english": "From one to ten, how bad is the pain?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pain-how-long",
+      "topic": "body",
+      "english": "How long have you had this pain?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sore-throat",
+      "topic": "body",
+      "english": "I have a sore throat",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "toothache",
+      "topic": "body",
+      "english": "I have toothache",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "earache",
+      "topic": "body",
+      "english": "I have earache",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "back-pain",
+      "topic": "body",
+      "english": "I have back pain",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "eyes-hurt",
+      "topic": "body",
+      "english": "My eyes hurt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "am-bleeding",
+      "topic": "body",
+      "english": "I am bleeding",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "vomiting",
+      "topic": "body",
+      "english": "I have been vomiting",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "fainted",
+      "topic": "body",
+      "english": "I fainted",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "have-rash",
+      "topic": "body",
+      "english": "I have a rash",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "skin-itchy",
+      "topic": "body",
+      "english": "My skin is itchy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "burned-myself",
+      "topic": "body",
+      "english": "I burned myself",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "cut-myself",
+      "topic": "body",
+      "english": "I cut myself",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "fell-down",
+      "topic": "body",
+      "english": "I fell down",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "numb",
+      "topic": "body",
+      "english": "My ... feels numb",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "tingling",
+      "topic": "body",
+      "english": "My ... is tingling",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "sharp-pain",
+      "topic": "body",
+      "english": "It is a sharp pain",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "dull-pain",
+      "topic": "body",
+      "english": "It is a dull pain",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "hurts-when-touch",
+      "topic": "body",
+      "english": "It hurts when I touch it",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "pain-started-suddenly",
+      "topic": "body",
+      "english": "The pain started suddenly",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "pain-urinating",
+      "topic": "body",
+      "english": "I have pain when urinating",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "cannot-sleep",
+      "topic": "body",
+      "english": "I cannot sleep",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-emergency-department",
+      "topic": "hospital",
+      "english": "Where is the emergency department?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "stay-in-hospital",
+      "topic": "hospital",
+      "english": "Do I have to stay in hospital?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "in-labour",
+      "topic": "hospital",
+      "english": "I am in labour",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "pregnant-bleeding",
+      "topic": "hospital",
+      "english": "I am pregnant and I am bleeding",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "please-wait-here",
+      "topic": "hospital",
+      "english": "Please wait here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "please-lie-down",
+      "topic": "hospital",
+      "english": "Please lie down here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "breathe-in-deeply",
+      "topic": "hospital",
+      "english": "Breathe in deeply",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-blood-test",
+      "topic": "hospital",
+      "english": "You need a blood test",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-x-ray",
+      "topic": "hospital",
+      "english": "You need an X-ray",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "urine-sample",
+      "topic": "hospital",
+      "english": "We need a urine sample",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-operation",
+      "topic": "hospital",
+      "english": "You need an operation",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no-food-before-operation",
+      "topic": "hospital",
+      "english": "Do not eat or drink before the operation",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sign-consent-form",
+      "topic": "hospital",
+      "english": "Please sign this consent form",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-is-wrong",
+      "topic": "hospital",
+      "english": "What is wrong with me?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "stay-with-child",
+      "topic": "hospital",
+      "english": "Can I stay with my child?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "when-family-visit",
+      "topic": "hospital",
+      "english": "When can my family visit?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "when-go-home",
+      "topic": "hospital",
+      "english": "When can I go home?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "do-i-pay",
+      "topic": "hospital",
+      "english": "Do I have to pay?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "can-i-get-vaccine",
+      "topic": "hospital",
+      "english": "Can I get a vaccine?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "where-police-station",
+      "topic": "police",
+      "english": "Where is the police station?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "report-crime",
+      "topic": "police",
+      "english": "I want to report a crime",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "police-105",
+      "topic": "police",
+      "english": "Call 105 for police help that is not urgent",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "was-robbed",
+      "topic": "police",
+      "english": "I was robbed",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "somebody-hit-me",
+      "topic": "police",
+      "english": "Somebody hit me",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "was-raped",
+      "topic": "police",
+      "english": "I was raped",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "phone-stolen",
+      "topic": "police",
+      "english": "My phone was stolen",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "house-broken-into",
+      "topic": "police",
+      "english": "Someone broke into my house",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "car-broken-into",
+      "topic": "police",
+      "english": "Someone broke into my car",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "someone-threatening",
+      "topic": "police",
+      "english": "Someone is threatening me",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "not-safe-at-home",
+      "topic": "police",
+      "english": "I am not safe at home",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "saw-what-happened",
+      "topic": "police",
+      "english": "I saw what happened",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "lost-wallet",
+      "topic": "police",
+      "english": "I lost my wallet",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "show-id",
+      "topic": "police",
+      "english": "Please show me your ID",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "am-i-in-trouble",
+      "topic": "police",
+      "english": "Am I in trouble?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "want-lawyer",
+      "topic": "police",
+      "english": "I want to speak to a lawyer",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "is-this-scam",
+      "topic": "police",
+      "english": "I think this is a scam",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
     },
     {
       "id": "need-interpreter",
@@ -564,9 +2334,3291 @@
       "source": "rlp"
     },
     {
-      "id": "call-police",
+      "id": "here-is-my-id",
       "topic": "government",
-      "english": "Please call the police",
+      "english": "Here is my ID",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "moved-address",
+      "topic": "government",
+      "english": "I have moved to a new address",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "permanent-resident",
+      "topic": "government",
+      "english": "I am a permanent resident",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "apply-passport",
+      "topic": "government",
+      "english": "How do I apply for a passport?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "benefit-not-paid",
+      "topic": "government",
+      "english": "My benefit payment has not come",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "talk-case-manager",
+      "topic": "government",
+      "english": "I want to talk to my case manager",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "work-and-income-appointment",
+      "topic": "government",
+      "english": "I have an appointment at Work and Income",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "ird-number",
+      "topic": "government",
+      "english": "What is my IRD number?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "acc-claim",
+      "topic": "government",
+      "english": "I want to make an ACC claim",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "community-services-card",
+      "topic": "government",
+      "english": "How do I get a Community Services Card?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "looking-for-rental",
+      "topic": "housing",
+      "english": "I am looking for a house to rent",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-much-rent",
+      "topic": "housing",
+      "english": "How much is the rent?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "rent-per-week",
+      "topic": "housing",
+      "english": "Is the rent per week?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-much-bond",
+      "topic": "housing",
+      "english": "How much is the bond?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bond-back",
+      "topic": "housing",
+      "english": "When do I get my bond back?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "explain-tenancy-agreement",
+      "topic": "housing",
+      "english": "Please explain the tenancy agreement",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "talk-to-landlord",
+      "topic": "housing",
+      "english": "I need to talk to the landlord",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "something-broken",
+      "topic": "housing",
+      "english": "Something in the house is broken",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "roof-leaking",
+      "topic": "housing",
+      "english": "The roof is leaking",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no-hot-water",
+      "topic": "housing",
+      "english": "There is no hot water",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "heater-broken",
+      "topic": "housing",
+      "english": "The heater does not work",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "toilet-blocked",
+      "topic": "housing",
+      "english": "The toilet is blocked",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "mould-on-walls",
+      "topic": "housing",
+      "english": "There is mould on the walls",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "smoke-alarm-beeping",
+      "topic": "housing",
+      "english": "The smoke alarm is beeping",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "electricity-off",
+      "topic": "housing",
+      "english": "The electricity is off",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pay-electricity-bill",
+      "topic": "housing",
+      "english": "How do I pay the electricity bill?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pay-water-bill",
+      "topic": "housing",
+      "english": "How do I pay the water bill?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "rubbish-day",
+      "topic": "housing",
+      "english": "Which day is rubbish collection?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "recycling-bin",
+      "topic": "housing",
+      "english": "Which bin is for recycling?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "lost-keys",
+      "topic": "housing",
+      "english": "I have lost my keys",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "noisy-neighbours",
+      "topic": "housing",
+      "english": "The neighbours are very noisy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "want-to-move-out",
+      "topic": "housing",
+      "english": "I want to move out",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "apply-public-housing",
+      "topic": "housing",
+      "english": "I want to apply for public housing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "tenancy-services",
+      "topic": "housing",
+      "english": "I need help from Tenancy Services",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "where-buy",
+      "topic": "shopping",
+      "english": "Where can I buy ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "do-you-have",
+      "topic": "shopping",
+      "english": "Do you have ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "where-supermarket",
+      "topic": "shopping",
+      "english": "Where is the supermarket?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-much-cost",
+      "topic": "shopping",
+      "english": "How much does this cost?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "too-expensive",
+      "topic": "shopping",
+      "english": "That is too expensive",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "cheaper-one",
+      "topic": "shopping",
+      "english": "Do you have a cheaper one?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "on-sale",
+      "topic": "shopping",
+      "english": "Is this on sale?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "is-it-free",
+      "topic": "shopping",
+      "english": "Is it free?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "bigger-size",
+      "topic": "shopping",
+      "english": "Do you have a bigger size?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "smaller-size",
+      "topic": "shopping",
+      "english": "Do you have a smaller size?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "try-on",
+      "topic": "shopping",
+      "english": "Can I try this on?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "just-looking",
+      "topic": "shopping",
+      "english": "I am just looking",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-bag",
+      "topic": "shopping",
+      "english": "Do you need a bag?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "receipt",
+      "topic": "shopping",
+      "english": "Can I have a receipt, please?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "this-is-broken",
+      "topic": "shopping",
+      "english": "This is broken",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "want-refund",
+      "topic": "shopping",
+      "english": "I would like a refund",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "exchange-this",
+      "topic": "shopping",
+      "english": "Can I exchange this?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "when-close",
+      "topic": "shopping",
+      "english": "What time do you close?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "second-hand-shop",
+      "topic": "shopping",
+      "english": "Where is a second-hand shop?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-hungry",
+      "topic": "food",
+      "english": "I am hungry",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "child-hungry",
+      "topic": "food",
+      "english": "My child is hungry",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "im-thirsty",
+      "topic": "food",
+      "english": "I am thirsty",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "water",
+      "topic": "food",
+      "english": "Water",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "breakfast",
+      "topic": "food",
+      "english": "Breakfast",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "lunch",
+      "topic": "food",
+      "english": "Lunch",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "dinner",
+      "topic": "food",
+      "english": "Dinner",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "is-halal",
+      "topic": "food",
+      "english": "Is this food halal?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "no-pork",
+      "topic": "food",
+      "english": "I do not eat pork",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "vegetarian",
+      "topic": "food",
+      "english": "I am vegetarian",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "vegan",
+      "topic": "food",
+      "english": "I am vegan",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "allergic-to",
+      "topic": "food",
+      "english": "I am allergic to ...",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "food-allergy",
+      "topic": "food",
+      "english": "I have a food allergy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "no-alcohol",
+      "topic": "food",
+      "english": "I don't drink alcohol",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "has-meat",
+      "topic": "food",
+      "english": "Does this have meat in it?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "is-spicy",
+      "topic": "food",
+      "english": "Is it spicy?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-buy-rice",
+      "topic": "food",
+      "english": "Where can I buy rice?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "cup-of-tea",
+      "topic": "food",
+      "english": "Would you like a cup of tea?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "delicious",
+      "topic": "food",
+      "english": "This is delicious",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no-more-thanks",
+      "topic": "food",
+      "english": "No more, thank you",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "food-bank",
+      "topic": "food",
+      "english": "Where is the food bank?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pay-eftpos",
+      "topic": "money",
+      "english": "Can I pay by EFTPOS?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "pay-card",
+      "topic": "money",
+      "english": "Can I pay by card?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pay-cash",
+      "topic": "money",
+      "english": "Can I pay with cash?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "tap-card",
+      "topic": "money",
+      "english": "Tap your card here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "enter-pin",
+      "topic": "money",
+      "english": "Please enter your PIN",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "forgot-pin",
+      "topic": "money",
+      "english": "I forgot my PIN",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "card-declined",
+      "topic": "money",
+      "english": "My card was declined",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "card-blocked",
+      "topic": "money",
+      "english": "My card is blocked",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "lost-bank-card",
+      "topic": "money",
+      "english": "I lost my bank card",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "open-bank-account",
+      "topic": "money",
+      "english": "I want to open a bank account",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-atm",
+      "topic": "money",
+      "english": "Where is an ATM?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "check-balance",
+      "topic": "money",
+      "english": "How do I check my balance?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no-money",
+      "topic": "money",
+      "english": "I don't have any money",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "change-money",
+      "topic": "money",
+      "english": "Where can I change money?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "pay-this-bill",
+      "topic": "money",
+      "english": "I need to pay this bill",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "cannot-pay-bill",
+      "topic": "money",
+      "english": "I cannot pay this bill",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pay-each-week",
+      "topic": "money",
+      "english": "Can I pay a little each week?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "send-money-overseas",
+      "topic": "money",
+      "english": "How can I send money overseas?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-is-kiwisaver",
+      "topic": "money",
+      "english": "What is KiwiSaver?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "looking-for-work",
+      "topic": "work",
+      "english": "I am looking for work",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "any-jobs",
+      "topic": "work",
+      "english": "Do you have any jobs?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "help-write-cv",
+      "topic": "work",
+      "english": "Can you help me write a CV?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "worked-as",
+      "topic": "work",
+      "english": "I have worked as a ...",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "when-start",
+      "topic": "work",
+      "english": "When can I start?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-hours",
+      "topic": "work",
+      "english": "What are the hours?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pay-per-hour",
+      "topic": "work",
+      "english": "How much is the pay per hour?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "when-payday",
+      "topic": "work",
+      "english": "When is payday?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "explain-payslip",
+      "topic": "work",
+      "english": "Can you explain my payslip?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "copy-of-contract",
+      "topic": "work",
+      "english": "Can I have a copy of my contract?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "show-me-how",
+      "topic": "work",
+      "english": "Please show me how to do this",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "when-break",
+      "topic": "work",
+      "english": "When is the break?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "late-today",
+      "topic": "work",
+      "english": "I will be late today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sick-cannot-work",
+      "topic": "work",
+      "english": "I am sick and cannot work today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "take-sick-leave",
+      "topic": "work",
+      "english": "Can I take sick leave?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "take-holiday",
+      "topic": "work",
+      "english": "I would like to take a holiday",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-safety-gear",
+      "topic": "work",
+      "english": "Where is the safety gear?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "this-is-not-safe",
+      "topic": "work",
+      "english": "This is not safe",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "hurt-at-work",
+      "topic": "work",
+      "english": "I got hurt at work",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-tax-code",
+      "topic": "work",
+      "english": "What is my tax code?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "child-sick-no-school",
+      "topic": "school",
+      "english": "My child is sick and cannot come to school today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-start-time",
+      "topic": "school",
+      "english": "What time does school start?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-finish-time",
+      "topic": "school",
+      "english": "What time does school finish?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bring-lunch",
+      "topic": "school",
+      "english": "Does my child need to bring lunch?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "meet-teacher",
+      "topic": "school",
+      "english": "I would like to meet my child's teacher",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "which-class",
+      "topic": "school",
+      "english": "Which class is my child in?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-uniform",
+      "topic": "school",
+      "english": "Where can I buy the school uniform?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "interpreter-for-meeting",
+      "topic": "school",
+      "english": "Please book an interpreter for the meeting",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "write-that-down",
+      "topic": "school",
+      "english": "Can you write that down for me, please?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "enrol-child",
+      "topic": "school",
+      "english": "I want to enrol my child",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-need-to-enrol",
+      "topic": "school",
+      "english": "What do I need to enrol my child?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "child-late-today",
+      "topic": "school",
+      "english": "My child will be late today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "pick-up-early",
+      "topic": "school",
+      "english": "I need to pick up my child early",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-child-doing",
+      "topic": "school",
+      "english": "How is my child doing at school?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "help-with-english",
+      "topic": "school",
+      "english": "Does my child get help with English?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "child-bullied",
+      "topic": "school",
+      "english": "My child is being bullied",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "homework",
+      "topic": "school",
+      "english": "Does my child have homework?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "stationery",
+      "topic": "school",
+      "english": "What stationery does my child need?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-bus",
+      "topic": "school",
+      "english": "Is there a school bus?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-trip-cost",
+      "topic": "school",
+      "english": "How much is the school trip?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-donation",
+      "topic": "school",
+      "english": "Is the school donation compulsory?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "what-is-ncea",
+      "topic": "school",
+      "english": "What is NCEA?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "learn-english",
+      "topic": "school",
+      "english": "Where can I learn English?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "kindergarten-near",
+      "topic": "early-childhood",
+      "english": "Is there a kindergarten near here?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-age-start",
+      "topic": "early-childhood",
+      "english": "What age can my child start?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "free-hours",
+      "topic": "early-childhood",
+      "english": "Are there free hours for my child?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "twenty-hours-ece",
+      "topic": "early-childhood",
+      "english": "Is my child eligible for 20 Hours ECE?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "pick-up-time",
+      "topic": "early-childhood",
+      "english": "What time do I pick up my child?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bring-spare-clothes",
+      "topic": "early-childhood",
+      "english": "Please bring spare clothes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-nappies",
+      "topic": "early-childhood",
+      "english": "I need nappies",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "baby-formula",
+      "topic": "early-childhood",
+      "english": "Where can I buy baby formula?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "breastfeeding",
+      "topic": "early-childhood",
+      "english": "I am breastfeeding",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "baby-not-eating",
+      "topic": "early-childhood",
+      "english": "My baby is not eating",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "baby-cries",
+      "topic": "early-childhood",
+      "english": "My baby cries all the time",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "baby-vaccinations",
+      "topic": "early-childhood",
+      "english": "When are my baby's vaccinations?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "plunket-visit",
+      "topic": "early-childhood",
+      "english": "When is my Plunket visit?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "playgroup",
+      "topic": "early-childhood",
+      "english": "Is there a playgroup for parents?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-bus-stop",
+      "topic": "transport",
+      "english": "Where is the bus stop?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "which-bus",
+      "topic": "transport",
+      "english": "Which bus goes to ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "does-bus-go-to",
+      "topic": "transport",
+      "english": "Does this bus go to ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "next-bus",
+      "topic": "transport",
+      "english": "When is the next bus?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bus-timetable",
+      "topic": "transport",
+      "english": "Where can I see the timetable?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "ticket-cost",
+      "topic": "transport",
+      "english": "How much is a ticket?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "buy-ticket",
+      "topic": "transport",
+      "english": "Where can I buy a ticket?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bee-card",
+      "topic": "transport",
+      "english": "Can I use a Bee Card?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "tell-me-when-off",
+      "topic": "transport",
+      "english": "Please tell me when to get off",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "stop-here",
+      "topic": "transport",
+      "english": "Please stop here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "missed-bus",
+      "topic": "transport",
+      "english": "I missed the bus",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-taxi",
+      "topic": "transport",
+      "english": "I need a taxi",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "train-station",
+      "topic": "transport",
+      "english": "Where is the train station?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "to-airport",
+      "topic": "transport",
+      "english": "How do I get to the airport?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "park-bike",
+      "topic": "transport",
+      "english": "Where can I park my bike?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "travelling-to",
+      "topic": "transport",
+      "english": "I am travelling to ...",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "get-driver-licence",
+      "topic": "driving",
+      "english": "How do I get a driver licence?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "show-licence",
+      "topic": "driving",
+      "english": "Please show me your licence",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "wear-seatbelt",
+      "topic": "driving",
+      "english": "Please wear your seatbelt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "child-car-seat",
+      "topic": "driving",
+      "english": "Children must sit in a car seat",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "drive-on-left",
+      "topic": "driving",
+      "english": "In New Zealand we drive on the left",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "speed-limit",
+      "topic": "driving",
+      "english": "What is the speed limit here?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-park",
+      "topic": "driving",
+      "english": "Where can I park?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "parking-ticket",
+      "topic": "driving",
+      "english": "I got a parking ticket",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "petrol-station",
+      "topic": "driving",
+      "english": "Where is the petrol station?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "car-broke-down",
+      "topic": "driving",
+      "english": "My car broke down",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "flat-tyre",
+      "topic": "driving",
+      "english": "I have a flat tyre",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "had-accident",
+      "topic": "driving",
+      "english": "I had a car accident",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "is-anyone-hurt",
+      "topic": "driving",
+      "english": "Is anyone hurt?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "insurance-details",
+      "topic": "driving",
+      "english": "Can I have your insurance details?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "police-stopped-me",
+      "topic": "driving",
+      "english": "The police asked me to stop",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "registration-expired",
+      "topic": "driving",
+      "english": "My car registration has expired",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "needs-wof",
+      "topic": "driving",
+      "english": "My car needs a WOF",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "need-sim",
+      "topic": "phone",
+      "english": "I need a SIM card",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "top-up-phone",
+      "topic": "phone",
+      "english": "I need to top up my phone",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-much-data",
+      "topic": "phone",
+      "english": "How much data do I have?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "free-wifi",
+      "topic": "phone",
+      "english": "Is there free Wi-Fi here?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "wifi-password",
+      "topic": "phone",
+      "english": "What is the Wi-Fi password?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-internet",
+      "topic": "phone",
+      "english": "I need internet access",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "charge-phone",
+      "topic": "phone",
+      "english": "Where can I charge my phone?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "make-phone-call",
+      "topic": "phone",
+      "english": "I need to make a phone call",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "phone-not-working",
+      "topic": "phone",
+      "english": "My phone is not working",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "your-phone-number",
+      "topic": "phone",
+      "english": "What is your phone number?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "call-me-back",
+      "topic": "phone",
+      "english": "Please call me back",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "send-text",
+      "topic": "phone",
+      "english": "Please send me a text message",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "your-email",
+      "topic": "phone",
+      "english": "What is your email address?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "forgot-password",
+      "topic": "phone",
+      "english": "I forgot my password",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no-bank-details-phone",
+      "topic": "phone",
+      "english": "Never give your bank details on the phone",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "please-hold",
+      "topic": "phone",
+      "english": "Please wait on the line",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "my-address-is",
+      "topic": "post",
+      "english": "My address is ...",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "write-address-here",
+      "topic": "post",
+      "english": "Please write the address here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-postcode",
+      "topic": "post",
+      "english": "What is the postcode?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-post-office",
+      "topic": "post",
+      "english": "Where is the post office?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "send-parcel",
+      "topic": "post",
+      "english": "I want to send a parcel",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "cost-to-send",
+      "topic": "post",
+      "english": "How much does it cost to send this?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-stamp",
+      "topic": "post",
+      "english": "I need a stamp",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "collect-parcel",
+      "topic": "post",
+      "english": "I have a card to collect a parcel",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "parcel-not-arrived",
+      "topic": "post",
+      "english": "My parcel has not arrived",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "tracking-number",
+      "topic": "post",
+      "english": "Here is the tracking number",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sign-for-it",
+      "topic": "post",
+      "english": "Do I need to sign for it?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "change-my-address",
+      "topic": "post",
+      "english": "Please change my address",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "check-letterbox",
+      "topic": "post",
+      "english": "Check the letterbox every day",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-is",
+      "topic": "directions",
+      "english": "Where is ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "where-find",
+      "topic": "directions",
+      "english": "Where can I find ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "how-get-there",
+      "topic": "directions",
+      "english": "How do I get there?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "is-it-far",
+      "topic": "directions",
+      "english": "Is it far?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "it-is-near",
+      "topic": "directions",
+      "english": "It is near",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "walk-how-long",
+      "topic": "directions",
+      "english": "How long does it take to walk?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "show-on-map",
+      "topic": "directions",
+      "english": "Can you show me on the map?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "go-left",
+      "topic": "directions",
+      "english": "Go to the left",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "go-right",
+      "topic": "directions",
+      "english": "Go to the right",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "go-straight",
+      "topic": "directions",
+      "english": "Go straight",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "turn-at-lights",
+      "topic": "directions",
+      "english": "Turn at the traffic lights",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "cross-road-here",
+      "topic": "directions",
+      "english": "Cross the road here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "next-to-bank",
+      "topic": "directions",
+      "english": "It is next to the bank",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "upstairs",
+      "topic": "directions",
+      "english": "It is upstairs",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "follow-me",
+      "topic": "directions",
+      "english": "Follow me",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-lost",
+      "topic": "directions",
+      "english": "I am lost",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "this-is-my-husband",
+      "topic": "family",
+      "english": "This is my husband",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-wife",
+      "topic": "family",
+      "english": "This is my wife",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-son",
+      "topic": "family",
+      "english": "This is my son",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-daughter",
+      "topic": "family",
+      "english": "This is my daughter",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-baby",
+      "topic": "family",
+      "english": "This is my baby",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-brother",
+      "topic": "family",
+      "english": "This is my brother",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-sister",
+      "topic": "family",
+      "english": "This is my sister",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-father",
+      "topic": "family",
+      "english": "This is my father",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-mother",
+      "topic": "family",
+      "english": "This is my mother",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "my-grandmother",
+      "topic": "family",
+      "english": "My grandmother",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "my-grandfather",
+      "topic": "family",
+      "english": "My grandfather",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "my-children",
+      "topic": "family",
+      "english": "My children",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "how-many-children",
+      "topic": "family",
+      "english": "How many children do you have?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "have-three-children",
+      "topic": "family",
+      "english": "I have three children",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-old-are-you",
+      "topic": "family",
+      "english": "How old are you?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-old-child",
+      "topic": "family",
+      "english": "How old is your child?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-married",
+      "topic": "family",
+      "english": "I am married",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "family-other-country",
+      "topic": "family",
+      "english": "My family is still in another country",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "children-stay-guardian",
+      "topic": "family",
+      "english": "Children must stay with their guardian",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "im-cold",
+      "topic": "weather-clothing",
+      "english": "I am cold",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "cold-today",
+      "topic": "weather-clothing",
+      "english": "It is cold today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "hot-today",
+      "topic": "weather-clothing",
+      "english": "It is hot today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "raining",
+      "topic": "weather-clothing",
+      "english": "It is raining",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "rain-tomorrow",
+      "topic": "weather-clothing",
+      "english": "Will it rain tomorrow?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "very-windy",
+      "topic": "weather-clothing",
+      "english": "It is very windy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "might-snow",
+      "topic": "weather-clothing",
+      "english": "It might snow",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "storm-warning",
+      "topic": "weather-clothing",
+      "english": "There is a storm warning",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "take-umbrella",
+      "topic": "weather-clothing",
+      "english": "Take an umbrella",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "warm-jacket",
+      "topic": "weather-clothing",
+      "english": "You need a warm jacket",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "dress-children-warmly",
+      "topic": "weather-clothing",
+      "english": "Dress the children warmly",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "winter-clothes",
+      "topic": "weather-clothing",
+      "english": "Where can I get winter clothes?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sunscreen-hat",
+      "topic": "weather-clothing",
+      "english": "Wear sunscreen and a hat",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sun-very-strong",
+      "topic": "weather-clothing",
+      "english": "The sun is very strong here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "shoe-size",
+      "topic": "weather-clothing",
+      "english": "What size shoes do you wear?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "turn-on-heating",
+      "topic": "weather-clothing",
+      "english": "How do I turn on the heating?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-pray",
+      "topic": "community",
+      "english": "Where can I pray?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "where-church",
+      "topic": "community",
+      "english": "Where is the church?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "church-service-time",
+      "topic": "community",
+      "english": "What time is the church service?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "buddhist-temple",
+      "topic": "community",
+      "english": "Is there a Buddhist temple near here?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-mosque",
+      "topic": "community",
+      "english": "Where is the mosque?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "community-meeting",
+      "topic": "community",
+      "english": "There is a community meeting on Saturday",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "come-with-us",
+      "topic": "community",
+      "english": "Would you like to come with us?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bring-food-share",
+      "topic": "community",
+      "english": "Please bring some food to share",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "event-is-free",
+      "topic": "community",
+      "english": "The event is free",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "celebration",
+      "topic": "community",
+      "english": "We are having a celebration",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "families-from-my-country",
+      "topic": "community",
+      "english": "Are there other families from my country here?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-volunteer",
+      "topic": "community",
+      "english": "I am a volunteer",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "here-to-help",
+      "topic": "community",
+      "english": "I am here to help you",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-library",
+      "topic": "community",
+      "english": "Where is the library?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "library-card",
+      "topic": "community",
+      "english": "How do I get a library card?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "sports-club",
+      "topic": "community",
+      "english": "Can my child join a sports club?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "welcome-to-marae",
+      "topic": "community",
+      "english": "Welcome to the marae",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "regions": [
+        "NZ"
+      ]
+    },
+    {
+      "id": "i-speak-kayah",
+      "topic": "interpreter",
+      "english": "I speak Kayah",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "i-speak-burmese",
+      "topic": "interpreter",
+      "english": "I also speak Burmese",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "little-english",
+      "topic": "interpreter",
+      "english": "I speak a little English",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "dont-speak-english-well",
+      "topic": "interpreter",
+      "english": "I don't speak English very well",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "do-you-speak",
+      "topic": "interpreter",
+      "english": "Do you speak ...?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "what-language",
+      "topic": "interpreter",
+      "english": "What language do you speak?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "need-kayah-interpreter",
+      "topic": "interpreter",
+      "english": "I need a Kayah interpreter",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "phone-interpreter",
+      "topic": "interpreter",
+      "english": "Can we use a phone interpreter?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "interpreter-free",
+      "topic": "interpreter",
+      "english": "Is the interpreter free?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "interpreter-coming",
+      "topic": "interpreter",
+      "english": "The interpreter is coming",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "please-say-again",
+      "topic": "interpreter",
+      "english": "Please say that again",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "simple-words",
+      "topic": "interpreter",
+      "english": "Please use simple words",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "do-you-understand",
+      "topic": "interpreter",
+      "english": "Do you understand me?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "one-moment",
+      "topic": "interpreter",
+      "english": "One moment, please",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "in-my-language",
+      "topic": "interpreter",
+      "english": "Do you have this in my language?",
       "text": {
         "Kali": "",
         "Latn": "",
@@ -721,6 +5773,105 @@
       "id": "where-toilet",
       "topic": "everyday",
       "english": "Where is the toilet?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "okay",
+      "topic": "everyday",
+      "english": "Okay",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "please-wait",
+      "topic": "everyday",
+      "english": "Please wait",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "i-understand",
+      "topic": "everyday",
+      "english": "I understand",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-is-this",
+      "topic": "everyday",
+      "english": "What is this?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "how-say-english",
+      "topic": "everyday",
+      "english": "How do you say this in English?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no-problem",
+      "topic": "everyday",
+      "english": "No problem",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-tired",
+      "topic": "everyday",
+      "english": "I am tired",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "im-happy",
+      "topic": "everyday",
+      "english": "I am happy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "im-sad",
+      "topic": "everyday",
+      "english": "I am sad",
       "text": {
         "Kali": "",
         "Latn": "",

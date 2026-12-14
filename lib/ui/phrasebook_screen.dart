@@ -31,7 +31,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
     final script = services.script.value;
     final speakers = services.store.speakersById;
     final entries = [
-      for (final prompt in services.pack.prompts)
+      for (final prompt in services.pack.promptsIn(services.region.value))
         (
           prompt: prompt,
           recordings: phrasebookRecordings(

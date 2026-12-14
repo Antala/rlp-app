@@ -45,6 +45,10 @@ Map<String, dynamic> validPack() => {
     },
     {'id': 'school', 'english': 'School', 'icon': 'not-an-icon'},
   ],
+  'regions': [
+    {'code': 'NZ', 'name': 'New Zealand'},
+    {'code': 'AU', 'name': 'Australia'},
+  ],
   'prompts': [
     {
       'id': 'need-doctor',
@@ -53,6 +57,13 @@ Map<String, dynamic> validPack() => {
       'text': {'Kali': ''},
     },
     {'id': 'where-school', 'topic': 'school', 'english': 'Where is the school?', 'text': {}},
+    {
+      'id': 'call-111',
+      'topic': 'health',
+      'english': 'Call 111',
+      'text': {},
+      'regions': ['NZ'],
+    },
   ],
 };
 
@@ -83,6 +94,28 @@ void main() {
     expect(pack.prompts.first.topic, 'health');
     expect(pack.topic('school').english, 'School');
     expect(pack.prompts.last.textIn('Kali'), '');
+  });
+
+  test('reads the countries a pack declares and the countries a prompt is for', () {
+    final pack = parse(validPack());
+    expect(pack.regions.map((region) => region.code), ['NZ', 'AU']);
+    expect(pack.regions.first.name, 'New Zealand');
+    expect(pack.prompts.first.regions, isEmpty);
+    expect(pack.prompts.last.regions, ['NZ']);
+  });
+
+  test('offers the prompts for every country and those for the chosen one', () {
+    final pack = parse(validPack());
+    expect(pack.promptsIn('NZ').map((prompt) => prompt.id), ['need-doctor', 'where-school', 'call-111']);
+    expect(pack.promptsIn('AU').map((prompt) => prompt.id), ['need-doctor', 'where-school']);
+  });
+
+  test('a pack without countries needs none', () {
+    final json = validPack()..remove('regions');
+    (json['prompts'] as List).removeLast();
+    final pack = parse(json);
+    expect(pack.regions, isEmpty);
+    expect(pack.promptsIn(null), hasLength(2));
   });
 
   test('treats empty prompt text as missing', () {
@@ -119,6 +152,10 @@ void main() {
     expectRejected((json) => json['scripts'] = [], 'no scripts');
     expectRejected((json) => (json['prompts'] as List).first['topic'] = 'sport', 'unknown topic');
     expectRejected((json) => json['topics'] = [], 'no topics');
+    expectRejected((json) => (json['prompts'] as List).last['regions'] = ['FR'], 'prompt for an undeclared country');
+    expectRejected((json) => (json['regions'] as List).first['code'] = 'nz', 'country code not two capitals');
+    expectRejected((json) => (json['regions'] as List).last['code'] = 'NZ', 'duplicate country');
+    expectRejected((json) => (json['prompts'] as List).last['regions'] = [], 'empty country list');
     expectRejected((json) => (json['topics'] as List).last['id'] = 'health', 'duplicate topic id');
     expectRejected((json) => (json['topics'] as List).add({'id': 'work', 'english': 'Work'}), 'topic with no prompts');
     expectRejected(
@@ -163,9 +200,14 @@ void main() {
       expect(pack.scripts.first.font, 'NotoSansKayahLi');
     });
 
-    test('seeds 40 to 60 prompts across its four topics', () {
-      expect(pack.prompts.length, inInclusiveRange(40, 60));
-      expect(pack.topics.map((topic) => topic.id), ['health', 'school', 'government', 'everyday']);
+    test('covers the situations a newly arrived family meets, with New Zealand phrases marked', () {
+      expect(pack.prompts.length, greaterThanOrEqualTo(400));
+      expect(
+        pack.topics.map((topic) => topic.id),
+        containsAll(['emergency', 'health', 'housing', 'shopping', 'money', 'work', 'school', 'transport']),
+      );
+      expect(pack.regions.map((region) => region.code), ['NZ']);
+      expect(pack.prompts.where((prompt) => prompt.regions.isNotEmpty), isNotEmpty);
     });
 
     test('leaves the Kayah text for the community to fill', () {

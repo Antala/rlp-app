@@ -35,6 +35,15 @@ class PackLanguage {
   final String name;
 }
 
+/// A country a pack has country-specific prompts for.
+class PackRegion {
+  const PackRegion({required this.code, required this.name});
+
+  /// ISO 3166-1 alpha-2 code, such as `NZ`.
+  final String code;
+  final String name;
+}
+
 class PackScript {
   const PackScript({required this.code, required this.name, this.font});
 
@@ -84,12 +93,21 @@ class AsrModelInfo {
 }
 
 class Prompt {
-  const Prompt({required this.id, required this.topic, required this.english, required this.text});
+  const Prompt({
+    required this.id,
+    required this.topic,
+    required this.english,
+    required this.text,
+    this.regions = const [],
+  });
 
   final String id;
 
   /// The id of one of the pack's topics.
   final String topic;
+
+  /// Codes of the countries the prompt is for; empty when it suits any country.
+  final List<String> regions;
   final String english;
 
   /// Text keyed by script code.
@@ -112,6 +130,7 @@ class LanguagePack {
     required this.asrModels,
     required this.topics,
     required this.prompts,
+    this.regions = const [],
   });
 
   /// Parses and validates a pack, throwing [LanguagePackException] on any fault.
@@ -131,6 +150,7 @@ class LanguagePack {
         scripts: reader.list('scripts').map(_script).toList(),
         asrModels: reader.list('asr_models').map(_asrModel).toList(),
         topics: reader.list('topics').map(_topic).toList(),
+        regions: reader.optionalList('regions')?.map(_region).toList() ?? const [],
         prompts: reader.list('prompts').map(_prompt).toList(),
       ),
     );
@@ -144,6 +164,9 @@ class LanguagePack {
   final List<PromptTopic> topics;
   final List<Prompt> prompts;
 
+  /// The countries prompts may be for, the first being the default.
+  final List<PackRegion> regions;
+
   List<String> get languageCodes => [for (final language in languages) language.code];
 
   String languageName(String code) => languages.where((language) => language.code == code).firstOrNull?.name ?? code;
@@ -151,6 +174,12 @@ class LanguagePack {
   PackScript script(String code) => scripts.firstWhere((script) => script.code == code);
 
   PromptTopic topic(String id) => topics.firstWhere((topic) => topic.id == id);
+
+  /// The prompts that suit any country, and those for [region].
+  List<Prompt> promptsIn(String? region) => [
+    for (final prompt in prompts)
+      if (prompt.regions.isEmpty || prompt.regions.contains(region)) prompt,
+  ];
 }
 
 PackLanguage _language(_Reader reader) => PackLanguage(code: reader.string('code'), name: reader.string('name'));
@@ -191,12 +220,21 @@ PromptTopic _topic(_Reader reader) => PromptTopic(
   text: reader.optionalStringMap('text') ?? const {},
 );
 
-Prompt _prompt(_Reader reader) => Prompt(
-  id: reader.string('id'),
-  topic: reader.string('topic'),
-  english: reader.string('english'),
-  text: reader.stringMap('text'),
-);
+PackRegion _region(_Reader reader) => PackRegion(code: reader.string('code'), name: reader.string('name'));
+
+Prompt _prompt(_Reader reader) {
+  final regions = reader.optionalStrings('regions');
+  if (regions != null && regions.isEmpty) {
+    throw LanguagePackException('${reader.path}: lists no countries; leave regions out to suit any country');
+  }
+  return Prompt(
+    id: reader.string('id'),
+    topic: reader.string('topic'),
+    english: reader.string('english'),
+    text: reader.stringMap('text'),
+    regions: regions ?? const [],
+  );
+}
 
 LanguagePack _validated(LanguagePack pack) {
   if (pack.languages.isEmpty) {
@@ -221,6 +259,21 @@ LanguagePack _validated(LanguagePack pack) {
     final unknownScripts = topic.text.keys.where((script) => !scriptCodes.contains(script));
     if (unknownScripts.isNotEmpty) {
       throw LanguagePackException('Topic ${topic.id} uses undeclared script ${unknownScripts.first}');
+    }
+  }
+  final regionCodes = <String>{};
+  for (final region in pack.regions) {
+    if (!RegExp(r'^[A-Z]{2}$').hasMatch(region.code)) {
+      throw LanguagePackException('Country code ${region.code} is not two capital letters');
+    }
+    if (!regionCodes.add(region.code)) {
+      throw LanguagePackException('Duplicate country: ${region.code}');
+    }
+  }
+  for (final prompt in pack.prompts) {
+    final unknown = prompt.regions.where((code) => !regionCodes.contains(code)).firstOrNull;
+    if (unknown != null) {
+      throw LanguagePackException('Prompt ${prompt.id} is for undeclared country $unknown');
     }
   }
   final stray = pack.prompts.where((prompt) => !topicIds.contains(prompt.topic)).firstOrNull;
@@ -305,6 +358,10 @@ class _Reader {
     }
     return value.cast<String, String>();
   }
+
+  List<_Reader>? optionalList(String key) => _json[key] == null ? null : list(key);
+
+  List<String>? optionalStrings(String key) => _json[key] == null ? null : strings(key);
 
   Map<String, String>? optionalStringMap(String key) {
     if (_json[key] == null) {
