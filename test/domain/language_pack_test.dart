@@ -162,12 +162,48 @@ void main() {
 
   test('gives each milestone the pack\'s badges in turn, and none when it lists none', () {
     final pack = parse(packWithBadges());
+    expect(pack.badgeSymbols(3).map((badge) => badge!.file), [
+      'assets/badges/drum.png',
+      'assets/badges/rice.png',
+      'assets/badges/drum.png',
+    ]);
+    expect(pack.badgeSymbols(1).single!.credit, 'Drum by the community');
+    expect(parse(validPack()).badgeSymbols(2), [null, null]);
+  });
+
+  test('gives the last milestone the completion badge when the pack has one', () {
+    final json = packWithBadges()
+      ..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'rlp', 'credit': 'Pole by the community'};
+    final pack = parse(json);
+    expect(pack.badgeSymbols(3).map((badge) => badge!.file), [
+      'assets/badges/drum.png',
+      'assets/badges/rice.png',
+      'assets/badges/pole.png',
+    ]);
+    expect(pack.badgeSymbols(0), isEmpty);
+    final onlyCompletion = validPack()..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'rlp'};
+    expect(parse(onlyCompletion).badgeSymbols(2).map((badge) => badge?.file), [null, 'assets/badges/pole.png']);
+  });
+
+  test('checks the completion badge like the others', () {
+    final json = validPack()..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'nowhere'};
     expect(
-      [for (var index = 0; index < 3; index++) pack.badgeFor(index)!.file],
-      ['assets/badges/drum.png', 'assets/badges/rice.png', 'assets/badges/drum.png'],
+      () => parse(json),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('Completion badge'))),
     );
-    expect(pack.badgeFor(0)!.credit, 'Drum by the community');
-    expect(parse(validPack()).badgeFor(0), isNull);
+    (json['completion_badge'] as Map)['source'] = 'rlp';
+    final pack = parse(json);
+    expect(pack.pictureSources.map((source) => source.id), ['openmoji', 'rlp']);
+    expect(
+      () => pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg'}),
+      throwsA(
+        isA<LanguagePackException>().having(
+          (error) => error.message,
+          'message',
+          contains('missing completion badge assets/badges/pole.png'),
+        ),
+      ),
+    );
   });
 
   test('credits the sources badges come from', () {

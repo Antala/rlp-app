@@ -495,6 +495,38 @@ void main() {
     expect(find.byTooltip('All ${prompts.length} items: earned'), findsOneWidget);
   });
 
+  testWidgets('the All badge shows the pack\'s completion badge', (tester) async {
+    useEditedPack((json) {
+      final first = (json['topics'] as List).first as Map<String, dynamic>;
+      json['topics'] = [first];
+      (json['prompts'] as List).removeWhere((prompt) => (prompt as Map)['topic'] != first['id']);
+      json['badges'] = [
+        {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
+      ];
+      json['completion_badge'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+    });
+    final prompts = services.pack.prompts;
+    await register(tester, speaker('spk-aaaaaa'));
+    for (final (index, prompt) in prompts.indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    await tester.tap(find.text('spk-aaaaaa'));
+    await tester.pumpAndSettle();
+
+    final all = find.byTooltip('All ${prompts.length} items: earned');
+    expect(
+      find.descendant(
+        of: all,
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Image && (widget.image as AssetImage).assetName == 'assets/pictures/photos/thermometer.jpg',
+        ),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('record asks for a speaker, then a mode, then a phrase', (tester) async {
     await register(tester, speaker('spk-aaaaaa'));
     await tester.pumpWidget(app(const RecordStartScreen()));
@@ -718,6 +750,41 @@ void main() {
     useEditedPack(addBadges);
     await recordTenthItem(tester);
     expect(imageOf('assets/pictures/photos/clock.jpg'), findsOneWidget);
+  });
+
+  testWidgets('recording the last item celebrates with the pack\'s completion badge', (tester) async {
+    useTallView(tester);
+    useEditedPack((json) {
+      json['topics'] = [
+        for (final topic in json['topics'] as List)
+          if ((topic as Map)['id'] == 'health') topic,
+      ];
+      (json['prompts'] as List).removeWhere((prompt) => (prompt as Map)['topic'] != 'health');
+      json['badges'] = [
+        {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
+      ];
+      json['completion_badge'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+    });
+    final prompts = services.pack.prompts;
+    await register(tester, speaker('spk-aaaaaa'));
+    for (final (index, prompt) in prompts.where((prompt) => prompt.id != 'need-ambulance').indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.enterText(find.byType(SearchBar), 'need ambulance');
+    await tester.pump();
+    await tester.tap(find.text('I need an ambulance'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleFiles(tester);
+    await tester.pump(const Duration(milliseconds: 750));
+
+    expect(find.text('You have recorded ${prompts.length} items. Thank you!'), findsOneWidget);
+    expect(imageOf('assets/pictures/photos/thermometer.jpg'), findsOneWidget);
   });
 
   testWidgets('a milestone has no confetti when the phone asks for less motion', (tester) async {
