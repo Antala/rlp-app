@@ -12,18 +12,14 @@ extension LocalizationsOf on BuildContext {
   void showMessage(String message) => ScaffoldMessenger.of(this).showSnackBar(SnackBar(content: Text(message)));
 }
 
-IconData categoryIcon(PromptCategory category) => switch (category) {
-  PromptCategory.health => Icons.local_hospital,
-  PromptCategory.school => Icons.school,
-  PromptCategory.government => Icons.account_balance,
-  PromptCategory.everyday => Icons.chat_bubble,
-};
+/// The icon a topic names, or a speech bubble for a name the app does not know.
+IconData topicIcon(PromptTopic topic) => _topicIcons[topic.icon] ?? Icons.chat_bubble;
 
-String categoryLabel(AppLocalizations strings, PromptCategory category) => switch (category) {
-  PromptCategory.health => strings.categoryHealth,
-  PromptCategory.school => strings.categorySchool,
-  PromptCategory.government => strings.categoryGovernment,
-  PromptCategory.everyday => strings.categoryEveryday,
+const _topicIcons = {
+  'health': Icons.local_hospital,
+  'school': Icons.school,
+  'government': Icons.account_balance,
+  'everyday': Icons.chat_bubble,
 };
 
 /// Names a speaker's variety: a pack language, or other or unknown.

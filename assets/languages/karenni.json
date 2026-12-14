@@ -69,10 +69,52 @@
       "size_mb": 349
     }
   ],
+  "topics": [
+    {
+      "id": "health",
+      "english": "Health",
+      "icon": "health",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "school",
+      "english": "School",
+      "icon": "school",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "government",
+      "english": "Government",
+      "icon": "government",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    },
+    {
+      "id": "everyday",
+      "english": "Everyday",
+      "icon": "everyday",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      }
+    }
+  ],
   "prompts": [
     {
       "id": "need-doctor",
-      "category": "health",
+      "topic": "health",
       "english": "I need to see a doctor",
       "text": {
         "Kali": "",
@@ -83,7 +125,7 @@
     },
     {
       "id": "need-hospital",
-      "category": "health",
+      "topic": "health",
       "english": "I need to go to the hospital",
       "text": {
         "Kali": "",
@@ -94,7 +136,7 @@
     },
     {
       "id": "need-ambulance",
-      "category": "health",
+      "topic": "health",
       "english": "I need an ambulance",
       "text": {
         "Kali": "",
@@ -105,7 +147,7 @@
     },
     {
       "id": "where-fill-prescription",
-      "category": "health",
+      "topic": "health",
       "english": "Where can I fill this prescription?",
       "text": {
         "Kali": "",
@@ -116,7 +158,7 @@
     },
     {
       "id": "when-come-back",
-      "category": "health",
+      "topic": "health",
       "english": "When do I have to come back?",
       "text": {
         "Kali": "",
@@ -127,7 +169,7 @@
     },
     {
       "id": "it-hurts-here",
-      "category": "health",
+      "topic": "health",
       "english": "It hurts here",
       "text": {
         "Kali": "",
@@ -138,7 +180,7 @@
     },
     {
       "id": "pain-all-the-time",
-      "category": "health",
+      "topic": "health",
       "english": "The pain is there all the time",
       "text": {
         "Kali": "",
@@ -149,7 +191,7 @@
     },
     {
       "id": "pain-comes-and-goes",
-      "category": "health",
+      "topic": "health",
       "english": "The pain comes and goes",
       "text": {
         "Kali": "",
@@ -160,7 +202,7 @@
     },
     {
       "id": "have-fever",
-      "category": "health",
+      "topic": "health",
       "english": "I have a fever",
       "text": {
         "Kali": "",
@@ -171,7 +213,7 @@
     },
     {
       "id": "feel-dizzy",
-      "category": "health",
+      "topic": "health",
       "english": "I feel dizzy",
       "text": {
         "Kali": "",
@@ -182,7 +224,7 @@
     },
     {
       "id": "difficulty-breathing",
-      "category": "health",
+      "topic": "health",
       "english": "I have difficulty breathing",
       "text": {
         "Kali": "",
@@ -193,7 +235,7 @@
     },
     {
       "id": "have-cough",
-      "category": "health",
+      "topic": "health",
       "english": "I have a cough",
       "text": {
         "Kali": "",
@@ -204,7 +246,7 @@
     },
     {
       "id": "chest-pain",
-      "category": "health",
+      "topic": "health",
       "english": "I have chest pain",
       "text": {
         "Kali": "",
@@ -215,7 +257,7 @@
     },
     {
       "id": "stomach-ache",
-      "category": "health",
+      "topic": "health",
       "english": "I have stomach ache",
       "text": {
         "Kali": "",
@@ -226,7 +268,7 @@
     },
     {
       "id": "have-diarrhoea",
-      "category": "health",
+      "topic": "health",
       "english": "I have diarrhoea",
       "text": {
         "Kali": "",
@@ -237,7 +279,7 @@
     },
     {
       "id": "have-headache",
-      "category": "health",
+      "topic": "health",
       "english": "I have a headache",
       "text": {
         "Kali": "",
@@ -248,7 +290,7 @@
     },
     {
       "id": "might-be-pregnant",
-      "category": "health",
+      "topic": "health",
       "english": "I might be pregnant",
       "text": {
         "Kali": "",
@@ -259,7 +301,7 @@
     },
     {
       "id": "have-diabetes",
-      "category": "health",
+      "topic": "health",
       "english": "I have diabetes",
       "text": {
         "Kali": "",
@@ -270,7 +312,7 @@
     },
     {
       "id": "this-is-my-medication",
-      "category": "health",
+      "topic": "health",
       "english": "This is my medication",
       "text": {
         "Kali": "",
@@ -281,7 +323,7 @@
     },
     {
       "id": "take-medication-every-day",
-      "category": "health",
+      "topic": "health",
       "english": "I take this medication every day",
       "text": {
         "Kali": "",
@@ -292,7 +334,7 @@
     },
     {
       "id": "need-more-medication",
-      "category": "health",
+      "topic": "health",
       "english": "I need more of this medication",
       "text": {
         "Kali": "",
@@ -303,7 +345,7 @@
     },
     {
       "id": "child-is-sick",
-      "category": "health",
+      "topic": "health",
       "english": "My child is sick",
       "text": {
         "Kali": "",
@@ -314,7 +356,7 @@
     },
     {
       "id": "allergic-reaction",
-      "category": "health",
+      "topic": "health",
       "english": "I am having an allergic reaction",
       "text": {
         "Kali": "",
@@ -325,7 +367,7 @@
     },
     {
       "id": "child-sick-no-school",
-      "category": "school",
+      "topic": "school",
       "english": "My child is sick and cannot come to school today",
       "text": {
         "Kali": "",
@@ -336,7 +378,7 @@
     },
     {
       "id": "school-start-time",
-      "category": "school",
+      "topic": "school",
       "english": "What time does school start?",
       "text": {
         "Kali": "",
@@ -347,7 +389,7 @@
     },
     {
       "id": "school-finish-time",
-      "category": "school",
+      "topic": "school",
       "english": "What time does school finish?",
       "text": {
         "Kali": "",
@@ -358,7 +400,7 @@
     },
     {
       "id": "bring-lunch",
-      "category": "school",
+      "topic": "school",
       "english": "Does my child need to bring lunch?",
       "text": {
         "Kali": "",
@@ -369,7 +411,7 @@
     },
     {
       "id": "meet-teacher",
-      "category": "school",
+      "topic": "school",
       "english": "I would like to meet my child's teacher",
       "text": {
         "Kali": "",
@@ -380,7 +422,7 @@
     },
     {
       "id": "which-class",
-      "category": "school",
+      "topic": "school",
       "english": "Which class is my child in?",
       "text": {
         "Kali": "",
@@ -391,7 +433,7 @@
     },
     {
       "id": "school-uniform",
-      "category": "school",
+      "topic": "school",
       "english": "Where can I buy the school uniform?",
       "text": {
         "Kali": "",
@@ -402,7 +444,7 @@
     },
     {
       "id": "interpreter-for-meeting",
-      "category": "school",
+      "topic": "school",
       "english": "Please book an interpreter for the meeting",
       "text": {
         "Kali": "",
@@ -413,7 +455,7 @@
     },
     {
       "id": "write-that-down",
-      "category": "school",
+      "topic": "school",
       "english": "Can you write that down for me, please?",
       "text": {
         "Kali": "",
@@ -424,7 +466,7 @@
     },
     {
       "id": "need-interpreter",
-      "category": "government",
+      "topic": "government",
       "english": "I need an interpreter",
       "text": {
         "Kali": "",
@@ -435,7 +477,7 @@
     },
     {
       "id": "what-documents",
-      "category": "government",
+      "topic": "government",
       "english": "What documents must be presented?",
       "text": {
         "Kali": "",
@@ -446,7 +488,7 @@
     },
     {
       "id": "want-appointment",
-      "category": "government",
+      "topic": "government",
       "english": "I would like an appointment",
       "text": {
         "Kali": "",
@@ -457,7 +499,7 @@
     },
     {
       "id": "how-long-wait",
-      "category": "government",
+      "topic": "government",
       "english": "How long do we have to wait here?",
       "text": {
         "Kali": "",
@@ -468,7 +510,7 @@
     },
     {
       "id": "which-form",
-      "category": "government",
+      "topic": "government",
       "english": "Which form do I need to fill in?",
       "text": {
         "Kali": "",
@@ -479,7 +521,7 @@
     },
     {
       "id": "help-with-form",
-      "category": "government",
+      "topic": "government",
       "english": "Can you help me fill in this form?",
       "text": {
         "Kali": "",
@@ -490,7 +532,7 @@
     },
     {
       "id": "what-letter-means",
-      "category": "government",
+      "topic": "government",
       "english": "What does this letter mean?",
       "text": {
         "Kali": "",
@@ -501,7 +543,7 @@
     },
     {
       "id": "where-sign",
-      "category": "government",
+      "topic": "government",
       "english": "Where do I sign?",
       "text": {
         "Kali": "",
@@ -512,7 +554,7 @@
     },
     {
       "id": "lost-documents",
-      "category": "government",
+      "topic": "government",
       "english": "I have lost my documents",
       "text": {
         "Kali": "",
@@ -523,7 +565,7 @@
     },
     {
       "id": "call-police",
-      "category": "government",
+      "topic": "government",
       "english": "Please call the police",
       "text": {
         "Kali": "",
@@ -534,7 +576,7 @@
     },
     {
       "id": "hello",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Hello",
       "text": {
         "Kali": "",
@@ -545,7 +587,7 @@
     },
     {
       "id": "thank-you",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Thank you",
       "text": {
         "Kali": "",
@@ -556,7 +598,7 @@
     },
     {
       "id": "sorry",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Sorry",
       "text": {
         "Kali": "",
@@ -567,7 +609,7 @@
     },
     {
       "id": "please",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Please",
       "text": {
         "Kali": "",
@@ -578,7 +620,7 @@
     },
     {
       "id": "yes",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Yes",
       "text": {
         "Kali": "",
@@ -589,7 +631,7 @@
     },
     {
       "id": "no",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "No",
       "text": {
         "Kali": "",
@@ -600,7 +642,7 @@
     },
     {
       "id": "my-name-is",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "My name is ...",
       "text": {
         "Kali": "",
@@ -611,7 +653,7 @@
     },
     {
       "id": "what-is-your-name",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "What is your name?",
       "text": {
         "Kali": "",
@@ -622,7 +664,7 @@
     },
     {
       "id": "dont-understand",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "I don't understand",
       "text": {
         "Kali": "",
@@ -633,7 +675,7 @@
     },
     {
       "id": "speak-slowly",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Please speak slowly",
       "text": {
         "Kali": "",
@@ -644,7 +686,7 @@
     },
     {
       "id": "speak-english",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Do you speak English?",
       "text": {
         "Kali": "",
@@ -655,7 +697,7 @@
     },
     {
       "id": "help-me",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Please help me!",
       "text": {
         "Kali": "",
@@ -666,7 +708,7 @@
     },
     {
       "id": "dont-know",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "I don't know",
       "text": {
         "Kali": "",
@@ -677,7 +719,7 @@
     },
     {
       "id": "where-toilet",
-      "category": "everyday",
+      "topic": "everyday",
       "english": "Where is the toilet?",
       "text": {
         "Kali": "",

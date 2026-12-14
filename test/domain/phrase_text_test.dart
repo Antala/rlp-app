@@ -5,7 +5,7 @@ import 'package:rlp_app/domain/phrase_text.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 
-const prompt = Prompt(id: 'hello', category: PromptCategory.everyday, english: 'Hello', text: {'Kali': ''});
+const prompt = Prompt(id: 'hello', topic: 'everyday', english: 'Hello', text: {'Kali': ''});
 
 Recording recording(
   String id,
@@ -35,7 +35,7 @@ Speaker speaker(String id, Set<ConsentScope> scopes) =>
 void main() {
   group('phraseText', () {
     test('prefers the pack text', () {
-      const written = Prompt(id: 'hello', category: PromptCategory.everyday, english: 'Hello', text: {'Kali': 'ꤒ'});
+      const written = Prompt(id: 'hello', topic: 'everyday', english: 'Hello', text: {'Kali': 'ꤒ'});
       expect(phraseText(written, 'Kali', [recording('r1', 'ꤓ', TextStatus.validated)]), 'ꤒ');
     });
 
@@ -63,9 +63,10 @@ void main() {
       languages: const [PackLanguage(code: 'kyu', name: 'Western Kayah')],
       scripts: const [PackScript(code: 'Kali', name: 'Kayah Li')],
       asrModels: const [],
+      topics: const [PromptTopic(id: 'health', english: 'Health', icon: 'health', text: {})],
       prompts: const [
-        Prompt(id: 'p1', category: PromptCategory.health, english: 'Doctor', text: {'Kali': 'ꤊ'}),
-        Prompt(id: 'p2', category: PromptCategory.health, english: 'Nurse', text: {}),
+        Prompt(id: 'p1', topic: 'health', english: 'Doctor', text: {'Kali': 'ꤊ'}),
+        Prompt(id: 'p2', topic: 'health', english: 'Nurse', text: {}),
       ],
     );
 

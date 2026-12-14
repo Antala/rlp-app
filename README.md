@@ -8,7 +8,7 @@ Every recording does double duty: a volunteer can play it in a doctor's visit to
 
 - **Language packs as data.** Each language is one JSON file in `assets/languages/`; the Dart code knows nothing about Karenni. Adding a language means adding a pack.
 - **Consent first.** Nobody can be recorded until registered. Registration issues a random speaker number (`spk-` and six hex digits from a secure random source) to write on the paper consent form, records the consent scopes (at least one must be ticked) and the speaker's variety, and can record spoken consent.
-- **Phrasebook.** Browse or search phrases by category (health, school, government, everyday), see the text in the chosen script with the bundled font, and play recordings from speakers who allowed phrasebook use.
+- **Phrasebook.** Browse or search phrases by the topics the language pack declares, see the text in the chosen script with the bundled font, and play recordings from speakers who allowed phrasebook use.
 - **Collection.** Four modes: say an English phrase from the pack, read displayed text aloud, say an English sentence typed on the spot (translate), or speak freely. Clips are 16 kHz mono 16-bit WAV, capped at 30 s.
 - **Checking.** A registered speaker listens to others' recordings, marks them good or bad, and can correct the text.
 - **On-device transcription.** With the Omnilingual model installed, a recording can be transcribed to pre-fill its text for correction.
@@ -111,11 +111,12 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
   "languages": [{"code": "kyu", "name": "Western Kayah"}],
   "scripts": [{"code": "Kali", "name": "Kayah Li", "font": "NotoSansKayahLi"}],
   "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": [{"name": "model.int8.onnx", "bytes": 365352120, "sha256": "<64 hex digits>"}], "licence": "Apache-2.0", "size_mb": 349}],
-  "prompts": [{"id": "need-doctor", "category": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook"}]
+  "topics": [{"id": "health", "english": "Health", "icon": "health", "text": {"Kali": ""}}],
+  "prompts": [{"id": "need-doctor", "topic": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook"}]
 }
 ```
 
-A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
+Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` is one of `health`, `school`, `government` or `everyday`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
 
 The Karenni pack's 56 English prompts come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
 

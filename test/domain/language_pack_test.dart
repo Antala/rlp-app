@@ -36,14 +36,23 @@ Map<String, dynamic> validPack() => {
       'size_mb': 365,
     },
   ],
+  'topics': [
+    {
+      'id': 'health',
+      'english': 'Health',
+      'icon': 'health',
+      'text': {'Kali': ''},
+    },
+    {'id': 'school', 'english': 'School', 'icon': 'not-an-icon'},
+  ],
   'prompts': [
     {
       'id': 'need-doctor',
-      'category': 'health',
+      'topic': 'health',
       'english': 'I need to see a doctor',
       'text': {'Kali': ''},
     },
-    {'id': 'where-school', 'category': 'school', 'english': 'Where is the school?', 'text': {}},
+    {'id': 'where-school', 'topic': 'school', 'english': 'Where is the school?', 'text': {}},
   ],
 };
 
@@ -66,7 +75,13 @@ void main() {
     expect(pack.asrModels.single.files.last.bytes, 86423);
     expect(pack.asrModels.single.files.last.sha256, 'a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31');
     expect(pack.asrModels.single.totalBytes, 365352120 + 86423);
-    expect(pack.prompts.first.category, PromptCategory.health);
+    expect(pack.topics.map((topic) => topic.id), ['health', 'school']);
+    expect(pack.topics.first.english, 'Health');
+    expect(pack.topics.first.icon, 'health');
+    expect(pack.topics.first.textIn('Kali'), '');
+    expect(pack.topics.last.icon, 'not-an-icon');
+    expect(pack.prompts.first.topic, 'health');
+    expect(pack.topic('school').english, 'School');
     expect(pack.prompts.last.textIn('Kali'), '');
   });
 
@@ -82,6 +97,15 @@ void main() {
     expect(pack.languageName('xyz'), 'xyz');
   });
 
+  test('names the prompt that uses an undeclared topic', () {
+    final json = validPack();
+    (json['prompts'] as List).first['topic'] = 'sport';
+    expect(
+      () => parse(json),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('need-doctor'))),
+    );
+  });
+
   void expectRejected(void Function(Map<String, dynamic> json) spoil, String reason) {
     final json = validPack();
     spoil(json);
@@ -93,7 +117,14 @@ void main() {
     expectRejected((json) => json.remove('id'), 'missing id');
     expectRejected((json) => json['languages'] = [], 'no languages');
     expectRejected((json) => json['scripts'] = [], 'no scripts');
-    expectRejected((json) => (json['prompts'] as List).first['category'] = 'sport', 'unknown category');
+    expectRejected((json) => (json['prompts'] as List).first['topic'] = 'sport', 'unknown topic');
+    expectRejected((json) => json['topics'] = [], 'no topics');
+    expectRejected((json) => (json['topics'] as List).last['id'] = 'health', 'duplicate topic id');
+    expectRejected((json) => (json['topics'] as List).add({'id': 'work', 'english': 'Work'}), 'topic with no prompts');
+    expectRejected(
+      (json) => (json['topics'] as List).first['text'] = {'Cyrl': 'x'},
+      'topic text in an undeclared script',
+    );
     expectRejected((json) => (json['prompts'] as List).last['id'] = 'need-doctor', 'duplicate prompt id');
     expectRejected(
       (json) => (json['prompts'] as List).first['text'] = {'Cyrl': 'x'},
@@ -132,9 +163,9 @@ void main() {
       expect(pack.scripts.first.font, 'NotoSansKayahLi');
     });
 
-    test('seeds 40 to 60 prompts across all four categories', () {
+    test('seeds 40 to 60 prompts across its four topics', () {
       expect(pack.prompts.length, inInclusiveRange(40, 60));
-      expect(pack.prompts.map((prompt) => prompt.category).toSet(), PromptCategory.values.toSet());
+      expect(pack.topics.map((topic) => topic.id), ['health', 'school', 'government', 'everyday']);
     });
 
     test('leaves the Kayah text for the community to fill', () {

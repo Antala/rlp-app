@@ -31,19 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSettings => 'Settings';
 
   @override
-  String get categoryAll => 'All';
-
-  @override
-  String get categoryHealth => 'Health';
-
-  @override
-  String get categorySchool => 'School';
-
-  @override
-  String get categoryGovernment => 'Government';
-
-  @override
-  String get categoryEveryday => 'Everyday';
+  String get topicAll => 'All';
 
   @override
   String get search => 'Search';

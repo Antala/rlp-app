@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 
@@ -93,7 +94,35 @@ void main() {
     }
   });
 
-  testWidgets('phrasebook filters prompts by category', (tester) async {
+  testWidgets('phrasebook offers a chip per pack topic, in pack order', (tester) async {
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+    final labels = [
+      for (final chip in tester.widgetList<ChoiceChip>(find.byType(ChoiceChip))) ((chip.label as Text).data!),
+    ];
+    expect(labels, ['All', 'Health', 'School', 'Government', 'Everyday']);
+  });
+
+  testWidgets('a topic chip also shows the topic name in the chosen script', (tester) async {
+    final json = jsonDecode(File('assets/languages/karenni.json').readAsStringSync()) as Map<String, dynamic>;
+    ((json['topics'] as List).first as Map<String, dynamic>)['text'] = {'Kali': 'ꤊꤢ'};
+    final named = LanguagePack.parse(jsonEncode(json));
+    services = AppServices(
+      packs: [named],
+      pack: named,
+      store: services.store,
+      models: services.models,
+      scratch: services.scratch,
+      settingsFile: services.settingsFile,
+      settings: const AppSettings(),
+    );
+
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+
+    final health = find.ancestor(of: find.text('Health'), matching: find.byType(ChoiceChip));
+    expect(find.descendant(of: health, matching: find.text('ꤊꤢ')), findsOneWidget);
+  });
+
+  testWidgets('phrasebook filters prompts by topic', (tester) async {
     await tester.pumpWidget(app(const PhrasebookScreen()));
     expect(find.text('I need to see a doctor'), findsOneWidget);
 
