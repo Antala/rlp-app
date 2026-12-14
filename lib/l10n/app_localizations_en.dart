@@ -40,6 +40,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMatches => 'Nothing matches';
 
   @override
+  String recordedProgress(int done, int total) {
+    return '$done of $total items recorded';
+  }
+
+  @override
+  String milestoneThanks(int count) {
+    return 'You have recorded $count items. Thank you!';
+  }
+
+  @override
   String get noText => 'No text yet';
 
   @override

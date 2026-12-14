@@ -4,6 +4,7 @@ import '../domain/language_pack.dart';
 import '../domain/phrase_text.dart';
 import '../domain/prompt_search.dart';
 import '../domain/record_cue.dart';
+import '../domain/recording_progress.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import 'common.dart';
@@ -85,7 +86,14 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
   String? _topic;
   var _query = '';
 
+  Set<String> _recorded() {
+    final services = context.services;
+    final offered = {for (final prompt in services.pack.promptsIn(services.region.value)) prompt.id};
+    return promptsRecordedBy(widget.speaker.id, services.store.recordings, offered);
+  }
+
   Future<void> _record(Prompt prompt) async {
+    final before = _recorded().length;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => RecordClipScreen(
@@ -96,15 +104,21 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     );
     if (!mounted) return;
     setState(() {});
+
+    final total = context.services.pack.promptsIn(context.services.region.value).length;
+    final milestone = milestoneBetween(before: before, after: _recorded().length, total: total);
+    if (milestone == null) return;
+    // Replace any message showing rather than queue behind it, as the thanks also confirms the save.
+    ScaffoldMessenger.of(context)
+      ..removeCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(context.strings.milestoneThanks(milestone))));
   }
 
   @override
   Widget build(BuildContext context) {
     final services = context.services;
-    final said = {
-      for (final recording in services.store.recordings)
-        if (recording.speaker == widget.speaker.id) recording.promptId,
-    };
+    final said = _recorded();
+    final total = services.pack.promptsIn(services.region.value).length;
     final script = services.script.value;
     final prompts = [
       for (final prompt in services.pack.promptsIn(services.region.value))
@@ -114,6 +128,17 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
       appBar: AppBar(title: Text(context.strings.modePhrase)),
       body: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6,
+              children: [
+                Text(context.strings.recordedProgress(said.length, total)),
+                LinearProgressIndicator(value: total == 0 ? 0 : said.length / total),
+              ],
+            ),
+          ),
           PromptFilterBar(
             topics: services.pack.topics,
             selectedTopic: _topic,
