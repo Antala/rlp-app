@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../domain/consent_policy.dart';
 import '../domain/language_pack.dart';
@@ -43,9 +42,9 @@ class PointScreen extends StatelessWidget {
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               sliver: SliverGrid.extent(
-                maxCrossAxisExtent: 120,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
+                maxCrossAxisExtent: 104,
+                mainAxisSpacing: 4,
+                crossAxisSpacing: 4,
                 children: [for (final prompt in section.prompts) _PictureTile(prompt: prompt)],
               ),
             ),
@@ -69,10 +68,7 @@ class _PictureTile extends StatelessWidget {
       child: InkWell(
         onTap: () =>
             Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _PointedScreen(prompt: prompt))),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: SvgPicture.asset(prompt.picture!.file, semanticsLabel: prompt.english),
-        ),
+        child: _Picture(prompt: prompt, fit: BoxFit.cover),
       ),
     );
   }
@@ -100,7 +96,12 @@ class _PointedScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          SizedBox(height: 240, child: SvgPicture.asset(prompt.picture!.file, excludeFromSemantics: true)),
+          SizedBox(
+            height: 320,
+            child: ExcludeSemantics(
+              child: _Picture(prompt: prompt, fit: BoxFit.contain),
+            ),
+          ),
           const SizedBox(height: 24),
           Text(prompt.english, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
           const SizedBox(height: 16),
@@ -120,6 +121,17 @@ class _PointedScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A prompt's picture, labelled with its English.
+class _Picture extends StatelessWidget {
+  const _Picture({required this.prompt, required this.fit});
+
+  final Prompt prompt;
+  final BoxFit fit;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(prompt.picture!.file, fit: fit, semanticLabel: prompt.english);
 }
 
 class _Playback extends StatelessWidget {

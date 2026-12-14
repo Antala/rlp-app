@@ -16,11 +16,18 @@ extension LocalizationsOf on BuildContext {
 /// A licence entry for each source the packs' pictures come from, crediting it as its licence asks.
 Iterable<LicenseEntry> pictureLicences(List<LanguagePack> packs) sync* {
   final seen = <String>{};
-  for (final source in [for (final pack in packs) ...pack.pictureSources]) {
-    if (!seen.add(source.id)) continue;
-    yield LicenseEntryWithLineBreaks([
-      source.name,
-    ], [?source.attribution, 'Licence: ${source.licence}', ?source.url].join('\n\n'));
+  for (final pack in packs) {
+    for (final source in pack.pictureSources) {
+      if (!seen.add(source.id)) continue;
+      final credits = [
+        for (final prompt in pack.prompts)
+          if (prompt.picture?.source == source.id && prompt.picture?.credit != null)
+            '${prompt.english}: ${prompt.picture!.credit}',
+      ];
+      yield LicenseEntryWithLineBreaks([
+        source.name,
+      ], [?source.attribution, 'Licence: ${source.licence}', ?source.url, ...credits].join('\n\n'));
+    }
   }
 }
 

@@ -65,7 +65,11 @@ Map<String, dynamic> validPack() => {
       'topic': 'health',
       'english': 'I need to see a doctor',
       'text': {'Kali': ''},
-      'picture': {'file': 'assets/pictures/openmoji/1FA7A.svg', 'source': 'openmoji'},
+      'picture': {
+        'file': 'assets/pictures/openmoji/1FA7A.svg',
+        'source': 'openmoji',
+        'credit': 'Stethoscope by OpenMoji',
+      },
     },
     {'id': 'where-school', 'topic': 'school', 'english': 'Where is the school?', 'text': {}},
     {
@@ -132,6 +136,7 @@ void main() {
   test('reads a prompt\'s picture and the sources pictures come from', () {
     final pack = parse(validPack());
     expect(pack.prompts.first.picture!.file, 'assets/pictures/openmoji/1FA7A.svg');
+    expect(pack.prompts.first.picture!.credit, 'Stethoscope by OpenMoji');
     expect(pack.prompts.last.picture, isNull);
     expect(pack.pictureSources.map((source) => source.name), ['OpenMoji']);
     expect(pack.pictureSources.single.attribution, 'Emoji designed by OpenMoji. License: CC BY-SA 4.0');
@@ -233,8 +238,8 @@ void main() {
         for (final file in Directory('assets/pictures').listSync(recursive: true).whereType<File>()) file.path,
       };
       pack.requirePicturesIn(files);
-      expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(100)));
-      expect(pack.pictureSources.map((source) => source.id), ['openmoji']);
+      expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(150)));
+      expect(pack.pictureSources.map((source) => source.id), ['wikimedia-commons']);
     });
 
     test('declares the three Karenni varieties and three scripts', () {

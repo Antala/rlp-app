@@ -16,12 +16,11 @@
       "note": "Written for this pack where the phrasebook has no phrase for a situation"
     },
     {
-      "id": "openmoji",
-      "name": "OpenMoji",
-      "url": "https://openmoji.org/",
-      "licence": "CC-BY-SA-4.0",
-      "attribution": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
-      "note": "Pictures from release 17.0.0, color SVGs, unchanged"
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/",
+      "licence": "CC0-1.0 OR CC-BY-2.0 OR CC-BY-2.5 OR CC-BY-3.0 OR CC-BY-4.0 OR LicenseRef-Public-Domain",
+      "attribution": "Photos from Wikimedia Commons, resized, each under the licence credited with it"
     }
   ],
   "languages": [
@@ -559,11 +558,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F570.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "one-to-ten",
@@ -574,11 +569,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F522.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "days-of-week",
@@ -743,11 +734,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4C5.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "in-the-morning",
@@ -794,6 +781,22 @@
       "source": "rlp"
     },
     {
+      "id": "clock",
+      "topic": "numbers-time",
+      "english": "Clock",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/clock.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Red Clock.jpg\" by Wilfredo Rodríguez (Wilfredor), CC0, https://commons.wikimedia.org/wiki/File:Red_Clock.jpg"
+      }
+    },
+    {
       "id": "call-police",
       "topic": "emergency",
       "english": "Please call the police",
@@ -802,11 +805,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F693.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "call-emergency-number",
@@ -853,11 +852,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F525.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "house-on-fire",
@@ -868,11 +863,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F692.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "get-out-now",
@@ -1040,6 +1031,38 @@
       "source": "rlp"
     },
     {
+      "id": "ambulance",
+      "topic": "emergency",
+      "english": "Ambulance",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/ambulance.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Ambulance On Park Road Auckland.jpg\" by Ingolfson, Public domain, https://commons.wikimedia.org/wiki/File:Ambulance_On_Park_Road_Auckland.jpg"
+      }
+    },
+    {
+      "id": "fire-engine",
+      "topic": "emergency",
+      "english": "Fire engine",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/fire-engine.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Hope Valley Engine Company No. 6.jpg\" by Candeadly, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hope_Valley_Engine_Company_No._6.jpg"
+      }
+    },
+    {
       "id": "need-doctor",
       "topic": "health",
       "english": "I need to see a doctor",
@@ -1048,11 +1071,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FA7A.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "need-hospital",
@@ -1063,11 +1082,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3E5.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "need-ambulance",
@@ -1078,11 +1093,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F691.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "where-fill-prescription",
@@ -1148,11 +1159,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F912.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "feel-dizzy",
@@ -1163,11 +1170,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F635.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "difficulty-breathing",
@@ -1178,11 +1181,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FAC1.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "have-cough",
@@ -1204,11 +1203,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FAC0.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "stomach-ache",
@@ -1241,11 +1236,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F915.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "might-be-pregnant",
@@ -1278,11 +1269,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F48A.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "take-medication-every-day",
@@ -1348,11 +1335,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F930.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "how-many-weeks-pregnant",
@@ -1443,11 +1426,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/2695.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "need-prescription",
@@ -1648,6 +1627,118 @@
       "source": "rlp"
     },
     {
+      "id": "tablets",
+      "topic": "pharmacy",
+      "english": "Tablets",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/tablets.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Pills - Flickr - Rod Senna.jpg\" by Rodrigo Senna from Brasília, DF, Brasil, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Pills_-_Flickr_-_Rod_Senna.jpg"
+      }
+    },
+    {
+      "id": "inhaler",
+      "topic": "pharmacy",
+      "english": "Inhaler",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/inhaler.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Asthma Inhaler (29142961342).jpg\" by NIAID, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Asthma_Inhaler_(29142961342).jpg"
+      }
+    },
+    {
+      "id": "thermometer",
+      "topic": "pharmacy",
+      "english": "Thermometer",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/thermometer.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Ohrthermometer.jpg\" by Hundehalter, CC0, https://commons.wikimedia.org/wiki/File:Ohrthermometer.jpg"
+      }
+    },
+    {
+      "id": "plasters",
+      "topic": "pharmacy",
+      "english": "Plasters",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/plasters.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Plåster - Adhesive bandage - 2025.jpg\" by Foto: Jonn Leffmann, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg"
+      }
+    },
+    {
+      "id": "bandage",
+      "topic": "pharmacy",
+      "english": "Bandage",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bandage.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Adaptive Kompressionsbandage mit Fußteil.jpg\" by Enter, CC0, https://commons.wikimedia.org/wiki/File:Adaptive_Kompressionsbandage_mit_Fu%C3%9Fteil.jpg"
+      }
+    },
+    {
+      "id": "face-mask",
+      "topic": "pharmacy",
+      "english": "Face mask",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/face-mask.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Corona surgical face mask (50576541318).jpg\" by dronepicr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Corona_surgical_face_mask_(50576541318).jpg"
+      }
+    },
+    {
+      "id": "condoms",
+      "topic": "pharmacy",
+      "english": "Condoms",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/condoms.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Condome 1.jpg\" by Sciencia58, CC0, https://commons.wikimedia.org/wiki/File:Condome_1.jpg"
+      }
+    },
+    {
       "id": "my-x-hurts",
       "topic": "body",
       "english": "My ... hurts",
@@ -1700,11 +1791,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F9B7.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "earache",
@@ -1715,11 +1802,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F442.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "back-pain",
@@ -1741,11 +1824,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F441.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "am-bleeding",
@@ -1756,11 +1835,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FA78.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "vomiting",
@@ -1771,11 +1846,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F92E.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "fainted",
@@ -1830,11 +1901,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FA79.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "fell-down",
@@ -1933,11 +2000,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F634.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "where-emergency-department",
@@ -2036,11 +2099,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FA7B.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "urine-sample",
@@ -2150,10 +2209,86 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "syringe",
+      "topic": "hospital",
+      "english": "Injection",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
       "picture": {
-        "file": "assets/pictures/openmoji/1F489.svg",
-        "source": "openmoji"
+        "file": "assets/pictures/photos/syringe.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"BD 3ml syringe.jpg\" by Mx. Granger, CC0, https://commons.wikimedia.org/wiki/File:BD_3ml_syringe.jpg"
+      }
+    },
+    {
+      "id": "crutches",
+      "topic": "hospital",
+      "english": "Crutches",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/crutches.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"008 Highwood Hospital (5462834627).jpg\" by Skin - ubx from Glasgow, CC BY 2.0, https://commons.wikimedia.org/wiki/File:008_Highwood_Hospital_(5462834627).jpg"
+      }
+    },
+    {
+      "id": "glasses",
+      "topic": "hospital",
+      "english": "Glasses",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/glasses.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Reading-Glasses.jpg\" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Reading-Glasses.jpg"
+      }
+    },
+    {
+      "id": "hearing-aid",
+      "topic": "hospital",
+      "english": "Hearing aid",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/hearing-aid.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Digitale hoorapparaten.jpg\" by Theo, CC0, https://commons.wikimedia.org/wiki/File:Digitale_hoorapparaten.jpg"
+      }
+    },
+    {
+      "id": "hospital-building",
+      "topic": "hospital",
+      "english": "Hospital",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/hospital-building.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Elizabeth Rothwell Building Waikato Hospital.jpg\" by Nzwj, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Elizabeth_Rothwell_Building_Waikato_Hospital.jpg"
       }
     },
     {
@@ -2165,11 +2300,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F46E.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "report-crime",
@@ -2304,11 +2435,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F45B.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "show-id",
@@ -2355,6 +2482,22 @@
       "source": "rlp"
     },
     {
+      "id": "police-car",
+      "topic": "police",
+      "english": "Police car",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/police-car.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Reefton Police Car.JPG\" by Mattinbgn (talk · contribs), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Reefton_Police_Car.JPG"
+      }
+    },
+    {
       "id": "need-interpreter",
       "topic": "government",
       "english": "I need an interpreter",
@@ -2363,11 +2506,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F5E3.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "what-documents",
@@ -2455,11 +2594,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4C4.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "here-is-my-id",
@@ -2470,11 +2605,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1FAAA.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "moved-address",
@@ -2507,11 +2638,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6C2.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "benefit-not-paid",
@@ -2592,6 +2719,54 @@
       ]
     },
     {
+      "id": "passport",
+      "topic": "government",
+      "english": "Passport",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/passport.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Armenian Passport 2026 (Sample).jpg\" by Government of the Republic of Armenia, Public domain, https://commons.wikimedia.org/wiki/File:Armenian_Passport_2026_(Sample).jpg"
+      }
+    },
+    {
+      "id": "form",
+      "topic": "government",
+      "english": "Form",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/form.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Visitor permit (United States Forest Service FSM 2323) · blank form 1991 — scanned by Mattes 2025.jpg\" by United States Forest Service, Public domain, https://commons.wikimedia.org/wiki/File:Visitor_permit_(United_States_Forest_Service_FSM_2323)_%C2%B7_blank_form_1991_%E2%80%94_scanned_by_Mattes_2025.jpg"
+      }
+    },
+    {
+      "id": "pen",
+      "topic": "government",
+      "english": "Pen",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/pen.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A pen writing \"Example\".jpg\" by Jiafei Slay Queen, CC0, https://commons.wikimedia.org/wiki/File:A_pen_writing_%22Example%22.jpg"
+      }
+    },
+    {
       "id": "looking-for-rental",
       "topic": "housing",
       "english": "I am looking for a house to rent",
@@ -2600,11 +2775,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3E0.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "how-much-rent",
@@ -2692,11 +2863,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4A7.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "no-hot-water",
@@ -2707,11 +2874,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6BF.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "heater-broken",
@@ -2733,11 +2896,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6BD.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "mould-on-walls",
@@ -2770,11 +2929,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4A1.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "pay-electricity-bill",
@@ -2807,11 +2962,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F5D1.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "recycling-bin",
@@ -2822,11 +2973,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/267B.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "lost-keys",
@@ -2837,11 +2984,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F511.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "noisy-neighbours",
@@ -2891,6 +3034,678 @@
       ]
     },
     {
+      "id": "blanket",
+      "topic": "housing",
+      "english": "Blanket",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/blanket.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Blue, pink, white, purple crochet blanket 1.jpg\" by 999real, CC0, https://commons.wikimedia.org/wiki/File:Blue,_pink,_white,_purple_crochet_blanket_1.jpg"
+      }
+    },
+    {
+      "id": "pillow",
+      "topic": "housing",
+      "english": "Pillow",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/pillow.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Almofadas.jpg\" by Andrevruas, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Almofadas.jpg"
+      }
+    },
+    {
+      "id": "bed",
+      "topic": "housing",
+      "english": "Bed",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bed.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Bedroom hotel interior with open door window. (51536308276).jpg\" by Nenad Stojkovic, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Bedroom_hotel_interior_with_open_door_window._(51536308276).jpg"
+      }
+    },
+    {
+      "id": "mattress",
+      "topic": "housing",
+      "english": "Mattress",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/mattress.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"History of Mattresses.jpg\" by Masahiko OHKUBO, CC BY 2.0, https://commons.wikimedia.org/wiki/File:History_of_Mattresses.jpg"
+      }
+    },
+    {
+      "id": "table",
+      "topic": "housing",
+      "english": "Table",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/table.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"American - Pier Table - Walters 65113.jpg\" by Anonymous (United States)Unknown author, Public domain, https://commons.wikimedia.org/wiki/File:American_-_Pier_Table_-_Walters_65113.jpg"
+      }
+    },
+    {
+      "id": "chair",
+      "topic": "housing",
+      "english": "Chair",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/chair.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Leap-Chair.png\" by Steelcase Inc, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Leap-Chair.png"
+      }
+    },
+    {
+      "id": "sofa",
+      "topic": "housing",
+      "english": "Sofa",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sofa.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Black-couch-furniture-living-room (24300316346).jpg\" by www.Pixel.la Free Stock Photos, CC0, https://commons.wikimedia.org/wiki/File:Black-couch-furniture-living-room_(24300316346).jpg"
+      }
+    },
+    {
+      "id": "fridge",
+      "topic": "housing",
+      "english": "Fridge",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/fridge.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Hasthashilpa3.jpg\" by KR Sanjana Hebbar, CC0, https://commons.wikimedia.org/wiki/File:Hasthashilpa3.jpg"
+      }
+    },
+    {
+      "id": "stove",
+      "topic": "housing",
+      "english": "Stove",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/stove.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"3 burner gas stove.jpg\" by Madhumitha Tamil, CC0, https://commons.wikimedia.org/wiki/File:3_burner_gas_stove.jpg"
+      }
+    },
+    {
+      "id": "oven",
+      "topic": "housing",
+      "english": "Oven",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/oven.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Double oven.jpg\" by Brandon Carson from San Carlos, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Double_oven.jpg"
+      }
+    },
+    {
+      "id": "microwave",
+      "topic": "housing",
+      "english": "Microwave",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/microwave.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Breville Microwave.png\" by Breville USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Breville_Microwave.png"
+      }
+    },
+    {
+      "id": "kettle",
+      "topic": "housing",
+      "english": "Kettle",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/kettle.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Electric kettle.jpg\" by Petr.adamek, Public domain, https://commons.wikimedia.org/wiki/File:Electric_kettle.jpg"
+      }
+    },
+    {
+      "id": "rice-cooker",
+      "topic": "housing",
+      "english": "Rice cooker",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/rice-cooker.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Rice-cooker.jpg\" by Taken by User:Aarchiba; detoured by Rama, Public domain, https://commons.wikimedia.org/wiki/File:Rice-cooker.jpg"
+      }
+    },
+    {
+      "id": "pot",
+      "topic": "housing",
+      "english": "Cooking pot",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/pot.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Black-pot.jpg\" by CrazyLegsKC at English Wikipedia, Public domain, https://commons.wikimedia.org/wiki/File:Black-pot.jpg"
+      }
+    },
+    {
+      "id": "frying-pan",
+      "topic": "housing",
+      "english": "Frying pan",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/frying-pan.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Frying pan.JPG\" by Stangoldsmith, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Frying_pan.JPG"
+      }
+    },
+    {
+      "id": "plate",
+      "topic": "housing",
+      "english": "Plate",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/plate.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Plate Poland 02.jpg\" by Abraham, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Plate_Poland_02.jpg"
+      }
+    },
+    {
+      "id": "bowl",
+      "topic": "housing",
+      "english": "Bowl",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bowl.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"1976 Multi-Bowl Masahiro-Mori.jpg\" by 森正洋デザイン研究所 (Mori Masahiro Design Studio, LLC.), CC BY 3.0, https://commons.wikimedia.org/wiki/File:1976_Multi-Bowl_Masahiro-Mori.jpg"
+      }
+    },
+    {
+      "id": "cup",
+      "topic": "housing",
+      "english": "Cup",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/cup.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Mug and croissant (11122076926).jpg\" by kev-shine from Johannesburg, SouthAfrica, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mug_and_croissant_(11122076926).jpg"
+      }
+    },
+    {
+      "id": "spoon",
+      "topic": "housing",
+      "english": "Spoon",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/spoon.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Tablespoon (AM 1989.149-1).jpg\" by J R Gaunt & Sons, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Tablespoon_(AM_1989.149-1).jpg"
+      }
+    },
+    {
+      "id": "fork",
+      "topic": "housing",
+      "english": "Fork",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/fork.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Petite fourchette aux initiales d'Adolf Hitler, 2002.1974F.jpg\" by Bruckmann, fabricant, CC0, https://commons.wikimedia.org/wiki/File:Petite_fourchette_aux_initiales_d%27Adolf_Hitler,_2002.1974F.jpg"
+      }
+    },
+    {
+      "id": "knife",
+      "topic": "housing",
+      "english": "Knife",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/knife.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Kitchenknife.jpg\" by Andrea Girolami, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Kitchenknife.jpg"
+      }
+    },
+    {
+      "id": "chopsticks",
+      "topic": "housing",
+      "english": "Chopsticks",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/chopsticks.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Chinese Plate with Chopsticks (b).jpg\" by Michael Johnson - http://www.thebusybrain.com, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chinese_Plate_with_Chopsticks_(b).jpg"
+      }
+    },
+    {
+      "id": "washing-machine",
+      "topic": "housing",
+      "english": "Washing machine",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/washing-machine.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Domus washing machine.jpg\" by Amakuha, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Domus_washing_machine.jpg"
+      }
+    },
+    {
+      "id": "heater",
+      "topic": "housing",
+      "english": "Heater",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/heater.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Chevening Flats fireplace.jpg\" by Siobhan Leachman, CC0, https://commons.wikimedia.org/wiki/File:Chevening_Flats_fireplace.jpg"
+      }
+    },
+    {
+      "id": "light-bulb",
+      "topic": "housing",
+      "english": "Light bulb",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/light-bulb.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Led lamp Jazz Way 5w e27 230v 420lm Ra75 2700k.JPG\" by Racer009, CC0, https://commons.wikimedia.org/wiki/File:Led_lamp_Jazz_Way_5w_e27_230v_420lm_Ra75_2700k.JPG"
+      }
+    },
+    {
+      "id": "tap",
+      "topic": "housing",
+      "english": "Tap",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/tap.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Faucet and brick wall (51306829106).jpg\" by Chris Rycroft, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Faucet_and_brick_wall_(51306829106).jpg"
+      }
+    },
+    {
+      "id": "shower",
+      "topic": "housing",
+      "english": "Shower",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/shower.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Antique shower - Casa Loma.jpg\" by Thomas Quine, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Antique_shower_-_Casa_Loma.jpg"
+      }
+    },
+    {
+      "id": "toilet",
+      "topic": "housing",
+      "english": "Toilet",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/toilet.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Argo Bromo Anggrek toilet shower and toilet paper.JPG\" by Sakurai Midori, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Argo_Bromo_Anggrek_toilet_shower_and_toilet_paper.JPG"
+      }
+    },
+    {
+      "id": "sink",
+      "topic": "housing",
+      "english": "Sink",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sink.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"High End Kitchen Sink 2a.jpg\" by Stilfehler, CC0, https://commons.wikimedia.org/wiki/File:High_End_Kitchen_Sink_2a.jpg"
+      }
+    },
+    {
+      "id": "door-key",
+      "topic": "housing",
+      "english": "Key",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/door-key.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A hand holds a set of keys.jpg\" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:A_hand_holds_a_set_of_keys.jpg"
+      }
+    },
+    {
+      "id": "rubbish-bin",
+      "topic": "housing",
+      "english": "Rubbish bin",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/rubbish-bin.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A barcode Rehrig...with a staircase lid - Flickr - TheInvertedFan.jpg\" by TheInvertedFan, Public domain, https://commons.wikimedia.org/wiki/File:A_barcode_Rehrig...with_a_staircase_lid_-_Flickr_-_TheInvertedFan.jpg"
+      }
+    },
+    {
+      "id": "broom",
+      "topic": "housing",
+      "english": "Broom",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/broom.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"20140418 broom.jpg\" by Yoshibay, Public domain, https://commons.wikimedia.org/wiki/File:20140418_broom.jpg"
+      }
+    },
+    {
+      "id": "mop",
+      "topic": "housing",
+      "english": "Mop",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/mop.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Broom, dustpan and mop - (20251231 224621).jpg\" by Nagae Iku, CC0, https://commons.wikimedia.org/wiki/File:Broom,_dustpan_and_mop_-_(20251231_224621).jpg"
+      }
+    },
+    {
+      "id": "bucket",
+      "topic": "housing",
+      "english": "Bucket",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bucket.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Bucket, milk (AM 1997.72.11).jpg\" by Unknown authorUnknown author, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bucket,_milk_(AM_1997.72.11).jpg"
+      }
+    },
+    {
+      "id": "toilet-paper",
+      "topic": "housing",
+      "english": "Toilet paper",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/toilet-paper.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Pink Toilet Paper.jpg\" by Levi Szekeres, Public domain, https://commons.wikimedia.org/wiki/File:Pink_Toilet_Paper.jpg"
+      }
+    },
+    {
+      "id": "shampoo",
+      "topic": "housing",
+      "english": "Shampoo",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/shampoo.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A basic of shampoo.jpg\" by Knites, CC0, https://commons.wikimedia.org/wiki/File:A_basic_of_shampoo.jpg"
+      }
+    },
+    {
+      "id": "toothbrush",
+      "topic": "housing",
+      "english": "Toothbrush",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/toothbrush.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A Toothbrush.JPG\" by Dwight Burdette, CC BY 3.0, https://commons.wikimedia.org/wiki/File:A_Toothbrush.JPG"
+      }
+    },
+    {
+      "id": "toothpaste",
+      "topic": "housing",
+      "english": "Toothpaste",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/toothpaste.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Toothpaste.jpg\" by Scott Ehardt, Public domain, https://commons.wikimedia.org/wiki/File:Toothpaste.jpg"
+      }
+    },
+    {
+      "id": "towel",
+      "topic": "housing",
+      "english": "Towel",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/towel.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"History of towels.jpg\" by John q toaster, CC0, https://commons.wikimedia.org/wiki/File:History_of_towels.jpg"
+      }
+    },
+    {
+      "id": "smoke-alarm",
+      "topic": "housing",
+      "english": "Smoke alarm",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/smoke-alarm.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Ceiling-smoke-alarm.JPG\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Ceiling-smoke-alarm.JPG"
+      }
+    },
+    {
+      "id": "torch",
+      "topic": "housing",
+      "english": "Torch",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/torch.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Flashlight (4497211501).jpg\" by Cezary Borysiuk, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Flashlight_(4497211501).jpg"
+      }
+    },
+    {
+      "id": "batteries",
+      "topic": "housing",
+      "english": "Batteries",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/batteries.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"AA Batteries (51825378856).jpg\" by ajay_suresh, CC BY 2.0, https://commons.wikimedia.org/wiki/File:AA_Batteries_(51825378856).jpg"
+      }
+    },
+    {
       "id": "where-buy",
       "topic": "shopping",
       "english": "Where can I buy ...?",
@@ -2921,11 +3736,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6D2.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "how-much-cost",
@@ -2936,11 +3747,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3F7.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "too-expensive",
@@ -3039,11 +3846,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6CD.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "receipt",
@@ -3054,11 +3857,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F9FE.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "this-is-broken",
@@ -3116,6 +3915,54 @@
       "source": "rlp"
     },
     {
+      "id": "supermarket",
+      "topic": "shopping",
+      "english": "Supermarket",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/supermarket.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"20250911 114326 領好美鮮超市 烏日店.jpg\" by Saimmx, CC0, https://commons.wikimedia.org/wiki/File:20250911_114326_%E9%A0%98%E5%A5%BD%E7%BE%8E%E9%AE%AE%E8%B6%85%E5%B8%82_%E7%83%8F%E6%97%A5%E5%BA%97.jpg"
+      }
+    },
+    {
+      "id": "shopping-trolley",
+      "topic": "shopping",
+      "english": "Shopping trolley",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/shopping-trolley.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Empty shopping carts lined up in a grocery store waiting for customers to begin their shopping tasks.jpg\" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Empty_shopping_carts_lined_up_in_a_grocery_store_waiting_for_customers_to_begin_their_shopping_tasks.jpg"
+      }
+    },
+    {
+      "id": "market",
+      "topic": "shopping",
+      "english": "Market",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/market.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"083b Eski Juva Bozori, mercat de Chorsu (Taixkent), parada de verdures.jpg\" by Enric, CC BY 4.0, https://commons.wikimedia.org/wiki/File:083b_Eski_Juva_Bozori,_mercat_de_Chorsu_(Taixkent),_parada_de_verdures.jpg"
+      }
+    },
+    {
       "id": "im-hungry",
       "topic": "food",
       "english": "I am hungry",
@@ -3124,11 +3971,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F374.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "child-hungry",
@@ -3150,11 +3993,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F964.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "water",
@@ -3165,11 +4004,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6B0.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "breakfast",
@@ -3180,11 +4015,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F373.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "lunch",
@@ -3195,11 +4026,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F371.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "dinner",
@@ -3210,11 +4037,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F37D.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "is-halal",
@@ -3236,11 +4059,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F416.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "vegetarian",
@@ -3295,11 +4114,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F37A.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "has-meat",
@@ -3310,11 +4125,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F357.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "is-spicy",
@@ -3325,11 +4136,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F336.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "where-buy-rice",
@@ -3340,11 +4147,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F35A.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "cup-of-tea",
@@ -3355,11 +4158,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/2615.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "delicious",
@@ -3392,10 +4191,550 @@
         "Latn": "",
         "Mymr": ""
       },
+      "source": "rlp"
+    },
+    {
+      "id": "noodles",
+      "topic": "food",
+      "english": "Noodles",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
       "source": "rlp",
       "picture": {
-        "file": "assets/pictures/openmoji/1F96B.svg",
-        "source": "openmoji"
+        "file": "assets/pictures/photos/noodles.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Instant noodles of Argentina.jpg\" by Horacio Cambeiro, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Instant_noodles_of_Argentina.jpg"
+      }
+    },
+    {
+      "id": "flour",
+      "topic": "food",
+      "english": "Flour",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/flour.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Flour 02.jpg\" by Shams948, CC0, https://commons.wikimedia.org/wiki/File:Flour_02.jpg"
+      }
+    },
+    {
+      "id": "eggs",
+      "topic": "food",
+      "english": "Eggs",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/eggs.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Brown chicken eggs (1).jpg\" by Justus Blümer from Deutschland, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Brown_chicken_eggs_(1).jpg"
+      }
+    },
+    {
+      "id": "milk",
+      "topic": "food",
+      "english": "Milk",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/milk.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Dairy Crest Semi Skimmed Milk Bottle.jpg\" by Unisouth, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Dairy_Crest_Semi_Skimmed_Milk_Bottle.jpg"
+      }
+    },
+    {
+      "id": "cheese",
+      "topic": "food",
+      "english": "Cheese",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/cheese.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Cheese.jpg\" by Renee Comet (Photographer), Public domain, https://commons.wikimedia.org/wiki/File:Cheese.jpg"
+      }
+    },
+    {
+      "id": "butter",
+      "topic": "food",
+      "english": "Butter",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/butter.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"NCI butter.jpg\" by Renee Comet (National Cancer Institute), Public domain, https://commons.wikimedia.org/wiki/File:NCI_butter.jpg"
+      }
+    },
+    {
+      "id": "yoghurt",
+      "topic": "food",
+      "english": "Yoghurt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/yoghurt.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Exotic Yogurt (124838292).jpg\" by Dan Zen from Dundas, Canada, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Exotic_Yogurt_(124838292).jpg"
+      }
+    },
+    {
+      "id": "chicken-meat",
+      "topic": "food",
+      "english": "Chicken",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/chicken-meat.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Raw chicken slices.jpg\" by kakyusei, CC0, https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg"
+      }
+    },
+    {
+      "id": "beef",
+      "topic": "food",
+      "english": "Beef",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/beef.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Beef February2007.jpg\" by Pujanak, Public domain, https://commons.wikimedia.org/wiki/File:Beef_February2007.jpg"
+      }
+    },
+    {
+      "id": "tofu",
+      "topic": "food",
+      "english": "Tofu",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/tofu.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Curried Tofu (140491713).jpeg\" by J Doll, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Curried_Tofu_(140491713).jpeg"
+      }
+    },
+    {
+      "id": "beans",
+      "topic": "food",
+      "english": "Beans",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/beans.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Lima beans (1).jpg\" by Renee Comet (Photographer), Public domain, https://commons.wikimedia.org/wiki/File:Lima_beans_(1).jpg"
+      }
+    },
+    {
+      "id": "lentils",
+      "topic": "food",
+      "english": "Lentils",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/lentils.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Composition diverses variétés de lentilles-1-cliche Jean Weber (22413033580).jpg\" by INRA DIST from France, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Composition_diverses_vari%C3%A9t%C3%A9s_de_lentilles-1-cliche_Jean_Weber_(22413033580).jpg"
+      }
+    },
+    {
+      "id": "potatoes",
+      "topic": "food",
+      "english": "Potatoes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/potatoes.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Gfp-red-potatoes.jpg\" by Yinan Chen, Public Domain, https://commons.wikimedia.org/wiki/File:Gfp-red-potatoes.jpg"
+      }
+    },
+    {
+      "id": "onions",
+      "topic": "food",
+      "english": "Onions",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/onions.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Three onions on white background.jpg\" by Dubravko Sorić SoraZG on Flickr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Three_onions_on_white_background.jpg"
+      }
+    },
+    {
+      "id": "garlic",
+      "topic": "food",
+      "english": "Garlic",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/garlic.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Opened garlic bulb with garlic clove.jpg\" by Dubravko Sorić SoraZG on Flickr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg"
+      }
+    },
+    {
+      "id": "ginger",
+      "topic": "food",
+      "english": "Ginger",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/ginger.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Ginger Root (Zingiber officinale).jpg\" by Rubel Das, CC0, https://commons.wikimedia.org/wiki/File:Ginger_Root_(Zingiber_officinale).jpg"
+      }
+    },
+    {
+      "id": "chillies",
+      "topic": "food",
+      "english": "Chillies",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/chillies.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Charleston Hot peppers white background.jpg\" by Scott Bauer, Public domain, https://commons.wikimedia.org/wiki/File:Charleston_Hot_peppers_white_background.jpg"
+      }
+    },
+    {
+      "id": "tomatoes",
+      "topic": "food",
+      "english": "Tomatoes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/tomatoes.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Strauchtomaten.jpg\" by Garitzko, Public domain, https://commons.wikimedia.org/wiki/File:Strauchtomaten.jpg"
+      }
+    },
+    {
+      "id": "carrots",
+      "topic": "food",
+      "english": "Carrots",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/carrots.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Vegetable-Carrot-Bundle-wStalks.jpg\" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg"
+      }
+    },
+    {
+      "id": "pumpkin",
+      "topic": "food",
+      "english": "Pumpkin",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/pumpkin.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"500px photo (233156695).jpeg\" by Matt Longmire, CC BY 3.0, https://commons.wikimedia.org/wiki/File:500px_photo_(233156695).jpeg"
+      }
+    },
+    {
+      "id": "cucumber",
+      "topic": "food",
+      "english": "Cucumber",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/cucumber.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Cucumber from Denmark.jpg\" by WiseMan42, CC0, https://commons.wikimedia.org/wiki/File:Cucumber_from_Denmark.jpg"
+      }
+    },
+    {
+      "id": "eggplant",
+      "topic": "food",
+      "english": "Eggplant",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/eggplant.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"2 x Ratna eggplant 2017 A1.jpg\" by Fructibus, CC0, https://commons.wikimedia.org/wiki/File:2_x_Ratna_eggplant_2017_A1.jpg"
+      }
+    },
+    {
+      "id": "lettuce",
+      "topic": "food",
+      "english": "Lettuce",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/lettuce.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Lettuce iceberg variety from Salinas valley California.jpeg\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Lettuce_iceberg_variety_from_Salinas_valley_California.jpeg"
+      }
+    },
+    {
+      "id": "apples",
+      "topic": "food",
+      "english": "Apples",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/apples.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Apple-001.jpg\" by Amada44, Public domain, https://commons.wikimedia.org/wiki/File:Apple-001.jpg"
+      }
+    },
+    {
+      "id": "bananas",
+      "topic": "food",
+      "english": "Bananas",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bananas.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Banana bunch.jpeg\" by NW Indian Language Institute (NW Indian Language Institute (talk)), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg"
+      }
+    },
+    {
+      "id": "oranges",
+      "topic": "food",
+      "english": "Oranges",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/oranges.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Orange-fruit-2.jpg\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Orange-fruit-2.jpg"
+      }
+    },
+    {
+      "id": "mangoes",
+      "topic": "food",
+      "english": "Mangoes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/mangoes.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Mango (4278820854).jpg\" by THOR, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mango_(4278820854).jpg"
+      }
+    },
+    {
+      "id": "lemons",
+      "topic": "food",
+      "english": "Lemons",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/lemons.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Lemon with white background.jpg\" by Bordercolliez, CC0, https://commons.wikimedia.org/wiki/File:Lemon_with_white_background.jpg"
+      }
+    },
+    {
+      "id": "salt",
+      "topic": "food",
+      "english": "Salt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/salt.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Salt shaker on white background.jpg\" by Dubravko Sorić SoraZG on Flickr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Salt_shaker_on_white_background.jpg"
+      }
+    },
+    {
+      "id": "sugar",
+      "topic": "food",
+      "english": "Sugar",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sugar.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Bowl of white sugar without background.jpg\" by Douglas P Perkins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Bowl_of_white_sugar_without_background.jpg"
+      }
+    },
+    {
+      "id": "tea-leaves",
+      "topic": "food",
+      "english": "Tea",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/tea-leaves.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Maofeng green tea.jpg\" by Marie-Lan Nguyen, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Maofeng_green_tea.jpg"
+      }
+    },
+    {
+      "id": "coffee",
+      "topic": "food",
+      "english": "Coffee",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/coffee.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Cup of coffee with beans.jpg\" by Petr Kratochvil, CC0, https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_beans.jpg"
+      }
+    },
+    {
+      "id": "bottled-water",
+      "topic": "food",
+      "english": "Bottled water",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bottled-water.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A bottle of cold water with droplets.jpg\" by Philsacor, CC0, https://commons.wikimedia.org/wiki/File:A_bottle_of_cold_water_with_droplets.jpg"
+      }
+    },
+    {
+      "id": "juice",
+      "topic": "food",
+      "english": "Juice",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/juice.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Orange juice 2.jpg\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Orange_juice_2.jpg"
       }
     },
     {
@@ -3421,11 +4760,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4B3.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "pay-cash",
@@ -3436,11 +4771,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4B5.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "tap-card",
@@ -3528,11 +4859,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3E7.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "check-balance",
@@ -3565,11 +4892,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4B1.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "pay-this-bill",
@@ -3613,11 +4936,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F310.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "what-is-kiwisaver",
@@ -3634,6 +4953,86 @@
       ]
     },
     {
+      "id": "bank",
+      "topic": "money",
+      "english": "Bank",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bank.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A Simmons Bank location in Sweetwater, Tennessee.jpg\" by Harrison Keely, CC BY 4.0, https://commons.wikimedia.org/wiki/File:A_Simmons_Bank_location_in_Sweetwater,_Tennessee.jpg"
+      }
+    },
+    {
+      "id": "coins",
+      "topic": "money",
+      "english": "Coins",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/coins.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"25 cash, reverse image of the coin.png\" by Ashwin Immanuel, CC BY 4.0, https://commons.wikimedia.org/wiki/File:25_cash,_reverse_image_of_the_coin.png"
+      }
+    },
+    {
+      "id": "banknotes",
+      "topic": "money",
+      "english": "Banknotes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/banknotes.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Zimbabwean banknote collage, fifth dollar.png\" by Reserve Bank of Zimbabwe (design), Public domain, https://commons.wikimedia.org/wiki/File:Zimbabwean_banknote_collage,_fifth_dollar.png"
+      }
+    },
+    {
+      "id": "bank-card",
+      "topic": "money",
+      "english": "Bank card",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bank-card.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Bank card on laptop closeup.jpg\" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Bank_card_on_laptop_closeup.jpg"
+      }
+    },
+    {
+      "id": "wallet",
+      "topic": "money",
+      "english": "Wallet",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/wallet.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Bifold Wallet - NARA - 7268451 (page 1).jpg\" by Unknown authorUnknown author or not provided, Public domain, https://commons.wikimedia.org/wiki/File:Bifold_Wallet_-_NARA_-_7268451_(page_1).jpg"
+      }
+    },
+    {
       "id": "looking-for-work",
       "topic": "work",
       "english": "I am looking for work",
@@ -3642,11 +5041,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4BC.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "any-jobs",
@@ -3822,11 +5217,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F9BA.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "this-is-not-safe",
@@ -3865,6 +5256,86 @@
       ]
     },
     {
+      "id": "hammer",
+      "topic": "work",
+      "english": "Hammer",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/hammer.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Hammer (27344603008).jpg\" by DzyMsLizzy, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Hammer_(27344603008).jpg"
+      }
+    },
+    {
+      "id": "screwdriver",
+      "topic": "work",
+      "english": "Screwdriver",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/screwdriver.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Screwdriver Crosshead Screwdriver Edited 2020 (49913658911).jpg\" by Tool Dude8mm, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Screwdriver_Crosshead_Screwdriver_Edited_2020_(49913658911).jpg"
+      }
+    },
+    {
+      "id": "work-gloves",
+      "topic": "work",
+      "english": "Work gloves",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/work-gloves.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Cowhide leather gloves P1000228.jpg\" by el cajon yacht club, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Cowhide_leather_gloves_P1000228.jpg"
+      }
+    },
+    {
+      "id": "safety-boots",
+      "topic": "work",
+      "english": "Safety boots",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/safety-boots.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Caterpillar Outline steel toe work boots.jpg\" by Best For My Feet, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Caterpillar_Outline_steel_toe_work_boots.jpg"
+      }
+    },
+    {
+      "id": "tractor",
+      "topic": "work",
+      "english": "Tractor",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/tractor.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A tractor ploughing a farm site.jpg\" by Bidemi Bernice, CC0, https://commons.wikimedia.org/wiki/File:A_tractor_ploughing_a_farm_site.jpg"
+      }
+    },
+    {
       "id": "child-sick-no-school",
       "topic": "school",
       "english": "My child is sick and cannot come to school today",
@@ -3884,11 +5355,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3EB.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "school-finish-time",
@@ -3910,11 +5377,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F96A.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "meet-teacher",
@@ -3947,11 +5410,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F455.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "interpreter-for-meeting",
@@ -4136,6 +5595,70 @@
       "source": "rlp"
     },
     {
+      "id": "school-bag",
+      "topic": "school",
+      "english": "School bag",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/school-bag.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Quechua backpack - B.jpg\" by Fructibus, CC0, https://commons.wikimedia.org/wiki/File:Quechua_backpack_-_B.jpg"
+      }
+    },
+    {
+      "id": "pencil",
+      "topic": "school",
+      "english": "Pencil",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/pencil.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Yellow Faber Castell 2B pencil side no logo.jpg\" by 999real, CC0, https://commons.wikimedia.org/wiki/File:Yellow_Faber_Castell_2B_pencil_side_no_logo.jpg"
+      }
+    },
+    {
+      "id": "exercise-book",
+      "topic": "school",
+      "english": "Exercise book",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/exercise-book.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Binder Ball (3524333324).jpg\" by Yutaka Fujiki from Tokyo, Japan, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Binder_Ball_(3524333324).jpg"
+      }
+    },
+    {
+      "id": "classroom",
+      "topic": "school",
+      "english": "Classroom",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/classroom.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Aula de primaria.jpg\" by Phelyan Sanjoin, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Aula_de_primaria.jpg"
+      }
+    },
+    {
       "id": "kindergarten-near",
       "topic": "early-childhood",
       "english": "Is there a kindergarten near here?",
@@ -4296,6 +5819,54 @@
       "source": "rlp"
     },
     {
+      "id": "baby-bottle",
+      "topic": "early-childhood",
+      "english": "Baby bottle",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/baby-bottle.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Baby Bottle.jpg\" by brokinhrt2, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Baby_Bottle.jpg"
+      }
+    },
+    {
+      "id": "toys",
+      "topic": "early-childhood",
+      "english": "Toys",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/toys.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"2010-365-7 My Tech Toys Are Crucial (4255306429).jpg\" by cogdogblog, CC0, https://commons.wikimedia.org/wiki/File:2010-365-7_My_Tech_Toys_Are_Crucial_(4255306429).jpg"
+      }
+    },
+    {
+      "id": "car-seat",
+      "topic": "early-childhood",
+      "english": "Car seat",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/car-seat.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Car seats - Arlington, MA.jpg\" by Daderot, CC0, https://commons.wikimedia.org/wiki/File:Car_seats_-_Arlington,_MA.jpg"
+      }
+    },
+    {
       "id": "where-bus-stop",
       "topic": "transport",
       "english": "Where is the bus stop?",
@@ -4304,11 +5875,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F68F.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "which-bus",
@@ -4341,11 +5908,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F68C.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "bus-timetable",
@@ -4378,11 +5941,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3AB.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "bee-card",
@@ -4440,11 +5999,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F695.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "train-station",
@@ -4455,11 +6010,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F689.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "to-airport",
@@ -4470,11 +6021,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/2708.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "park-bike",
@@ -4485,11 +6032,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6B2.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "travelling-to",
@@ -4501,6 +6044,86 @@
         "Mymr": ""
       },
       "source": "refugee-phrasebook"
+    },
+    {
+      "id": "bus",
+      "topic": "transport",
+      "english": "Bus",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bus.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"20250626 094755 Bus Surco 7.jpg\" by Fabco09, CC0, https://commons.wikimedia.org/wiki/File:20250626_094755_Bus_Surco_7.jpg"
+      }
+    },
+    {
+      "id": "bus-stop",
+      "topic": "transport",
+      "english": "Bus stop",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bus-stop.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Te Atatū Bus Interchange 20241116 121210.jpg\" by Prosperosity, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Te_Atat%C5%AB_Bus_Interchange_20241116_121210.jpg"
+      }
+    },
+    {
+      "id": "train",
+      "topic": "transport",
+      "english": "Train",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/train.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Onehunga Line train passing at Parnell Station.jpg\" by BayridgeG22, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Onehunga_Line_train_passing_at_Parnell_Station.jpg"
+      }
+    },
+    {
+      "id": "aeroplane",
+      "topic": "transport",
+      "english": "Aeroplane",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/aeroplane.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"A newly painted NASA 737 aircraft sits on a ramp in Oklahoma on Thursday, Aug 13, 2026 (nasas-737-reveals-new-paint).jpg\" by NASA/Carla Escamilla, Public domain, https://commons.wikimedia.org/wiki/File:A_newly_painted_NASA_737_aircraft_sits_on_a_ramp_in_Oklahoma_on_Thursday,_Aug_13,_2026_(nasas-737-reveals-new-paint).jpg"
+      }
+    },
+    {
+      "id": "bicycle",
+      "topic": "transport",
+      "english": "Bicycle",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/bicycle.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"14-02-21-mainz-RalfR-61.jpg\" by Ralf Roletschek, CC BY 3.0, https://commons.wikimedia.org/wiki/File:14-02-21-mainz-RalfR-61.jpg"
+      }
     },
     {
       "id": "get-driver-licence",
@@ -4580,11 +6203,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F17F.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "parking-ticket",
@@ -4606,11 +6225,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/26FD.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "car-broke-down",
@@ -4621,11 +6236,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F697.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "flat-tyre",
@@ -4636,11 +6247,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6DE.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "had-accident",
@@ -4651,11 +6258,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4A5.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "is-anyone-hurt",
@@ -4716,6 +6319,38 @@
       ]
     },
     {
+      "id": "car",
+      "topic": "driving",
+      "english": "Car",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/car.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Fiat 524 L Series2 Sedan 1933.jpg\" by Unknown authorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Fiat_524_L_Series2_Sedan_1933.jpg"
+      }
+    },
+    {
+      "id": "petrol-pump",
+      "topic": "driving",
+      "english": "Petrol pump",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/petrol-pump.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"20250325 202804 NPC fuel dispenser close.jpg\" by Saimmx, CC0, https://commons.wikimedia.org/wiki/File:20250325_202804_NPC_fuel_dispenser_close.jpg"
+      }
+    },
+    {
       "id": "need-sim",
       "topic": "phone",
       "english": "I need a SIM card",
@@ -4757,11 +6392,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6DC.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "wifi-password",
@@ -4794,11 +6425,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F50B.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "make-phone-call",
@@ -4809,11 +6436,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4DE.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "phone-not-working",
@@ -4824,11 +6447,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4F1.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "your-phone-number",
@@ -4861,11 +6480,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4AC.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "your-email",
@@ -4876,11 +6491,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4E7.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "forgot-password",
@@ -4914,6 +6525,86 @@
         "Mymr": ""
       },
       "source": "rlp"
+    },
+    {
+      "id": "mobile-phone",
+      "topic": "phone",
+      "english": "Mobile phone",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/mobile-phone.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"IPhone 4 - noscreen.jpg\" by Yutaka Tsutano, screen removed by Kyro, CC BY 2.0, https://commons.wikimedia.org/wiki/File:IPhone_4_-_noscreen.jpg"
+      }
+    },
+    {
+      "id": "phone-charger",
+      "topic": "phone",
+      "english": "Phone charger",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/phone-charger.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"ADTEC-USBcharger-APD-V140AC2-BK 001.jpg\" by RuinDig/Yuki Uchida, CC BY 4.0, https://commons.wikimedia.org/wiki/File:ADTEC-USBcharger-APD-V140AC2-BK_001.jpg"
+      }
+    },
+    {
+      "id": "sim-card",
+      "topic": "phone",
+      "english": "SIM card",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sim-card.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"30C3 Congress Sim card.jpg\" by Ubahnverleih, CC0, https://commons.wikimedia.org/wiki/File:30C3_Congress_Sim_card.jpg"
+      }
+    },
+    {
+      "id": "laptop",
+      "topic": "phone",
+      "english": "Laptop",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/laptop.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"HP Pavilion dv2000 laptop.jpg\" by Aaron Patterson from Redding CA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:HP_Pavilion_dv2000_laptop.jpg"
+      }
+    },
+    {
+      "id": "headphones",
+      "topic": "phone",
+      "english": "Headphones",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/headphones.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Action-Max-Stereo-Headphones.jpg\" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Action-Max-Stereo-Headphones.jpg"
+      }
     },
     {
       "id": "my-address-is",
@@ -4957,11 +6648,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F3E3.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "send-parcel",
@@ -4972,11 +6659,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F4E6.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "cost-to-send",
@@ -5064,10 +6747,70 @@
         "Latn": "",
         "Mymr": ""
       },
+      "source": "rlp"
+    },
+    {
+      "id": "post-office",
+      "topic": "post",
+      "english": "Post office",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
       "source": "rlp",
       "picture": {
-        "file": "assets/pictures/openmoji/1F4EB.svg",
-        "source": "openmoji"
+        "file": "assets/pictures/photos/post-office.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Houhora post office.jpg\" by Flickr user PhillipC / Phillip Capper, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Houhora_post_office.jpg"
+      }
+    },
+    {
+      "id": "letterbox",
+      "topic": "post",
+      "english": "Letterbox",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/letterbox.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"NZ letter box 107.jpg\" by sarang, Public domain, https://commons.wikimedia.org/wiki/File:NZ_letter_box_107.jpg"
+      }
+    },
+    {
+      "id": "envelope",
+      "topic": "post",
+      "english": "Envelope",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/envelope.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Not recycle-friendly, envelope sealed with plastic tag fastener, in Japan.jpg\" by Syced, CC0, https://commons.wikimedia.org/wiki/File:Not_recycle-friendly,_envelope_sealed_with_plastic_tag_fastener,_in_Japan.jpg"
+      }
+    },
+    {
+      "id": "stamp",
+      "topic": "post",
+      "english": "Stamp",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/stamp.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Fiume carmine 1920 10 cent forgery.jpg\" by Scanned by RokTheCroat, Public domain, https://commons.wikimedia.org/wiki/File:Fiume_carmine_1920_10_cent_forgery.jpg"
       }
     },
     {
@@ -5145,11 +6888,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F5FA.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "go-left",
@@ -5160,11 +6899,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/2B05.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "go-right",
@@ -5175,11 +6910,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/27A1.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "go-straight",
@@ -5190,11 +6921,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/2B06.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "turn-at-lights",
@@ -5205,11 +6932,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F6A6.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "cross-road-here",
@@ -5267,6 +6990,38 @@
       "source": "rlp"
     },
     {
+      "id": "traffic-lights",
+      "topic": "directions",
+      "english": "Traffic lights",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/traffic-lights.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Ampel Haan Handballer grün (2026).jpg\" by Pit Schraube, CC0, https://commons.wikimedia.org/wiki/File:Ampel_Haan_Handballer_gr%C3%BCn_(2026).jpg"
+      }
+    },
+    {
+      "id": "pedestrian-crossing",
+      "topic": "directions",
+      "english": "Pedestrian crossing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/pedestrian-crossing.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Crossing in Berlin on 2026-04-19.jpg\" by Shisma, CC0, https://commons.wikimedia.org/wiki/File:Crossing_in_Berlin_on_2026-04-19.jpg"
+      }
+    },
+    {
       "id": "this-is-my-husband",
       "topic": "family",
       "english": "This is my husband",
@@ -5319,11 +7074,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F476.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "this-is-my-brother",
@@ -5356,11 +7107,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F468.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "this-is-my-mother",
@@ -5371,11 +7118,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F469.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "my-grandmother",
@@ -5386,11 +7129,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F475.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "my-grandfather",
@@ -5401,11 +7140,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F474.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "my-children",
@@ -5416,11 +7151,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F9D2.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "how-many-children",
@@ -5508,11 +7239,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "refugee-phrasebook",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F976.svg",
-        "source": "openmoji"
-      }
+      "source": "refugee-phrasebook"
     },
     {
       "id": "cold-today",
@@ -5534,11 +7261,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/2600.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "raining",
@@ -5549,11 +7272,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F327.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "rain-tomorrow",
@@ -5575,11 +7294,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F32C.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "might-snow",
@@ -5590,11 +7305,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/2744.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "storm-warning",
@@ -5616,11 +7327,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/2602.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "warm-jacket",
@@ -5631,11 +7338,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F9E5.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "dress-children-warmly",
@@ -5668,11 +7371,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F9F4.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "sun-very-strong",
@@ -5694,11 +7393,7 @@
         "Latn": "",
         "Mymr": ""
       },
-      "source": "rlp",
-      "picture": {
-        "file": "assets/pictures/openmoji/1F45F.svg",
-        "source": "openmoji"
-      }
+      "source": "rlp"
     },
     {
       "id": "turn-on-heating",
@@ -5709,10 +7404,294 @@
         "Latn": "",
         "Mymr": ""
       },
+      "source": "rlp"
+    },
+    {
+      "id": "t-shirt",
+      "topic": "weather-clothing",
+      "english": "T-shirt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
       "source": "rlp",
       "picture": {
-        "file": "assets/pictures/openmoji/1F321.svg",
-        "source": "openmoji"
+        "file": "assets/pictures/photos/t-shirt.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Acura NSX(10173172325).jpg\" by CANNIK, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Acura_NSX(10173172325).jpg"
+      }
+    },
+    {
+      "id": "shirt",
+      "topic": "weather-clothing",
+      "english": "Shirt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/shirt.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"CAMISA.jpg\" by Diego Rovirosa, CC0, https://commons.wikimedia.org/wiki/File:CAMISA.jpg"
+      }
+    },
+    {
+      "id": "trousers",
+      "topic": "weather-clothing",
+      "english": "Trousers",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/trousers.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Jeans BW 2 (3213391837).jpg\" by THOR, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Jeans_BW_2_(3213391837).jpg"
+      }
+    },
+    {
+      "id": "skirt",
+      "topic": "weather-clothing",
+      "english": "Skirt",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/skirt.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"056895 ERM A285 1 056895.jpg\" by Eesti Rahva Muuseum, CC0, https://commons.wikimedia.org/wiki/File:056895_ERM_A285_1_056895.jpg"
+      }
+    },
+    {
+      "id": "dress",
+      "topic": "weather-clothing",
+      "english": "Dress",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/dress.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Back of feedsack dress.png\" by Smithsonian, Public domain, https://commons.wikimedia.org/wiki/File:Back_of_feedsack_dress.png"
+      }
+    },
+    {
+      "id": "jacket",
+      "topic": "weather-clothing",
+      "english": "Jacket",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/jacket.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Leather Jacket (51011162080).jpg\" by ajay_suresh, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Leather_Jacket_(51011162080).jpg"
+      }
+    },
+    {
+      "id": "jumper",
+      "topic": "weather-clothing",
+      "english": "Jumper",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/jumper.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Dale of Norway sweater.jpg\" by Menswear Market, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dale_of_Norway_sweater.jpg"
+      }
+    },
+    {
+      "id": "socks",
+      "topic": "weather-clothing",
+      "english": "Socks",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/socks.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Calzino invisibile-fantasmino.jpg\" by Teseo, CC0, https://commons.wikimedia.org/wiki/File:Calzino_invisibile-fantasmino.jpg"
+      }
+    },
+    {
+      "id": "shoes",
+      "topic": "weather-clothing",
+      "english": "Shoes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/shoes.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Klimschoenen.jpg\" by Guidobl at Dutch Wikipedia, Public domain, https://commons.wikimedia.org/wiki/File:Klimschoenen.jpg"
+      }
+    },
+    {
+      "id": "boots",
+      "topic": "weather-clothing",
+      "english": "Boots",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/boots.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"78 chelsea boots.jpg\" by Free open sources aholaS, CC BY 4.0, https://commons.wikimedia.org/wiki/File:78_chelsea_boots.jpg"
+      }
+    },
+    {
+      "id": "sandals",
+      "topic": "weather-clothing",
+      "english": "Sandals",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sandals.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Blue and black sandal in home.jpg\" by Geoffreyrabbit, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Blue_and_black_sandal_in_home.jpg"
+      }
+    },
+    {
+      "id": "woolly-hat",
+      "topic": "weather-clothing",
+      "english": "Warm hat",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/woolly-hat.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Entrelac-hat.jpg\" by CommonsHelper2 Bot, Public domain, https://commons.wikimedia.org/wiki/File:Entrelac-hat.jpg"
+      }
+    },
+    {
+      "id": "sun-hat",
+      "topic": "weather-clothing",
+      "english": "Sun hat",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sun-hat.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Chapeau congolais.jpg\" by Trisku, Public domain, https://commons.wikimedia.org/wiki/File:Chapeau_congolais.jpg"
+      }
+    },
+    {
+      "id": "gloves",
+      "topic": "weather-clothing",
+      "english": "Gloves",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/gloves.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"100% Ridecamp Gloves.png\" by Tiia Monto, CC BY 4.0, https://commons.wikimedia.org/wiki/File:100%25_Ridecamp_Gloves.png"
+      }
+    },
+    {
+      "id": "scarf",
+      "topic": "weather-clothing",
+      "english": "Scarf",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/scarf.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Dragon Scale Scarf... (3355089002).jpg\" by Catherine from Australia, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dragon_Scale_Scarf..._(3355089002).jpg"
+      }
+    },
+    {
+      "id": "underwear",
+      "topic": "weather-clothing",
+      "english": "Underwear",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/underwear.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"1935 Unterhose anagoria.JPG\" by Anagoria, CC BY 3.0, https://commons.wikimedia.org/wiki/File:1935_Unterhose_anagoria.JPG"
+      }
+    },
+    {
+      "id": "umbrella",
+      "topic": "weather-clothing",
+      "english": "Umbrella",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/umbrella.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Umbrella 2.png\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Umbrella_2.png"
+      }
+    },
+    {
+      "id": "sunglasses",
+      "topic": "weather-clothing",
+      "english": "Sunglasses",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/sunglasses.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Brown shaded sunglasses.jpg\" by Mibrahim74, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Brown_shaded_sunglasses.jpg"
       }
     },
     {
@@ -5904,6 +7883,86 @@
       "regions": [
         "NZ"
       ]
+    },
+    {
+      "id": "library",
+      "topic": "community",
+      "english": "Library",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/library.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Dunedin City Library hub 1.jpg\" by Mike Dickison (@adzebill), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Dunedin_City_Library_hub_1.jpg"
+      }
+    },
+    {
+      "id": "church",
+      "topic": "community",
+      "english": "Church",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/church.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Burnside Church, Wairarapa, New Zealand.jpg\" by Phillip Capper from Wellington, New Zealand, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Burnside_Church,_Wairarapa,_New_Zealand.jpg"
+      }
+    },
+    {
+      "id": "park",
+      "topic": "community",
+      "english": "Park",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/park.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Richmond NZ War Memorial Park.JPG\" by Mattinbgn (talk · contribs), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Richmond_NZ_War_Memorial_Park.JPG"
+      }
+    },
+    {
+      "id": "playground",
+      "topic": "community",
+      "english": "Playground",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/playground.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Playground, Wellington Botanic Garden.jpg\" by Wainuiomartian, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Playground,_Wellington_Botanic_Garden.jpg"
+      }
+    },
+    {
+      "id": "swimming-pool",
+      "topic": "community",
+      "english": "Swimming pool",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp",
+      "picture": {
+        "file": "assets/pictures/photos/swimming-pool.jpg",
+        "source": "wikimedia-commons",
+        "credit": "\"Hallenbad Embrach.jpg\" by Kurt Salzmann, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Hallenbad_Embrach.jpg"
+      }
     },
     {
       "id": "i-speak-kayah",

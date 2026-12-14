@@ -52,13 +52,16 @@ class PackSource {
 
 /// A bundled picture a speaker can point at.
 class PromptPicture {
-  const PromptPicture({required this.file, required this.source});
+  const PromptPicture({required this.file, required this.source, this.credit});
 
   /// Asset path of an SVG bundled with the app.
   final String file;
 
   /// The id of one of the pack's sources.
   final String source;
+
+  /// The credit this picture's own licence asks for, such as its title, author and licence.
+  final String? credit;
 }
 
 /// A country a pack has country-specific prompts for.
@@ -279,7 +282,11 @@ PackSource _source(_Reader reader) => PackSource(
   attribution: reader.optionalString('attribution'),
 );
 
-PromptPicture _picture(_Reader reader) => PromptPicture(file: reader.string('file'), source: reader.string('source'));
+PromptPicture _picture(_Reader reader) => PromptPicture(
+  file: reader.string('file'),
+  source: reader.string('source'),
+  credit: reader.optionalString('credit'),
+);
 
 PackRegion _region(_Reader reader) => PackRegion(code: reader.string('code'), name: reader.string('name'));
 

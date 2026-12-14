@@ -153,6 +153,15 @@ void main() {
     expect(find.text('Point'), findsNothing);
   });
 
+  testWidgets('point draws a picture as an image filling its tile', (tester) async {
+    await tester.pumpWidget(app(const PointScreen()));
+    final tile = find.byKey(const ValueKey('clock'));
+    await tester.scrollUntilVisible(tile, 300);
+    final image = tester.widget<Image>(find.descendant(of: tile, matching: find.byType(Image)));
+    expect(image.fit, BoxFit.cover);
+    expect(image.semanticLabel, 'Clock');
+  });
+
   testWidgets('a topic chip also shows the topic name in the chosen script', (tester) async {
     useEditedPack((json) => ((json['topics'] as List).first as Map<String, dynamic>)['text'] = {'Kali': 'ꤊꤢ'});
     final first = services.pack.topics.first.english;
@@ -314,6 +323,10 @@ void main() {
   testWidgets('tapping a picture shows its phrase large and plays its recording', (tester) async {
     await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));
     await addRecording(tester, recording('r1', 'spk-aaaaaa', text: 'ꤊꤢ'));
+    useEditedPack((json) {
+      final doctor = (json['prompts'] as List).firstWhere((prompt) => (prompt as Map)['id'] == 'need-doctor') as Map;
+      doctor['picture'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+    });
     await tester.pumpWidget(app(const PointScreen()));
 
     await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400);
