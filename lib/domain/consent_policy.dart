@@ -1,8 +1,13 @@
 import 'recording.dart';
 import 'speaker.dart';
 
-/// Whether [speaker] may be recorded: registered and not withdrawn.
-bool mayRecord(Speaker? speaker) => speaker != null && !speaker.withdrawn;
+/// Whether a speaker who agreed to [scopes] may be registered: a recording
+/// nobody may use for anything must never be made.
+bool mayRegister(Set<ConsentScope> scopes) => scopes.isNotEmpty;
+
+/// Whether [speaker] may be recorded: registered, not withdrawn, and agreed to
+/// at least one use.
+bool mayRecord(Speaker? speaker) => speaker != null && !speaker.withdrawn && mayRegister(speaker.scopes);
 
 /// Recordings of [promptId] that may be played to others in the phrasebook.
 List<Recording> phrasebookRecordings({

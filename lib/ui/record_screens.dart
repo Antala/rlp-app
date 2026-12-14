@@ -90,6 +90,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
         ),
       ),
     );
+    if (!mounted) return;
     setState(() {});
   }
 

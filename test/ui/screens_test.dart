@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,14 +10,16 @@ import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/language_pack.dart';
+import 'package:rlp_app/domain/record_cue.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/l10n/app_localizations.dart';
-import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/model_store.dart';
+import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/ui/export_screen.dart';
 import 'package:rlp_app/ui/home_screen.dart';
 import 'package:rlp_app/ui/phrasebook_screen.dart';
+import 'package:rlp_app/ui/record_clip_screen.dart';
 import 'package:rlp_app/ui/record_screens.dart';
 import 'package:rlp_app/ui/register_speaker_screen.dart';
 import 'package:rlp_app/ui/settings_screen.dart';
@@ -24,27 +27,8 @@ import 'package:rlp_app/ui/speakers_screen.dart';
 import 'package:rlp_app/ui/common.dart';
 import 'package:rlp_app/ui/validate_screen.dart';
 
+import '../support/fakes.dart';
 import '../support/wav_fixture.dart';
-
-/// Writes a second of silence instead of using the microphone.
-class SilentRecorder implements ClipRecorder {
-  String? _path;
-
-  @override
-  Future<bool> requestPermission() async => true;
-
-  @override
-  Future<void> start(String path) async => _path = path;
-
-  @override
-  Future<String?> stop() async {
-    File(_path!).writeAsBytesSync(silentWav(seconds: 1.5));
-    return _path;
-  }
-
-  @override
-  Future<void> dispose() async {}
-}
 
 Speaker speaker(String id, {Set<ConsentScope> scopes = const {ConsentScope.phrasebook, ConsentScope.training}}) =>
     Speaker(id: id, variety: 'kyu', scopes: scopes, hasConsentAudio: false, consentedOn: CalendarDate(2026, 12, 14));
@@ -67,27 +51,31 @@ Recording recording(String id, String speakerId, {String text = ''}) => Recordin
 void main() {
   late Directory root;
   late AppServices services;
+  late CopyingSharer sharer;
+  late SilentRecorder recorder;
+  late LanguagePack pack;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('ui');
-    final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+    pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
     services = AppServices(
       packs: [pack],
       pack: pack,
       store: await CollectionStore.open(Directory('${root.path}/collection')),
       models: ModelStore(Directory('${root.path}/models')),
-      scratch: await Directory('${root.path}/scratch').create(),
+      scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: File('${root.path}/settings.json'),
       settings: const AppSettings(),
-      recorder: SilentRecorder(),
+      recorder: recorder = SilentRecorder(),
+      sharer: sharer = CopyingSharer(Directory('${root.path}/temporary')),
     );
   });
 
   tearDown(() => root.delete(recursive: true));
 
-  Widget app(Widget home) => ServicesScope(
+  Widget app(Widget home, {Future<void> Function(String packId)? switchPack}) => ServicesScope(
     services: services,
-    switchPack: (_) async {},
+    switchPack: switchPack ?? (_) async {},
     child: MaterialApp(
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -168,7 +156,7 @@ void main() {
   });
 
   Future<void> addRecording(WidgetTester tester, Recording recording) => tester.runAsync(() async {
-    final clip = File('${root.path}/scratch/${recording.id}.wav')..writeAsBytesSync(silentWav());
+    final clip = File('${services.scratch.clips.path}/${recording.id}.wav')..writeAsBytesSync(silentWav());
     await services.store.addRecording(recording, clip);
   });
 
@@ -178,6 +166,15 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
     }
+  }
+
+  /// Lets file work started by a tap run until [done] holds, failing if it never does.
+  Future<void> settleUntil(WidgetTester tester, bool Function() done) async {
+    for (var round = 0; round < 200 && !done(); round++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+    expect(done(), isTrue, reason: 'file work did not finish');
   }
 
   void useTallView(WidgetTester tester) {
@@ -313,7 +310,12 @@ void main() {
     expect(find.textContaining('This deletes 1 recording'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Withdraw'));
-    await settleFiles(tester);
+    await tester.pump();
+    IconButton withdrawButton() =>
+        tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.person_remove).first);
+    expect(withdrawButton().onPressed, isNull, reason: 'withdraw stays disabled while a withdrawal runs');
+
+    await settleUntil(tester, () => withdrawButton().onPressed != null);
     expect(services.store.speaker('spk-0abc01')!.withdrawn, isTrue);
     expect(services.store.recordings, isEmpty);
   });
@@ -352,5 +354,223 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('Phrasebook'), findsOneWidget);
+  });
+
+  List<String> filesUnder(Directory directory) => [
+    for (final entry in directory.listSync(recursive: true))
+      if (entry is File) entry.path.substring(directory.path.length + 1),
+  ];
+
+  Directory temporary() => services.scratch.temporary;
+
+  NavigatorState navigator(WidgetTester tester) => tester.state<NavigatorState>(find.byType(Navigator));
+
+  Future<void> openOverBlank(WidgetTester tester, Widget screen) async {
+    await tester.pumpWidget(app(const SizedBox()));
+    unawaited(navigator(tester).push(MaterialPageRoute<void>(builder: (_) => screen)));
+    await tester.pumpAndSettle();
+  }
+
+  group('no voice is left behind', () {
+    testWidgets('an export deletes its zip once shared, and withdrawal deletes the share sheet\'s copy', (
+      tester,
+    ) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await addRecording(tester, recording('r1', 'spk-aaaaaa'));
+      await tester.pumpWidget(app(const ExportScreen()));
+
+      await tester.tap(find.text('Export zip'));
+      await settleFiles(tester);
+
+      expect(sharer.shared, hasLength(1));
+      expect(filesUnder(temporary()).where((path) => path.endsWith('.zip')), [
+        'share_plus/${File(sharer.shared.single).uri.pathSegments.last}',
+      ]);
+
+      await tester.runAsync(() => services.withdraw('spk-aaaaaa'));
+      expect(filesUnder(temporary()).where((path) => path.endsWith('.zip')), isEmpty);
+    });
+
+    testWidgets('leaving while recording discards the clip', (tester) async {
+      useTallView(tester);
+      await register(tester, speaker('spk-aaaaaa'));
+      await openOverBlank(
+        tester,
+        RecordClipScreen(
+          speaker: speaker('spk-aaaaaa'),
+          cue: const RecordCue(mode: RecordingMode.free),
+        ),
+      );
+
+      await tester.tap(find.byTooltip('Record'));
+      await settleFiles(tester);
+      expect(filesUnder(services.scratch.clips), hasLength(1));
+
+      navigator(tester).pop();
+      await tester.pumpAndSettle();
+      await settleFiles(tester);
+
+      expect(recorder.isRecording, isFalse);
+      expect(filesUnder(services.scratch.clips), isEmpty);
+    });
+
+    testWidgets('leaving before the microphone has opened stops it and discards the clip', (tester) async {
+      useTallView(tester);
+      await register(tester, speaker('spk-aaaaaa'));
+      await openOverBlank(
+        tester,
+        RecordClipScreen(
+          speaker: speaker('spk-aaaaaa'),
+          cue: const RecordCue(mode: RecordingMode.free),
+        ),
+      );
+      final gate = recorder.startGate = Completer<void>();
+
+      await tester.tap(find.byTooltip('Record'));
+      await settleFiles(tester);
+      navigator(tester).pop();
+      await tester.pumpAndSettle();
+      await settleFiles(tester);
+      gate.complete();
+      await settleFiles(tester);
+
+      expect(recorder.isRecording, isFalse);
+      expect(filesUnder(services.scratch.clips), isEmpty);
+    });
+
+    testWidgets('leaving registration discards an unsaved consent clip', (tester) async {
+      useTallView(tester);
+      await openOverBlank(tester, const RegisterSpeakerScreen());
+
+      await tester.tap(find.byTooltip('Record'));
+      await settleFiles(tester);
+      await tester.tap(find.byTooltip('Stop'));
+      await settleFiles(tester);
+      expect(filesUnder(services.scratch.clips), hasLength(1));
+
+      navigator(tester).pop();
+      await tester.pumpAndSettle();
+      await settleFiles(tester);
+
+      expect(filesUnder(services.scratch.clips), isEmpty);
+      expect(services.store.speakers, isEmpty);
+    });
+  });
+
+  testWidgets('export says the zip holds every consenting speaker and is only for the data keeper', (tester) async {
+    await tester.pumpWidget(app(const ExportScreen()));
+    expect(
+      find.text(
+        'This zip holds the recordings of every speaker who has not withdrawn, whatever they agreed to. '
+        'Give it only to the community\'s data keeper.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('registering refuses a speaker with no consent choice ticked', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    await tester.tap(find.text('The paper form is signed and shows this number'));
+    await tester.pump();
+
+    final save = find.widgetWithText(FilledButton, 'Save');
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+
+    await tester.tap(find.text('Shared outside the project'));
+    await tester.pump();
+    expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+  });
+
+  testWidgets('a failed recording save says so and lets the user try again', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    await tester.pumpWidget(
+      app(
+        RecordClipScreen(
+          speaker: speaker('spk-aaaaaa'),
+          cue: const RecordCue(mode: RecordingMode.free),
+        ),
+      ),
+    );
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+    await tester.runAsync(() => services.withdraw('spk-aaaaaa'));
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleFiles(tester);
+
+    expect(find.textContaining('Could not save'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNotNull);
+    expect(services.store.recordings, isEmpty);
+  });
+
+  testWidgets('a failed registration says so and lets the user try again', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+    await register(tester, speaker(id));
+
+    await tester.tap(find.text('Used to train speech and translation tools'));
+    await tester.tap(find.text('The paper form is signed and shows this number'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleFiles(tester);
+
+    expect(find.textContaining('Could not save'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNotNull);
+  });
+
+  testWidgets('a language that fails to open is reported and settings stay open', (tester) async {
+    final other = LanguagePack.parse(
+      File('assets/languages/karenni.json')
+          .readAsStringSync()
+          .replaceFirst('"karenni"', '"other"')
+          .replaceFirst('"Karenni"', '"Second pack"'),
+    );
+    services = AppServices(
+      packs: [pack, other],
+      pack: pack,
+      store: services.store,
+      models: services.models,
+      scratch: services.scratch,
+      settingsFile: services.settingsFile,
+      settings: const AppSettings(),
+      recorder: recorder,
+    );
+    final requested = <String>[];
+    await tester.pumpWidget(
+      app(
+        const SettingsScreen(),
+        switchPack: (id) async {
+          requested.add(id);
+          throw const FileSystemException('disk full');
+        },
+      ),
+    );
+
+    tester.widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>)).onSelected!('other');
+    await tester.pumpAndSettle();
+
+    expect(requested, ['other']);
+    expect(find.textContaining('disk full'), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
+  });
+
+  testWidgets('settings offer to remove a partial model download', (tester) async {
+    useTallView(tester);
+    final model = pack.asrModels.single;
+    await tester.runAsync(() async {
+      final directory = await services.models.directoryFor(model).create(recursive: true);
+      await File('${directory.path}/${model.files.first.name}.part').writeAsString('partial');
+    });
+    await tester.pumpWidget(app(const SettingsScreen()));
+
+    await tester.tap(find.text('Remove partial download'));
+    await settleUntil(tester, () => find.text('Remove partial download').evaluate().isEmpty);
+
+    expect(services.models.hasPartialFiles(model), isFalse);
   });
 }

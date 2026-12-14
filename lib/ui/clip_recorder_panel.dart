@@ -36,11 +36,16 @@ class _ClipRecorderPanelState extends State<ClipRecorderPanel> {
       if (mounted) context.showMessage(strings.microphoneDenied);
       return;
     }
+    if (!mounted) return;
     await _discard();
     try {
-      await recorder.start(services.scratchClipPath());
+      await recorder.start(services.scratch.newClipPath());
     } on Exception catch (error) {
       if (mounted) context.showMessage(strings.recordingFailed('$error'));
+      return;
+    }
+    if (!mounted) {
+      await recorder.cancel();
       return;
     }
     setState(() {
@@ -60,7 +65,11 @@ class _ClipRecorderPanelState extends State<ClipRecorderPanel> {
   Future<void> _stop() async {
     _ticker?.cancel();
     final path = await _recorder?.stop();
-    if (!mounted) return;
+    if (!mounted) {
+      // Nobody is left to save or discard the clip.
+      if (path != null) await _deleteIfPresent(File(path));
+      return;
+    }
     setState(() {
       _recording = false;
       _clip = path == null ? null : File(path);
@@ -73,16 +82,15 @@ class _ClipRecorderPanelState extends State<ClipRecorderPanel> {
     if (clip == null) return;
     setState(() => _clip = null);
     widget.onChanged(null);
-    if (await clip.exists()) {
-      await clip.delete();
-    }
+    await _deleteIfPresent(clip);
   }
 
+  /// Discards a clip still being recorded; a finished clip belongs to the [ClipRecorderPanel.onChanged] listener.
   @override
   void dispose() {
     _ticker?.cancel();
     if (_recording) {
-      _recorder?.stop();
+      _recorder?.cancel();
     }
     super.dispose();
   }
@@ -118,5 +126,11 @@ class _ClipRecorderPanelState extends State<ClipRecorderPanel> {
           ),
       ],
     );
+  }
+}
+
+Future<void> _deleteIfPresent(File file) async {
+  if (await file.exists()) {
+    await file.delete();
   }
 }

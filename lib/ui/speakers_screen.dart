@@ -20,13 +20,17 @@ class SpeakersScreen extends StatefulWidget {
 }
 
 class _SpeakersScreenState extends State<SpeakersScreen> {
+  var _withdrawing = false;
+
   Future<void> _register() async {
     await Navigator.of(context).push(MaterialPageRoute<Speaker>(builder: (_) => const RegisterSpeakerScreen()));
+    if (!mounted) return;
     setState(() {});
   }
 
   Future<void> _withdraw([String? speakerId]) async {
-    final store = context.services.store;
+    final services = context.services;
+    final store = services.store;
     final strings = context.strings;
     final id = speakerId ?? await _askSpeakerNumber();
     if (id == null || !mounted) return;
@@ -51,11 +55,18 @@ class _SpeakersScreenState extends State<SpeakersScreen> {
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (confirmed != true || !mounted) return;
 
-    await store.withdraw(id);
+    setState(() => _withdrawing = true);
+    try {
+      await services.withdraw(id);
+    } on Object catch (error) {
+      if (mounted) context.showMessage(strings.withdrawFailed('$error'));
+      return;
+    } finally {
+      if (mounted) setState(() => _withdrawing = false);
+    }
     if (!mounted) return;
-    setState(() {});
     context.showMessage(strings.withdrawDone(id));
   }
 
@@ -70,7 +81,11 @@ class _SpeakersScreenState extends State<SpeakersScreen> {
       appBar: AppBar(
         title: Text(strings.homeSpeakers),
         actions: [
-          IconButton(tooltip: strings.withdrawTitle, icon: const Icon(Icons.person_remove), onPressed: _withdraw),
+          IconButton(
+            tooltip: strings.withdrawTitle,
+            icon: const Icon(Icons.person_remove),
+            onPressed: _withdrawing ? null : _withdraw,
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -83,8 +98,10 @@ class _SpeakersScreenState extends State<SpeakersScreen> {
           : ListView.builder(
               padding: const EdgeInsets.only(bottom: 96),
               itemCount: speakers.length,
-              itemBuilder: (context, index) =>
-                  _SpeakerTile(speaker: speakers[index], onWithdraw: () => _withdraw(speakers[index].id)),
+              itemBuilder: (context, index) => _SpeakerTile(
+                speaker: speakers[index],
+                onWithdraw: _withdrawing ? null : () => _withdraw(speakers[index].id),
+              ),
             ),
     );
   }
@@ -94,7 +111,9 @@ class _SpeakerTile extends StatelessWidget {
   const _SpeakerTile({required this.speaker, required this.onWithdraw});
 
   final Speaker speaker;
-  final VoidCallback onWithdraw;
+
+  /// Null while another withdrawal is running.
+  final VoidCallback? onWithdraw;
 
   @override
   Widget build(BuildContext context) {

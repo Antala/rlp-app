@@ -3,14 +3,17 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:uuid/uuid.dart';
 
 import 'data/app_settings.dart';
 import 'data/collection_store.dart';
+import 'data/export.dart';
+import 'domain/calendar_date.dart';
 import 'domain/language_pack.dart';
 import 'services/clip_player.dart';
 import 'services/clip_recorder.dart';
+import 'services/file_sharer.dart';
 import 'services/model_store.dart';
+import 'services/scratch_space.dart';
 import 'services/transcriber.dart';
 
 /// Everything the screens share, for the language pack in use.
@@ -23,10 +26,10 @@ class AppServices {
     required this.scratch,
     required this.settingsFile,
     required AppSettings settings,
-    ClipRecorder? recorder,
+    this._recorder,
+    this.sharer = const FileSharer(),
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
-       _settings = settings,
-       _injectedRecorder = recorder;
+       _settings = settings;
 
   /// Loads every bundled pack and opens the collection for the chosen one.
   static Future<AppServices> load({String? packId}) async {
@@ -45,7 +48,7 @@ class AppServices {
       pack: pack,
       store: await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}')),
       models: ModelStore(Directory('${support.path}/models')),
-      scratch: await Directory('${temporary.path}/clips').create(recursive: true),
+      scratch: await ScratchSpace.open(temporary),
       settingsFile: settingsFile,
       settings: settings.copyWith(packId: pack.id),
     );
@@ -56,8 +59,8 @@ class AppServices {
   final CollectionStore store;
   final ModelStore models;
 
-  /// Holds clips until they are saved or discarded.
-  final Directory scratch;
+  final ScratchSpace scratch;
+  final FileSharer sharer;
   final File settingsFile;
   AppSettings _settings;
 
@@ -65,9 +68,12 @@ class AppServices {
   final ValueNotifier<String> script;
 
   // Created on first use, as each binds a platform plugin.
-  late final recorder = _injectedRecorder ?? ClipRecorder();
-  final ClipRecorder? _injectedRecorder;
-  late final player = ClipPlayer();
+  ClipRecorder? _recorder;
+  ClipPlayer? _player;
+
+  ClipRecorder get recorder => _recorder ??= ClipRecorder();
+
+  ClipPlayer get player => _player ??= ClipPlayer();
 
   Future<void> chooseScript(String code) async {
     script.value = code;
@@ -75,7 +81,7 @@ class AppServices {
     await _settings.save(settingsFile);
   }
 
-  /// Remembers [id] as the pack to open; the caller reloads the services.
+  /// Remembers [id] as the pack to open at the next start.
   Future<void> rememberPack(String id) async {
     _settings = _settings.copyWith(packId: id);
     await _settings.save(settingsFile);
@@ -88,7 +94,7 @@ class AppServices {
         return (
           model: model,
           transcriber: SherpaOmnilingualTranscriber(
-            modelPath: models.pathOf(model, model.files.firstWhere((file) => file.endsWith('.onnx'))),
+            modelPath: models.pathOf(model, model.files.firstWhere((file) => file.name.endsWith('.onnx')).name),
             tokensPath: models.pathOf(model, 'tokens.txt'),
           ),
         );
@@ -97,12 +103,35 @@ class AppServices {
     return null;
   }
 
-  /// A fresh scratch path for a new clip.
-  String scratchClipPath() => '${scratch.path}/${const Uuid().v4()}.wav';
+  /// Withdraws [speakerId] from the collection and deletes every export,
+  /// as each holds a copy of their recordings.
+  Future<void> withdraw(String speakerId) async {
+    try {
+      await store.withdraw(speakerId);
+    } finally {
+      await scratch.deleteExports();
+    }
+  }
+
+  /// Writes an export zip and hands it to the share sheet, deleting it once
+  /// the sheet closes, whether or not it was shared.
+  ///
+  /// [origin] anchors the sheet on iPad.
+  Future<void> shareExport({Rect? origin}) async {
+    await scratch.deleteExports();
+    final today = CalendarDate.today();
+    final zip = scratch.exportFile(pack.id, today);
+    try {
+      await writeExport(store, zip, on: today);
+      await sharer.share(zip, mimeType: 'application/zip', origin: origin);
+    } finally {
+      await scratch.delete(zip);
+    }
+  }
 
   Future<void> dispose() async {
-    await recorder.dispose();
-    await player.dispose();
+    await _recorder?.dispose();
+    await _player?.dispose();
   }
 }
 

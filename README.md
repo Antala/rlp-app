@@ -7,13 +7,13 @@ Every recording does double duty: a volunteer can play it in a doctor's visit to
 ## Features
 
 - **Language packs as data.** Each language is one JSON file in `assets/languages/`; the Dart code knows nothing about Karenni. Adding a language means adding a pack.
-- **Consent first.** Nobody can be recorded until registered. Registration issues a random speaker number (`spk-` and six hex digits from a secure random source) to write on the paper consent form, records the consent scopes and the speaker's variety, and can record spoken consent.
+- **Consent first.** Nobody can be recorded until registered. Registration issues a random speaker number (`spk-` and six hex digits from a secure random source) to write on the paper consent form, records the consent scopes (at least one must be ticked) and the speaker's variety, and can record spoken consent.
 - **Phrasebook.** Browse or search phrases by category (health, school, government, everyday), see the text in the chosen script with the bundled font, and play recordings from speakers who allowed phrasebook use.
 - **Collection.** Four modes: say an English phrase from the pack, read displayed text aloud, say an English sentence typed on the spot (translate), or speak freely. Clips are 16 kHz mono 16-bit WAV, capped at 30 s.
 - **Checking.** A registered speaker listens to others' recordings, marks them good or bad, and can correct the text.
 - **On-device transcription.** With the Omnilingual model installed, a recording can be transcribed to pre-fill its text for correction.
-- **Withdrawal.** Entering or tapping a speaker number marks the speaker withdrawn and deletes their recordings, their spoken consent and every check they took part in.
-- **Export.** A zip in the format below, handed to the system share sheet, from which it can be saved to Files or given to the data keeper. There is no server sync yet: where data is held is for the community to decide.
+- **Withdrawal.** Entering or tapping a speaker number marks the speaker withdrawn and deletes their recordings, their spoken consent and every check they took part in, along with any export zip still on the phone.
+- **Export.** A zip in the format below, handed to the system share sheet, from which it can be saved to Files or given to the data keeper. It holds every speaker who has not withdrawn, whatever they agreed to, so it is for the data keeper only. There is no server sync yet: where data is held is for the community to decide.
 
 The interface is English, with strings in `lib/l10n/app_en.arb`. Adding `app_kyu.arb` (or any other locale) next to it translates the interface without code changes.
 
@@ -43,8 +43,9 @@ flutter run -d <ios-device>
 
 The app uses [Meta Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) 300M CTC, int8, as converted by [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/index.html). It is trained on **Western Kayah (`kyu_Kali`) only** and writes Kayah Li script; output for Eastern Kayah or Kayan speech is a rough draft at best. It is not bundled: it is about 350 MB.
 
-- **Download:** Settings, Speech recognition, Download. An interrupted download continues where it stopped.
+- **Download:** Settings, Speech recognition, Download. An interrupted download continues where it stopped, unless the file on the server has changed; Remove partial download discards it.
 - **Offline setup:** download the two files once on a computer, copy them to the phone, then Settings, Import files and choose both.
+- **Integrity:** every file, downloaded or imported, must match the size and SHA-256 its pack gives before it is installed; one that does not is deleted.
 
 ```sh
 base=https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main
@@ -97,7 +98,10 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 - Speaker numbers come from a secure random source and are never derived from anything about the person. Only the community's data keeper holds the paper forms linking numbers to people.
 - Recording needs a registered, non-withdrawn speaker. Phrasebook playback needs the `phrasebook` scope. Checking someone's recordings needs their `training` scope, since checking exists to build training data.
 - Recordings are excluded from Android and iCloud backup and never leave the phone except through an export the user starts.
-- Earlier export zips are deleted from the app's temporary folder when a new export is made.
+- An export holds the recordings of every speaker who has not withdrawn, whatever they agreed to, and must only be given to the community's data keeper. Consent choices travel in `speakers.jsonl`, and every tool downstream filters on them: `rlp-asr` trains only on speakers who allowed `training`.
+- A speaker cannot be registered without at least one consent choice.
+- An export zip is deleted as soon as the share sheet closes. Withdrawal, and every start of the app, also deletes any export zips and the copies the share sheet keeps in the app's temporary folder, along with unsaved clips.
+- Opening the collection finishes any withdrawal that was interrupted, and deletes any audio or spoken consent that the lists no longer account for.
 
 ## Language packs
 
@@ -106,12 +110,12 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
   "id": "karenni", "name": "Karenni",
   "languages": [{"code": "kyu", "name": "Western Kayah"}],
   "scripts": [{"code": "Kali", "name": "Kayah Li", "font": "NotoSansKayahLi"}],
-  "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": ["model.int8.onnx", "tokens.txt"], "licence": "Apache-2.0", "size_mb": 349}],
+  "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": [{"name": "model.int8.onnx", "bytes": 365352120, "sha256": "<64 hex digits>"}], "licence": "Apache-2.0", "size_mb": 349}],
   "prompts": [{"id": "need-doctor", "category": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook"}]
 }
 ```
 
-A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved.
+A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
 
 The Karenni pack's 56 English prompts come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
 

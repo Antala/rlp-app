@@ -109,6 +109,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scopeShare => 'Shared outside the project';
 
   @override
+  String get scopesRequired => 'Tick at least one.';
+
+  @override
   String get consentAudioHeading => 'Spoken consent (optional)';
 
   @override
@@ -132,6 +135,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String withdrawDone(String id) {
     return '$id withdrawn. Their recordings are deleted.';
+  }
+
+  @override
+  String withdrawFailed(String error) {
+    return 'Withdrawal failed: $error. Try again.';
   }
 
   @override
@@ -202,6 +210,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saved => 'Saved';
 
   @override
+  String saveFailed(String error) {
+    return 'Could not save: $error';
+  }
+
+  @override
   String get microphoneDenied => 'Allow the microphone to record.';
 
   @override
@@ -230,7 +243,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportButton => 'Export zip';
 
   @override
-  String get exportNote => 'Give the zip only to the community\'s data keeper.';
+  String get exportNote =>
+      'This zip holds the recordings of every speaker who has not withdrawn, whatever they agreed to. Give it only to the community\'s data keeper.';
 
   @override
   String exportFailed(String error) {
@@ -242,6 +256,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageHeading => 'Language';
+
+  @override
+  String packSwitchFailed(String error) {
+    return 'Could not open that language: $error';
+  }
 
   @override
   String get speechModelHeading => 'Speech recognition';
@@ -272,6 +291,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelRemove => 'Remove';
+
+  @override
+  String get modelRemovePartial => 'Remove partial download';
 
   @override
   String modelFailed(String error) {

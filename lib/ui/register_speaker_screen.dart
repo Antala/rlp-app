@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../domain/calendar_date.dart';
+import '../domain/consent_policy.dart';
 import '../domain/speaker.dart';
 import '../domain/speaker_id.dart';
 import 'clip_recorder_panel.dart';
@@ -28,16 +29,36 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
   File? _consentAudio;
   var _saving = false;
 
+  /// Deletes spoken consent that was recorded but never saved.
+  @override
+  void dispose() {
+    final clip = _consentAudio;
+    if (clip != null && clip.existsSync()) {
+      clip.deleteSync();
+    }
+    super.dispose();
+  }
+
   Future<void> _save() async {
+    final store = context.services.store;
+    final strings = context.strings;
     setState(() => _saving = true);
     final speaker = Speaker(
       id: _id,
       variety: _variety,
-      scopes: _scopes,
+      scopes: {..._scopes},
       hasConsentAudio: _consentAudio != null,
       consentedOn: CalendarDate.today(),
     );
-    await context.services.store.registerSpeaker(speaker, consentAudio: _consentAudio);
+    try {
+      await store.registerSpeaker(speaker, consentAudio: _consentAudio);
+    } on Object catch (error) {
+      if (mounted) context.showMessage(strings.saveFailed('$error'));
+      return;
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+    _consentAudio = null;
     if (mounted) Navigator.pop(context, speaker);
   }
 
@@ -98,6 +119,8 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
               value: _scopes.contains(scope),
               onChanged: (checked) => setState(() => checked! ? _scopes.add(scope) : _scopes.remove(scope)),
             ),
+          if (!mayRegister(_scopes))
+            Text(strings.scopesRequired, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.error)),
           const SizedBox(height: 16),
           Text(strings.consentAudioHeading, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
@@ -113,7 +136,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
           FilledButton.icon(
             icon: const Icon(Icons.check),
             label: Text(strings.save),
-            onPressed: _formSigned && !_saving ? _save : null,
+            onPressed: _formSigned && mayRegister(_scopes) && !_saving ? _save : null,
           ),
         ],
       ),

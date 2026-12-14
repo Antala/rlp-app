@@ -70,6 +70,18 @@ void main() {
       );
     });
 
+    test('refuses to register a speaker who agreed to no use', () async {
+      final unconsented = Speaker(
+        id: 'spk-000001',
+        variety: 'kyu',
+        scopes: const {},
+        hasConsentAudio: false,
+        consentedOn: today,
+      );
+      await expectLater(store.registerSpeaker(unconsented), throwsA(isA<ConsentException>()));
+      expect(store.speakers, isEmpty);
+    });
+
     test('refuses to register the same id twice', () async {
       await store.registerSpeaker(speaker('spk-000001'));
       await expectLater(store.registerSpeaker(speaker('spk-000001')), throwsStateError);
@@ -212,6 +224,100 @@ void main() {
 
     test('of an unknown id fails', () async {
       await expectLater(store.withdraw('spk-abcdef'), throwsArgumentError);
+    });
+  });
+
+  group('opening', () {
+    Future<File> stray(String path) async {
+      final file = File('${root.path}/$path');
+      await file.parent.create(recursive: true);
+      return file.writeAsBytes(silentWav());
+    }
+
+    test('deletes audio the manifest does not list', () async {
+      await store.registerSpeaker(speaker('spk-000001'));
+      await store.addRecording(recording('r1', 'spk-000001'), await wav('a'));
+      final orphan = await stray('audio/r-orphan.wav');
+
+      await CollectionStore.open(root);
+
+      expect(orphan.existsSync(), isFalse);
+      expect(store.audioFile('r1').existsSync(), isTrue);
+    });
+
+    test('deletes consent audio of withdrawn, unknown and audio-less speakers', () async {
+      await store.registerSpeaker(speaker('spk-000001', consentAudio: true), consentAudio: await wav('c'));
+      await store.registerSpeaker(speaker('spk-000002'));
+      await store.registerSpeaker(speaker('spk-000003'));
+      await store.withdraw('spk-000003');
+      final ofUnknown = await stray('consent/spk-999999.wav');
+      final ofAudioLess = await stray('consent/spk-000002.wav');
+      final ofWithdrawn = await stray('consent/spk-000003.wav');
+
+      await CollectionStore.open(root);
+
+      expect(ofUnknown.existsSync(), isFalse);
+      expect(ofAudioLess.existsSync(), isFalse);
+      expect(ofWithdrawn.existsSync(), isFalse);
+      expect(store.consentAudioFile('spk-000001').existsSync(), isTrue);
+    });
+
+    test('finishes a withdrawal interrupted after the speaker was marked withdrawn', () async {
+      await store.registerSpeaker(speaker('spk-000001'));
+      await store.registerSpeaker(speaker('spk-000002'));
+      await store.addRecording(recording('r1', 'spk-000001'), await wav('a'));
+      await store.addRecording(recording('r2', 'spk-000002'), await wav('b'));
+      await store.addValidation(
+        const Validation(recording: 'r2', validator: 'spk-000001', verdict: Verdict.ok, correctedText: null),
+      );
+      final speakersFile = File('${root.path}/${CollectionStore.speakersFileName}');
+      speakersFile.writeAsStringSync(encodeJsonLines([speaker('spk-000001').withdraw(), speaker('spk-000002')]));
+
+      final reopened = await CollectionStore.open(root);
+
+      expect(reopened.recordings.map((recording) => recording.id), ['r2']);
+      expect(reopened.validations, isEmpty);
+      expect(reopened.audioFile('r1').existsSync(), isFalse);
+      expect(reopened.audioFile('r2').existsSync(), isTrue);
+      final again = await CollectionStore.open(root);
+      expect(again.recordings, reopened.recordings);
+      expect(again.validations, isEmpty);
+    });
+
+    test('deletes temporary list files left by an interrupted write', () async {
+      final leftover = File('${root.path}/${CollectionStore.manifestFileName}.1234.tmp')..writeAsStringSync('{}\n');
+
+      await CollectionStore.open(root);
+
+      expect(leftover.existsSync(), isFalse);
+    });
+  });
+
+  group('concurrent changes', () {
+    test('all succeed and leave the files matching the store', () async {
+      await store.registerSpeaker(speaker('spk-000001', consentAudio: true), consentAudio: await wav('c'));
+      await store.registerSpeaker(speaker('spk-000002'));
+      await store.addRecording(recording('r0', 'spk-000001'), await wav('r0'));
+      final clips = [for (var index = 1; index <= 20; index++) await wav('r$index')];
+
+      await Future.wait(
+        [
+          for (var index = 1; index <= 20; index++)
+            store.addRecording(recording('r$index', index.isEven ? 'spk-000001' : 'spk-000002'), clips[index - 1]),
+          store.withdraw('spk-000001'),
+          store.registerSpeaker(speaker('spk-000003')),
+        ].map((change) => change.catchError((Object error) => error is ConsentException ? null : throw error)),
+      );
+
+      final reopened = await CollectionStore.open(root);
+      expect(reopened.speakers, store.speakers);
+      expect(reopened.recordings, store.recordings);
+      expect(store.recordings.where((recording) => recording.speaker == 'spk-000001'), isEmpty);
+      expect(store.recordings.where((recording) => recording.speaker == 'spk-000002'), hasLength(10));
+      final audio = Directory('${root.path}/audio').listSync().map((entry) => entry.uri.pathSegments.last).toSet();
+      expect(audio, {for (final recording in store.recordings) '${recording.id}.wav'});
+      expect(Directory('${root.path}/consent').listSync(), isEmpty);
+      expect(root.listSync().where((entry) => entry.path.endsWith('.tmp')), isEmpty);
     });
   });
 }

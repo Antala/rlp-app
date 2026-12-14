@@ -289,6 +289,12 @@ abstract class AppLocalizations {
   /// **'Shared outside the project'**
   String get scopeShare;
 
+  /// No description provided for @scopesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick at least one.'**
+  String get scopesRequired;
+
   /// No description provided for @consentAudioHeading.
   ///
   /// In en, this message translates to:
@@ -330,6 +336,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{id} withdrawn. Their recordings are deleted.'**
   String withdrawDone(String id);
+
+  /// No description provided for @withdrawFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal failed: {error}. Try again.'**
+  String withdrawFailed(String error);
 
   /// No description provided for @invalidSpeakerNumber.
   ///
@@ -445,6 +457,12 @@ abstract class AppLocalizations {
   /// **'Saved'**
   String get saved;
 
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {error}'**
+  String saveFailed(String error);
+
   /// No description provided for @microphoneDenied.
   ///
   /// In en, this message translates to:
@@ -496,7 +514,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportNote.
   ///
   /// In en, this message translates to:
-  /// **'Give the zip only to the community\'s data keeper.'**
+  /// **'This zip holds the recordings of every speaker who has not withdrawn, whatever they agreed to. Give it only to the community\'s data keeper.'**
   String get exportNote;
 
   /// No description provided for @exportFailed.
@@ -516,6 +534,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get languageHeading;
+
+  /// No description provided for @packSwitchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open that language: {error}'**
+  String packSwitchFailed(String error);
 
   /// No description provided for @speechModelHeading.
   ///
@@ -564,6 +588,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get modelRemove;
+
+  /// No description provided for @modelRemovePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove partial download'**
+  String get modelRemovePartial;
 
   /// No description provided for @modelFailed.
   ///

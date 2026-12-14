@@ -20,7 +20,18 @@ Map<String, dynamic> validPack() => {
       'id': 'model-1',
       'languages': ['kyu'],
       'url': 'https://example.org/model',
-      'files': ['model.int8.onnx', 'tokens.txt'],
+      'files': [
+        {
+          'name': 'model.int8.onnx',
+          'bytes': 365352120,
+          'sha256': 'e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c',
+        },
+        {
+          'name': 'tokens.txt',
+          'bytes': 86423,
+          'sha256': 'a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31',
+        },
+      ],
       'licence': 'Apache-2.0',
       'size_mb': 365,
     },
@@ -51,6 +62,10 @@ void main() {
       'https://example.org/model/model.int8.onnx',
       'https://example.org/model/tokens.txt',
     ]);
+    expect(pack.asrModels.single.files.last.name, 'tokens.txt');
+    expect(pack.asrModels.single.files.last.bytes, 86423);
+    expect(pack.asrModels.single.files.last.sha256, 'a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31');
+    expect(pack.asrModels.single.totalBytes, 365352120 + 86423);
     expect(pack.prompts.first.category, PromptCategory.health);
     expect(pack.prompts.last.textIn('Kali'), '');
   });
@@ -90,6 +105,18 @@ void main() {
     );
     expectRejected((json) => (json['languages'] as List).add({'code': 'und', 'name': 'x'}), 'reserved language code');
     expectRejected((json) => (json['prompts'] as List).first['english'] = '', 'empty english');
+    expectRejected(
+      (json) => (json['asr_models'] as List).first['files'] = ['model.int8.onnx', 'tokens.txt'],
+      'model file without size and checksum',
+    );
+    expectRejected(
+      (json) => ((json['asr_models'] as List).first['files'] as List).first['sha256'] = 'abc',
+      'malformed checksum',
+    );
+    expectRejected(
+      (json) => ((json['asr_models'] as List).first['files'] as List).first['bytes'] = 0,
+      'empty model file',
+    );
   });
 
   group('bundled Karenni pack', () {
@@ -122,6 +149,8 @@ void main() {
       final model = pack.asrModels.single;
       expect(model.languages, ['kyu']);
       expect(model.fileUrls.every((url) => url.startsWith('https://')), isTrue);
+      expect(model.files.map((file) => file.name), ['model.int8.onnx', 'tokens.txt']);
+      expect(model.files.every((file) => file.bytes > 0 && file.sha256.length == 64), isTrue);
     });
   });
 }

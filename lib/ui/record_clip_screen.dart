@@ -47,7 +47,9 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
     final strings = context.strings;
     setState(() => _busy = true);
     try {
-      _text.text = await installed.transcriber.transcribe(clip.path);
+      final text = await installed.transcriber.transcribe(clip.path);
+      if (!mounted) return;
+      _text.text = text;
       _transcribed = true;
     } on Exception catch (error) {
       if (mounted) context.showMessage(strings.transcribeFailed('$error'));
@@ -62,16 +64,23 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
     final services = context.services;
     final strings = context.strings;
     setState(() => _busy = true);
-    final recording = widget.cue.toRecording(
-      id: const Uuid().v4(),
-      speaker: widget.speaker,
-      packLanguageCodes: services.pack.languageCodes,
-      script: services.script.value,
-      typedText: _text.text,
-      durationSeconds: WavInfo.parse(await clip.readAsBytes()).durationSeconds,
-      recordedOn: CalendarDate.today(),
-    );
-    await services.store.addRecording(recording, clip);
+    try {
+      final recording = widget.cue.toRecording(
+        id: const Uuid().v4(),
+        speaker: widget.speaker,
+        packLanguageCodes: services.pack.languageCodes,
+        script: services.script.value,
+        typedText: _text.text,
+        durationSeconds: WavInfo.parse(await clip.readAsBytes()).durationSeconds,
+        recordedOn: CalendarDate.today(),
+      );
+      await services.store.addRecording(recording, clip);
+    } on Object catch (error) {
+      if (mounted) context.showMessage(strings.saveFailed('$error'));
+      return;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
     _clip = null;
     if (!mounted) return;
     context.showMessage(strings.saved);

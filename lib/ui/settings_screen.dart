@@ -46,6 +46,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             selected: {services.script.value},
             onSelectionChanged: (selection) async {
               await services.chooseScript(selection.single);
+              if (!mounted) return;
               setState(() {});
             },
           ),
@@ -78,10 +79,23 @@ class _PackChooser extends StatelessWidget {
       dropdownMenuEntries: [for (final pack in packs) DropdownMenuEntry(value: pack.id, label: pack.name)],
       onSelected: (id) {
         if (id == null || id == selected) return;
-        ServicesScope.switchPackOf(context)(id);
-        Navigator.of(context).popUntil((route) => route.isFirst);
+        _switchTo(context, id);
       },
     );
+  }
+
+  /// Opens pack [id], then returns to the home screen, or says why it could not.
+  Future<void> _switchTo(BuildContext context, String id) async {
+    final switchPack = ServicesScope.switchPackOf(context);
+    final navigator = Navigator.of(context);
+    final strings = context.strings;
+    try {
+      await switchPack(id);
+    } on Object catch (error) {
+      if (context.mounted) context.showMessage(strings.packSwitchFailed('$error'));
+      return;
+    }
+    navigator.popUntil((route) => route.isFirst);
   }
 }
 
@@ -156,6 +170,7 @@ class _ModelCardState extends State<_ModelCard> {
 
   Future<void> _remove() async {
     await context.services.models.remove(widget.model);
+    if (!mounted) return;
     setState(() {});
   }
 
@@ -165,6 +180,7 @@ class _ModelCardState extends State<_ModelCard> {
     final strings = context.strings;
     final model = widget.model;
     final installed = services.models.isInstalled(model);
+    final partial = !installed && services.models.hasPartialFiles(model);
     final languages = model.languages.map(services.pack.languageName).join(', ');
     final progress = _progress;
     return Card(
@@ -204,7 +220,16 @@ class _ModelCardState extends State<_ModelCard> {
                 label: Text(strings.modelImport),
                 onPressed: _importing ? null : _import,
               ),
-              Text(strings.modelImportHint(model.files.join(', ')), style: Theme.of(context).textTheme.bodySmall),
+              Text(
+                strings.modelImportHint(model.files.map((file) => file.name).join(', ')),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              if (partial)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.delete),
+                  label: Text(strings.modelRemovePartial),
+                  onPressed: _importing ? null : _remove,
+                ),
             ],
           ],
         ),

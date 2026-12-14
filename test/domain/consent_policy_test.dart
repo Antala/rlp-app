@@ -40,8 +40,21 @@ void main() {
       expect(mayRecord(speaker('spk-000001', {ConsentScope.training}, withdrawn: true)), isFalse);
     });
 
-    test('allows a consented speaker whatever the scopes', () {
-      expect(mayRecord(speaker('spk-000001', {})), isTrue);
+    test('allows a speaker who agreed to any one use', () {
+      for (final scope in ConsentScope.values) {
+        expect(mayRecord(speaker('spk-000001', {scope})), isTrue, reason: scope.name);
+      }
+    });
+
+    test('refuses a speaker who agreed to no use', () {
+      expect(mayRecord(speaker('spk-000001', {})), isFalse);
+    });
+  });
+
+  group('mayRegister', () {
+    test('needs at least one consent choice', () {
+      expect(mayRegister(const {}), isFalse);
+      expect(mayRegister({ConsentScope.share}), isTrue);
     });
   });
 

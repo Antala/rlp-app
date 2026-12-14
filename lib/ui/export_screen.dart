@@ -1,10 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../data/export.dart';
-import '../domain/calendar_date.dart';
 import 'common.dart';
 
 /// Builds the export zip and hands it to the system share sheet, from which
@@ -26,16 +22,7 @@ class _ExportScreenState extends State<ExportScreen> {
     final box = context.findRenderObject() as RenderBox?;
     setState(() => _exporting = true);
     try {
-      await _deleteEarlierExports(services.scratch);
-      final today = CalendarDate.today();
-      final zip = File('${services.scratch.path}/${services.pack.id}-$today.zip');
-      await writeExport(services.store, zip, on: today);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(zip.path, mimeType: 'application/zip')],
-          sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-        ),
-      );
+      await services.shareExport(origin: box == null ? null : box.localToGlobal(Offset.zero) & box.size);
     } on Exception catch (error) {
       if (mounted) context.showMessage(strings.exportFailed('$error'));
     } finally {
@@ -87,14 +74,5 @@ class _ExportScreenState extends State<ExportScreen> {
         ),
       ),
     );
-  }
-}
-
-/// Removes zips left from earlier exports; each holds a copy of every recording.
-Future<void> _deleteEarlierExports(Directory scratch) async {
-  await for (final entry in scratch.list()) {
-    if (entry is File && entry.path.endsWith('.zip')) {
-      await entry.delete();
-    }
   }
 }

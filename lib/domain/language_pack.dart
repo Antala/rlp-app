@@ -32,6 +32,17 @@ class PackScript {
   final String? font;
 }
 
+/// One file of a speech model, with the size and checksum it must match.
+class ModelFile {
+  const ModelFile({required this.name, required this.bytes, required this.sha256});
+
+  final String name;
+  final int bytes;
+
+  /// Lower-case hex SHA-256 of the whole file.
+  final String sha256;
+}
+
 class AsrModelInfo {
   const AsrModelInfo({
     required this.id,
@@ -49,11 +60,13 @@ class AsrModelInfo {
 
   /// Base URL that each of [files] is downloaded from.
   final String url;
-  final List<String> files;
+  final List<ModelFile> files;
   final String licence;
   final int sizeMegabytes;
 
-  List<String> get fileUrls => [for (final file in files) '$url/$file'];
+  List<String> get fileUrls => [for (final file in files) '$url/${file.name}'];
+
+  int get totalBytes => files.fold(0, (total, file) => total + file.bytes);
 }
 
 class Prompt {
@@ -131,10 +144,24 @@ AsrModelInfo _asrModel(_Reader reader) => AsrModelInfo(
   id: reader.string('id'),
   languages: reader.strings('languages'),
   url: reader.string('url'),
-  files: reader.strings('files'),
+  files: reader.list('files').map(_modelFile).toList(),
   licence: reader.string('licence'),
   sizeMegabytes: reader.integer('size_mb'),
 );
+
+final _sha256Pattern = RegExp(r'^[0-9a-f]{64}$');
+
+ModelFile _modelFile(_Reader reader) {
+  final bytes = reader.integer('bytes');
+  if (bytes <= 0) {
+    throw LanguagePackException('${reader.path}.bytes: expected a positive size');
+  }
+  final sha256 = reader.string('sha256');
+  if (!_sha256Pattern.hasMatch(sha256)) {
+    throw LanguagePackException('${reader.path}.sha256: expected 64 lower-case hex digits');
+  }
+  return ModelFile(name: reader.string('name'), bytes: bytes, sha256: sha256);
+}
 
 Prompt _prompt(_Reader reader) {
   final category = reader.string('category');

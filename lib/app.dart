@@ -18,8 +18,12 @@ class _RlpAppState extends State<RlpApp> {
   late AppServices _services = widget.services;
 
   Future<void> _switchPack(String packId) async {
-    await _services.rememberPack(packId);
     final next = await AppServices.load(packId: packId);
+    await next.rememberPack(packId);
+    if (!mounted) {
+      await next.dispose();
+      return;
+    }
     final previous = _services;
     setState(() => _services = next);
     await previous.dispose();
