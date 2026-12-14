@@ -162,16 +162,21 @@ class _Badge extends StatelessWidget {
     final colours = theme.colorScheme;
     return Tooltip(
       message: tooltip,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircleAvatar(
-            radius: 20,
-            backgroundColor: earned ? Colors.amber : colours.surfaceContainerHighest,
-            child: Icon(earned ? Icons.star : Icons.lock_outline, color: earned ? Colors.black87 : colours.outline),
-          ),
-          Text(label, style: theme.textTheme.labelSmall?.copyWith(color: earned ? null : colours.outline)),
-        ],
+      excludeFromSemantics: true,
+      child: Semantics(
+        label: tooltip,
+        excludeSemantics: true,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: earned ? Colors.amber : colours.surfaceContainerHighest,
+              child: Icon(earned ? Icons.star : Icons.lock_outline, color: earned ? Colors.black87 : colours.outline),
+            ),
+            Text(label, style: theme.textTheme.labelSmall?.copyWith(color: earned ? null : colours.onSurfaceVariant)),
+          ],
+        ),
       ),
     );
   }

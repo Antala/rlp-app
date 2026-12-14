@@ -25,10 +25,15 @@ class _Celebration extends StatefulWidget {
 
 class _CelebrationState extends State<_Celebration> with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..forward();
+  late final _grow = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0, 0.4, curve: Curves.elasticOut),
+  );
   late final _pieces = _Piece.burst(Random(widget.count), widget.count >= 100 ? 140 : 70);
 
   @override
   void dispose() {
+    _grow.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -38,42 +43,46 @@ class _CelebrationState extends State<_Celebration> with SingleTickerProviderSta
     final strings = context.strings;
     final theme = Theme.of(context);
     final still = MediaQuery.disableAnimationsOf(context);
-    final grow = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0, 0.4, curve: Curves.elasticOut),
-    );
     return Stack(
       children: [
         if (!still)
           Positioned.fill(
             child: IgnorePointer(
-              child: CustomPaint(key: const ValueKey('confetti'), painter: _ConfettiPainter(_pieces, _controller)),
+              child: RepaintBoundary(
+                child: CustomPaint(key: const ValueKey('confetti'), painter: _ConfettiPainter(_pieces, _controller)),
+              ),
             ),
           ),
         Center(
-          child: Card(
-            margin: const EdgeInsets.all(32),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 16,
-                children: [
-                  ScaleTransition(
-                    scale: still ? const AlwaysStoppedAnimation(1) : grow,
-                    child: const CircleAvatar(
-                      radius: 40,
-                      backgroundColor: Colors.amber,
-                      child: Icon(Icons.star, size: 48, color: Colors.black87),
+          child: Semantics(
+            namesRoute: true,
+            scopesRoute: true,
+            explicitChildNodes: true,
+            label: strings.milestoneThanks(widget.count),
+            child: Card(
+              margin: const EdgeInsets.all(32),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 16,
+                  children: [
+                    ScaleTransition(
+                      scale: still ? const AlwaysStoppedAnimation(1) : _grow,
+                      child: const CircleAvatar(
+                        radius: 40,
+                        backgroundColor: Colors.amber,
+                        child: Icon(Icons.star, size: 48, color: Colors.black87),
+                      ),
                     ),
-                  ),
-                  Text(
-                    strings.milestoneThanks(widget.count),
-                    style: theme.textTheme.titleLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(strings.keepGoing)),
-                ],
+                    Text(
+                      strings.milestoneThanks(widget.count),
+                      style: theme.textTheme.titleLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                    FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(strings.keepGoing)),
+                  ],
+                ),
               ),
             ),
           ),
