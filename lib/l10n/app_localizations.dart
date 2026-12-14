@@ -133,11 +133,11 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get homeSettings;
 
-  /// No description provided for @categoryAll.
+  /// No description provided for @topicAll.
   ///
   /// In en, this message translates to:
   /// **'All'**
-  String get categoryAll;
+  String get topicAll;
 
   /// No description provided for @search.
   ///

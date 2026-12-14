@@ -97,6 +97,15 @@ void main() {
     expect(pack.languageName('xyz'), 'xyz');
   });
 
+  test('names the prompt that uses an undeclared topic', () {
+    final json = validPack();
+    (json['prompts'] as List).first['topic'] = 'sport';
+    expect(
+      () => parse(json),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('need-doctor'))),
+    );
+  });
+
   void expectRejected(void Function(Map<String, dynamic> json) spoil, String reason) {
     final json = validPack();
     spoil(json);

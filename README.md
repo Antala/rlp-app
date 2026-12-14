@@ -116,7 +116,7 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 }
 ```
 
-Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` is one of `health`, `school`, `government` or `everyday`; any other name shows a speech bubble. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
+Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` is one of `health`, `school`, `government` or `everyday`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
 
 The Karenni pack's 56 English prompts come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
 

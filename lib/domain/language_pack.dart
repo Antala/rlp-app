@@ -223,11 +223,11 @@ LanguagePack _validated(LanguagePack pack) {
       throw LanguagePackException('Topic ${topic.id} uses undeclared script ${unknownScripts.first}');
     }
   }
-  final usedTopics = {for (final prompt in pack.prompts) prompt.topic};
-  final unknownTopic = usedTopics.where((id) => !topicIds.contains(id)).firstOrNull;
-  if (unknownTopic != null) {
-    throw LanguagePackException('A prompt names undeclared topic $unknownTopic');
+  final stray = pack.prompts.where((prompt) => !topicIds.contains(prompt.topic)).firstOrNull;
+  if (stray != null) {
+    throw LanguagePackException('Prompt ${stray.id} names undeclared topic ${stray.topic}');
   }
+  final usedTopics = {for (final prompt in pack.prompts) prompt.topic};
   final emptyTopic = topicIds.where((id) => !usedTopics.contains(id)).firstOrNull;
   if (emptyTopic != null) {
     throw LanguagePackException('Topic $emptyTopic has no prompts');

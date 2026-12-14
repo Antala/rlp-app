@@ -60,6 +60,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
           ),
           _TopicChips(
             topics: services.pack.topics,
+            script: script,
             selected: _topic,
             onSelected: (topic) => setState(() => _topic = topic),
           ),
@@ -78,9 +79,10 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
 }
 
 class _TopicChips extends StatelessWidget {
-  const _TopicChips({required this.topics, required this.selected, required this.onSelected});
+  const _TopicChips({required this.topics, required this.script, required this.selected, required this.onSelected});
 
   final List<PromptTopic> topics;
+  final String script;
   final String? selected;
   final ValueChanged<String?> onSelected;
 
@@ -93,11 +95,19 @@ class _TopicChips extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: [
-          ChoiceChip(label: Text(strings.categoryAll), selected: selected == null, onSelected: (_) => onSelected(null)),
+          ChoiceChip(label: Text(strings.topicAll), selected: selected == null, onSelected: (_) => onSelected(null)),
           for (final topic in topics)
             ChoiceChip(
               avatar: Icon(topicIcon(topic)),
-              label: Text(topic.english),
+              label: topic.textIn(script).trim().isEmpty
+                  ? Text(topic.english)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(topic.english),
+                        ScriptText(topic.textIn(script), script: script),
+                      ],
+                    ),
               selected: selected == topic.id,
               onSelected: (_) => onSelected(topic.id),
             ),
