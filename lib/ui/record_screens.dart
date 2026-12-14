@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../domain/language_pack.dart';
 import '../domain/phrase_text.dart';
+import '../domain/prompt_search.dart';
 import '../domain/record_cue.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
@@ -81,6 +82,9 @@ class PromptPickerScreen extends StatefulWidget {
 }
 
 class _PromptPickerScreenState extends State<PromptPickerScreen> {
+  String? _topic;
+  var _query = '';
+
   Future<void> _record(Prompt prompt) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -101,23 +105,42 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
       for (final recording in services.store.recordings)
         if (recording.speaker == widget.speaker.id) recording.promptId,
     };
-    final prompts = services.pack.promptsIn(services.region.value);
+    final script = services.script.value;
+    final prompts = [
+      for (final prompt in services.pack.promptsIn(services.region.value))
+        if ((_topic == null || prompt.topic == _topic) && matchesSearch(prompt, prompt.textIn(script), _query)) prompt,
+    ];
     return Scaffold(
       appBar: AppBar(title: Text(context.strings.modePhrase)),
-      body: ListView.separated(
-        itemCount: prompts.length,
-        separatorBuilder: (_, _) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          final prompt = prompts[index];
-          return ListTile(
-            leading: Icon(topicIcon(context.services.pack.topic(prompt.topic)), size: 32),
-            title: Text(prompt.english, style: Theme.of(context).textTheme.titleMedium),
-            trailing: said.contains(prompt.id)
-                ? const Icon(Icons.check_circle, color: Colors.green)
-                : const Icon(Icons.mic),
-            onTap: () => _record(prompt),
-          );
-        },
+      body: Column(
+        children: [
+          PromptFilterBar(
+            topics: services.pack.topics,
+            selectedTopic: _topic,
+            onSearch: (query) => setState(() => _query = query),
+            onTopic: (topic) => setState(() => _topic = topic),
+          ),
+          if (prompts.isEmpty)
+            Expanded(child: Center(child: Text(context.strings.noMatches)))
+          else
+            Expanded(
+              child: ListView.separated(
+                itemCount: prompts.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (context, index) {
+                  final prompt = prompts[index];
+                  return ListTile(
+                    leading: Icon(topicIcon(context.services.pack.topic(prompt.topic)), size: 32),
+                    title: Text(prompt.english, style: Theme.of(context).textTheme.titleMedium),
+                    trailing: said.contains(prompt.id)
+                        ? const Icon(Icons.check_circle, color: Colors.green)
+                        : const Icon(Icons.mic),
+                    onTap: () => _record(prompt),
+                  );
+                },
+              ),
+            ),
+        ],
       ),
     );
   }

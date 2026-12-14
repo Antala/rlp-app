@@ -37,6 +37,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get noMatches => 'Nothing matches';
+
+  @override
   String get noText => 'No text yet';
 
   @override

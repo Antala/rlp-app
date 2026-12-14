@@ -349,6 +349,10 @@
       "id": "good-morning",
       "topic": "greetings",
       "english": "Good morning",
+      "keywords": [
+        "hi",
+        "hello"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -360,6 +364,11 @@
       "id": "good-evening",
       "topic": "greetings",
       "english": "Good evening",
+      "keywords": [
+        "night",
+        "hi",
+        "hello"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -371,6 +380,11 @@
       "id": "goodbye",
       "topic": "greetings",
       "english": "Goodbye",
+      "keywords": [
+        "bye",
+        "farewell",
+        "cheers"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -382,6 +396,10 @@
       "id": "welcome",
       "topic": "greetings",
       "english": "Welcome",
+      "keywords": [
+        "hello",
+        "greeting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -393,6 +411,11 @@
       "id": "youre-welcome",
       "topic": "greetings",
       "english": "You're welcome",
+      "keywords": [
+        "thanks",
+        "thankyou",
+        "pleasure"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -404,6 +427,11 @@
       "id": "excuse-me",
       "topic": "greetings",
       "english": "Excuse me",
+      "keywords": [
+        "pardon",
+        "apologies",
+        "sorry"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -415,6 +443,10 @@
       "id": "im-from",
       "topic": "greetings",
       "english": "I am from ...",
+      "keywords": [
+        "origin",
+        "country"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -426,6 +458,10 @@
       "id": "how-are-you",
       "topic": "greetings",
       "english": "How are you?",
+      "keywords": [
+        "hello",
+        "greeting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -437,6 +473,11 @@
       "id": "im-fine",
       "topic": "greetings",
       "english": "I am fine, thank you",
+      "keywords": [
+        "good",
+        "okay",
+        "great"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -448,6 +489,12 @@
       "id": "nice-to-meet-you",
       "topic": "greetings",
       "english": "Nice to meet you",
+      "keywords": [
+        "pleased",
+        "greeting",
+        "hello",
+        "introduce"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -459,6 +506,11 @@
       "id": "where-are-you-from",
       "topic": "greetings",
       "english": "Where are you from?",
+      "keywords": [
+        "origin",
+        "country",
+        "born"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -470,6 +522,11 @@
       "id": "this-is-my-friend",
       "topic": "greetings",
       "english": "This is my friend",
+      "keywords": [
+        "introduce",
+        "mate",
+        "buddy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -481,6 +538,11 @@
       "id": "please-come-in",
       "topic": "greetings",
       "english": "Please come in",
+      "keywords": [
+        "enter",
+        "invite",
+        "visit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -492,6 +554,10 @@
       "id": "please-sit-down",
       "topic": "greetings",
       "english": "Please sit down",
+      "keywords": [
+        "seat",
+        "chair"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -503,6 +569,11 @@
       "id": "see-you-tomorrow",
       "topic": "greetings",
       "english": "See you tomorrow",
+      "keywords": [
+        "bye",
+        "goodbye",
+        "later"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -514,6 +585,11 @@
       "id": "see-you-next-week",
       "topic": "greetings",
       "english": "See you next week",
+      "keywords": [
+        "bye",
+        "goodbye",
+        "later"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -525,6 +601,12 @@
       "id": "welcome-to-new-zealand",
       "topic": "greetings",
       "english": "Welcome to New Zealand",
+      "keywords": [
+        "nz",
+        "aotearoa",
+        "arrive",
+        "hello"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -539,6 +621,11 @@
       "id": "kia-ora",
       "topic": "greetings",
       "english": "Kia ora means hello",
+      "keywords": [
+        "maori",
+        "greeting",
+        "hi"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -553,6 +640,11 @@
       "id": "what-time-is-it",
       "topic": "numbers-time",
       "english": "What time is it?",
+      "keywords": [
+        "clock",
+        "hour",
+        "oclock"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -564,6 +656,12 @@
       "id": "one-to-ten",
       "topic": "numbers-time",
       "english": "One, two, three, four, five, six, seven, eight, nine, ten",
+      "keywords": [
+        "numbers",
+        "count",
+        "counting",
+        "digits"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -575,6 +673,11 @@
       "id": "days-of-week",
       "topic": "numbers-time",
       "english": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+      "keywords": [
+        "weekday",
+        "calendar",
+        "weekend"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -586,6 +689,10 @@
       "id": "months-january-june",
       "topic": "numbers-time",
       "english": "January, February, March, April, May, June",
+      "keywords": [
+        "calendar",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -597,6 +704,10 @@
       "id": "months-july-december",
       "topic": "numbers-time",
       "english": "July, August, September, October, November, December",
+      "keywords": [
+        "calendar",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -608,6 +719,10 @@
       "id": "today",
       "topic": "numbers-time",
       "english": "Today",
+      "keywords": [
+        "now",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -619,6 +734,10 @@
       "id": "yesterday",
       "topic": "numbers-time",
       "english": "Yesterday",
+      "keywords": [
+        "past",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -630,6 +749,10 @@
       "id": "tomorrow",
       "topic": "numbers-time",
       "english": "Tomorrow",
+      "keywords": [
+        "future",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -641,6 +764,10 @@
       "id": "day-after-tomorrow",
       "topic": "numbers-time",
       "english": "The day after tomorrow",
+      "keywords": [
+        "future",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -652,6 +779,10 @@
       "id": "next-week",
       "topic": "numbers-time",
       "english": "Next week",
+      "keywords": [
+        "future",
+        "upcoming"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -663,6 +794,11 @@
       "id": "one-hour",
       "topic": "numbers-time",
       "english": "One hour",
+      "keywords": [
+        "60",
+        "minutes",
+        "duration"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -674,6 +810,11 @@
       "id": "one-month",
       "topic": "numbers-time",
       "english": "One month",
+      "keywords": [
+        "30",
+        "duration",
+        "weeks"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -685,6 +826,11 @@
       "id": "very-soon",
       "topic": "numbers-time",
       "english": "Very soon",
+      "keywords": [
+        "shortly",
+        "quickly",
+        "minutes"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -696,6 +842,11 @@
       "id": "back-soon",
       "topic": "numbers-time",
       "english": "I will be back soon",
+      "keywords": [
+        "return",
+        "shortly",
+        "later"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -707,6 +858,11 @@
       "id": "you-have-to-wait",
       "topic": "numbers-time",
       "english": "You have to wait",
+      "keywords": [
+        "queue",
+        "waiting",
+        "delay"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -718,6 +874,10 @@
       "id": "what-day-today",
       "topic": "numbers-time",
       "english": "What day is it today?",
+      "keywords": [
+        "weekday",
+        "date"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -729,6 +889,10 @@
       "id": "what-date-today",
       "topic": "numbers-time",
       "english": "What is the date today?",
+      "keywords": [
+        "calendar",
+        "day"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -740,6 +904,11 @@
       "id": "in-the-morning",
       "topic": "numbers-time",
       "english": "In the morning",
+      "keywords": [
+        "am",
+        "dawn",
+        "daytime"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -751,6 +920,11 @@
       "id": "in-the-afternoon",
       "topic": "numbers-time",
       "english": "In the afternoon",
+      "keywords": [
+        "pm",
+        "midday",
+        "daytime"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -762,6 +936,12 @@
       "id": "how-many",
       "topic": "numbers-time",
       "english": "How many?",
+      "keywords": [
+        "count",
+        "quantity",
+        "number",
+        "much"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -773,6 +953,12 @@
       "id": "sorry-im-late",
       "topic": "numbers-time",
       "english": "Sorry, I am late",
+      "keywords": [
+        "delay",
+        "tardy",
+        "apologise",
+        "behind"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -784,6 +970,10 @@
       "id": "clock",
       "topic": "numbers-time",
       "english": "Clock",
+      "keywords": [
+        "time",
+        "watch"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -800,6 +990,12 @@
       "id": "call-police",
       "topic": "emergency",
       "english": "Please call the police",
+      "keywords": [
+        "phone",
+        "cops",
+        "111",
+        "ring"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -811,6 +1007,12 @@
       "id": "call-emergency-number",
       "topic": "emergency",
       "english": "Please call the emergency number",
+      "keywords": [
+        "phone",
+        "111",
+        "ring",
+        "dial"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -822,6 +1024,11 @@
       "id": "what-emergency-number",
       "topic": "emergency",
       "english": "What is the emergency number?",
+      "keywords": [
+        "111",
+        "phone",
+        "dial"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -833,6 +1040,11 @@
       "id": "call-111",
       "topic": "emergency",
       "english": "Call 111 for police, fire or ambulance",
+      "keywords": [
+        "phone",
+        "dial",
+        "cops"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -847,6 +1059,11 @@
       "id": "fire",
       "topic": "emergency",
       "english": "Fire!",
+      "keywords": [
+        "flames",
+        "burning",
+        "blaze"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -858,6 +1075,12 @@
       "id": "house-on-fire",
       "topic": "emergency",
       "english": "My house is on fire",
+      "keywords": [
+        "flames",
+        "burning",
+        "blaze",
+        "home"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -869,6 +1092,13 @@
       "id": "get-out-now",
       "topic": "emergency",
       "english": "Get out of the building now",
+      "keywords": [
+        "evacuate",
+        "leave",
+        "exit",
+        "escape",
+        "run"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -880,6 +1110,12 @@
       "id": "someone-hurt",
       "topic": "emergency",
       "english": "Someone is hurt",
+      "keywords": [
+        "injured",
+        "injury",
+        "wounded",
+        "accident"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -891,6 +1127,10 @@
       "id": "not-breathing",
       "topic": "emergency",
       "english": "This person is not breathing",
+      "keywords": [
+        "stopped",
+        "cpr"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -902,6 +1142,12 @@
       "id": "unconscious",
       "topic": "emergency",
       "english": "This person is unconscious",
+      "keywords": [
+        "passed",
+        "collapsed",
+        "fainted",
+        "unresponsive"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -913,6 +1159,12 @@
       "id": "come-quickly",
       "topic": "emergency",
       "english": "Please come quickly",
+      "keywords": [
+        "hurry",
+        "fast",
+        "urgent",
+        "rush"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -924,6 +1176,11 @@
       "id": "what-happened",
       "topic": "emergency",
       "english": "What happened?",
+      "keywords": [
+        "accident",
+        "incident",
+        "occurred"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -935,6 +1192,12 @@
       "id": "child-missing",
       "topic": "emergency",
       "english": "My child is missing",
+      "keywords": [
+        "lost",
+        "kid",
+        "son",
+        "daughter"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -946,6 +1209,12 @@
       "id": "not-safe-where-staying",
       "topic": "emergency",
       "english": "I am not safe where I am staying",
+      "keywords": [
+        "danger",
+        "unsafe",
+        "home",
+        "threatened"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -957,6 +1226,11 @@
       "id": "smell-gas",
       "topic": "emergency",
       "english": "I can smell gas",
+      "keywords": [
+        "leak",
+        "lpg",
+        "fumes"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -968,6 +1242,11 @@
       "id": "earthquake",
       "topic": "emergency",
       "english": "There is an earthquake",
+      "keywords": [
+        "quake",
+        "shaking",
+        "tremor"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -979,6 +1258,12 @@
       "id": "drop-cover-hold",
       "topic": "emergency",
       "english": "Drop, cover and hold on",
+      "keywords": [
+        "earthquake",
+        "quake",
+        "shaking",
+        "shelter"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -990,6 +1275,12 @@
       "id": "go-high-ground",
       "topic": "emergency",
       "english": "Go to high ground now",
+      "keywords": [
+        "tsunami",
+        "flood",
+        "evacuate",
+        "hill"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1001,6 +1292,12 @@
       "id": "im-scared",
       "topic": "emergency",
       "english": "I am scared",
+      "keywords": [
+        "afraid",
+        "frightened",
+        "fear",
+        "terrified"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1012,6 +1309,12 @@
       "id": "dont-worry",
       "topic": "emergency",
       "english": "Don't worry",
+      "keywords": [
+        "relax",
+        "calm",
+        "okay",
+        "fine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1023,6 +1326,12 @@
       "id": "help-is-coming",
       "topic": "emergency",
       "english": "Help is coming",
+      "keywords": [
+        "assistance",
+        "rescue",
+        "wait",
+        "ambulance"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1034,6 +1343,11 @@
       "id": "ambulance",
       "topic": "emergency",
       "english": "Ambulance",
+      "keywords": [
+        "paramedic",
+        "emergency",
+        "medic"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1050,6 +1364,11 @@
       "id": "fire-engine",
       "topic": "emergency",
       "english": "Fire engine",
+      "keywords": [
+        "firefighter",
+        "truck",
+        "brigade"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1066,6 +1385,12 @@
       "id": "need-doctor",
       "topic": "health",
       "english": "I need to see a doctor",
+      "keywords": [
+        "gp",
+        "physician",
+        "appointment",
+        "clinic"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1077,6 +1402,11 @@
       "id": "need-hospital",
       "topic": "health",
       "english": "I need to go to the hospital",
+      "keywords": [
+        "emergency",
+        "admit",
+        "clinic"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1088,6 +1418,11 @@
       "id": "need-ambulance",
       "topic": "health",
       "english": "I need an ambulance",
+      "keywords": [
+        "paramedic",
+        "emergency",
+        "111"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1099,6 +1434,12 @@
       "id": "where-fill-prescription",
       "topic": "health",
       "english": "Where can I fill this prescription?",
+      "keywords": [
+        "pharmacy",
+        "chemist",
+        "medicine",
+        "script"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1110,6 +1451,13 @@
       "id": "when-come-back",
       "topic": "health",
       "english": "When do I have to come back?",
+      "keywords": [
+        "return",
+        "follow",
+        "next",
+        "visit",
+        "appointment"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1121,6 +1469,12 @@
       "id": "it-hurts-here",
       "topic": "health",
       "english": "It hurts here",
+      "keywords": [
+        "pain",
+        "sore",
+        "ache",
+        "point"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1132,6 +1486,12 @@
       "id": "pain-all-the-time",
       "topic": "health",
       "english": "The pain is there all the time",
+      "keywords": [
+        "constant",
+        "ache",
+        "always",
+        "continuous"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1143,6 +1503,12 @@
       "id": "pain-comes-and-goes",
       "topic": "health",
       "english": "The pain comes and goes",
+      "keywords": [
+        "intermittent",
+        "ache",
+        "sometimes",
+        "occasional"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1154,6 +1520,12 @@
       "id": "have-fever",
       "topic": "health",
       "english": "I have a fever",
+      "keywords": [
+        "temperature",
+        "hot",
+        "sweating",
+        "high"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1165,6 +1537,13 @@
       "id": "feel-dizzy",
       "topic": "health",
       "english": "I feel dizzy",
+      "keywords": [
+        "faint",
+        "giddy",
+        "lightheaded",
+        "spinning",
+        "vertigo"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1176,6 +1555,11 @@
       "id": "difficulty-breathing",
       "topic": "health",
       "english": "I have difficulty breathing",
+      "keywords": [
+        "breathless",
+        "short",
+        "wheezing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1187,6 +1571,11 @@
       "id": "have-cough",
       "topic": "health",
       "english": "I have a cough",
+      "keywords": [
+        "cold",
+        "chest",
+        "phlegm"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1198,6 +1587,12 @@
       "id": "chest-pain",
       "topic": "health",
       "english": "I have chest pain",
+      "keywords": [
+        "heart",
+        "tight",
+        "ache",
+        "sore"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1209,6 +1604,13 @@
       "id": "stomach-ache",
       "topic": "health",
       "english": "I have stomach ache",
+      "keywords": [
+        "tummy",
+        "belly",
+        "abdomen",
+        "pain",
+        "cramps"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1220,6 +1622,13 @@
       "id": "have-diarrhoea",
       "topic": "health",
       "english": "I have diarrhoea",
+      "keywords": [
+        "diarrhea",
+        "runny",
+        "loose",
+        "toilet",
+        "bowel"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1231,6 +1640,11 @@
       "id": "have-headache",
       "topic": "health",
       "english": "I have a headache",
+      "keywords": [
+        "migraine",
+        "pain",
+        "sore"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1242,6 +1656,12 @@
       "id": "might-be-pregnant",
       "topic": "health",
       "english": "I might be pregnant",
+      "keywords": [
+        "baby",
+        "expecting",
+        "period",
+        "test"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1253,6 +1673,12 @@
       "id": "have-diabetes",
       "topic": "health",
       "english": "I have diabetes",
+      "keywords": [
+        "sugar",
+        "insulin",
+        "diabetic",
+        "glucose"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1264,6 +1690,12 @@
       "id": "this-is-my-medication",
       "topic": "health",
       "english": "This is my medication",
+      "keywords": [
+        "medicine",
+        "tablets",
+        "pills",
+        "drugs"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1275,6 +1707,13 @@
       "id": "take-medication-every-day",
       "topic": "health",
       "english": "I take this medication every day",
+      "keywords": [
+        "medicine",
+        "tablets",
+        "pills",
+        "daily",
+        "drugs"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1286,6 +1725,13 @@
       "id": "need-more-medication",
       "topic": "health",
       "english": "I need more of this medication",
+      "keywords": [
+        "medicine",
+        "tablets",
+        "pills",
+        "refill",
+        "drugs"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1297,6 +1743,13 @@
       "id": "child-is-sick",
       "topic": "health",
       "english": "My child is sick",
+      "keywords": [
+        "kid",
+        "ill",
+        "unwell",
+        "son",
+        "daughter"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1308,6 +1761,13 @@
       "id": "allergic-reaction",
       "topic": "health",
       "english": "I am having an allergic reaction",
+      "keywords": [
+        "allergy",
+        "swelling",
+        "hives",
+        "rash",
+        "anaphylaxis"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1319,6 +1779,12 @@
       "id": "not-feeling-well",
       "topic": "health",
       "english": "I am not feeling well",
+      "keywords": [
+        "sick",
+        "ill",
+        "unwell",
+        "poorly"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1330,6 +1796,11 @@
       "id": "im-pregnant",
       "topic": "health",
       "english": "I am pregnant",
+      "keywords": [
+        "baby",
+        "expecting",
+        "maternity"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1341,6 +1812,12 @@
       "id": "how-many-weeks-pregnant",
       "topic": "health",
       "english": "How many weeks pregnant are you?",
+      "keywords": [
+        "baby",
+        "expecting",
+        "gestation",
+        "months"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1352,6 +1829,12 @@
       "id": "have-asthma",
       "topic": "health",
       "english": "I have asthma",
+      "keywords": [
+        "breathing",
+        "wheeze",
+        "puffer",
+        "inhaler"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1363,6 +1846,12 @@
       "id": "feel-depressed",
       "topic": "health",
       "english": "I feel depressed",
+      "keywords": [
+        "sad",
+        "mental",
+        "low",
+        "unhappy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1374,6 +1863,13 @@
       "id": "gp-appointment",
       "topic": "health",
       "english": "I need an appointment with my doctor",
+      "keywords": [
+        "booking",
+        "book",
+        "clinic",
+        "visit",
+        "gp"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1385,6 +1881,13 @@
       "id": "enrol-with-doctor",
       "topic": "health",
       "english": "I want to enrol with a doctor here",
+      "keywords": [
+        "register",
+        "gp",
+        "clinic",
+        "sign",
+        "join"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1396,6 +1899,11 @@
       "id": "woman-doctor",
       "topic": "health",
       "english": "I would like to see a woman doctor",
+      "keywords": [
+        "female",
+        "lady",
+        "gp"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1407,6 +1915,11 @@
       "id": "healthline",
       "topic": "health",
       "english": "Call Healthline on 0800 611 116 for health advice",
+      "keywords": [
+        "phone",
+        "nurse",
+        "telehealth"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1421,6 +1934,11 @@
       "id": "where-pharmacy",
       "topic": "pharmacy",
       "english": "Where is the pharmacy?",
+      "keywords": [
+        "chemist",
+        "drugstore",
+        "medicine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1432,6 +1950,11 @@
       "id": "need-prescription",
       "topic": "pharmacy",
       "english": "I need a prescription",
+      "keywords": [
+        "script",
+        "medicine",
+        "doctor"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1443,6 +1966,12 @@
       "id": "repeat-prescription",
       "topic": "pharmacy",
       "english": "I need a repeat prescription",
+      "keywords": [
+        "script",
+        "refill",
+        "medicine",
+        "again"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1454,6 +1983,10 @@
       "id": "need-prescription-for-this",
       "topic": "pharmacy",
       "english": "Do I need a prescription for this?",
+      "keywords": [
+        "script",
+        "medicine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1465,6 +1998,13 @@
       "id": "need-something-for-pain",
       "topic": "pharmacy",
       "english": "I need something for pain",
+      "keywords": [
+        "painkiller",
+        "analgesic",
+        "paracetamol",
+        "ache",
+        "medicine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1476,6 +2016,12 @@
       "id": "how-many-tablets",
       "topic": "pharmacy",
       "english": "How many tablets do I take?",
+      "keywords": [
+        "pills",
+        "dose",
+        "dosage",
+        "capsules"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1487,6 +2033,12 @@
       "id": "how-many-times-day",
       "topic": "pharmacy",
       "english": "How many times a day?",
+      "keywords": [
+        "daily",
+        "dose",
+        "frequency",
+        "often"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1498,6 +2050,12 @@
       "id": "one-tablet-twice-day",
       "topic": "pharmacy",
       "english": "Take one tablet two times a day",
+      "keywords": [
+        "pill",
+        "daily",
+        "dose",
+        "twice"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1509,6 +2067,12 @@
       "id": "take-with-food",
       "topic": "pharmacy",
       "english": "Take this with food",
+      "keywords": [
+        "meal",
+        "eat",
+        "pill",
+        "medicine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1520,6 +2084,13 @@
       "id": "take-before-bed",
       "topic": "pharmacy",
       "english": "Take this before bed",
+      "keywords": [
+        "night",
+        "sleep",
+        "pill",
+        "bedtime",
+        "medicine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1531,6 +2102,13 @@
       "id": "finish-all-tablets",
       "topic": "pharmacy",
       "english": "Take all the tablets until they are finished",
+      "keywords": [
+        "pills",
+        "course",
+        "complete",
+        "antibiotics",
+        "medicine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1542,6 +2120,12 @@
       "id": "forgot-medicine",
       "topic": "pharmacy",
       "english": "I forgot to take my medicine",
+      "keywords": [
+        "missed",
+        "pill",
+        "tablet",
+        "dose"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1553,6 +2137,13 @@
       "id": "side-effects",
       "topic": "pharmacy",
       "english": "Does this medicine have side effects?",
+      "keywords": [
+        "reaction",
+        "medication",
+        "pill",
+        "tablet",
+        "drug"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1564,6 +2155,12 @@
       "id": "safe-when-pregnant",
       "topic": "pharmacy",
       "english": "Is this safe when I am pregnant?",
+      "keywords": [
+        "baby",
+        "expecting",
+        "medicine",
+        "pregnancy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1575,6 +2172,12 @@
       "id": "safe-for-child",
       "topic": "pharmacy",
       "english": "Is this safe for my child?",
+      "keywords": [
+        "kid",
+        "medicine",
+        "baby",
+        "okay"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1586,6 +2189,12 @@
       "id": "allergic-to-medicines",
       "topic": "pharmacy",
       "english": "I am allergic to some medicines",
+      "keywords": [
+        "allergy",
+        "drug",
+        "medication",
+        "reaction"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1597,6 +2206,12 @@
       "id": "need-insulin",
       "topic": "pharmacy",
       "english": "I need insulin",
+      "keywords": [
+        "diabetes",
+        "diabetic",
+        "sugar",
+        "injection"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1608,6 +2223,13 @@
       "id": "keep-from-children",
       "topic": "pharmacy",
       "english": "Keep this away from children",
+      "keywords": [
+        "kids",
+        "storage",
+        "store",
+        "safe",
+        "reach"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1619,6 +2241,12 @@
       "id": "prescription-cost",
       "topic": "pharmacy",
       "english": "How much is the prescription?",
+      "keywords": [
+        "price",
+        "charge",
+        "fee",
+        "pay"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1630,6 +2258,11 @@
       "id": "tablets",
       "topic": "pharmacy",
       "english": "Tablets",
+      "keywords": [
+        "pills",
+        "medicine",
+        "capsules"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1646,6 +2279,11 @@
       "id": "inhaler",
       "topic": "pharmacy",
       "english": "Inhaler",
+      "keywords": [
+        "puffer",
+        "asthma",
+        "spacer"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1662,6 +2300,10 @@
       "id": "thermometer",
       "topic": "pharmacy",
       "english": "Thermometer",
+      "keywords": [
+        "temperature",
+        "fever"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1678,6 +2320,12 @@
       "id": "plasters",
       "topic": "pharmacy",
       "english": "Plasters",
+      "keywords": [
+        "bandaid",
+        "bandage",
+        "dressing",
+        "sticking"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1694,6 +2342,11 @@
       "id": "bandage",
       "topic": "pharmacy",
       "english": "Bandage",
+      "keywords": [
+        "dressing",
+        "wound",
+        "plaster"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1710,6 +2363,11 @@
       "id": "face-mask",
       "topic": "pharmacy",
       "english": "Face mask",
+      "keywords": [
+        "covid",
+        "respirator",
+        "surgical"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1726,6 +2384,11 @@
       "id": "condoms",
       "topic": "pharmacy",
       "english": "Condoms",
+      "keywords": [
+        "contraception",
+        "protection",
+        "contraceptive"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1742,6 +2405,11 @@
       "id": "my-x-hurts",
       "topic": "body",
       "english": "My ... hurts",
+      "keywords": [
+        "pain",
+        "sore",
+        "ache"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1753,6 +2421,12 @@
       "id": "pain-scale",
       "topic": "body",
       "english": "From one to ten, how bad is the pain?",
+      "keywords": [
+        "score",
+        "level",
+        "severity",
+        "rate"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1764,6 +2438,11 @@
       "id": "pain-how-long",
       "topic": "body",
       "english": "How long have you had this pain?",
+      "keywords": [
+        "duration",
+        "ache",
+        "since"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1775,6 +2454,11 @@
       "id": "sore-throat",
       "topic": "body",
       "english": "I have a sore throat",
+      "keywords": [
+        "swallow",
+        "tonsils",
+        "cold"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1786,6 +2470,11 @@
       "id": "toothache",
       "topic": "body",
       "english": "I have toothache",
+      "keywords": [
+        "dentist",
+        "dental",
+        "teeth"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1797,6 +2486,9 @@
       "id": "earache",
       "topic": "body",
       "english": "I have earache",
+      "keywords": [
+        "infection"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1808,6 +2500,11 @@
       "id": "back-pain",
       "topic": "body",
       "english": "I have back pain",
+      "keywords": [
+        "spine",
+        "backache",
+        "sore"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1819,6 +2516,10 @@
       "id": "eyes-hurt",
       "topic": "body",
       "english": "My eyes hurt",
+      "keywords": [
+        "sore",
+        "vision"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1830,6 +2531,11 @@
       "id": "am-bleeding",
       "topic": "body",
       "english": "I am bleeding",
+      "keywords": [
+        "blood",
+        "wound",
+        "cut"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1841,6 +2547,13 @@
       "id": "vomiting",
       "topic": "body",
       "english": "I have been vomiting",
+      "keywords": [
+        "sick",
+        "puke",
+        "throwing",
+        "nausea",
+        "spew"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1852,6 +2565,12 @@
       "id": "fainted",
       "topic": "body",
       "english": "I fainted",
+      "keywords": [
+        "collapsed",
+        "blackout",
+        "passed",
+        "dizzy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1863,6 +2582,12 @@
       "id": "have-rash",
       "topic": "body",
       "english": "I have a rash",
+      "keywords": [
+        "spots",
+        "skin",
+        "itchy",
+        "red"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1874,6 +2599,10 @@
       "id": "skin-itchy",
       "topic": "body",
       "english": "My skin is itchy",
+      "keywords": [
+        "scratch",
+        "rash"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1885,6 +2614,10 @@
       "id": "burned-myself",
       "topic": "body",
       "english": "I burned myself",
+      "keywords": [
+        "scald",
+        "hot"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1896,6 +2629,11 @@
       "id": "cut-myself",
       "topic": "body",
       "english": "I cut myself",
+      "keywords": [
+        "wound",
+        "bleeding",
+        "knife"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1907,6 +2645,12 @@
       "id": "fell-down",
       "topic": "body",
       "english": "I fell down",
+      "keywords": [
+        "fall",
+        "tripped",
+        "slipped",
+        "accident"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1918,6 +2662,11 @@
       "id": "numb",
       "topic": "body",
       "english": "My ... feels numb",
+      "keywords": [
+        "numbness",
+        "feeling",
+        "loss"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1929,6 +2678,9 @@
       "id": "tingling",
       "topic": "body",
       "english": "My ... is tingling",
+      "keywords": [
+        "numb"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1940,6 +2692,11 @@
       "id": "sharp-pain",
       "topic": "body",
       "english": "It is a sharp pain",
+      "keywords": [
+        "stabbing",
+        "acute",
+        "severe"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1951,6 +2708,11 @@
       "id": "dull-pain",
       "topic": "body",
       "english": "It is a dull pain",
+      "keywords": [
+        "ache",
+        "aching",
+        "mild"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1962,6 +2724,12 @@
       "id": "hurts-when-touch",
       "topic": "body",
       "english": "It hurts when I touch it",
+      "keywords": [
+        "tender",
+        "sore",
+        "press",
+        "pain"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1973,6 +2741,11 @@
       "id": "pain-started-suddenly",
       "topic": "body",
       "english": "The pain started suddenly",
+      "keywords": [
+        "acute",
+        "onset",
+        "quick"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1984,6 +2757,13 @@
       "id": "pain-urinating",
       "topic": "body",
       "english": "I have pain when urinating",
+      "keywords": [
+        "pee",
+        "wee",
+        "urine",
+        "toilet",
+        "burning"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -1995,6 +2775,11 @@
       "id": "cannot-sleep",
       "topic": "body",
       "english": "I cannot sleep",
+      "keywords": [
+        "insomnia",
+        "awake",
+        "sleeping"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2006,6 +2791,11 @@
       "id": "where-emergency-department",
       "topic": "hospital",
       "english": "Where is the emergency department?",
+      "keywords": [
+        "ed",
+        "er",
+        "casualty"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2017,6 +2807,12 @@
       "id": "stay-in-hospital",
       "topic": "hospital",
       "english": "Do I have to stay in hospital?",
+      "keywords": [
+        "admit",
+        "overnight",
+        "admitted",
+        "ward"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2028,6 +2824,12 @@
       "id": "in-labour",
       "topic": "hospital",
       "english": "I am in labour",
+      "keywords": [
+        "birth",
+        "baby",
+        "contractions",
+        "delivery"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2039,6 +2841,11 @@
       "id": "pregnant-bleeding",
       "topic": "hospital",
       "english": "I am pregnant and I am bleeding",
+      "keywords": [
+        "baby",
+        "blood",
+        "expecting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2050,6 +2857,11 @@
       "id": "please-wait-here",
       "topic": "hospital",
       "english": "Please wait here",
+      "keywords": [
+        "stay",
+        "sit",
+        "waiting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2061,6 +2873,11 @@
       "id": "please-lie-down",
       "topic": "hospital",
       "english": "Please lie down here",
+      "keywords": [
+        "bed",
+        "rest",
+        "couch"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2072,6 +2889,10 @@
       "id": "breathe-in-deeply",
       "topic": "hospital",
       "english": "Breathe in deeply",
+      "keywords": [
+        "inhale",
+        "lungs"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2083,6 +2904,11 @@
       "id": "need-blood-test",
       "topic": "hospital",
       "english": "You need a blood test",
+      "keywords": [
+        "bloods",
+        "needle",
+        "lab"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2094,6 +2920,12 @@
       "id": "need-x-ray",
       "topic": "hospital",
       "english": "You need an X-ray",
+      "keywords": [
+        "xray",
+        "scan",
+        "imaging",
+        "radiology"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2105,6 +2937,13 @@
       "id": "urine-sample",
       "topic": "hospital",
       "english": "We need a urine sample",
+      "keywords": [
+        "wee",
+        "pee",
+        "specimen",
+        "cup",
+        "test"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2116,6 +2955,11 @@
       "id": "need-operation",
       "topic": "hospital",
       "english": "You need an operation",
+      "keywords": [
+        "surgery",
+        "surgeon",
+        "procedure"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2127,6 +2971,13 @@
       "id": "no-food-before-operation",
       "topic": "hospital",
       "english": "Do not eat or drink before the operation",
+      "keywords": [
+        "fast",
+        "fasting",
+        "surgery",
+        "eating",
+        "drinking"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2138,6 +2989,12 @@
       "id": "sign-consent-form",
       "topic": "hospital",
       "english": "Please sign this consent form",
+      "keywords": [
+        "agree",
+        "permission",
+        "paper",
+        "signature"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2149,6 +3006,12 @@
       "id": "what-is-wrong",
       "topic": "hospital",
       "english": "What is wrong with me?",
+      "keywords": [
+        "diagnosis",
+        "problem",
+        "illness",
+        "matter"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2160,6 +3023,13 @@
       "id": "stay-with-child",
       "topic": "hospital",
       "english": "Can I stay with my child?",
+      "keywords": [
+        "kid",
+        "son",
+        "daughter",
+        "baby",
+        "parent"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2171,6 +3041,12 @@
       "id": "when-family-visit",
       "topic": "hospital",
       "english": "When can my family visit?",
+      "keywords": [
+        "visiting",
+        "hours",
+        "relatives",
+        "visitors"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2182,6 +3058,11 @@
       "id": "when-go-home",
       "topic": "hospital",
       "english": "When can I go home?",
+      "keywords": [
+        "discharge",
+        "leave",
+        "release"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2193,6 +3074,13 @@
       "id": "do-i-pay",
       "topic": "hospital",
       "english": "Do I have to pay?",
+      "keywords": [
+        "cost",
+        "fee",
+        "charge",
+        "free",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2204,6 +3092,13 @@
       "id": "can-i-get-vaccine",
       "topic": "hospital",
       "english": "Can I get a vaccine?",
+      "keywords": [
+        "vaccination",
+        "jab",
+        "immunisation",
+        "needle",
+        "shot"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2215,6 +3110,12 @@
       "id": "syringe",
       "topic": "hospital",
       "english": "Injection",
+      "keywords": [
+        "needle",
+        "jab",
+        "shot",
+        "vaccine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2231,6 +3132,12 @@
       "id": "crutches",
       "topic": "hospital",
       "english": "Crutches",
+      "keywords": [
+        "walking",
+        "stick",
+        "broken",
+        "leg"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2247,6 +3154,12 @@
       "id": "glasses",
       "topic": "hospital",
       "english": "Glasses",
+      "keywords": [
+        "spectacles",
+        "eyesight",
+        "optometrist",
+        "specs"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2263,6 +3176,10 @@
       "id": "hearing-aid",
       "topic": "hospital",
       "english": "Hearing aid",
+      "keywords": [
+        "deaf",
+        "ear"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2279,6 +3196,10 @@
       "id": "hospital-building",
       "topic": "hospital",
       "english": "Hospital",
+      "keywords": [
+        "clinic",
+        "ward"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2295,6 +3216,10 @@
       "id": "where-police-station",
       "topic": "police",
       "english": "Where is the police station?",
+      "keywords": [
+        "cops",
+        "constable"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2306,6 +3231,12 @@
       "id": "report-crime",
       "topic": "police",
       "english": "I want to report a crime",
+      "keywords": [
+        "complaint",
+        "theft",
+        "offence",
+        "police"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2317,6 +3248,11 @@
       "id": "police-105",
       "topic": "police",
       "english": "Call 105 for police help that is not urgent",
+      "keywords": [
+        "phone",
+        "cops",
+        "nonemergency"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2331,6 +3267,12 @@
       "id": "was-robbed",
       "topic": "police",
       "english": "I was robbed",
+      "keywords": [
+        "theft",
+        "stolen",
+        "burglary",
+        "mugged"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2342,6 +3284,12 @@
       "id": "somebody-hit-me",
       "topic": "police",
       "english": "Somebody hit me",
+      "keywords": [
+        "assault",
+        "attacked",
+        "violence",
+        "punched"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2353,6 +3301,12 @@
       "id": "was-raped",
       "topic": "police",
       "english": "I was raped",
+      "keywords": [
+        "sexual",
+        "assault",
+        "attacked",
+        "abuse"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2364,6 +3318,12 @@
       "id": "phone-stolen",
       "topic": "police",
       "english": "My phone was stolen",
+      "keywords": [
+        "theft",
+        "mobile",
+        "robbed",
+        "cell"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2375,6 +3335,13 @@
       "id": "house-broken-into",
       "topic": "police",
       "english": "Someone broke into my house",
+      "keywords": [
+        "burglary",
+        "burgled",
+        "robbery",
+        "theft",
+        "home"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2386,6 +3353,12 @@
       "id": "car-broken-into",
       "topic": "police",
       "english": "Someone broke into my car",
+      "keywords": [
+        "burglary",
+        "theft",
+        "robbery",
+        "vehicle"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2397,6 +3370,11 @@
       "id": "someone-threatening",
       "topic": "police",
       "english": "Someone is threatening me",
+      "keywords": [
+        "danger",
+        "scared",
+        "harass"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2408,6 +3386,13 @@
       "id": "not-safe-at-home",
       "topic": "police",
       "english": "I am not safe at home",
+      "keywords": [
+        "violence",
+        "domestic",
+        "abuse",
+        "danger",
+        "unsafe"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2419,6 +3404,11 @@
       "id": "saw-what-happened",
       "topic": "police",
       "english": "I saw what happened",
+      "keywords": [
+        "witness",
+        "incident",
+        "crime"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2430,6 +3420,12 @@
       "id": "lost-wallet",
       "topic": "police",
       "english": "I lost my wallet",
+      "keywords": [
+        "missing",
+        "purse",
+        "money",
+        "cards"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2441,6 +3437,12 @@
       "id": "show-id",
       "topic": "police",
       "english": "Please show me your ID",
+      "keywords": [
+        "identification",
+        "licence",
+        "passport",
+        "proof"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2452,6 +3454,12 @@
       "id": "am-i-in-trouble",
       "topic": "police",
       "english": "Am I in trouble?",
+      "keywords": [
+        "arrest",
+        "charged",
+        "offence",
+        "wrong"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2463,6 +3471,12 @@
       "id": "want-lawyer",
       "topic": "police",
       "english": "I want to speak to a lawyer",
+      "keywords": [
+        "solicitor",
+        "legal",
+        "attorney",
+        "advice"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2474,6 +3488,13 @@
       "id": "is-this-scam",
       "topic": "police",
       "english": "I think this is a scam",
+      "keywords": [
+        "fraud",
+        "fake",
+        "cheat",
+        "swindle",
+        "phishing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2485,6 +3506,10 @@
       "id": "police-car",
       "topic": "police",
       "english": "Police car",
+      "keywords": [
+        "cops",
+        "vehicle"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2501,6 +3526,11 @@
       "id": "need-interpreter",
       "topic": "government",
       "english": "I need an interpreter",
+      "keywords": [
+        "translator",
+        "translate",
+        "language"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2512,6 +3542,12 @@
       "id": "what-documents",
       "topic": "government",
       "english": "What documents must be presented?",
+      "keywords": [
+        "papers",
+        "id",
+        "proof",
+        "paperwork"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2523,6 +3559,12 @@
       "id": "want-appointment",
       "topic": "government",
       "english": "I would like an appointment",
+      "keywords": [
+        "booking",
+        "book",
+        "meeting",
+        "visit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2534,6 +3576,12 @@
       "id": "how-long-wait",
       "topic": "government",
       "english": "How long do we have to wait here?",
+      "keywords": [
+        "queue",
+        "waiting",
+        "delay",
+        "line"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2545,6 +3593,11 @@
       "id": "which-form",
       "topic": "government",
       "english": "Which form do I need to fill in?",
+      "keywords": [
+        "paperwork",
+        "application",
+        "document"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2556,6 +3609,12 @@
       "id": "help-with-form",
       "topic": "government",
       "english": "Can you help me fill in this form?",
+      "keywords": [
+        "paperwork",
+        "application",
+        "complete",
+        "document"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2567,6 +3626,12 @@
       "id": "what-letter-means",
       "topic": "government",
       "english": "What does this letter mean?",
+      "keywords": [
+        "mail",
+        "explain",
+        "translate",
+        "document"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2578,6 +3643,11 @@
       "id": "where-sign",
       "topic": "government",
       "english": "Where do I sign?",
+      "keywords": [
+        "signature",
+        "form",
+        "paper"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2589,6 +3659,12 @@
       "id": "lost-documents",
       "topic": "government",
       "english": "I have lost my documents",
+      "keywords": [
+        "papers",
+        "missing",
+        "paperwork",
+        "id"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2600,6 +3676,11 @@
       "id": "here-is-my-id",
       "topic": "government",
       "english": "Here is my ID",
+      "keywords": [
+        "identification",
+        "licence",
+        "passport"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2611,6 +3692,11 @@
       "id": "moved-address",
       "topic": "government",
       "english": "I have moved to a new address",
+      "keywords": [
+        "moving",
+        "house",
+        "change"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2622,6 +3708,12 @@
       "id": "permanent-resident",
       "topic": "government",
       "english": "I am a permanent resident",
+      "keywords": [
+        "pr",
+        "residency",
+        "visa",
+        "citizen"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2633,6 +3725,11 @@
       "id": "apply-passport",
       "topic": "government",
       "english": "How do I apply for a passport?",
+      "keywords": [
+        "travel",
+        "document",
+        "application"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2644,6 +3741,12 @@
       "id": "benefit-not-paid",
       "topic": "government",
       "english": "My benefit payment has not come",
+      "keywords": [
+        "money",
+        "msd",
+        "income",
+        "support"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2655,6 +3758,12 @@
       "id": "talk-case-manager",
       "topic": "government",
       "english": "I want to talk to my case manager",
+      "keywords": [
+        "caseworker",
+        "social",
+        "worker",
+        "speak"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2666,6 +3775,12 @@
       "id": "work-and-income-appointment",
       "topic": "government",
       "english": "I have an appointment at Work and Income",
+      "keywords": [
+        "winz",
+        "msd",
+        "benefit",
+        "meeting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2680,6 +3795,11 @@
       "id": "ird-number",
       "topic": "government",
       "english": "What is my IRD number?",
+      "keywords": [
+        "tax",
+        "inland",
+        "revenue"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2694,6 +3814,12 @@
       "id": "acc-claim",
       "topic": "government",
       "english": "I want to make an ACC claim",
+      "keywords": [
+        "injury",
+        "accident",
+        "compensation",
+        "insurance"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2708,6 +3834,11 @@
       "id": "community-services-card",
       "topic": "government",
       "english": "How do I get a Community Services Card?",
+      "keywords": [
+        "csc",
+        "discount",
+        "subsidy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2722,6 +3853,11 @@
       "id": "passport",
       "topic": "government",
       "english": "Passport",
+      "keywords": [
+        "travel",
+        "document",
+        "id"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2738,6 +3874,11 @@
       "id": "form",
       "topic": "government",
       "english": "Form",
+      "keywords": [
+        "paperwork",
+        "application",
+        "document"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2754,6 +3895,11 @@
       "id": "pen",
       "topic": "government",
       "english": "Pen",
+      "keywords": [
+        "biro",
+        "ballpoint",
+        "write"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2770,6 +3916,13 @@
       "id": "looking-for-rental",
       "topic": "housing",
       "english": "I am looking for a house to rent",
+      "keywords": [
+        "flat",
+        "apartment",
+        "home",
+        "tenant",
+        "renting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2781,6 +3934,12 @@
       "id": "how-much-rent",
       "topic": "housing",
       "english": "How much is the rent?",
+      "keywords": [
+        "price",
+        "cost",
+        "payment",
+        "weekly"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2792,6 +3951,11 @@
       "id": "rent-per-week",
       "topic": "housing",
       "english": "Is the rent per week?",
+      "keywords": [
+        "weekly",
+        "payment",
+        "cost"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2803,6 +3967,11 @@
       "id": "how-much-bond",
       "topic": "housing",
       "english": "How much is the bond?",
+      "keywords": [
+        "deposit",
+        "cost",
+        "price"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2814,6 +3983,12 @@
       "id": "bond-back",
       "topic": "housing",
       "english": "When do I get my bond back?",
+      "keywords": [
+        "deposit",
+        "refund",
+        "return",
+        "leaving"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2825,6 +4000,12 @@
       "id": "explain-tenancy-agreement",
       "topic": "housing",
       "english": "Please explain the tenancy agreement",
+      "keywords": [
+        "lease",
+        "contract",
+        "rental",
+        "paper"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2836,6 +4017,12 @@
       "id": "talk-to-landlord",
       "topic": "housing",
       "english": "I need to talk to the landlord",
+      "keywords": [
+        "owner",
+        "property",
+        "manager",
+        "speak"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2847,6 +4034,13 @@
       "id": "something-broken",
       "topic": "housing",
       "english": "Something in the house is broken",
+      "keywords": [
+        "damaged",
+        "fix",
+        "repair",
+        "faulty",
+        "maintenance"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2858,6 +4052,12 @@
       "id": "roof-leaking",
       "topic": "housing",
       "english": "The roof is leaking",
+      "keywords": [
+        "rain",
+        "drip",
+        "water",
+        "ceiling"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2869,6 +4069,12 @@
       "id": "no-hot-water",
       "topic": "housing",
       "english": "There is no hot water",
+      "keywords": [
+        "cold",
+        "shower",
+        "hotwater",
+        "cylinder"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2880,6 +4086,13 @@
       "id": "heater-broken",
       "topic": "housing",
       "english": "The heater does not work",
+      "keywords": [
+        "heating",
+        "fault",
+        "warm",
+        "repair",
+        "cold"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2891,6 +4104,12 @@
       "id": "toilet-blocked",
       "topic": "housing",
       "english": "The toilet is blocked",
+      "keywords": [
+        "blockage",
+        "plumber",
+        "clogged",
+        "drain"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2902,6 +4121,12 @@
       "id": "mould-on-walls",
       "topic": "housing",
       "english": "There is mould on the walls",
+      "keywords": [
+        "mold",
+        "damp",
+        "fungus",
+        "moisture"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2913,6 +4138,12 @@
       "id": "smoke-alarm-beeping",
       "topic": "housing",
       "english": "The smoke alarm is beeping",
+      "keywords": [
+        "detector",
+        "battery",
+        "chirping",
+        "noise"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2924,6 +4155,12 @@
       "id": "electricity-off",
       "topic": "housing",
       "english": "The electricity is off",
+      "keywords": [
+        "power",
+        "outage",
+        "blackout",
+        "lights"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2935,6 +4172,12 @@
       "id": "pay-electricity-bill",
       "topic": "housing",
       "english": "How do I pay the electricity bill?",
+      "keywords": [
+        "power",
+        "energy",
+        "account",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2946,6 +4189,11 @@
       "id": "pay-water-bill",
       "topic": "housing",
       "english": "How do I pay the water bill?",
+      "keywords": [
+        "rates",
+        "account",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2957,6 +4205,12 @@
       "id": "rubbish-day",
       "topic": "housing",
       "english": "Which day is rubbish collection?",
+      "keywords": [
+        "trash",
+        "garbage",
+        "bin",
+        "pickup"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2968,6 +4222,12 @@
       "id": "recycling-bin",
       "topic": "housing",
       "english": "Which bin is for recycling?",
+      "keywords": [
+        "rubbish",
+        "trash",
+        "sort",
+        "glass"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2979,6 +4239,11 @@
       "id": "lost-keys",
       "topic": "housing",
       "english": "I have lost my keys",
+      "keywords": [
+        "locked",
+        "missing",
+        "door"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -2990,6 +4255,12 @@
       "id": "noisy-neighbours",
       "topic": "housing",
       "english": "The neighbours are very noisy",
+      "keywords": [
+        "noise",
+        "loud",
+        "complaint",
+        "neighbors"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3001,6 +4272,13 @@
       "id": "want-to-move-out",
       "topic": "housing",
       "english": "I want to move out",
+      "keywords": [
+        "leave",
+        "moving",
+        "vacate",
+        "notice",
+        "tenancy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3012,6 +4290,11 @@
       "id": "apply-public-housing",
       "topic": "housing",
       "english": "I want to apply for public housing",
+      "keywords": [
+        "council",
+        "state",
+        "social"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3023,6 +4306,12 @@
       "id": "tenancy-services",
       "topic": "housing",
       "english": "I need help from Tenancy Services",
+      "keywords": [
+        "rental",
+        "landlord",
+        "tenant",
+        "dispute"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3037,6 +4326,12 @@
       "id": "blanket",
       "topic": "housing",
       "english": "Blanket",
+      "keywords": [
+        "bedding",
+        "duvet",
+        "cover",
+        "warm"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3053,6 +4348,11 @@
       "id": "pillow",
       "topic": "housing",
       "english": "Pillow",
+      "keywords": [
+        "bedding",
+        "cushion",
+        "head"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3069,6 +4369,10 @@
       "id": "bed",
       "topic": "housing",
       "english": "Bed",
+      "keywords": [
+        "bedroom",
+        "sleep"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3085,6 +4389,10 @@
       "id": "mattress",
       "topic": "housing",
       "english": "Mattress",
+      "keywords": [
+        "bedding",
+        "sleep"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3101,6 +4409,10 @@
       "id": "table",
       "topic": "housing",
       "english": "Table",
+      "keywords": [
+        "furniture",
+        "dining"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3117,6 +4429,10 @@
       "id": "chair",
       "topic": "housing",
       "english": "Chair",
+      "keywords": [
+        "seat",
+        "furniture"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3133,6 +4449,11 @@
       "id": "sofa",
       "topic": "housing",
       "english": "Sofa",
+      "keywords": [
+        "couch",
+        "lounge",
+        "settee"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3149,6 +4470,11 @@
       "id": "fridge",
       "topic": "housing",
       "english": "Fridge",
+      "keywords": [
+        "refrigerator",
+        "freezer",
+        "cold"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3165,6 +4491,12 @@
       "id": "stove",
       "topic": "housing",
       "english": "Stove",
+      "keywords": [
+        "cooker",
+        "hob",
+        "cooktop",
+        "range"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3181,6 +4513,11 @@
       "id": "oven",
       "topic": "housing",
       "english": "Oven",
+      "keywords": [
+        "bake",
+        "cooker",
+        "roast"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3197,6 +4534,11 @@
       "id": "microwave",
       "topic": "housing",
       "english": "Microwave",
+      "keywords": [
+        "oven",
+        "heat",
+        "reheat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3213,6 +4555,12 @@
       "id": "kettle",
       "topic": "housing",
       "english": "Kettle",
+      "keywords": [
+        "boil",
+        "jug",
+        "water",
+        "tea"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3229,6 +4577,10 @@
       "id": "rice-cooker",
       "topic": "housing",
       "english": "Rice cooker",
+      "keywords": [
+        "steamer",
+        "appliance"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3245,6 +4597,11 @@
       "id": "pot",
       "topic": "housing",
       "english": "Cooking pot",
+      "keywords": [
+        "saucepan",
+        "cookware",
+        "pan"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3261,6 +4618,11 @@
       "id": "frying-pan",
       "topic": "housing",
       "english": "Frying pan",
+      "keywords": [
+        "skillet",
+        "wok",
+        "cookware"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3277,6 +4639,10 @@
       "id": "plate",
       "topic": "housing",
       "english": "Plate",
+      "keywords": [
+        "dish",
+        "crockery"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3293,6 +4659,10 @@
       "id": "bowl",
       "topic": "housing",
       "english": "Bowl",
+      "keywords": [
+        "dish",
+        "crockery"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3309,6 +4679,10 @@
       "id": "cup",
       "topic": "housing",
       "english": "Cup",
+      "keywords": [
+        "mug",
+        "glass"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3325,6 +4699,10 @@
       "id": "spoon",
       "topic": "housing",
       "english": "Spoon",
+      "keywords": [
+        "cutlery",
+        "utensil"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3341,6 +4719,10 @@
       "id": "fork",
       "topic": "housing",
       "english": "Fork",
+      "keywords": [
+        "cutlery",
+        "utensil"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3357,6 +4739,11 @@
       "id": "knife",
       "topic": "housing",
       "english": "Knife",
+      "keywords": [
+        "cutlery",
+        "blade",
+        "utensil"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3373,6 +4760,11 @@
       "id": "chopsticks",
       "topic": "housing",
       "english": "Chopsticks",
+      "keywords": [
+        "cutlery",
+        "utensils",
+        "sticks"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3389,6 +4781,11 @@
       "id": "washing-machine",
       "topic": "housing",
       "english": "Washing machine",
+      "keywords": [
+        "laundry",
+        "washer",
+        "clothes"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3405,6 +4802,12 @@
       "id": "heater",
       "topic": "housing",
       "english": "Heater",
+      "keywords": [
+        "heating",
+        "warm",
+        "heatpump",
+        "fire"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3421,6 +4824,10 @@
       "id": "light-bulb",
       "topic": "housing",
       "english": "Light bulb",
+      "keywords": [
+        "lamp",
+        "globe"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3437,6 +4844,10 @@
       "id": "tap",
       "topic": "housing",
       "english": "Tap",
+      "keywords": [
+        "faucet",
+        "water"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3453,6 +4864,10 @@
       "id": "shower",
       "topic": "housing",
       "english": "Shower",
+      "keywords": [
+        "bathroom",
+        "wash"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3469,6 +4884,12 @@
       "id": "toilet",
       "topic": "housing",
       "english": "Toilet",
+      "keywords": [
+        "loo",
+        "bathroom",
+        "restroom",
+        "wc"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3485,6 +4906,11 @@
       "id": "sink",
       "topic": "housing",
       "english": "Sink",
+      "keywords": [
+        "basin",
+        "kitchen",
+        "washbasin"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3501,6 +4927,10 @@
       "id": "door-key",
       "topic": "housing",
       "english": "Key",
+      "keywords": [
+        "lock",
+        "keys"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3517,6 +4947,12 @@
       "id": "rubbish-bin",
       "topic": "housing",
       "english": "Rubbish bin",
+      "keywords": [
+        "trash",
+        "garbage",
+        "wheelie",
+        "dustbin"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3533,6 +4969,11 @@
       "id": "broom",
       "topic": "housing",
       "english": "Broom",
+      "keywords": [
+        "sweep",
+        "brush",
+        "clean"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3549,6 +4990,11 @@
       "id": "mop",
       "topic": "housing",
       "english": "Mop",
+      "keywords": [
+        "clean",
+        "floor",
+        "cleaning"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3565,6 +5011,12 @@
       "id": "toilet-paper",
       "topic": "housing",
       "english": "Toilet paper",
+      "keywords": [
+        "tissue",
+        "loo",
+        "roll",
+        "bathroom"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3581,6 +5033,11 @@
       "id": "shampoo",
       "topic": "housing",
       "english": "Shampoo",
+      "keywords": [
+        "hair",
+        "wash",
+        "soap"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3597,6 +5054,11 @@
       "id": "toothbrush",
       "topic": "housing",
       "english": "Toothbrush",
+      "keywords": [
+        "teeth",
+        "dental",
+        "brush"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3613,6 +5075,11 @@
       "id": "toothpaste",
       "topic": "housing",
       "english": "Toothpaste",
+      "keywords": [
+        "teeth",
+        "dental",
+        "brush"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3629,6 +5096,11 @@
       "id": "towel",
       "topic": "housing",
       "english": "Towel",
+      "keywords": [
+        "bath",
+        "dry",
+        "bathroom"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3645,6 +5117,11 @@
       "id": "smoke-alarm",
       "topic": "housing",
       "english": "Smoke alarm",
+      "keywords": [
+        "detector",
+        "fire",
+        "battery"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3661,6 +5138,11 @@
       "id": "torch",
       "topic": "housing",
       "english": "Torch",
+      "keywords": [
+        "flashlight",
+        "light",
+        "lamp"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3677,6 +5159,11 @@
       "id": "batteries",
       "topic": "housing",
       "english": "Batteries",
+      "keywords": [
+        "battery",
+        "power",
+        "aa"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3693,6 +5180,11 @@
       "id": "where-buy",
       "topic": "shopping",
       "english": "Where can I buy ...?",
+      "keywords": [
+        "shop",
+        "purchase",
+        "store"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3704,6 +5196,11 @@
       "id": "do-you-have",
       "topic": "shopping",
       "english": "Do you have ...?",
+      "keywords": [
+        "stock",
+        "available",
+        "got"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3715,6 +5212,11 @@
       "id": "where-supermarket",
       "topic": "shopping",
       "english": "Where is the supermarket?",
+      "keywords": [
+        "shop",
+        "store",
+        "groceries"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3726,6 +5228,12 @@
       "id": "how-much-cost",
       "topic": "shopping",
       "english": "How much does this cost?",
+      "keywords": [
+        "price",
+        "pay",
+        "dollars",
+        "expensive"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3737,6 +5245,12 @@
       "id": "too-expensive",
       "topic": "shopping",
       "english": "That is too expensive",
+      "keywords": [
+        "costly",
+        "dear",
+        "pricey",
+        "cheap"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3748,6 +5262,12 @@
       "id": "cheaper-one",
       "topic": "shopping",
       "english": "Do you have a cheaper one?",
+      "keywords": [
+        "price",
+        "less",
+        "affordable",
+        "budget"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3759,6 +5279,12 @@
       "id": "on-sale",
       "topic": "shopping",
       "english": "Is this on sale?",
+      "keywords": [
+        "discount",
+        "special",
+        "reduced",
+        "bargain"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3770,6 +5296,12 @@
       "id": "is-it-free",
       "topic": "shopping",
       "english": "Is it free?",
+      "keywords": [
+        "cost",
+        "charge",
+        "pay",
+        "gratis"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3781,6 +5313,10 @@
       "id": "bigger-size",
       "topic": "shopping",
       "english": "Do you have a bigger size?",
+      "keywords": [
+        "large",
+        "larger"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3792,6 +5328,9 @@
       "id": "smaller-size",
       "topic": "shopping",
       "english": "Do you have a smaller size?",
+      "keywords": [
+        "little"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3803,6 +5342,12 @@
       "id": "try-on",
       "topic": "shopping",
       "english": "Can I try this on?",
+      "keywords": [
+        "fitting",
+        "changing",
+        "room",
+        "clothes"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3814,6 +5359,11 @@
       "id": "just-looking",
       "topic": "shopping",
       "english": "I am just looking",
+      "keywords": [
+        "browsing",
+        "browse",
+        "fine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3825,6 +5375,11 @@
       "id": "need-bag",
       "topic": "shopping",
       "english": "Do you need a bag?",
+      "keywords": [
+        "plastic",
+        "carry",
+        "paper"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3836,6 +5391,11 @@
       "id": "receipt",
       "topic": "shopping",
       "english": "Can I have a receipt, please?",
+      "keywords": [
+        "proof",
+        "invoice",
+        "purchase"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3847,6 +5407,10 @@
       "id": "this-is-broken",
       "topic": "shopping",
       "english": "This is broken",
+      "keywords": [
+        "faulty",
+        "damaged"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3858,6 +5422,12 @@
       "id": "want-refund",
       "topic": "shopping",
       "english": "I would like a refund",
+      "keywords": [
+        "return",
+        "money",
+        "back",
+        "reimburse"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3869,6 +5439,12 @@
       "id": "exchange-this",
       "topic": "shopping",
       "english": "Can I exchange this?",
+      "keywords": [
+        "swap",
+        "return",
+        "replace",
+        "change"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3880,6 +5456,12 @@
       "id": "when-close",
       "topic": "shopping",
       "english": "What time do you close?",
+      "keywords": [
+        "closing",
+        "hours",
+        "open",
+        "shut"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3891,6 +5473,13 @@
       "id": "second-hand-shop",
       "topic": "shopping",
       "english": "Where is a second-hand shop?",
+      "keywords": [
+        "secondhand",
+        "thrift",
+        "op",
+        "charity",
+        "used"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3902,6 +5491,11 @@
       "id": "supermarket",
       "topic": "shopping",
       "english": "Supermarket",
+      "keywords": [
+        "groceries",
+        "shop",
+        "store"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3918,6 +5512,11 @@
       "id": "shopping-trolley",
       "topic": "shopping",
       "english": "Shopping trolley",
+      "keywords": [
+        "cart",
+        "basket",
+        "supermarket"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3934,6 +5533,11 @@
       "id": "market",
       "topic": "shopping",
       "english": "Market",
+      "keywords": [
+        "farmers",
+        "stall",
+        "shops"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3950,6 +5554,12 @@
       "id": "im-hungry",
       "topic": "food",
       "english": "I am hungry",
+      "keywords": [
+        "food",
+        "eat",
+        "starving",
+        "hunger"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3961,6 +5571,12 @@
       "id": "child-hungry",
       "topic": "food",
       "english": "My child is hungry",
+      "keywords": [
+        "kid",
+        "food",
+        "eat",
+        "hunger"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3972,6 +5588,11 @@
       "id": "im-thirsty",
       "topic": "food",
       "english": "I am thirsty",
+      "keywords": [
+        "drink",
+        "water",
+        "dry"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3983,6 +5604,10 @@
       "id": "water",
       "topic": "food",
       "english": "Water",
+      "keywords": [
+        "drink",
+        "tap"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -3994,6 +5619,11 @@
       "id": "breakfast",
       "topic": "food",
       "english": "Breakfast",
+      "keywords": [
+        "morning",
+        "meal",
+        "eat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4005,6 +5635,11 @@
       "id": "lunch",
       "topic": "food",
       "english": "Lunch",
+      "keywords": [
+        "midday",
+        "meal",
+        "eat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4016,6 +5651,12 @@
       "id": "dinner",
       "topic": "food",
       "english": "Dinner",
+      "keywords": [
+        "tea",
+        "supper",
+        "evening",
+        "meal"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4027,6 +5668,11 @@
       "id": "is-halal",
       "topic": "food",
       "english": "Is this food halal?",
+      "keywords": [
+        "muslim",
+        "meat",
+        "permitted"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4038,6 +5684,13 @@
       "id": "no-pork",
       "topic": "food",
       "english": "I do not eat pork",
+      "keywords": [
+        "pig",
+        "ham",
+        "bacon",
+        "meat",
+        "diet"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4049,6 +5702,11 @@
       "id": "vegetarian",
       "topic": "food",
       "english": "I am vegetarian",
+      "keywords": [
+        "veggie",
+        "meat",
+        "diet"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4060,6 +5718,12 @@
       "id": "vegan",
       "topic": "food",
       "english": "I am vegan",
+      "keywords": [
+        "plant",
+        "diet",
+        "dairy",
+        "meat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4071,6 +5735,11 @@
       "id": "allergic-to",
       "topic": "food",
       "english": "I am allergic to ...",
+      "keywords": [
+        "allergy",
+        "intolerance",
+        "reaction"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4082,6 +5751,12 @@
       "id": "food-allergy",
       "topic": "food",
       "english": "I have a food allergy",
+      "keywords": [
+        "allergic",
+        "nuts",
+        "reaction",
+        "intolerance"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4093,6 +5768,12 @@
       "id": "no-alcohol",
       "topic": "food",
       "english": "I don't drink alcohol",
+      "keywords": [
+        "beer",
+        "wine",
+        "sober",
+        "drinking"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4104,6 +5785,12 @@
       "id": "has-meat",
       "topic": "food",
       "english": "Does this have meat in it?",
+      "keywords": [
+        "vegetarian",
+        "beef",
+        "pork",
+        "chicken"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4115,6 +5802,12 @@
       "id": "is-spicy",
       "topic": "food",
       "english": "Is it spicy?",
+      "keywords": [
+        "hot",
+        "chilli",
+        "chili",
+        "pepper"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4126,6 +5819,12 @@
       "id": "where-buy-rice",
       "topic": "food",
       "english": "Where can I buy rice?",
+      "keywords": [
+        "shop",
+        "supermarket",
+        "grocery",
+        "store"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4137,6 +5836,12 @@
       "id": "cup-of-tea",
       "topic": "food",
       "english": "Would you like a cup of tea?",
+      "keywords": [
+        "drink",
+        "cuppa",
+        "hot",
+        "beverage"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4148,6 +5853,13 @@
       "id": "delicious",
       "topic": "food",
       "english": "This is delicious",
+      "keywords": [
+        "tasty",
+        "yummy",
+        "nice",
+        "good",
+        "lovely"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4159,6 +5871,12 @@
       "id": "no-more-thanks",
       "topic": "food",
       "english": "No more, thank you",
+      "keywords": [
+        "full",
+        "enough",
+        "finished",
+        "stop"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4170,6 +5888,12 @@
       "id": "food-bank",
       "topic": "food",
       "english": "Where is the food bank?",
+      "keywords": [
+        "charity",
+        "hungry",
+        "parcel",
+        "free"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4181,6 +5905,10 @@
       "id": "noodles",
       "topic": "food",
       "english": "Noodles",
+      "keywords": [
+        "ramen",
+        "instant"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4197,6 +5925,11 @@
       "id": "flour",
       "topic": "food",
       "english": "Flour",
+      "keywords": [
+        "baking",
+        "bread",
+        "wheat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4213,6 +5946,9 @@
       "id": "eggs",
       "topic": "food",
       "english": "Eggs",
+      "keywords": [
+        "hen"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4229,6 +5965,10 @@
       "id": "milk",
       "topic": "food",
       "english": "Milk",
+      "keywords": [
+        "dairy",
+        "drink"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4245,6 +5985,9 @@
       "id": "cheese",
       "topic": "food",
       "english": "Cheese",
+      "keywords": [
+        "dairy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4261,6 +6004,10 @@
       "id": "butter",
       "topic": "food",
       "english": "Butter",
+      "keywords": [
+        "dairy",
+        "spread"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4277,6 +6024,10 @@
       "id": "yoghurt",
       "topic": "food",
       "english": "Yoghurt",
+      "keywords": [
+        "yogurt",
+        "dairy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4293,6 +6044,11 @@
       "id": "chicken-meat",
       "topic": "food",
       "english": "Chicken",
+      "keywords": [
+        "poultry",
+        "hen",
+        "chook"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4309,6 +6065,12 @@
       "id": "beef",
       "topic": "food",
       "english": "Beef",
+      "keywords": [
+        "meat",
+        "cow",
+        "steak",
+        "mince"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4325,6 +6087,11 @@
       "id": "tofu",
       "topic": "food",
       "english": "Tofu",
+      "keywords": [
+        "soy",
+        "bean",
+        "curd"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4341,6 +6108,10 @@
       "id": "beans",
       "topic": "food",
       "english": "Beans",
+      "keywords": [
+        "legumes",
+        "pulses"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4357,6 +6128,12 @@
       "id": "lentils",
       "topic": "food",
       "english": "Lentils",
+      "keywords": [
+        "dahl",
+        "dal",
+        "pulses",
+        "legumes"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4373,6 +6150,10 @@
       "id": "potatoes",
       "topic": "food",
       "english": "Potatoes",
+      "keywords": [
+        "spuds",
+        "chips"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4421,6 +6202,10 @@
       "id": "ginger",
       "topic": "food",
       "english": "Ginger",
+      "keywords": [
+        "root",
+        "spice"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4437,6 +6222,12 @@
       "id": "chillies",
       "topic": "food",
       "english": "Chillies",
+      "keywords": [
+        "chili",
+        "spicy",
+        "hot",
+        "peppers"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4453,6 +6244,9 @@
       "id": "tomatoes",
       "topic": "food",
       "english": "Tomatoes",
+      "keywords": [
+        "veges"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4469,6 +6263,10 @@
       "id": "carrots",
       "topic": "food",
       "english": "Carrots",
+      "keywords": [
+        "veges",
+        "vegetables"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4485,6 +6283,11 @@
       "id": "pumpkin",
       "topic": "food",
       "english": "Pumpkin",
+      "keywords": [
+        "squash",
+        "vegetable",
+        "veges"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4501,6 +6304,11 @@
       "id": "cucumber",
       "topic": "food",
       "english": "Cucumber",
+      "keywords": [
+        "salad",
+        "vegetable",
+        "veges"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4517,6 +6325,11 @@
       "id": "eggplant",
       "topic": "food",
       "english": "Eggplant",
+      "keywords": [
+        "aubergine",
+        "brinjal",
+        "vegetable"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4533,6 +6346,11 @@
       "id": "lettuce",
       "topic": "food",
       "english": "Lettuce",
+      "keywords": [
+        "salad",
+        "greens",
+        "vegetable"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4549,6 +6367,9 @@
       "id": "apples",
       "topic": "food",
       "english": "Apples",
+      "keywords": [
+        "fruit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4565,6 +6386,9 @@
       "id": "bananas",
       "topic": "food",
       "english": "Bananas",
+      "keywords": [
+        "fruit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4581,6 +6405,10 @@
       "id": "oranges",
       "topic": "food",
       "english": "Oranges",
+      "keywords": [
+        "fruit",
+        "citrus"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4597,6 +6425,9 @@
       "id": "mangoes",
       "topic": "food",
       "english": "Mangoes",
+      "keywords": [
+        "fruit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4613,6 +6444,10 @@
       "id": "lemons",
       "topic": "food",
       "english": "Lemons",
+      "keywords": [
+        "fruit",
+        "citrus"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4629,6 +6464,10 @@
       "id": "salt",
       "topic": "food",
       "english": "Salt",
+      "keywords": [
+        "seasoning",
+        "salty"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4645,6 +6484,10 @@
       "id": "sugar",
       "topic": "food",
       "english": "Sugar",
+      "keywords": [
+        "sweet",
+        "sweetener"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4661,6 +6504,11 @@
       "id": "tea-leaves",
       "topic": "food",
       "english": "Tea",
+      "keywords": [
+        "drink",
+        "cuppa",
+        "brew"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4677,6 +6525,11 @@
       "id": "coffee",
       "topic": "food",
       "english": "Coffee",
+      "keywords": [
+        "drink",
+        "caffeine",
+        "cafe"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4693,6 +6546,10 @@
       "id": "bottled-water",
       "topic": "food",
       "english": "Bottled water",
+      "keywords": [
+        "drink",
+        "drinking"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4709,6 +6566,11 @@
       "id": "juice",
       "topic": "food",
       "english": "Juice",
+      "keywords": [
+        "drink",
+        "fruit",
+        "orange"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4725,6 +6587,11 @@
       "id": "pay-eftpos",
       "topic": "money",
       "english": "Can I pay by EFTPOS?",
+      "keywords": [
+        "card",
+        "debit",
+        "payment"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4739,6 +6606,13 @@
       "id": "pay-card",
       "topic": "money",
       "english": "Can I pay by card?",
+      "keywords": [
+        "credit",
+        "debit",
+        "eftpos",
+        "payment",
+        "visa"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4750,6 +6624,12 @@
       "id": "pay-cash",
       "topic": "money",
       "english": "Can I pay with cash?",
+      "keywords": [
+        "money",
+        "notes",
+        "coins",
+        "payment"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4761,6 +6641,13 @@
       "id": "tap-card",
       "topic": "money",
       "english": "Tap your card here",
+      "keywords": [
+        "contactless",
+        "paywave",
+        "pay",
+        "eftpos",
+        "machine"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4772,6 +6659,13 @@
       "id": "enter-pin",
       "topic": "money",
       "english": "Please enter your PIN",
+      "keywords": [
+        "number",
+        "code",
+        "password",
+        "card",
+        "eftpos"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4783,6 +6677,13 @@
       "id": "forgot-pin",
       "topic": "money",
       "english": "I forgot my PIN",
+      "keywords": [
+        "number",
+        "code",
+        "password",
+        "card",
+        "reset"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4794,6 +6695,13 @@
       "id": "card-declined",
       "topic": "money",
       "english": "My card was declined",
+      "keywords": [
+        "rejected",
+        "refused",
+        "failed",
+        "payment",
+        "eftpos"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4805,6 +6713,12 @@
       "id": "card-blocked",
       "topic": "money",
       "english": "My card is blocked",
+      "keywords": [
+        "frozen",
+        "locked",
+        "cancelled",
+        "bank"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4816,6 +6730,13 @@
       "id": "lost-bank-card",
       "topic": "money",
       "english": "I lost my bank card",
+      "keywords": [
+        "missing",
+        "stolen",
+        "cancel",
+        "replace",
+        "eftpos"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4827,6 +6748,10 @@
       "id": "open-bank-account",
       "topic": "money",
       "english": "I want to open a bank account",
+      "keywords": [
+        "new",
+        "savings"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4838,6 +6763,13 @@
       "id": "where-atm",
       "topic": "money",
       "english": "Where is an ATM?",
+      "keywords": [
+        "cash",
+        "machine",
+        "money",
+        "cashpoint",
+        "withdraw"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4849,6 +6781,12 @@
       "id": "check-balance",
       "topic": "money",
       "english": "How do I check my balance?",
+      "keywords": [
+        "account",
+        "statement",
+        "money",
+        "online"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4860,6 +6798,13 @@
       "id": "no-money",
       "topic": "money",
       "english": "I don't have any money",
+      "keywords": [
+        "broke",
+        "poor",
+        "cash",
+        "funds",
+        "penniless"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4871,6 +6816,12 @@
       "id": "change-money",
       "topic": "money",
       "english": "Where can I change money?",
+      "keywords": [
+        "exchange",
+        "currency",
+        "foreign",
+        "cash"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4882,6 +6833,12 @@
       "id": "pay-this-bill",
       "topic": "money",
       "english": "I need to pay this bill",
+      "keywords": [
+        "invoice",
+        "payment",
+        "account",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4893,6 +6850,13 @@
       "id": "cannot-pay-bill",
       "topic": "money",
       "english": "I cannot pay this bill",
+      "keywords": [
+        "afford",
+        "invoice",
+        "debt",
+        "money",
+        "broke"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4904,6 +6868,13 @@
       "id": "pay-each-week",
       "topic": "money",
       "english": "Can I pay a little each week?",
+      "keywords": [
+        "instalments",
+        "installments",
+        "weekly",
+        "payment",
+        "plan"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4915,6 +6886,12 @@
       "id": "send-money-overseas",
       "topic": "money",
       "english": "How can I send money overseas?",
+      "keywords": [
+        "transfer",
+        "remittance",
+        "family",
+        "international"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4926,6 +6903,12 @@
       "id": "what-is-kiwisaver",
       "topic": "money",
       "english": "What is KiwiSaver?",
+      "keywords": [
+        "retirement",
+        "pension",
+        "savings",
+        "super"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4940,6 +6923,11 @@
       "id": "bank",
       "topic": "money",
       "english": "Bank",
+      "keywords": [
+        "account",
+        "money",
+        "atm"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4956,6 +6944,11 @@
       "id": "coins",
       "topic": "money",
       "english": "Coins",
+      "keywords": [
+        "change",
+        "cash",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4972,6 +6965,12 @@
       "id": "banknotes",
       "topic": "money",
       "english": "Banknotes",
+      "keywords": [
+        "notes",
+        "cash",
+        "money",
+        "bills"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -4988,6 +6987,11 @@
       "id": "bank-card",
       "topic": "money",
       "english": "Bank card",
+      "keywords": [
+        "eftpos",
+        "debit",
+        "credit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5004,6 +7008,11 @@
       "id": "wallet",
       "topic": "money",
       "english": "Wallet",
+      "keywords": [
+        "purse",
+        "money",
+        "cash"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5020,6 +7029,13 @@
       "id": "looking-for-work",
       "topic": "work",
       "english": "I am looking for work",
+      "keywords": [
+        "job",
+        "employment",
+        "unemployed",
+        "career",
+        "vacancy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5031,6 +7047,13 @@
       "id": "any-jobs",
       "topic": "work",
       "english": "Do you have any jobs?",
+      "keywords": [
+        "work",
+        "vacancy",
+        "vacancies",
+        "employment",
+        "hiring"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5042,6 +7065,13 @@
       "id": "help-write-cv",
       "topic": "work",
       "english": "Can you help me write a CV?",
+      "keywords": [
+        "resume",
+        "curriculum",
+        "vitae",
+        "job",
+        "application"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5053,6 +7083,12 @@
       "id": "worked-as",
       "topic": "work",
       "english": "I have worked as a ...",
+      "keywords": [
+        "job",
+        "occupation",
+        "experience",
+        "profession"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5064,6 +7100,11 @@
       "id": "when-start",
       "topic": "work",
       "english": "When can I start?",
+      "keywords": [
+        "begin",
+        "commence",
+        "job"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5075,6 +7116,12 @@
       "id": "what-hours",
       "topic": "work",
       "english": "What are the hours?",
+      "keywords": [
+        "shift",
+        "schedule",
+        "roster",
+        "time"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5086,6 +7133,13 @@
       "id": "pay-per-hour",
       "topic": "work",
       "english": "How much is the pay per hour?",
+      "keywords": [
+        "wage",
+        "wages",
+        "salary",
+        "rate",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5097,6 +7151,12 @@
       "id": "when-payday",
       "topic": "work",
       "english": "When is payday?",
+      "keywords": [
+        "wages",
+        "salary",
+        "paid",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5108,6 +7168,12 @@
       "id": "explain-payslip",
       "topic": "work",
       "english": "Can you explain my payslip?",
+      "keywords": [
+        "wage",
+        "salary",
+        "slip",
+        "wages"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5119,6 +7185,12 @@
       "id": "copy-of-contract",
       "topic": "work",
       "english": "Can I have a copy of my contract?",
+      "keywords": [
+        "agreement",
+        "employment",
+        "paper",
+        "document"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5130,6 +7202,13 @@
       "id": "show-me-how",
       "topic": "work",
       "english": "Please show me how to do this",
+      "keywords": [
+        "teach",
+        "demonstrate",
+        "training",
+        "learn",
+        "explain"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5141,6 +7220,12 @@
       "id": "when-break",
       "topic": "work",
       "english": "When is the break?",
+      "keywords": [
+        "rest",
+        "lunch",
+        "smoko",
+        "tea"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5152,6 +7237,11 @@
       "id": "late-today",
       "topic": "work",
       "english": "I will be late today",
+      "keywords": [
+        "delayed",
+        "tardy",
+        "behind"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5163,6 +7253,13 @@
       "id": "sick-cannot-work",
       "topic": "work",
       "english": "I am sick and cannot work today",
+      "keywords": [
+        "ill",
+        "unwell",
+        "absent",
+        "leave",
+        "boss"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5174,6 +7271,13 @@
       "id": "take-sick-leave",
       "topic": "work",
       "english": "Can I take sick leave?",
+      "keywords": [
+        "ill",
+        "unwell",
+        "absent",
+        "day",
+        "off"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5185,6 +7289,13 @@
       "id": "take-holiday",
       "topic": "work",
       "english": "I would like to take a holiday",
+      "keywords": [
+        "vacation",
+        "leave",
+        "annual",
+        "time",
+        "off"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5196,6 +7307,13 @@
       "id": "where-safety-gear",
       "topic": "work",
       "english": "Where is the safety gear?",
+      "keywords": [
+        "ppe",
+        "equipment",
+        "helmet",
+        "protective",
+        "hivis"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5207,6 +7325,13 @@
       "id": "this-is-not-safe",
       "topic": "work",
       "english": "This is not safe",
+      "keywords": [
+        "danger",
+        "dangerous",
+        "unsafe",
+        "hazard",
+        "risk"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5218,6 +7343,12 @@
       "id": "hurt-at-work",
       "topic": "work",
       "english": "I got hurt at work",
+      "keywords": [
+        "injured",
+        "injury",
+        "accident",
+        "acc"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5229,6 +7360,11 @@
       "id": "what-tax-code",
       "topic": "work",
       "english": "What is my tax code?",
+      "keywords": [
+        "ird",
+        "wages",
+        "income"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5243,6 +7379,10 @@
       "id": "hammer",
       "topic": "work",
       "english": "Hammer",
+      "keywords": [
+        "tool",
+        "nail"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5259,6 +7399,9 @@
       "id": "screwdriver",
       "topic": "work",
       "english": "Screwdriver",
+      "keywords": [
+        "tool"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5275,6 +7418,11 @@
       "id": "work-gloves",
       "topic": "work",
       "english": "Work gloves",
+      "keywords": [
+        "hands",
+        "protective",
+        "safety"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5291,6 +7439,12 @@
       "id": "safety-boots",
       "topic": "work",
       "english": "Safety boots",
+      "keywords": [
+        "shoes",
+        "steel",
+        "toe",
+        "protective"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5307,6 +7461,11 @@
       "id": "tractor",
       "topic": "work",
       "english": "Tractor",
+      "keywords": [
+        "farm",
+        "farming",
+        "vehicle"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5323,6 +7482,13 @@
       "id": "child-sick-no-school",
       "topic": "school",
       "english": "My child is sick and cannot come to school today",
+      "keywords": [
+        "kid",
+        "absent",
+        "ill",
+        "unwell",
+        "son"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5334,6 +7500,12 @@
       "id": "school-start-time",
       "topic": "school",
       "english": "What time does school start?",
+      "keywords": [
+        "begin",
+        "opening",
+        "hours",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5345,6 +7517,13 @@
       "id": "school-finish-time",
       "topic": "school",
       "english": "What time does school finish?",
+      "keywords": [
+        "end",
+        "closing",
+        "pickup",
+        "hours",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5356,6 +7535,13 @@
       "id": "bring-lunch",
       "topic": "school",
       "english": "Does my child need to bring lunch?",
+      "keywords": [
+        "food",
+        "packed",
+        "kid",
+        "meal",
+        "eat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5367,6 +7553,13 @@
       "id": "meet-teacher",
       "topic": "school",
       "english": "I would like to meet my child's teacher",
+      "keywords": [
+        "parent",
+        "interview",
+        "appointment",
+        "speak",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5378,6 +7571,13 @@
       "id": "which-class",
       "topic": "school",
       "english": "Which class is my child in?",
+      "keywords": [
+        "room",
+        "grade",
+        "year",
+        "kid",
+        "form"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5389,6 +7589,12 @@
       "id": "school-uniform",
       "topic": "school",
       "english": "Where can I buy the school uniform?",
+      "keywords": [
+        "clothes",
+        "clothing",
+        "shop",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5400,6 +7606,12 @@
       "id": "interpreter-for-meeting",
       "topic": "school",
       "english": "Please book an interpreter for the meeting",
+      "keywords": [
+        "translator",
+        "translate",
+        "arrange",
+        "language"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5411,6 +7623,12 @@
       "id": "write-that-down",
       "topic": "school",
       "english": "Can you write that down for me, please?",
+      "keywords": [
+        "paper",
+        "note",
+        "pen",
+        "written"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5422,6 +7640,13 @@
       "id": "enrol-child",
       "topic": "school",
       "english": "I want to enrol my child",
+      "keywords": [
+        "register",
+        "admission",
+        "sign",
+        "kid",
+        "start"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5433,6 +7658,13 @@
       "id": "what-need-to-enrol",
       "topic": "school",
       "english": "What do I need to enrol my child?",
+      "keywords": [
+        "register",
+        "documents",
+        "papers",
+        "admission",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5444,6 +7676,12 @@
       "id": "child-late-today",
       "topic": "school",
       "english": "My child will be late today",
+      "keywords": [
+        "kid",
+        "delayed",
+        "tardy",
+        "absent"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5455,6 +7693,13 @@
       "id": "pick-up-early",
       "topic": "school",
       "english": "I need to pick up my child early",
+      "keywords": [
+        "collect",
+        "leave",
+        "kid",
+        "appointment",
+        "fetch"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5466,6 +7711,13 @@
       "id": "how-child-doing",
       "topic": "school",
       "english": "How is my child doing at school?",
+      "keywords": [
+        "progress",
+        "kid",
+        "report",
+        "behaviour",
+        "grades"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5477,6 +7729,13 @@
       "id": "help-with-english",
       "topic": "school",
       "english": "Does my child get help with English?",
+      "keywords": [
+        "esol",
+        "language",
+        "kid",
+        "support",
+        "learning"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5488,6 +7747,13 @@
       "id": "child-bullied",
       "topic": "school",
       "english": "My child is being bullied",
+      "keywords": [
+        "bully",
+        "kid",
+        "teased",
+        "harassed",
+        "hurt"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5499,6 +7765,12 @@
       "id": "homework",
       "topic": "school",
       "english": "Does my child have homework?",
+      "keywords": [
+        "assignment",
+        "kid",
+        "study",
+        "work"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5510,6 +7782,13 @@
       "id": "stationery",
       "topic": "school",
       "english": "What stationery does my child need?",
+      "keywords": [
+        "supplies",
+        "pens",
+        "pencils",
+        "books",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5521,6 +7800,11 @@
       "id": "school-bus",
       "topic": "school",
       "english": "Is there a school bus?",
+      "keywords": [
+        "transport",
+        "kid",
+        "ride"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5532,6 +7816,13 @@
       "id": "school-trip-cost",
       "topic": "school",
       "english": "How much is the school trip?",
+      "keywords": [
+        "excursion",
+        "camp",
+        "price",
+        "fee",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5543,6 +7834,13 @@
       "id": "school-donation",
       "topic": "school",
       "english": "Is the school donation compulsory?",
+      "keywords": [
+        "fee",
+        "fees",
+        "payment",
+        "voluntary",
+        "money"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5557,6 +7855,13 @@
       "id": "what-is-ncea",
       "topic": "school",
       "english": "What is NCEA?",
+      "keywords": [
+        "qualification",
+        "certificate",
+        "exams",
+        "highschool",
+        "credits"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5571,6 +7876,13 @@
       "id": "learn-english",
       "topic": "school",
       "english": "Where can I learn English?",
+      "keywords": [
+        "classes",
+        "esol",
+        "course",
+        "lessons",
+        "language"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5582,6 +7894,11 @@
       "id": "school-bag",
       "topic": "school",
       "english": "School bag",
+      "keywords": [
+        "backpack",
+        "kid",
+        "satchel"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5598,6 +7915,10 @@
       "id": "pencil",
       "topic": "school",
       "english": "Pencil",
+      "keywords": [
+        "write",
+        "stationery"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5614,6 +7935,12 @@
       "id": "exercise-book",
       "topic": "school",
       "english": "Exercise book",
+      "keywords": [
+        "notebook",
+        "paper",
+        "school",
+        "writing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5630,6 +7957,10 @@
       "id": "classroom",
       "topic": "school",
       "english": "Classroom",
+      "keywords": [
+        "school",
+        "room"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5646,6 +7977,13 @@
       "id": "kindergarten-near",
       "topic": "early-childhood",
       "english": "Is there a kindergarten near here?",
+      "keywords": [
+        "kindy",
+        "preschool",
+        "daycare",
+        "childcare",
+        "nearby"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5657,6 +7995,13 @@
       "id": "what-age-start",
       "topic": "early-childhood",
       "english": "What age can my child start?",
+      "keywords": [
+        "old",
+        "years",
+        "kid",
+        "kindy",
+        "preschool"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5668,6 +8013,13 @@
       "id": "free-hours",
       "topic": "early-childhood",
       "english": "Are there free hours for my child?",
+      "keywords": [
+        "ece",
+        "funded",
+        "kindy",
+        "childcare",
+        "preschool"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5679,6 +8031,13 @@
       "id": "twenty-hours-ece",
       "topic": "early-childhood",
       "english": "Is my child eligible for 20 Hours ECE?",
+      "keywords": [
+        "free",
+        "funding",
+        "childcare",
+        "kindy",
+        "preschool"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5693,6 +8052,12 @@
       "id": "pick-up-time",
       "topic": "early-childhood",
       "english": "What time do I pick up my child?",
+      "keywords": [
+        "collect",
+        "fetch",
+        "kid",
+        "finish"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5704,6 +8069,12 @@
       "id": "bring-spare-clothes",
       "topic": "early-childhood",
       "english": "Please bring spare clothes",
+      "keywords": [
+        "change",
+        "extra",
+        "kid",
+        "kindy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5715,6 +8086,12 @@
       "id": "need-nappies",
       "topic": "early-childhood",
       "english": "I need nappies",
+      "keywords": [
+        "diapers",
+        "diaper",
+        "baby",
+        "nappy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5726,6 +8103,13 @@
       "id": "baby-formula",
       "topic": "early-childhood",
       "english": "Where can I buy baby formula?",
+      "keywords": [
+        "milk",
+        "bottle",
+        "infant",
+        "feed",
+        "powder"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5737,6 +8121,12 @@
       "id": "breastfeeding",
       "topic": "early-childhood",
       "english": "I am breastfeeding",
+      "keywords": [
+        "baby",
+        "feed",
+        "nursing",
+        "milk"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5748,6 +8138,13 @@
       "id": "baby-not-eating",
       "topic": "early-childhood",
       "english": "My baby is not eating",
+      "keywords": [
+        "feed",
+        "feeding",
+        "milk",
+        "refusing",
+        "hungry"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5759,6 +8156,13 @@
       "id": "baby-cries",
       "topic": "early-childhood",
       "english": "My baby cries all the time",
+      "keywords": [
+        "crying",
+        "screaming",
+        "fussy",
+        "unsettled",
+        "colic"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5770,6 +8174,13 @@
       "id": "baby-vaccinations",
       "topic": "early-childhood",
       "english": "When are my baby's vaccinations?",
+      "keywords": [
+        "immunisation",
+        "vaccines",
+        "jabs",
+        "needle",
+        "injections"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5781,6 +8192,12 @@
       "id": "plunket-visit",
       "topic": "early-childhood",
       "english": "When is my Plunket visit?",
+      "keywords": [
+        "nurse",
+        "baby",
+        "child",
+        "midwife"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5795,6 +8212,11 @@
       "id": "playgroup",
       "topic": "early-childhood",
       "english": "Is there a playgroup for parents?",
+      "keywords": [
+        "group",
+        "toddler",
+        "kids"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5806,6 +8228,12 @@
       "id": "baby-bottle",
       "topic": "early-childhood",
       "english": "Baby bottle",
+      "keywords": [
+        "milk",
+        "feeding",
+        "infant",
+        "formula"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5822,6 +8250,10 @@
       "id": "toys",
       "topic": "early-childhood",
       "english": "Toys",
+      "keywords": [
+        "play",
+        "kids"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5838,6 +8270,13 @@
       "id": "car-seat",
       "topic": "early-childhood",
       "english": "Car seat",
+      "keywords": [
+        "baby",
+        "child",
+        "restraint",
+        "booster",
+        "safety"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5854,6 +8293,11 @@
       "id": "where-bus-stop",
       "topic": "transport",
       "english": "Where is the bus stop?",
+      "keywords": [
+        "station",
+        "shelter",
+        "busstop"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5865,6 +8309,11 @@
       "id": "which-bus",
       "topic": "transport",
       "english": "Which bus goes to ...?",
+      "keywords": [
+        "number",
+        "route",
+        "service"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5876,6 +8325,12 @@
       "id": "does-bus-go-to",
       "topic": "transport",
       "english": "Does this bus go to ...?",
+      "keywords": [
+        "route",
+        "service",
+        "number",
+        "destination"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5887,6 +8342,12 @@
       "id": "next-bus",
       "topic": "transport",
       "english": "When is the next bus?",
+      "keywords": [
+        "time",
+        "arrive",
+        "timetable",
+        "schedule"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5898,6 +8359,12 @@
       "id": "bus-timetable",
       "topic": "transport",
       "english": "Where can I see the timetable?",
+      "keywords": [
+        "schedule",
+        "times",
+        "route",
+        "service"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5909,6 +8376,12 @@
       "id": "ticket-cost",
       "topic": "transport",
       "english": "How much is a ticket?",
+      "keywords": [
+        "fare",
+        "price",
+        "pay",
+        "bus"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5920,6 +8393,12 @@
       "id": "buy-ticket",
       "topic": "transport",
       "english": "Where can I buy a ticket?",
+      "keywords": [
+        "fare",
+        "purchase",
+        "bus",
+        "pay"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5931,6 +8410,12 @@
       "id": "bee-card",
       "topic": "transport",
       "english": "Can I use a Bee Card?",
+      "keywords": [
+        "beecard",
+        "bus",
+        "tap",
+        "fare"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5945,6 +8430,13 @@
       "id": "tell-me-when-off",
       "topic": "transport",
       "english": "Please tell me when to get off",
+      "keywords": [
+        "stop",
+        "bus",
+        "driver",
+        "exit",
+        "alight"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5956,6 +8448,12 @@
       "id": "stop-here",
       "topic": "transport",
       "english": "Please stop here",
+      "keywords": [
+        "bus",
+        "driver",
+        "halt",
+        "off"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5967,6 +8465,12 @@
       "id": "missed-bus",
       "topic": "transport",
       "english": "I missed the bus",
+      "keywords": [
+        "late",
+        "behind",
+        "wait",
+        "next"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5978,6 +8482,10 @@
       "id": "need-taxi",
       "topic": "transport",
       "english": "I need a taxi",
+      "keywords": [
+        "cab",
+        "ride"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -5989,6 +8497,11 @@
       "id": "train-station",
       "topic": "transport",
       "english": "Where is the train station?",
+      "keywords": [
+        "railway",
+        "platform",
+        "rail"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6000,6 +8513,12 @@
       "id": "to-airport",
       "topic": "transport",
       "english": "How do I get to the airport?",
+      "keywords": [
+        "plane",
+        "flight",
+        "flying",
+        "fly"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6011,6 +8530,13 @@
       "id": "park-bike",
       "topic": "transport",
       "english": "Where can I park my bike?",
+      "keywords": [
+        "bicycle",
+        "cycle",
+        "lock",
+        "rack",
+        "parking"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6022,6 +8548,12 @@
       "id": "travelling-to",
       "topic": "transport",
       "english": "I am travelling to ...",
+      "keywords": [
+        "going",
+        "journey",
+        "trip",
+        "destination"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6033,6 +8565,11 @@
       "id": "bus",
       "topic": "transport",
       "english": "Bus",
+      "keywords": [
+        "coach",
+        "transport",
+        "route"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6049,6 +8586,11 @@
       "id": "bus-stop",
       "topic": "transport",
       "english": "Bus stop",
+      "keywords": [
+        "station",
+        "shelter",
+        "transport"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6065,6 +8607,11 @@
       "id": "train",
       "topic": "transport",
       "english": "Train",
+      "keywords": [
+        "railway",
+        "rail",
+        "transport"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6081,6 +8628,12 @@
       "id": "aeroplane",
       "topic": "transport",
       "english": "Aeroplane",
+      "keywords": [
+        "airplane",
+        "plane",
+        "flight",
+        "aircraft"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6097,6 +8650,10 @@
       "id": "bicycle",
       "topic": "transport",
       "english": "Bicycle",
+      "keywords": [
+        "bike",
+        "cycle"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6113,6 +8670,13 @@
       "id": "get-driver-licence",
       "topic": "driving",
       "english": "How do I get a driver licence?",
+      "keywords": [
+        "license",
+        "drivers",
+        "test",
+        "learner",
+        "driving"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6124,6 +8688,12 @@
       "id": "show-licence",
       "topic": "driving",
       "english": "Please show me your licence",
+      "keywords": [
+        "license",
+        "identification",
+        "driving",
+        "police"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6135,6 +8705,13 @@
       "id": "wear-seatbelt",
       "topic": "driving",
       "english": "Please wear your seatbelt",
+      "keywords": [
+        "belt",
+        "safety",
+        "car",
+        "buckle",
+        "restraint"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6146,6 +8723,13 @@
       "id": "child-car-seat",
       "topic": "driving",
       "english": "Children must sit in a car seat",
+      "keywords": [
+        "booster",
+        "kids",
+        "restraint",
+        "baby",
+        "law"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6157,6 +8741,13 @@
       "id": "drive-on-left",
       "topic": "driving",
       "english": "In New Zealand we drive on the left",
+      "keywords": [
+        "road",
+        "side",
+        "rules",
+        "driving",
+        "traffic"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6171,6 +8762,13 @@
       "id": "speed-limit",
       "topic": "driving",
       "english": "What is the speed limit here?",
+      "keywords": [
+        "kph",
+        "fast",
+        "kilometres",
+        "maximum",
+        "road"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6182,6 +8780,12 @@
       "id": "where-park",
       "topic": "driving",
       "english": "Where can I park?",
+      "keywords": [
+        "parking",
+        "carpark",
+        "car",
+        "space"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6193,6 +8797,13 @@
       "id": "parking-ticket",
       "topic": "driving",
       "english": "I got a parking ticket",
+      "keywords": [
+        "fine",
+        "infringement",
+        "fee",
+        "penalty",
+        "carpark"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6204,6 +8815,13 @@
       "id": "petrol-station",
       "topic": "driving",
       "english": "Where is the petrol station?",
+      "keywords": [
+        "gas",
+        "fuel",
+        "garage",
+        "diesel",
+        "servo"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6215,6 +8833,13 @@
       "id": "car-broke-down",
       "topic": "driving",
       "english": "My car broke down",
+      "keywords": [
+        "breakdown",
+        "vehicle",
+        "stuck",
+        "mechanic",
+        "aa"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6226,6 +8851,13 @@
       "id": "flat-tyre",
       "topic": "driving",
       "english": "I have a flat tyre",
+      "keywords": [
+        "tire",
+        "puncture",
+        "wheel",
+        "burst",
+        "car"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6237,6 +8869,13 @@
       "id": "had-accident",
       "topic": "driving",
       "english": "I had a car accident",
+      "keywords": [
+        "crash",
+        "collision",
+        "smash",
+        "vehicle",
+        "bump"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6248,6 +8887,13 @@
       "id": "is-anyone-hurt",
       "topic": "driving",
       "english": "Is anyone hurt?",
+      "keywords": [
+        "injured",
+        "injuries",
+        "crash",
+        "accident",
+        "injury"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6259,6 +8905,13 @@
       "id": "insurance-details",
       "topic": "driving",
       "english": "Can I have your insurance details?",
+      "keywords": [
+        "insurer",
+        "policy",
+        "crash",
+        "accident",
+        "information"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6270,6 +8923,12 @@
       "id": "police-stopped-me",
       "topic": "driving",
       "english": "The police asked me to stop",
+      "keywords": [
+        "cops",
+        "pulled",
+        "traffic",
+        "officer"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6281,6 +8940,12 @@
       "id": "registration-expired",
       "topic": "driving",
       "english": "My car registration has expired",
+      "keywords": [
+        "rego",
+        "vehicle",
+        "licence",
+        "overdue"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6292,6 +8957,13 @@
       "id": "needs-wof",
       "topic": "driving",
       "english": "My car needs a WOF",
+      "keywords": [
+        "warrant",
+        "fitness",
+        "inspection",
+        "check",
+        "vehicle"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6306,6 +8978,10 @@
       "id": "car",
       "topic": "driving",
       "english": "Car",
+      "keywords": [
+        "vehicle",
+        "auto"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6322,6 +8998,12 @@
       "id": "petrol-pump",
       "topic": "driving",
       "english": "Petrol pump",
+      "keywords": [
+        "gas",
+        "fuel",
+        "station",
+        "diesel"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6338,6 +9020,13 @@
       "id": "need-sim",
       "topic": "phone",
       "english": "I need a SIM card",
+      "keywords": [
+        "mobile",
+        "phone",
+        "prepaid",
+        "chip",
+        "cell"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6349,6 +9038,13 @@
       "id": "top-up-phone",
       "topic": "phone",
       "english": "I need to top up my phone",
+      "keywords": [
+        "credit",
+        "recharge",
+        "prepay",
+        "prepaid",
+        "data"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6360,6 +9056,13 @@
       "id": "how-much-data",
       "topic": "phone",
       "english": "How much data do I have?",
+      "keywords": [
+        "internet",
+        "gigabytes",
+        "balance",
+        "usage",
+        "mobile"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6371,6 +9074,13 @@
       "id": "free-wifi",
       "topic": "phone",
       "english": "Is there free Wi-Fi here?",
+      "keywords": [
+        "wireless",
+        "internet",
+        "network",
+        "online",
+        "connection"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6382,6 +9092,13 @@
       "id": "wifi-password",
       "topic": "phone",
       "english": "What is the Wi-Fi password?",
+      "keywords": [
+        "wireless",
+        "internet",
+        "network",
+        "code",
+        "passcode"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6393,6 +9110,13 @@
       "id": "need-internet",
       "topic": "phone",
       "english": "I need internet access",
+      "keywords": [
+        "online",
+        "wifi",
+        "connection",
+        "web",
+        "network"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6404,6 +9128,13 @@
       "id": "charge-phone",
       "topic": "phone",
       "english": "Where can I charge my phone?",
+      "keywords": [
+        "battery",
+        "power",
+        "plug",
+        "charger",
+        "flat"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6415,6 +9146,12 @@
       "id": "make-phone-call",
       "topic": "phone",
       "english": "I need to make a phone call",
+      "keywords": [
+        "ring",
+        "dial",
+        "telephone",
+        "mobile"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6426,6 +9163,13 @@
       "id": "phone-not-working",
       "topic": "phone",
       "english": "My phone is not working",
+      "keywords": [
+        "broken",
+        "mobile",
+        "faulty",
+        "dead",
+        "cell"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6437,6 +9181,13 @@
       "id": "your-phone-number",
       "topic": "phone",
       "english": "What is your phone number?",
+      "keywords": [
+        "contact",
+        "mobile",
+        "telephone",
+        "cell",
+        "digits"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6448,6 +9199,12 @@
       "id": "call-me-back",
       "topic": "phone",
       "english": "Please call me back",
+      "keywords": [
+        "ring",
+        "phone",
+        "telephone",
+        "return"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6459,6 +9216,12 @@
       "id": "send-text",
       "topic": "phone",
       "english": "Please send me a text message",
+      "keywords": [
+        "sms",
+        "txt",
+        "mobile",
+        "phone"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6470,6 +9233,11 @@
       "id": "your-email",
       "topic": "phone",
       "english": "What is your email address?",
+      "keywords": [
+        "mail",
+        "contact",
+        "online"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6481,6 +9249,13 @@
       "id": "forgot-password",
       "topic": "phone",
       "english": "I forgot my password",
+      "keywords": [
+        "login",
+        "account",
+        "reset",
+        "code",
+        "sign"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6492,6 +9267,13 @@
       "id": "no-bank-details-phone",
       "topic": "phone",
       "english": "Never give your bank details on the phone",
+      "keywords": [
+        "scam",
+        "fraud",
+        "account",
+        "pin",
+        "password"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6503,6 +9285,11 @@
       "id": "please-hold",
       "topic": "phone",
       "english": "Please wait on the line",
+      "keywords": [
+        "telephone",
+        "moment",
+        "phone"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6514,6 +9301,12 @@
       "id": "mobile-phone",
       "topic": "phone",
       "english": "Mobile phone",
+      "keywords": [
+        "cell",
+        "cellphone",
+        "smartphone",
+        "telephone"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6530,6 +9323,13 @@
       "id": "phone-charger",
       "topic": "phone",
       "english": "Phone charger",
+      "keywords": [
+        "cable",
+        "battery",
+        "power",
+        "plug",
+        "usb"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6546,6 +9346,12 @@
       "id": "sim-card",
       "topic": "phone",
       "english": "SIM card",
+      "keywords": [
+        "mobile",
+        "phone",
+        "chip",
+        "cell"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6562,6 +9368,11 @@
       "id": "laptop",
       "topic": "phone",
       "english": "Laptop",
+      "keywords": [
+        "computer",
+        "notebook",
+        "pc"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6578,6 +9389,12 @@
       "id": "headphones",
       "topic": "phone",
       "english": "Headphones",
+      "keywords": [
+        "earphones",
+        "earbuds",
+        "music",
+        "headset"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6594,6 +9411,13 @@
       "id": "my-address-is",
       "topic": "post",
       "english": "My address is ...",
+      "keywords": [
+        "home",
+        "street",
+        "live",
+        "house",
+        "location"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6605,6 +9429,13 @@
       "id": "write-address-here",
       "topic": "post",
       "english": "Please write the address here",
+      "keywords": [
+        "street",
+        "home",
+        "location",
+        "house",
+        "paper"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6616,6 +9447,13 @@
       "id": "what-postcode",
       "topic": "post",
       "english": "What is the postcode?",
+      "keywords": [
+        "zip",
+        "code",
+        "address",
+        "mail",
+        "area"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6627,6 +9465,13 @@
       "id": "where-post-office",
       "topic": "post",
       "english": "Where is the post office?",
+      "keywords": [
+        "nzpost",
+        "mail",
+        "courier",
+        "postal",
+        "letters"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6638,6 +9483,13 @@
       "id": "send-parcel",
       "topic": "post",
       "english": "I want to send a parcel",
+      "keywords": [
+        "package",
+        "mail",
+        "post",
+        "courier",
+        "nzpost"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6649,6 +9501,13 @@
       "id": "cost-to-send",
       "topic": "post",
       "english": "How much does it cost to send this?",
+      "keywords": [
+        "postage",
+        "price",
+        "mail",
+        "post",
+        "parcel"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6660,6 +9519,13 @@
       "id": "need-stamp",
       "topic": "post",
       "english": "I need a stamp",
+      "keywords": [
+        "postage",
+        "mail",
+        "letter",
+        "post",
+        "envelope"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6671,6 +9537,13 @@
       "id": "collect-parcel",
       "topic": "post",
       "english": "I have a card to collect a parcel",
+      "keywords": [
+        "package",
+        "pickup",
+        "post",
+        "notice",
+        "courier"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6682,6 +9555,13 @@
       "id": "parcel-not-arrived",
       "topic": "post",
       "english": "My parcel has not arrived",
+      "keywords": [
+        "package",
+        "missing",
+        "delivery",
+        "courier",
+        "late"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6693,6 +9573,13 @@
       "id": "tracking-number",
       "topic": "post",
       "english": "Here is the tracking number",
+      "keywords": [
+        "parcel",
+        "package",
+        "code",
+        "delivery",
+        "courier"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6704,6 +9591,13 @@
       "id": "sign-for-it",
       "topic": "post",
       "english": "Do I need to sign for it?",
+      "keywords": [
+        "signature",
+        "delivery",
+        "parcel",
+        "package",
+        "receive"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6715,6 +9609,13 @@
       "id": "change-my-address",
       "topic": "post",
       "english": "Please change my address",
+      "keywords": [
+        "moved",
+        "new",
+        "update",
+        "redirect",
+        "mail"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6726,6 +9627,13 @@
       "id": "check-letterbox",
       "topic": "post",
       "english": "Check the letterbox every day",
+      "keywords": [
+        "mailbox",
+        "mail",
+        "post",
+        "letters",
+        "bills"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6737,6 +9645,13 @@
       "id": "post-office",
       "topic": "post",
       "english": "Post office",
+      "keywords": [
+        "mail",
+        "nzpost",
+        "postal",
+        "courier",
+        "letters"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6753,6 +9668,12 @@
       "id": "letterbox",
       "topic": "post",
       "english": "Letterbox",
+      "keywords": [
+        "mailbox",
+        "post",
+        "mail",
+        "letters"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6769,6 +9690,11 @@
       "id": "envelope",
       "topic": "post",
       "english": "Envelope",
+      "keywords": [
+        "letter",
+        "mail",
+        "post"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6785,6 +9711,12 @@
       "id": "stamp",
       "topic": "post",
       "english": "Stamp",
+      "keywords": [
+        "postage",
+        "mail",
+        "letter",
+        "post"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6801,6 +9733,12 @@
       "id": "where-is",
       "topic": "directions",
       "english": "Where is ...?",
+      "keywords": [
+        "location",
+        "find",
+        "place",
+        "directions"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6812,6 +9750,13 @@
       "id": "where-find",
       "topic": "directions",
       "english": "Where can I find ...?",
+      "keywords": [
+        "location",
+        "locate",
+        "directions",
+        "place",
+        "look"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6823,6 +9768,12 @@
       "id": "how-get-there",
       "topic": "directions",
       "english": "How do I get there?",
+      "keywords": [
+        "directions",
+        "route",
+        "travel",
+        "go"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6834,6 +9785,13 @@
       "id": "is-it-far",
       "topic": "directions",
       "english": "Is it far?",
+      "keywords": [
+        "distance",
+        "close",
+        "near",
+        "long",
+        "away"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6845,6 +9803,13 @@
       "id": "it-is-near",
       "topic": "directions",
       "english": "It is near",
+      "keywords": [
+        "close",
+        "nearby",
+        "short",
+        "distance",
+        "around"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6856,6 +9821,13 @@
       "id": "walk-how-long",
       "topic": "directions",
       "english": "How long does it take to walk?",
+      "keywords": [
+        "minutes",
+        "distance",
+        "walking",
+        "time",
+        "far"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6867,6 +9839,12 @@
       "id": "show-on-map",
       "topic": "directions",
       "english": "Can you show me on the map?",
+      "keywords": [
+        "point",
+        "location",
+        "directions",
+        "draw"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6878,6 +9856,11 @@
       "id": "go-left",
       "topic": "directions",
       "english": "Go to the left",
+      "keywords": [
+        "turn",
+        "direction",
+        "side"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6889,6 +9872,11 @@
       "id": "go-right",
       "topic": "directions",
       "english": "Go to the right",
+      "keywords": [
+        "turn",
+        "direction",
+        "side"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6900,6 +9888,12 @@
       "id": "go-straight",
       "topic": "directions",
       "english": "Go straight",
+      "keywords": [
+        "ahead",
+        "forward",
+        "direction",
+        "continue"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6911,6 +9905,12 @@
       "id": "turn-at-lights",
       "topic": "directions",
       "english": "Turn at the traffic lights",
+      "keywords": [
+        "intersection",
+        "corner",
+        "direction",
+        "signals"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6922,6 +9922,13 @@
       "id": "cross-road-here",
       "topic": "directions",
       "english": "Cross the road here",
+      "keywords": [
+        "street",
+        "pedestrian",
+        "walk",
+        "path",
+        "crossing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6933,6 +9940,13 @@
       "id": "next-to-bank",
       "topic": "directions",
       "english": "It is next to the bank",
+      "keywords": [
+        "beside",
+        "near",
+        "close",
+        "adjacent",
+        "by"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6944,6 +9958,12 @@
       "id": "upstairs",
       "topic": "directions",
       "english": "It is upstairs",
+      "keywords": [
+        "floor",
+        "level",
+        "above",
+        "stairs"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6955,6 +9975,10 @@
       "id": "follow-me",
       "topic": "directions",
       "english": "Follow me",
+      "keywords": [
+        "lead",
+        "behind"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6966,6 +9990,13 @@
       "id": "im-lost",
       "topic": "directions",
       "english": "I am lost",
+      "keywords": [
+        "missing",
+        "where",
+        "direction",
+        "confused",
+        "stuck"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6977,6 +10008,13 @@
       "id": "traffic-lights",
       "topic": "directions",
       "english": "Traffic lights",
+      "keywords": [
+        "signals",
+        "intersection",
+        "red",
+        "green",
+        "robot"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -6993,6 +10031,13 @@
       "id": "pedestrian-crossing",
       "topic": "directions",
       "english": "Pedestrian crossing",
+      "keywords": [
+        "zebra",
+        "road",
+        "walk",
+        "street",
+        "crosswalk"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7009,6 +10054,13 @@
       "id": "this-is-my-husband",
       "topic": "family",
       "english": "This is my husband",
+      "keywords": [
+        "spouse",
+        "partner",
+        "introduce",
+        "man",
+        "hubby"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7020,6 +10072,13 @@
       "id": "this-is-my-wife",
       "topic": "family",
       "english": "This is my wife",
+      "keywords": [
+        "spouse",
+        "partner",
+        "introduce",
+        "woman",
+        "missus"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7031,6 +10090,13 @@
       "id": "this-is-my-son",
       "topic": "family",
       "english": "This is my son",
+      "keywords": [
+        "boy",
+        "child",
+        "kid",
+        "introduce",
+        "baby"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7042,6 +10108,13 @@
       "id": "this-is-my-daughter",
       "topic": "family",
       "english": "This is my daughter",
+      "keywords": [
+        "girl",
+        "child",
+        "kid",
+        "introduce",
+        "baby"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7053,6 +10126,13 @@
       "id": "this-is-my-baby",
       "topic": "family",
       "english": "This is my baby",
+      "keywords": [
+        "infant",
+        "child",
+        "newborn",
+        "introduce",
+        "kid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7064,6 +10144,12 @@
       "id": "this-is-my-brother",
       "topic": "family",
       "english": "This is my brother",
+      "keywords": [
+        "sibling",
+        "introduce",
+        "family",
+        "relative"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7075,6 +10161,12 @@
       "id": "this-is-my-sister",
       "topic": "family",
       "english": "This is my sister",
+      "keywords": [
+        "sibling",
+        "introduce",
+        "family",
+        "relative"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7086,6 +10178,13 @@
       "id": "this-is-my-father",
       "topic": "family",
       "english": "This is my father",
+      "keywords": [
+        "dad",
+        "parent",
+        "introduce",
+        "family",
+        "daddy"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7097,6 +10196,13 @@
       "id": "this-is-my-mother",
       "topic": "family",
       "english": "This is my mother",
+      "keywords": [
+        "mum",
+        "mom",
+        "parent",
+        "introduce",
+        "family"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7108,6 +10214,13 @@
       "id": "my-grandmother",
       "topic": "family",
       "english": "My grandmother",
+      "keywords": [
+        "grandma",
+        "nana",
+        "granny",
+        "family",
+        "elder"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7119,6 +10232,13 @@
       "id": "my-grandfather",
       "topic": "family",
       "english": "My grandfather",
+      "keywords": [
+        "grandpa",
+        "grandad",
+        "pop",
+        "family",
+        "elder"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7130,6 +10250,12 @@
       "id": "my-children",
       "topic": "family",
       "english": "My children",
+      "keywords": [
+        "kids",
+        "family",
+        "sons",
+        "daughters"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7141,6 +10267,12 @@
       "id": "how-many-children",
       "topic": "family",
       "english": "How many children do you have?",
+      "keywords": [
+        "kids",
+        "family",
+        "sons",
+        "daughters"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7152,6 +10284,12 @@
       "id": "have-three-children",
       "topic": "family",
       "english": "I have three children",
+      "keywords": [
+        "kids",
+        "family",
+        "sons",
+        "daughters"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7163,6 +10301,13 @@
       "id": "how-old-are-you",
       "topic": "family",
       "english": "How old are you?",
+      "keywords": [
+        "age",
+        "years",
+        "birthday",
+        "born",
+        "adult"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7174,6 +10319,13 @@
       "id": "how-old-child",
       "topic": "family",
       "english": "How old is your child?",
+      "keywords": [
+        "age",
+        "years",
+        "kid",
+        "birthday",
+        "born"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7185,6 +10337,13 @@
       "id": "im-married",
       "topic": "family",
       "english": "I am married",
+      "keywords": [
+        "wife",
+        "husband",
+        "spouse",
+        "partner",
+        "marriage"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7196,6 +10355,13 @@
       "id": "family-other-country",
       "topic": "family",
       "english": "My family is still in another country",
+      "keywords": [
+        "relatives",
+        "overseas",
+        "abroad",
+        "separated",
+        "home"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7207,6 +10373,13 @@
       "id": "children-stay-guardian",
       "topic": "family",
       "english": "Children must stay with their guardian",
+      "keywords": [
+        "kids",
+        "parent",
+        "caregiver",
+        "supervise",
+        "adult"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7218,6 +10391,13 @@
       "id": "im-cold",
       "topic": "weather-clothing",
       "english": "I am cold",
+      "keywords": [
+        "freezing",
+        "chilly",
+        "shivering",
+        "temperature",
+        "brr"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7229,6 +10409,13 @@
       "id": "cold-today",
       "topic": "weather-clothing",
       "english": "It is cold today",
+      "keywords": [
+        "freezing",
+        "chilly",
+        "weather",
+        "temperature",
+        "winter"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7240,6 +10427,13 @@
       "id": "hot-today",
       "topic": "weather-clothing",
       "english": "It is hot today",
+      "keywords": [
+        "warm",
+        "weather",
+        "temperature",
+        "summer",
+        "boiling"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7251,6 +10445,12 @@
       "id": "raining",
       "topic": "weather-clothing",
       "english": "It is raining",
+      "keywords": [
+        "wet",
+        "weather",
+        "showers",
+        "drizzle"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7262,6 +10462,13 @@
       "id": "rain-tomorrow",
       "topic": "weather-clothing",
       "english": "Will it rain tomorrow?",
+      "keywords": [
+        "raining",
+        "weather",
+        "forecast",
+        "showers",
+        "wet"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7273,6 +10480,12 @@
       "id": "very-windy",
       "topic": "weather-clothing",
       "english": "It is very windy",
+      "keywords": [
+        "gale",
+        "weather",
+        "breeze",
+        "blowing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7284,6 +10497,13 @@
       "id": "might-snow",
       "topic": "weather-clothing",
       "english": "It might snow",
+      "keywords": [
+        "snowing",
+        "weather",
+        "cold",
+        "winter",
+        "forecast"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7295,6 +10515,13 @@
       "id": "storm-warning",
       "topic": "weather-clothing",
       "english": "There is a storm warning",
+      "keywords": [
+        "weather",
+        "cyclone",
+        "severe",
+        "alert",
+        "wind"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7306,6 +10533,13 @@
       "id": "take-umbrella",
       "topic": "weather-clothing",
       "english": "Take an umbrella",
+      "keywords": [
+        "rain",
+        "wet",
+        "raining",
+        "weather",
+        "brolly"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7317,6 +10551,13 @@
       "id": "warm-jacket",
       "topic": "weather-clothing",
       "english": "You need a warm jacket",
+      "keywords": [
+        "coat",
+        "clothes",
+        "cold",
+        "winter",
+        "clothing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7328,6 +10569,13 @@
       "id": "dress-children-warmly",
       "topic": "weather-clothing",
       "english": "Dress the children warmly",
+      "keywords": [
+        "kids",
+        "clothes",
+        "cold",
+        "layers",
+        "winter"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7339,6 +10587,13 @@
       "id": "winter-clothes",
       "topic": "weather-clothing",
       "english": "Where can I get winter clothes?",
+      "keywords": [
+        "coat",
+        "jacket",
+        "warm",
+        "clothing",
+        "shop"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7350,6 +10605,12 @@
       "id": "sunscreen-hat",
       "topic": "weather-clothing",
       "english": "Wear sunscreen and a hat",
+      "keywords": [
+        "sunblock",
+        "sunburn",
+        "cap",
+        "uv"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7361,6 +10622,13 @@
       "id": "sun-very-strong",
       "topic": "weather-clothing",
       "english": "The sun is very strong here",
+      "keywords": [
+        "uv",
+        "sunburn",
+        "hot",
+        "sunscreen",
+        "burn"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7372,6 +10640,13 @@
       "id": "shoe-size",
       "topic": "weather-clothing",
       "english": "What size shoes do you wear?",
+      "keywords": [
+        "footwear",
+        "feet",
+        "fitting",
+        "number",
+        "boots"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7383,6 +10658,13 @@
       "id": "turn-on-heating",
       "topic": "weather-clothing",
       "english": "How do I turn on the heating?",
+      "keywords": [
+        "heater",
+        "heatpump",
+        "warm",
+        "switch",
+        "cold"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7394,6 +10676,12 @@
       "id": "t-shirt",
       "topic": "weather-clothing",
       "english": "T-shirt",
+      "keywords": [
+        "tee",
+        "top",
+        "clothes",
+        "tshirt"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7410,6 +10698,12 @@
       "id": "shirt",
       "topic": "weather-clothing",
       "english": "Shirt",
+      "keywords": [
+        "top",
+        "blouse",
+        "clothes",
+        "clothing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7426,6 +10720,13 @@
       "id": "trousers",
       "topic": "weather-clothing",
       "english": "Trousers",
+      "keywords": [
+        "pants",
+        "jeans",
+        "clothes",
+        "clothing",
+        "slacks"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7442,6 +10743,12 @@
       "id": "skirt",
       "topic": "weather-clothing",
       "english": "Skirt",
+      "keywords": [
+        "clothes",
+        "clothing",
+        "women",
+        "dress"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7458,6 +10765,13 @@
       "id": "dress",
       "topic": "weather-clothing",
       "english": "Dress",
+      "keywords": [
+        "clothes",
+        "clothing",
+        "frock",
+        "women",
+        "gown"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7474,6 +10788,13 @@
       "id": "jacket",
       "topic": "weather-clothing",
       "english": "Jacket",
+      "keywords": [
+        "coat",
+        "clothes",
+        "clothing",
+        "raincoat",
+        "windbreaker"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7490,6 +10811,13 @@
       "id": "jumper",
       "topic": "weather-clothing",
       "english": "Jumper",
+      "keywords": [
+        "sweater",
+        "jersey",
+        "sweatshirt",
+        "pullover",
+        "hoodie"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7506,6 +10834,12 @@
       "id": "socks",
       "topic": "weather-clothing",
       "english": "Socks",
+      "keywords": [
+        "feet",
+        "clothes",
+        "clothing",
+        "stockings"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7522,6 +10856,13 @@
       "id": "shoes",
       "topic": "weather-clothing",
       "english": "Shoes",
+      "keywords": [
+        "footwear",
+        "sneakers",
+        "jandals",
+        "feet",
+        "trainers"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7538,6 +10879,13 @@
       "id": "boots",
       "topic": "weather-clothing",
       "english": "Boots",
+      "keywords": [
+        "footwear",
+        "gumboots",
+        "shoes",
+        "feet",
+        "wellingtons"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7554,6 +10902,13 @@
       "id": "sandals",
       "topic": "weather-clothing",
       "english": "Sandals",
+      "keywords": [
+        "jandals",
+        "footwear",
+        "flipflops",
+        "shoes",
+        "slippers"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7570,6 +10925,12 @@
       "id": "woolly-hat",
       "topic": "weather-clothing",
       "english": "Warm hat",
+      "keywords": [
+        "beanie",
+        "cap",
+        "winter",
+        "cold"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7586,6 +10947,13 @@
       "id": "sun-hat",
       "topic": "weather-clothing",
       "english": "Sun hat",
+      "keywords": [
+        "cap",
+        "summer",
+        "brim",
+        "sunshine",
+        "sunscreen"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7602,6 +10970,13 @@
       "id": "gloves",
       "topic": "weather-clothing",
       "english": "Gloves",
+      "keywords": [
+        "mittens",
+        "hands",
+        "winter",
+        "cold",
+        "clothing"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7618,6 +10993,13 @@
       "id": "scarf",
       "topic": "weather-clothing",
       "english": "Scarf",
+      "keywords": [
+        "neck",
+        "winter",
+        "cold",
+        "clothing",
+        "shawl"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7634,6 +11016,13 @@
       "id": "underwear",
       "topic": "weather-clothing",
       "english": "Underwear",
+      "keywords": [
+        "undies",
+        "knickers",
+        "briefs",
+        "pants",
+        "clothes"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7650,6 +11039,13 @@
       "id": "umbrella",
       "topic": "weather-clothing",
       "english": "Umbrella",
+      "keywords": [
+        "brolly",
+        "rain",
+        "shelter",
+        "wet",
+        "weather"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7666,6 +11062,12 @@
       "id": "sunglasses",
       "topic": "weather-clothing",
       "english": "Sunglasses",
+      "keywords": [
+        "shades",
+        "eyes",
+        "glasses",
+        "uv"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7682,6 +11084,13 @@
       "id": "where-pray",
       "topic": "community",
       "english": "Where can I pray?",
+      "keywords": [
+        "prayer",
+        "worship",
+        "religion",
+        "faith",
+        "temple"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7693,6 +11102,13 @@
       "id": "where-church",
       "topic": "community",
       "english": "Where is the church?",
+      "keywords": [
+        "christian",
+        "worship",
+        "pray",
+        "chapel",
+        "religion"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7704,6 +11120,13 @@
       "id": "church-service-time",
       "topic": "community",
       "english": "What time is the church service?",
+      "keywords": [
+        "mass",
+        "worship",
+        "sunday",
+        "prayer",
+        "religion"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7715,6 +11138,13 @@
       "id": "buddhist-temple",
       "topic": "community",
       "english": "Is there a Buddhist temple near here?",
+      "keywords": [
+        "buddha",
+        "pray",
+        "worship",
+        "monastery",
+        "religion"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7726,6 +11156,13 @@
       "id": "where-mosque",
       "topic": "community",
       "english": "Where is the mosque?",
+      "keywords": [
+        "muslim",
+        "islam",
+        "pray",
+        "worship",
+        "religion"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7737,6 +11174,12 @@
       "id": "community-meeting",
       "topic": "community",
       "english": "There is a community meeting on Saturday",
+      "keywords": [
+        "gathering",
+        "hui",
+        "event",
+        "group"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7748,6 +11191,13 @@
       "id": "come-with-us",
       "topic": "community",
       "english": "Would you like to come with us?",
+      "keywords": [
+        "join",
+        "invite",
+        "together",
+        "accompany",
+        "visit"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7759,6 +11209,13 @@
       "id": "bring-food-share",
       "topic": "community",
       "english": "Please bring some food to share",
+      "keywords": [
+        "potluck",
+        "plate",
+        "meal",
+        "party",
+        "contribute"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7770,6 +11227,12 @@
       "id": "event-is-free",
       "topic": "community",
       "english": "The event is free",
+      "keywords": [
+        "cost",
+        "charge",
+        "gratis",
+        "admission"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7781,6 +11244,13 @@
       "id": "celebration",
       "topic": "community",
       "english": "We are having a celebration",
+      "keywords": [
+        "party",
+        "festival",
+        "event",
+        "feast",
+        "gathering"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7792,6 +11262,13 @@
       "id": "families-from-my-country",
       "topic": "community",
       "english": "Are there other families from my country here?",
+      "keywords": [
+        "refugees",
+        "community",
+        "nationality",
+        "karenni",
+        "others"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7803,6 +11280,13 @@
       "id": "im-volunteer",
       "topic": "community",
       "english": "I am a volunteer",
+      "keywords": [
+        "helper",
+        "unpaid",
+        "helping",
+        "support",
+        "assist"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7814,6 +11298,13 @@
       "id": "here-to-help",
       "topic": "community",
       "english": "I am here to help you",
+      "keywords": [
+        "volunteer",
+        "support",
+        "assist",
+        "helper",
+        "aid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7825,6 +11316,12 @@
       "id": "where-library",
       "topic": "community",
       "english": "Where is the library?",
+      "keywords": [
+        "books",
+        "borrow",
+        "reading",
+        "read"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7836,6 +11333,13 @@
       "id": "library-card",
       "topic": "community",
       "english": "How do I get a library card?",
+      "keywords": [
+        "books",
+        "borrow",
+        "join",
+        "membership",
+        "member"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7847,6 +11351,13 @@
       "id": "sports-club",
       "topic": "community",
       "english": "Can my child join a sports club?",
+      "keywords": [
+        "team",
+        "football",
+        "soccer",
+        "rugby",
+        "activity"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7858,6 +11369,13 @@
       "id": "welcome-to-marae",
       "topic": "community",
       "english": "Welcome to the marae",
+      "keywords": [
+        "maori",
+        "hui",
+        "meeting",
+        "house",
+        "powhiri"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7872,6 +11390,11 @@
       "id": "library",
       "topic": "community",
       "english": "Library",
+      "keywords": [
+        "books",
+        "borrow",
+        "reading"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7888,6 +11411,12 @@
       "id": "church",
       "topic": "community",
       "english": "Church",
+      "keywords": [
+        "worship",
+        "pray",
+        "christian",
+        "chapel"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7904,6 +11433,13 @@
       "id": "park",
       "topic": "community",
       "english": "Park",
+      "keywords": [
+        "garden",
+        "reserve",
+        "green",
+        "playground",
+        "outdoors"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7920,6 +11456,12 @@
       "id": "playground",
       "topic": "community",
       "english": "Playground",
+      "keywords": [
+        "park",
+        "kids",
+        "swings",
+        "slide"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7936,6 +11478,12 @@
       "id": "swimming-pool",
       "topic": "community",
       "english": "Swimming pool",
+      "keywords": [
+        "pools",
+        "aquatic",
+        "water",
+        "baths"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7952,6 +11500,12 @@
       "id": "i-speak-kayah",
       "topic": "interpreter",
       "english": "I speak Kayah",
+      "keywords": [
+        "karenni",
+        "language",
+        "tongue",
+        "native"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7963,6 +11517,12 @@
       "id": "i-speak-burmese",
       "topic": "interpreter",
       "english": "I also speak Burmese",
+      "keywords": [
+        "myanmar",
+        "burma",
+        "language",
+        "tongue"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7974,6 +11534,12 @@
       "id": "little-english",
       "topic": "interpreter",
       "english": "I speak a little English",
+      "keywords": [
+        "limited",
+        "basic",
+        "bit",
+        "language"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7985,6 +11551,12 @@
       "id": "dont-speak-english-well",
       "topic": "interpreter",
       "english": "I don't speak English very well",
+      "keywords": [
+        "poor",
+        "language",
+        "limited",
+        "bad"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -7996,6 +11568,13 @@
       "id": "do-you-speak",
       "topic": "interpreter",
       "english": "Do you speak ...?",
+      "keywords": [
+        "language",
+        "talk",
+        "know",
+        "english",
+        "speaks"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8007,6 +11586,12 @@
       "id": "what-language",
       "topic": "interpreter",
       "english": "What language do you speak?",
+      "keywords": [
+        "tongue",
+        "mother",
+        "native",
+        "talk"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8018,6 +11603,12 @@
       "id": "need-kayah-interpreter",
       "topic": "interpreter",
       "english": "I need a Kayah interpreter",
+      "keywords": [
+        "karenni",
+        "translator",
+        "translate",
+        "language"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8029,6 +11620,12 @@
       "id": "phone-interpreter",
       "topic": "interpreter",
       "english": "Can we use a phone interpreter?",
+      "keywords": [
+        "telephone",
+        "translator",
+        "remote",
+        "translate"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8040,6 +11637,13 @@
       "id": "interpreter-free",
       "topic": "interpreter",
       "english": "Is the interpreter free?",
+      "keywords": [
+        "cost",
+        "charge",
+        "translator",
+        "pay",
+        "price"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8051,6 +11655,13 @@
       "id": "interpreter-coming",
       "topic": "interpreter",
       "english": "The interpreter is coming",
+      "keywords": [
+        "translator",
+        "arriving",
+        "soon",
+        "translate",
+        "here"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8062,6 +11673,13 @@
       "id": "please-say-again",
       "topic": "interpreter",
       "english": "Please say that again",
+      "keywords": [
+        "repeat",
+        "pardon",
+        "once",
+        "more",
+        "sorry"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8073,6 +11691,13 @@
       "id": "simple-words",
       "topic": "interpreter",
       "english": "Please use simple words",
+      "keywords": [
+        "easy",
+        "plain",
+        "basic",
+        "slowly",
+        "english"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8084,6 +11709,12 @@
       "id": "do-you-understand",
       "topic": "interpreter",
       "english": "Do you understand me?",
+      "keywords": [
+        "comprehend",
+        "know",
+        "follow",
+        "clear"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8095,6 +11726,13 @@
       "id": "one-moment",
       "topic": "interpreter",
       "english": "One moment, please",
+      "keywords": [
+        "wait",
+        "minute",
+        "second",
+        "hold",
+        "sec"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8106,6 +11744,13 @@
       "id": "in-my-language",
       "topic": "interpreter",
       "english": "Do you have this in my language?",
+      "keywords": [
+        "translated",
+        "translation",
+        "kayah",
+        "karenni",
+        "version"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8117,6 +11762,11 @@
       "id": "hello",
       "topic": "everyday",
       "english": "Hello",
+      "keywords": [
+        "hi",
+        "hey",
+        "greeting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8128,6 +11778,13 @@
       "id": "thank-you",
       "topic": "everyday",
       "english": "Thank you",
+      "keywords": [
+        "thanks",
+        "thankyou",
+        "cheers",
+        "grateful",
+        "appreciate"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8139,6 +11796,13 @@
       "id": "sorry",
       "topic": "everyday",
       "english": "Sorry",
+      "keywords": [
+        "apologies",
+        "apologise",
+        "pardon",
+        "excuse",
+        "regret"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8150,6 +11814,10 @@
       "id": "please",
       "topic": "everyday",
       "english": "Please",
+      "keywords": [
+        "kindly",
+        "polite"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8161,6 +11829,13 @@
       "id": "yes",
       "topic": "everyday",
       "english": "Yes",
+      "keywords": [
+        "yeah",
+        "agree",
+        "correct",
+        "sure",
+        "yep"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8172,6 +11847,11 @@
       "id": "no",
       "topic": "everyday",
       "english": "No",
+      "keywords": [
+        "nope",
+        "disagree",
+        "negative"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8183,6 +11863,11 @@
       "id": "my-name-is",
       "topic": "everyday",
       "english": "My name is ...",
+      "keywords": [
+        "introduce",
+        "called",
+        "myself"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8194,6 +11879,11 @@
       "id": "what-is-your-name",
       "topic": "everyday",
       "english": "What is your name?",
+      "keywords": [
+        "called",
+        "who",
+        "introduce"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8205,6 +11895,12 @@
       "id": "dont-understand",
       "topic": "everyday",
       "english": "I don't understand",
+      "keywords": [
+        "confused",
+        "comprehend",
+        "unclear",
+        "dont"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8216,6 +11912,11 @@
       "id": "speak-slowly",
       "topic": "everyday",
       "english": "Please speak slowly",
+      "keywords": [
+        "slower",
+        "talk",
+        "pace"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8227,6 +11928,11 @@
       "id": "speak-english",
       "topic": "everyday",
       "english": "Do you speak English?",
+      "keywords": [
+        "language",
+        "talk",
+        "understand"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8238,6 +11944,13 @@
       "id": "help-me",
       "topic": "everyday",
       "english": "Please help me!",
+      "keywords": [
+        "assist",
+        "assistance",
+        "urgent",
+        "emergency",
+        "aid"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8249,6 +11962,13 @@
       "id": "dont-know",
       "topic": "everyday",
       "english": "I don't know",
+      "keywords": [
+        "unsure",
+        "idea",
+        "dunno",
+        "uncertain",
+        "unknown"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8260,6 +11980,13 @@
       "id": "where-toilet",
       "topic": "everyday",
       "english": "Where is the toilet?",
+      "keywords": [
+        "loo",
+        "bathroom",
+        "restroom",
+        "wc",
+        "lavatory"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8271,6 +11998,12 @@
       "id": "okay",
       "topic": "everyday",
       "english": "Okay",
+      "keywords": [
+        "fine",
+        "alright",
+        "good",
+        "agreed"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8282,6 +12015,13 @@
       "id": "please-wait",
       "topic": "everyday",
       "english": "Please wait",
+      "keywords": [
+        "hold",
+        "moment",
+        "minute",
+        "stay",
+        "waiting"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8293,6 +12033,13 @@
       "id": "i-understand",
       "topic": "everyday",
       "english": "I understand",
+      "keywords": [
+        "got",
+        "comprehend",
+        "clear",
+        "know",
+        "understood"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8304,6 +12051,13 @@
       "id": "what-is-this",
       "topic": "everyday",
       "english": "What is this?",
+      "keywords": [
+        "thing",
+        "item",
+        "called",
+        "object",
+        "name"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8315,6 +12069,13 @@
       "id": "how-say-english",
       "topic": "everyday",
       "english": "How do you say this in English?",
+      "keywords": [
+        "translate",
+        "word",
+        "translation",
+        "phrase",
+        "meaning"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8326,6 +12087,13 @@
       "id": "no-problem",
       "topic": "everyday",
       "english": "No problem",
+      "keywords": [
+        "fine",
+        "okay",
+        "alright",
+        "easy",
+        "worries"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8337,6 +12105,13 @@
       "id": "im-tired",
       "topic": "everyday",
       "english": "I am tired",
+      "keywords": [
+        "exhausted",
+        "sleepy",
+        "weary",
+        "rest",
+        "fatigued"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8348,6 +12123,13 @@
       "id": "im-happy",
       "topic": "everyday",
       "english": "I am happy",
+      "keywords": [
+        "glad",
+        "pleased",
+        "joy",
+        "good",
+        "feeling"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",
@@ -8359,6 +12141,13 @@
       "id": "im-sad",
       "topic": "everyday",
       "english": "I am sad",
+      "keywords": [
+        "unhappy",
+        "upset",
+        "depressed",
+        "crying",
+        "down"
+      ],
       "text": {
         "Kali": "",
         "Latn": "",

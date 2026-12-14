@@ -128,6 +128,7 @@ class Prompt {
     required this.english,
     required this.text,
     this.regions = const [],
+    this.keywords = const [],
     this.picture,
   });
 
@@ -139,6 +140,9 @@ class Prompt {
   /// Codes of the countries the prompt is for; empty when it suits any country.
   final List<String> regions;
   final String english;
+
+  /// English words a search for this prompt might use that its English does not.
+  final List<String> keywords;
 
   /// Text keyed by script code.
   final Map<String, String> text;
@@ -302,6 +306,7 @@ Prompt _prompt(_Reader reader) {
     english: reader.string('english'),
     text: reader.stringMap('text'),
     regions: regions ?? const [],
+    keywords: reader.optionalStrings('keywords') ?? const [],
     picture: picture == null ? null : _picture(picture),
   );
 }

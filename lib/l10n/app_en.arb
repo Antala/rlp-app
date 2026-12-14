@@ -9,6 +9,7 @@
   "homeSettings": "Settings",
   "topicAll": "All",
   "search": "Search",
+  "noMatches": "Nothing matches",
   "noText": "No text yet",
   "noRecordingYet": "No recording yet",
   "play": "Play",

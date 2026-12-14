@@ -3,52 +3,85 @@ import 'package:flutter/material.dart';
 import '../domain/consent_policy.dart';
 import '../domain/language_pack.dart';
 import '../domain/phrase_text.dart';
+import '../domain/prompt_search.dart';
 import '../domain/recording.dart';
 import 'common.dart';
 
 /// Pictures to point at when words fail, grouped by topic.
-class PointScreen extends StatelessWidget {
+class PointScreen extends StatefulWidget {
   const PointScreen({super.key});
+
+  @override
+  State<PointScreen> createState() => _PointScreenState();
+}
+
+class _PointScreenState extends State<PointScreen> {
+  String? _topic;
+  var _query = '';
 
   @override
   Widget build(BuildContext context) {
     final services = context.services;
+    final script = services.script.value;
     final pictured = [
       for (final prompt in services.pack.promptsIn(services.region.value))
         if (prompt.picture != null) prompt,
     ];
-    final sections = [
+    final topics = [
       for (final topic in services.pack.topics)
-        if (pictured.any((prompt) => prompt.topic == topic.id))
+        if (pictured.any((prompt) => prompt.topic == topic.id)) topic,
+    ];
+    final shown = [
+      for (final prompt in pictured)
+        if ((_topic == null || prompt.topic == _topic) && matchesSearch(prompt, prompt.textIn(script), _query)) prompt,
+    ];
+    final sections = [
+      for (final topic in topics)
+        if (shown.any((prompt) => prompt.topic == topic.id))
           (
             topic: topic,
             prompts: [
-              for (final prompt in pictured)
+              for (final prompt in shown)
                 if (prompt.topic == topic.id) prompt,
             ],
           ),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(context.strings.homePoint)),
-      body: CustomScrollView(
-        slivers: [
-          for (final section in sections) ...[
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: Text(section.topic.english, style: Theme.of(context).textTheme.titleMedium),
+      body: Column(
+        children: [
+          PromptFilterBar(
+            topics: topics,
+            selectedTopic: _topic,
+            onSearch: (query) => setState(() => _query = query),
+            onTopic: (topic) => setState(() => _topic = topic),
+          ),
+          if (sections.isEmpty)
+            Expanded(child: Center(child: Text(context.strings.noMatches)))
+          else
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  for (final section in sections) ...[
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                        child: Text(section.topic.english, style: Theme.of(context).textTheme.titleMedium),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      sliver: SliverGrid.extent(
+                        maxCrossAxisExtent: 104,
+                        mainAxisSpacing: 4,
+                        crossAxisSpacing: 4,
+                        children: [for (final prompt in section.prompts) _PictureTile(prompt: prompt)],
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              sliver: SliverGrid.extent(
-                maxCrossAxisExtent: 104,
-                mainAxisSpacing: 4,
-                crossAxisSpacing: 4,
-                children: [for (final prompt in section.prompts) _PictureTile(prompt: prompt)],
-              ),
-            ),
-          ],
         ],
       ),
     );
