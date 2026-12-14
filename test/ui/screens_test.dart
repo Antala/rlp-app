@@ -752,6 +752,41 @@ void main() {
     expect(imageOf('assets/pictures/photos/clock.jpg'), findsOneWidget);
   });
 
+  testWidgets('recording the last item celebrates with the pack\'s completion badge', (tester) async {
+    useTallView(tester);
+    useEditedPack((json) {
+      json['topics'] = [
+        for (final topic in json['topics'] as List)
+          if ((topic as Map)['id'] == 'health') topic,
+      ];
+      (json['prompts'] as List).removeWhere((prompt) => (prompt as Map)['topic'] != 'health');
+      json['badges'] = [
+        {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
+      ];
+      json['completion_badge'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+    });
+    final prompts = services.pack.prompts;
+    await register(tester, speaker('spk-aaaaaa'));
+    for (final (index, prompt) in prompts.where((prompt) => prompt.id != 'need-ambulance').indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.enterText(find.byType(SearchBar), 'need ambulance');
+    await tester.pump();
+    await tester.tap(find.text('I need an ambulance'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleFiles(tester);
+    await tester.pump(const Duration(milliseconds: 750));
+
+    expect(find.text('You have recorded ${prompts.length} items. Thank you!'), findsOneWidget);
+    expect(imageOf('assets/pictures/photos/thermometer.jpg'), findsOneWidget);
+  });
+
   testWidgets('a milestone has no confetti when the phone asks for less motion', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);

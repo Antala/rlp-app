@@ -174,12 +174,13 @@ void main() {
   test('gives the last milestone the completion badge when the pack has one', () {
     final json = packWithBadges()
       ..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'rlp', 'credit': 'Pole by the community'};
-    expect(parse(json).badgeSymbols(3).map((badge) => badge!.file), [
+    final pack = parse(json);
+    expect(pack.badgeSymbols(3).map((badge) => badge!.file), [
       'assets/badges/drum.png',
       'assets/badges/rice.png',
       'assets/badges/pole.png',
     ]);
-    expect(parse(json).badgeSymbols(0), isEmpty);
+    expect(pack.badgeSymbols(0), isEmpty);
     final onlyCompletion = validPack()..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'rlp'};
     expect(parse(onlyCompletion).badgeSymbols(2).map((badge) => badge?.file), [null, 'assets/badges/pole.png']);
   });
@@ -188,14 +189,20 @@ void main() {
     final json = validPack()..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'nowhere'};
     expect(
       () => parse(json),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('nowhere'))),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('Completion badge'))),
     );
-    ((json['completion_badge'] as Map))['source'] = 'rlp';
+    (json['completion_badge'] as Map)['source'] = 'rlp';
     final pack = parse(json);
     expect(pack.pictureSources.map((source) => source.id), ['openmoji', 'rlp']);
     expect(
       () => pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg'}),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('pole.png'))),
+      throwsA(
+        isA<LanguagePackException>().having(
+          (error) => error.message,
+          'message',
+          contains('missing completion badge assets/badges/pole.png'),
+        ),
+      ),
     );
   });
 

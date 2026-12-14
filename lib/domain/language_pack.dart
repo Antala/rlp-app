@@ -218,11 +218,11 @@ class LanguagePack {
   /// Symbols for milestone badges, chosen by the community whose language this is.
   final List<PackPicture> badges;
 
-  /// The symbol for having recorded every prompt; null to take the next of [badges] instead.
+  /// The symbol for having recorded every prompt, if the community chose one.
   final PackPicture? completionBadge;
 
-  /// The symbols for [count] milestones, the last being completion: [badges] in turn, then
-  /// [completionBadge] if there is one. A milestone with no symbol is null.
+  /// The symbols for [count] milestones: [badges] in turn, the last being [completionBadge] when set.
+  /// A milestone with no symbol is null.
   List<PackPicture?> badgeSymbols(int count) => [
     for (var index = 0; index < count; index++)
       if (index == count - 1 && completionBadge != null)
@@ -250,9 +250,12 @@ class LanguagePack {
     if (missing.isNotEmpty) {
       throw LanguagePackException('Prompt ${missing.first.id} names missing picture ${missing.first.picture!.file}');
     }
-    final missingBadge = [...badges, ?completionBadge].where((badge) => !assets.contains(badge.file)).firstOrNull;
+    final missingBadge = badges.where((badge) => !assets.contains(badge.file)).firstOrNull;
     if (missingBadge != null) {
       throw LanguagePackException('Pack names missing badge ${missingBadge.file}');
+    }
+    if (completionBadge case final completion? when !assets.contains(completion.file)) {
+      throw LanguagePackException('Pack names missing completion badge ${completion.file}');
     }
   }
 
@@ -378,12 +381,12 @@ LanguagePack _validated(LanguagePack pack) {
       'Prompt ${unsourced.first.id} has a picture from unlisted source ${unsourced.first.picture!.source}',
     );
   }
-  final unsourcedBadge = [
-    ...pack.badges,
-    ?pack.completionBadge,
-  ].where((badge) => !sourceIds.contains(badge.source)).firstOrNull;
+  final unsourcedBadge = pack.badges.where((badge) => !sourceIds.contains(badge.source)).firstOrNull;
   if (unsourcedBadge != null) {
     throw LanguagePackException('Badge ${unsourcedBadge.file} comes from unlisted source ${unsourcedBadge.source}');
+  }
+  if (pack.completionBadge case final completion? when !sourceIds.contains(completion.source)) {
+    throw LanguagePackException('Completion badge ${completion.file} comes from unlisted source ${completion.source}');
   }
   final regionCodes = <String>{};
   for (final region in pack.regions) {
