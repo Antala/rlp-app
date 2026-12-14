@@ -129,13 +129,15 @@ class _Badges extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
+    final milestones = milestonesFor(total);
+    final symbols = context.services.pack.badgeSymbols(milestones.length);
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final (index, milestone) in milestonesFor(total).indexed)
+        for (final (index, milestone) in milestones.indexed)
           _Badge(
-            symbol: context.services.pack.badgeFor(index),
+            symbol: symbols[index],
             earned: done >= milestone,
             label: milestone == total ? strings.badgeAll : '$milestone',
             tooltip: switch ((milestone == total, done >= milestone)) {
@@ -221,7 +223,8 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     if (milestone == null) return;
     // Clear any message showing, as the celebration also confirms the save.
     ScaffoldMessenger.of(context).removeCurrentSnackBar();
-    final symbol = context.services.pack.badgeFor(milestonesFor(total).indexOf(milestone));
+    final milestones = milestonesFor(total);
+    final symbol = context.services.pack.badgeSymbols(milestones.length)[milestones.indexOf(milestone)];
     await celebrateMilestone(context, milestone, symbol: symbol);
   }
 

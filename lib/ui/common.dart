@@ -25,6 +25,9 @@ Iterable<LicenseEntry> pictureLicences(List<LanguagePack> packs) sync* {
             '${prompt.english}: ${prompt.picture!.credit}',
         for (final (index, badge) in pack.badges.indexed)
           if (badge.source == source.id && badge.credit != null) 'Badge ${index + 1}: ${badge.credit}',
+        if (pack.completionBadge case final completion?
+            when completion.source == source.id && completion.credit != null)
+          'Completion badge: ${completion.credit}',
       ];
       yield LicenseEntryWithLineBreaks([
         source.name,

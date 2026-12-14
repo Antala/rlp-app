@@ -170,6 +170,7 @@ class LanguagePack {
     this.regions = const [],
     this.sources = const [],
     this.badges = const [],
+    this.completionBadge,
   });
 
   /// Parses and validates a pack, throwing [LanguagePackException] on any fault.
@@ -192,6 +193,10 @@ class LanguagePack {
         regions: reader.optionalList('regions')?.map(_region).toList() ?? const [],
         sources: reader.optionalList('sources')?.map(_source).toList() ?? const [],
         badges: reader.optionalList('badges')?.map(_picture).toList() ?? const [],
+        completionBadge: switch (reader.optionalObject('completion_badge')) {
+          final completion? => _picture(completion),
+          null => null,
+        },
         prompts: reader.list('prompts').map(_prompt).toList(),
       ),
     );
@@ -213,10 +218,22 @@ class LanguagePack {
   /// Symbols for milestone badges, chosen by the community whose language this is.
   final List<PackPicture> badges;
 
-  /// The badge for the milestone at [index], the pack's badges taken in turn; null when it has none.
-  PackPicture? badgeFor(int index) => badges.isEmpty ? null : badges[index % badges.length];
+  /// The symbol for having recorded every prompt; null to take the next of [badges] instead.
+  final PackPicture? completionBadge;
 
-  Iterable<PackPicture> get _pictures => [for (final prompt in prompts) ?prompt.picture, ...badges];
+  /// The symbols for [count] milestones, the last being completion: [badges] in turn, then
+  /// [completionBadge] if there is one. A milestone with no symbol is null.
+  List<PackPicture?> badgeSymbols(int count) => [
+    for (var index = 0; index < count; index++)
+      if (index == count - 1 && completionBadge != null)
+        completionBadge
+      else if (badges.isNotEmpty)
+        badges[index % badges.length]
+      else
+        null,
+  ];
+
+  Iterable<PackPicture> get _pictures => [for (final prompt in prompts) ?prompt.picture, ...badges, ?completionBadge];
 
   /// The sources at least one picture or badge comes from, in pack order.
   List<PackSource> get pictureSources {
@@ -233,7 +250,7 @@ class LanguagePack {
     if (missing.isNotEmpty) {
       throw LanguagePackException('Prompt ${missing.first.id} names missing picture ${missing.first.picture!.file}');
     }
-    final missingBadge = badges.where((badge) => !assets.contains(badge.file)).firstOrNull;
+    final missingBadge = [...badges, ?completionBadge].where((badge) => !assets.contains(badge.file)).firstOrNull;
     if (missingBadge != null) {
       throw LanguagePackException('Pack names missing badge ${missingBadge.file}');
     }
@@ -361,7 +378,10 @@ LanguagePack _validated(LanguagePack pack) {
       'Prompt ${unsourced.first.id} has a picture from unlisted source ${unsourced.first.picture!.source}',
     );
   }
-  final unsourcedBadge = pack.badges.where((badge) => !sourceIds.contains(badge.source)).firstOrNull;
+  final unsourcedBadge = [
+    ...pack.badges,
+    ?pack.completionBadge,
+  ].where((badge) => !sourceIds.contains(badge.source)).firstOrNull;
   if (unsourcedBadge != null) {
     throw LanguagePackException('Badge ${unsourcedBadge.file} comes from unlisted source ${unsourcedBadge.source}');
   }

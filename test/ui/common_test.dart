@@ -75,8 +75,10 @@ void main() {
       prompts: [],
       sources: [PackSource(id: 'community', name: 'The community', licence: 'CC-BY-4.0')],
       badges: [PackPicture(file: 'drum.png', source: 'community', credit: 'Drum by C. Maker')],
+      completionBadge: PackPicture(file: 'pole.png', source: 'community', credit: 'Pole by D. Carver'),
     );
     final text = pictureLicences([pack]).single.paragraphs.map((paragraph) => paragraph.text).join('\n');
     expect(text, contains('Badge 1: Drum by C. Maker'));
+    expect(text, contains('Completion badge: Pole by D. Carver'));
   });
 }
