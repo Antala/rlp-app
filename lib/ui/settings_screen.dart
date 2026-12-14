@@ -51,6 +51,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
           const SizedBox(height: 24),
+          if (services.pack.regions.isNotEmpty) ...[
+            Text(strings.regionHeading, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            DropdownMenu<String>(
+              initialSelection: services.region.value,
+              dropdownMenuEntries: [
+                for (final region in services.pack.regions) DropdownMenuEntry(value: region.code, label: region.name),
+              ],
+              onSelected: (code) async {
+                if (code == null) return;
+                await services.chooseRegion(code);
+                if (!mounted) return;
+                setState(() {});
+              },
+            ),
+            const SizedBox(height: 24),
+          ],
           Text(strings.speechModelHeading, style: theme.textTheme.titleMedium),
           if (services.pack.asrModels.isEmpty) Text(strings.noModels),
           for (final model in services.pack.asrModels) _ModelCard(model: model),

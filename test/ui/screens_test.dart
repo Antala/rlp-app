@@ -99,33 +99,97 @@ void main() {
     final labels = [
       for (final chip in tester.widgetList<ChoiceChip>(find.byType(ChoiceChip))) ((chip.label as Text).data!),
     ];
-    expect(labels, ['All', 'Health', 'School', 'Government', 'Everyday']);
+    expect(labels, ['All', for (final topic in pack.topics) topic.english]);
   });
 
-  testWidgets('a topic chip also shows the topic name in the chosen script', (tester) async {
+  void useEditedPack(void Function(Map<String, dynamic> json) edit, {AppSettings settings = const AppSettings()}) {
     final json = jsonDecode(File('assets/languages/karenni.json').readAsStringSync()) as Map<String, dynamic>;
-    ((json['topics'] as List).first as Map<String, dynamic>)['text'] = {'Kali': 'ꤊꤢ'};
-    final named = LanguagePack.parse(jsonEncode(json));
+    edit(json);
+    final edited = LanguagePack.parse(jsonEncode(json));
     services = AppServices(
-      packs: [named],
-      pack: named,
+      packs: [edited],
+      pack: edited,
       store: services.store,
       models: services.models,
       scratch: services.scratch,
       settingsFile: services.settingsFile,
-      settings: const AppSettings(),
+      settings: settings,
     );
+  }
+
+  void addCountryPrompts(Map<String, dynamic> json) {
+    json['regions'] = [
+      {'code': 'NZ', 'name': 'New Zealand'},
+      {'code': 'AU', 'name': 'Australia'},
+    ];
+    (json['prompts'] as List).addAll([
+      {
+        'id': 'test-line-nz',
+        'topic': 'health',
+        'english': 'Ring the test line NZ',
+        'text': {},
+        'source': 'rlp',
+        'regions': ['NZ'],
+      },
+      {
+        'id': 'test-line-au',
+        'topic': 'health',
+        'english': 'Ring the test line AU',
+        'text': {},
+        'source': 'rlp',
+        'regions': ['AU'],
+      },
+    ]);
+  }
+
+  testWidgets('a topic chip also shows the topic name in the chosen script', (tester) async {
+    useEditedPack((json) => ((json['topics'] as List).first as Map<String, dynamic>)['text'] = {'Kali': 'ꤊꤢ'});
+    final first = services.pack.topics.first.english;
 
     await tester.pumpWidget(app(const PhrasebookScreen()));
 
-    final health = find.ancestor(of: find.text('Health'), matching: find.byType(ChoiceChip));
-    expect(find.descendant(of: health, matching: find.text('ꤊꤢ')), findsOneWidget);
+    final chip = find.ancestor(of: find.text(first), matching: find.byType(ChoiceChip));
+    expect(find.descendant(of: chip, matching: find.text('ꤊꤢ')), findsOneWidget);
+  });
+
+  testWidgets('phrasebook shows prompts for every country and the chosen one, defaulting to the first', (tester) async {
+    useEditedPack(addCountryPrompts);
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+    await tester.enterText(find.byType(SearchBar), 'doctor');
+    await tester.pump();
+    expect(find.text('I need to see a doctor'), findsOneWidget);
+    await tester.enterText(find.byType(SearchBar), 'Ring the test line');
+    await tester.pump();
+    expect(find.text('Ring the test line NZ'), findsOneWidget);
+    expect(find.text('Ring the test line AU'), findsNothing);
+  });
+
+  testWidgets('settings choose the country, which the record list follows', (tester) async {
+    useEditedPack(addCountryPrompts);
+    await tester.pumpWidget(app(const SettingsScreen()));
+    final chooser = find.byType(DropdownMenu<String>);
+    expect(tester.widget<DropdownMenu<String>>(chooser).dropdownMenuEntries.map((entry) => entry.label), [
+      'New Zealand',
+      'Australia',
+    ]);
+    await tester.runAsync(() => tester.widget<DropdownMenu<String>>(chooser).onSelected!('AU') as Future<void>);
+    expect(services.region.value, 'AU');
+    expect((await tester.runAsync(() => AppSettings.load(services.settingsFile)))!.region, 'AU');
+
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-00aa11'))));
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(find.text('Ring the test line AU'), find.byType(ListView), const Offset(0, -3000));
+    expect(find.text('Ring the test line NZ'), findsNothing);
   });
 
   testWidgets('phrasebook filters prompts by topic', (tester) async {
     await tester.pumpWidget(app(const PhrasebookScreen()));
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Health'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Health'));
+    await tester.pump();
     expect(find.text('I need to see a doctor'), findsOneWidget);
 
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'School'));
     await tester.tap(find.widgetWithText(ChoiceChip, 'School'));
     await tester.pump();
 
@@ -222,6 +286,8 @@ void main() {
     await addRecording(tester, recording('r2', 'spk-bbbbbb'));
 
     await tester.pumpWidget(app(const PhrasebookScreen()));
+    await tester.enterText(find.byType(SearchBar), 'see a doctor');
+    await tester.pump();
 
     expect(find.text('ꤊꤢ'), findsOneWidget);
     final doctor = find.ancestor(of: find.text('I need to see a doctor'), matching: find.byType(ListTile));
@@ -243,6 +309,7 @@ void main() {
     }
     await tester.tap(find.text('Say a phrase'));
     await tester.pumpAndSettle();
+    await tester.dragUntilVisible(find.text('I need an ambulance'), find.byType(ListView), const Offset(0, -300));
     await tester.tap(find.text('I need an ambulance'));
     await tester.pumpAndSettle();
 
@@ -580,7 +647,7 @@ void main() {
       ),
     );
 
-    tester.widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>)).onSelected!('other');
+    tester.widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>).first).onSelected!('other');
     await tester.pumpAndSettle();
 
     expect(requested, ['other']);

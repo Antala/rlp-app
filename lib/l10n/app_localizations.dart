@@ -511,6 +511,12 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get languageHeading;
 
+  /// No description provided for @regionHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get regionHeading;
+
   /// No description provided for @packSwitchFailed.
   ///
   /// In en, this message translates to:

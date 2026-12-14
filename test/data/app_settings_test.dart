@@ -17,10 +17,11 @@ void main() {
 
   test('reads back what was saved', () async {
     final file = File('${root.path}/settings.json');
-    await const AppSettings(packId: 'karenni', script: 'Latn').save(file);
+    await const AppSettings(packId: 'karenni', script: 'Latn', region: 'AU').save(file);
     final settings = await AppSettings.load(file);
     expect(settings.packId, 'karenni');
     expect(settings.script, 'Latn');
+    expect(settings.region, 'AU');
   });
 
   test('ignores a damaged file', () async {
