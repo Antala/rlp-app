@@ -23,6 +23,8 @@ Iterable<LicenseEntry> pictureLicences(List<LanguagePack> packs) sync* {
         for (final prompt in pack.prompts)
           if (prompt.picture?.source == source.id && prompt.picture?.credit != null)
             '${prompt.english}: ${prompt.picture!.credit}',
+        for (final (index, badge) in pack.badges.indexed)
+          if (badge.source == source.id && badge.credit != null) 'Badge ${index + 1}: ${badge.credit}',
       ];
       yield LicenseEntryWithLineBreaks([
         source.name,
@@ -234,6 +236,29 @@ class _TopicChips extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// An earned badge: the pack's [symbol] for it, or a star when the pack has none.
+class EarnedBadge extends StatelessWidget {
+  const EarnedBadge({super.key, required this.symbol, required this.radius});
+
+  final PackPicture? symbol;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final symbol = this.symbol;
+    if (symbol == null) {
+      return CircleAvatar(
+        radius: radius,
+        backgroundColor: Colors.amber,
+        child: Icon(Icons.star, size: radius * 1.2, color: Colors.black87),
+      );
+    }
+    return ClipOval(
+      child: Image.asset(symbol.file, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
     );
   }
 }

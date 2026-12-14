@@ -154,6 +154,44 @@ void main() {
     );
   });
 
+  Map<String, dynamic> packWithBadges() => validPack()
+    ..['badges'] = [
+      {'file': 'assets/badges/drum.png', 'source': 'rlp', 'credit': 'Drum by the community'},
+      {'file': 'assets/badges/rice.png', 'source': 'rlp'},
+    ];
+
+  test('gives each milestone the pack\'s badges in turn, and none when it lists none', () {
+    final pack = parse(packWithBadges());
+    expect(
+      [for (var index = 0; index < 3; index++) pack.badgeFor(index)!.file],
+      ['assets/badges/drum.png', 'assets/badges/rice.png', 'assets/badges/drum.png'],
+    );
+    expect(pack.badgeFor(0)!.credit, 'Drum by the community');
+    expect(parse(validPack()).badgeFor(0), isNull);
+  });
+
+  test('credits the sources badges come from', () {
+    expect(parse(packWithBadges()).pictureSources.map((source) => source.id), ['openmoji', 'rlp']);
+  });
+
+  test('rejects a badge from an unlisted source', () {
+    final json = packWithBadges();
+    ((json['badges'] as List).last as Map)['source'] = 'nowhere';
+    expect(
+      () => parse(json),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('nowhere'))),
+    );
+  });
+
+  test('rejects a badge that is not among the bundled files', () {
+    final pack = parse(packWithBadges());
+    pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg', 'assets/badges/drum.png', 'assets/badges/rice.png'});
+    expect(
+      () => pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg', 'assets/badges/drum.png'}),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('rice.png'))),
+    );
+  });
+
   test('treats empty prompt text as missing', () {
     final prompt = parse(validPack()).prompts.first;
     expect(prompt.textIn('Kali'), '');
@@ -246,9 +284,7 @@ void main() {
     });
 
     test('has every picture it names, each from a listed source', () {
-      final files = {
-        for (final file in Directory('assets/pictures').listSync(recursive: true).whereType<File>()) file.path,
-      };
+      final files = {for (final file in Directory('assets').listSync(recursive: true).whereType<File>()) file.path};
       pack.requirePicturesIn(files);
       expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(150)));
       expect(pack.pictureSources.map((source) => source.id), ['wikimedia-commons']);

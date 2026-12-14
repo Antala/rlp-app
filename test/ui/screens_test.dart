@@ -117,6 +117,8 @@ void main() {
       scratch: services.scratch,
       settingsFile: services.settingsFile,
       settings: settings,
+      recorder: recorder,
+      sharer: sharer,
     );
   }
 
@@ -441,6 +443,7 @@ void main() {
 
     expect(find.text('25 of 653 items recorded'), findsOneWidget);
     expect(find.byTooltip('10 items: earned'), findsOneWidget);
+    expect(find.descendant(of: find.byTooltip('10 items: earned'), matching: find.byIcon(Icons.star)), findsOneWidget);
     expect(find.byTooltip('25 items: earned'), findsOneWidget);
     expect(find.byTooltip('50 items: not yet'), findsOneWidget);
     expect(find.byTooltip('All 653 items: not yet'), findsOneWidget);
@@ -675,6 +678,46 @@ void main() {
     await tester.tap(find.text('Keep going'));
     await tester.pumpAndSettle();
     expect(find.text('You have recorded 10 items. Thank you!'), findsNothing);
+  });
+
+  void addBadges(Map<String, dynamic> json) => json['badges'] = [
+    {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
+    {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'},
+  ];
+
+  Finder imageOf(String file) => find.byWidgetPredicate(
+    (widget) => widget is Image && widget.image is AssetImage && (widget.image as AssetImage).assetName == file,
+  );
+
+  testWidgets('earned badges show the pack\'s symbols in turn, and locked ones a lock', (tester) async {
+    useEditedPack(addBadges);
+    await register(tester, speaker('spk-aaaaaa'));
+    for (final (index, prompt) in pack.prompts.take(25).indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    await tester.tap(find.text('spk-aaaaaa'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.descendant(of: find.byTooltip('10 items: earned'), matching: imageOf('assets/pictures/photos/clock.jpg')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byTooltip('25 items: earned'),
+        matching: imageOf('assets/pictures/photos/thermometer.jpg'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.descendant(of: find.byTooltip('50 items: not yet'), matching: find.byType(Image)), findsNothing);
+    expect(find.byIcon(Icons.star), findsNothing);
+  });
+
+  testWidgets('a milestone celebrates with the pack\'s symbol for it', (tester) async {
+    useEditedPack(addBadges);
+    await recordTenthItem(tester);
+    expect(imageOf('assets/pictures/photos/clock.jpg'), findsOneWidget);
   });
 
   testWidgets('a milestone has no confetti when the phone asks for less motion', (tester) async {

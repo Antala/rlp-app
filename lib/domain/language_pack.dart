@@ -50,9 +50,9 @@ class PackSource {
   final String? attribution;
 }
 
-/// A bundled picture a speaker can point at.
-class PromptPicture {
-  const PromptPicture({required this.file, required this.source, this.credit});
+/// A picture bundled with the app, from one of the pack's sources.
+class PackPicture {
+  const PackPicture({required this.file, required this.source, this.credit});
 
   /// Asset path of a photo bundled with the app.
   final String file;
@@ -148,7 +148,7 @@ class Prompt {
   final Map<String, String> text;
 
   /// A picture to point at; null when the prompt has none.
-  final PromptPicture? picture;
+  final PackPicture? picture;
 
   /// The text in [script], empty when the community has not written it yet.
   String textIn(String script) => text[script] ?? '';
@@ -169,6 +169,7 @@ class LanguagePack {
     required this.prompts,
     this.regions = const [],
     this.sources = const [],
+    this.badges = const [],
   });
 
   /// Parses and validates a pack, throwing [LanguagePackException] on any fault.
@@ -190,6 +191,7 @@ class LanguagePack {
         topics: reader.list('topics').map(_topic).toList(),
         regions: reader.optionalList('regions')?.map(_region).toList() ?? const [],
         sources: reader.optionalList('sources')?.map(_source).toList() ?? const [],
+        badges: reader.optionalList('badges')?.map(_picture).toList() ?? const [],
         prompts: reader.list('prompts').map(_prompt).toList(),
       ),
     );
@@ -208,20 +210,32 @@ class LanguagePack {
 
   final List<PackSource> sources;
 
-  /// The sources at least one picture comes from, in pack order.
+  /// Symbols for milestone badges, chosen by the community whose language this is.
+  final List<PackPicture> badges;
+
+  /// The badge for the milestone at [index], the pack's badges taken in turn; null when it has none.
+  PackPicture? badgeFor(int index) => badges.isEmpty ? null : badges[index % badges.length];
+
+  Iterable<PackPicture> get _pictures => [for (final prompt in prompts) ?prompt.picture, ...badges];
+
+  /// The sources at least one picture or badge comes from, in pack order.
   List<PackSource> get pictureSources {
-    final used = {for (final prompt in prompts) ?prompt.picture?.source};
+    final used = {for (final picture in _pictures) picture.source};
     return [
       for (final source in sources)
         if (used.contains(source.id)) source,
     ];
   }
 
-  /// Throws [LanguagePackException] unless every picture is one of [assets], the bundled file paths.
+  /// Throws [LanguagePackException] unless every picture and badge is one of [assets], the bundled file paths.
   void requirePicturesIn(Set<String> assets) {
     final missing = prompts.where((prompt) => prompt.picture != null && !assets.contains(prompt.picture!.file));
     if (missing.isNotEmpty) {
       throw LanguagePackException('Prompt ${missing.first.id} names missing picture ${missing.first.picture!.file}');
+    }
+    final missingBadge = badges.where((badge) => !assets.contains(badge.file)).firstOrNull;
+    if (missingBadge != null) {
+      throw LanguagePackException('Pack names missing badge ${missingBadge.file}');
     }
   }
 
@@ -286,11 +300,8 @@ PackSource _source(_Reader reader) => PackSource(
   attribution: reader.optionalString('attribution'),
 );
 
-PromptPicture _picture(_Reader reader) => PromptPicture(
-  file: reader.string('file'),
-  source: reader.string('source'),
-  credit: reader.optionalString('credit'),
-);
+PackPicture _picture(_Reader reader) =>
+    PackPicture(file: reader.string('file'), source: reader.string('source'), credit: reader.optionalString('credit'));
 
 PackRegion _region(_Reader reader) => PackRegion(code: reader.string('code'), name: reader.string('name'));
 
@@ -349,6 +360,10 @@ LanguagePack _validated(LanguagePack pack) {
     throw LanguagePackException(
       'Prompt ${unsourced.first.id} has a picture from unlisted source ${unsourced.first.picture!.source}',
     );
+  }
+  final unsourcedBadge = pack.badges.where((badge) => !sourceIds.contains(badge.source)).firstOrNull;
+  if (unsourcedBadge != null) {
+    throw LanguagePackException('Badge ${unsourcedBadge.file} comes from unlisted source ${unsourcedBadge.source}');
   }
   final regionCodes = <String>{};
   for (final region in pack.regions) {

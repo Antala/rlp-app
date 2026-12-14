@@ -133,8 +133,9 @@ class _Badges extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final milestone in milestonesFor(total))
+        for (final (index, milestone) in milestonesFor(total).indexed)
           _Badge(
+            symbol: context.services.pack.badgeFor(index),
             earned: done >= milestone,
             label: milestone == total ? strings.badgeAll : '$milestone',
             tooltip: switch ((milestone == total, done >= milestone)) {
@@ -150,8 +151,9 @@ class _Badges extends StatelessWidget {
 }
 
 class _Badge extends StatelessWidget {
-  const _Badge({required this.earned, required this.label, required this.tooltip});
+  const _Badge({required this.symbol, required this.earned, required this.label, required this.tooltip});
 
+  final PackPicture? symbol;
   final bool earned;
   final String label;
   final String tooltip;
@@ -169,11 +171,14 @@ class _Badge extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: earned ? Colors.amber : colours.surfaceContainerHighest,
-              child: Icon(earned ? Icons.star : Icons.lock_outline, color: earned ? Colors.black87 : colours.outline),
-            ),
+            if (earned)
+              EarnedBadge(symbol: symbol, radius: 20)
+            else
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: colours.surfaceContainerHighest,
+                child: Icon(Icons.lock_outline, color: colours.outline),
+              ),
             Text(label, style: theme.textTheme.labelSmall?.copyWith(color: earned ? null : colours.onSurfaceVariant)),
           ],
         ),
@@ -216,7 +221,8 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     if (milestone == null) return;
     // Clear any message showing, as the celebration also confirms the save.
     ScaffoldMessenger.of(context).removeCurrentSnackBar();
-    await celebrateMilestone(context, milestone);
+    final symbol = context.services.pack.badgeFor(milestonesFor(total).indexOf(milestone));
+    await celebrateMilestone(context, milestone, symbol: symbol);
   }
 
   @override

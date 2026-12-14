@@ -2,22 +2,25 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../domain/language_pack.dart';
 import 'common.dart';
 
 /// Thanks a speaker for reaching [count] items, with a silent burst of
 /// confetti unless the phone asks for less motion. Completes when dismissed.
-Future<void> celebrateMilestone(BuildContext context, int count) => showGeneralDialog<void>(
-  context: context,
-  barrierDismissible: true,
-  barrierLabel: context.strings.keepGoing,
-  barrierColor: Colors.black54,
-  pageBuilder: (_, _, _) => _Celebration(count: count),
-);
+Future<void> celebrateMilestone(BuildContext context, int count, {required PackPicture? symbol}) =>
+    showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: context.strings.keepGoing,
+      barrierColor: Colors.black54,
+      pageBuilder: (_, _, _) => _Celebration(count: count, symbol: symbol),
+    );
 
 class _Celebration extends StatefulWidget {
-  const _Celebration({required this.count});
+  const _Celebration({required this.count, required this.symbol});
 
   final int count;
+  final PackPicture? symbol;
 
   @override
   State<_Celebration> createState() => _CelebrationState();
@@ -69,11 +72,7 @@ class _CelebrationState extends State<_Celebration> with SingleTickerProviderSta
                   children: [
                     ScaleTransition(
                       scale: still ? const AlwaysStoppedAnimation(1) : _grow,
-                      child: const CircleAvatar(
-                        radius: 40,
-                        backgroundColor: Colors.amber,
-                        child: Icon(Icons.star, size: 48, color: Colors.black87),
-                      ),
+                      child: EarnedBadge(symbol: widget.symbol, radius: 40),
                     ),
                     Text(
                       strings.milestoneThanks(widget.count),
