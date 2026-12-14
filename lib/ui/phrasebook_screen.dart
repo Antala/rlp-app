@@ -54,14 +54,17 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
             onSearch: (query) => setState(() => _query = query),
             onTopic: (topic) => setState(() => _topic = topic),
           ),
-          Expanded(
-            child: ListView.separated(
-              itemCount: shown.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) =>
-                  _PhraseTile(prompt: shown[index].prompt, recordings: shown[index].recordings, script: script),
+          if (shown.isEmpty)
+            Expanded(child: Center(child: Text(strings.noMatches)))
+          else
+            Expanded(
+              child: ListView.separated(
+                itemCount: shown.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (context, index) =>
+                    _PhraseTile(prompt: shown[index].prompt, recordings: shown[index].recordings, script: script),
+              ),
             ),
-          ),
         ],
       ),
     );

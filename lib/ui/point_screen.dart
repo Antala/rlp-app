@@ -56,29 +56,32 @@ class _PointScreenState extends State<PointScreen> {
             onSearch: (query) => setState(() => _query = query),
             onTopic: (topic) => setState(() => _topic = topic),
           ),
-          Expanded(
-            child: CustomScrollView(
-              slivers: [
-                for (final section in sections) ...[
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                      child: Text(section.topic.english, style: Theme.of(context).textTheme.titleMedium),
+          if (sections.isEmpty)
+            Expanded(child: Center(child: Text(context.strings.noMatches)))
+          else
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  for (final section in sections) ...[
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                        child: Text(section.topic.english, style: Theme.of(context).textTheme.titleMedium),
+                      ),
                     ),
-                  ),
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    sliver: SliverGrid.extent(
-                      maxCrossAxisExtent: 104,
-                      mainAxisSpacing: 4,
-                      crossAxisSpacing: 4,
-                      children: [for (final prompt in section.prompts) _PictureTile(prompt: prompt)],
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      sliver: SliverGrid.extent(
+                        maxCrossAxisExtent: 104,
+                        mainAxisSpacing: 4,
+                        crossAxisSpacing: 4,
+                        children: [for (final prompt in section.prompts) _PictureTile(prompt: prompt)],
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
         ],
       ),
     );

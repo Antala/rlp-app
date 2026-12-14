@@ -243,6 +243,20 @@ void main() {
     expect(find.byKey(const ValueKey('clock')), findsNothing);
   });
 
+  testWidgets('each search screen says when nothing matches', (tester) async {
+    for (final screen in [
+      const PhrasebookScreen(),
+      const PointScreen(),
+      PromptPickerScreen(speaker: speaker('spk-00aa11')),
+    ]) {
+      await tester.pumpWidget(app(screen));
+      expect(find.text('Nothing matches'), findsNothing);
+      await tester.enterText(find.byType(SearchBar), 'zzzz');
+      await tester.pump();
+      expect(find.text('Nothing matches'), findsOneWidget, reason: '${screen.runtimeType}');
+    }
+  });
+
   testWidgets('point filters pictures by topic', (tester) async {
     await tester.pumpWidget(app(const PointScreen()));
     await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Pharmacy'));

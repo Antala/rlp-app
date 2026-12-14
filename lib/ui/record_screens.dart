@@ -120,23 +120,26 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
             onSearch: (query) => setState(() => _query = query),
             onTopic: (topic) => setState(() => _topic = topic),
           ),
-          Expanded(
-            child: ListView.separated(
-              itemCount: prompts.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final prompt = prompts[index];
-                return ListTile(
-                  leading: Icon(topicIcon(context.services.pack.topic(prompt.topic)), size: 32),
-                  title: Text(prompt.english, style: Theme.of(context).textTheme.titleMedium),
-                  trailing: said.contains(prompt.id)
-                      ? const Icon(Icons.check_circle, color: Colors.green)
-                      : const Icon(Icons.mic),
-                  onTap: () => _record(prompt),
-                );
-              },
+          if (prompts.isEmpty)
+            Expanded(child: Center(child: Text(context.strings.noMatches)))
+          else
+            Expanded(
+              child: ListView.separated(
+                itemCount: prompts.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (context, index) {
+                  final prompt = prompts[index];
+                  return ListTile(
+                    leading: Icon(topicIcon(context.services.pack.topic(prompt.topic)), size: 32),
+                    title: Text(prompt.english, style: Theme.of(context).textTheme.titleMedium),
+                    trailing: said.contains(prompt.id)
+                        ? const Icon(Icons.check_circle, color: Colors.green)
+                        : const Icon(Icons.mic),
+                    onTap: () => _record(prompt),
+                  );
+                },
+              ),
             ),
-          ),
         ],
       ),
     );

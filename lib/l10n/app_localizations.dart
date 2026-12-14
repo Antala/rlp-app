@@ -145,6 +145,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get search;
 
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get noMatches;
+
   /// No description provided for @noText.
   ///
   /// In en, this message translates to:
