@@ -48,19 +48,35 @@ void main() {
           topic: 'food',
           english: 'Bread',
           text: {},
-          picture: PromptPicture(file: 'bread.jpg', source: 'commons', credit: 'Loaf by A. Baker, CC BY 4.0'),
+          picture: PackPicture(file: 'bread.jpg', source: 'commons', credit: 'Loaf by A. Baker, CC BY 4.0'),
         ),
         Prompt(
           id: 'rice',
           topic: 'food',
           english: 'Rice',
           text: {},
-          picture: PromptPicture(file: 'rice.jpg', source: 'commons', credit: 'Rice by B. Grower, CC0'),
+          picture: PackPicture(file: 'rice.jpg', source: 'commons', credit: 'Rice by B. Grower, CC0'),
         ),
       ],
     );
     final text = pictureLicences([pack]).single.paragraphs.map((paragraph) => paragraph.text).join('\n');
     expect(text, contains('Bread: Loaf by A. Baker, CC BY 4.0'));
     expect(text, contains('Rice: Rice by B. Grower, CC0'));
+  });
+
+  test('the licences credit each badge that names its own credit', () {
+    const pack = LanguagePack(
+      id: 'p',
+      name: 'P',
+      languages: [],
+      scripts: [],
+      asrModels: [],
+      topics: [],
+      prompts: [],
+      sources: [PackSource(id: 'community', name: 'The community', licence: 'CC-BY-4.0')],
+      badges: [PackPicture(file: 'drum.png', source: 'community', credit: 'Drum by C. Maker')],
+    );
+    final text = pictureLicences([pack]).single.paragraphs.map((paragraph) => paragraph.text).join('\n');
+    expect(text, contains('Badge 1: Drum by C. Maker'));
   });
 }
