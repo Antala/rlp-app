@@ -10,7 +10,7 @@
   "topicAll": "All",
   "search": "Search",
   "noMatches": "Nothing matches",
-  "recordedProgress": "{done} of {total} phrases recorded",
+  "recordedProgress": "{done} of {total} items recorded",
   "@recordedProgress": {
     "placeholders": {
       "done": {
@@ -21,7 +21,7 @@
       }
     }
   },
-  "milestoneThanks": "You have recorded {count} phrases. Thank you!",
+  "milestoneThanks": "You have recorded {count} items. Thank you!",
   "@milestoneThanks": {
     "placeholders": {
       "count": {

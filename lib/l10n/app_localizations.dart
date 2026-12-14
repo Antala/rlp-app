@@ -154,13 +154,13 @@ abstract class AppLocalizations {
   /// No description provided for @recordedProgress.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} phrases recorded'**
+  /// **'{done} of {total} items recorded'**
   String recordedProgress(int done, int total);
 
   /// No description provided for @milestoneThanks.
   ///
   /// In en, this message translates to:
-  /// **'You have recorded {count} phrases. Thank you!'**
+  /// **'You have recorded {count} items. Thank you!'**
   String milestoneThanks(int count);
 
   /// No description provided for @noText.

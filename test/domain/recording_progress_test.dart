@@ -53,5 +53,19 @@ void main() {
       expect(milestoneBetween(before: 652, after: 653, total: 653), 653);
       expect(milestoneBetween(before: 7, after: 8, total: 8), 8);
     });
+
+    test('fires once when the total is itself a milestone', () {
+      expect(milestoneBetween(before: 9, after: 10, total: 10), 10);
+      expect(milestoneBetween(before: 10, after: 11, total: 10), isNull);
+    });
+
+    test('fires at a milestone below the total, then at the total', () {
+      expect(milestoneBetween(before: 9, after: 10, total: 20), 10);
+      expect(milestoneBetween(before: 19, after: 20, total: 20), 20);
+    });
+
+    test('is null when there is nothing to record', () {
+      expect(milestoneBetween(before: 0, after: 0, total: 0), isNull);
+    });
   });
 }

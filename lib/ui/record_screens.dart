@@ -108,7 +108,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     final total = context.services.pack.promptsIn(context.services.region.value).length;
     final milestone = milestoneBetween(before: before, after: _recorded().length, total: total);
     if (milestone == null) return;
-    // Replace the "Saved" message rather than queue behind it, as the thanks also confirms the save.
+    // Replace any message showing rather than queue behind it, as the thanks also confirms the save.
     ScaffoldMessenger.of(context)
       ..removeCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(context.strings.milestoneThanks(milestone))));

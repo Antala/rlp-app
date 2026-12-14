@@ -41,12 +41,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recordedProgress(int done, int total) {
-    return '$done of $total phrases recorded';
+    return '$done of $total items recorded';
   }
 
   @override
   String milestoneThanks(int count) {
-    return 'You have recorded $count phrases. Thank you!';
+    return 'You have recorded $count items. Thank you!';
   }
 
   @override
