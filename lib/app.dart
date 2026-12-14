@@ -36,6 +36,7 @@ class _RlpAppState extends State<RlpApp> {
       switchPack: _switchPack,
       child: MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),
         localizationsDelegates: const [
