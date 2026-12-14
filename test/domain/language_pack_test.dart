@@ -284,9 +284,7 @@ void main() {
     });
 
     test('has every picture it names, each from a listed source', () {
-      final files = {
-        for (final file in Directory('assets/pictures').listSync(recursive: true).whereType<File>()) file.path,
-      };
+      final files = {for (final file in Directory('assets').listSync(recursive: true).whereType<File>()) file.path};
       pack.requirePicturesIn(files);
       expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(150)));
       expect(pack.pictureSources.map((source) => source.id), ['wikimedia-commons']);

@@ -443,6 +443,7 @@ void main() {
 
     expect(find.text('25 of 653 items recorded'), findsOneWidget);
     expect(find.byTooltip('10 items: earned'), findsOneWidget);
+    expect(find.descendant(of: find.byTooltip('10 items: earned'), matching: find.byIcon(Icons.star)), findsOneWidget);
     expect(find.byTooltip('25 items: earned'), findsOneWidget);
     expect(find.byTooltip('50 items: not yet'), findsOneWidget);
     expect(find.byTooltip('All 653 items: not yet'), findsOneWidget);
