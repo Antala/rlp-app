@@ -8,6 +8,7 @@ import '../domain/recording_progress.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import 'common.dart';
+import 'milestone_celebration.dart';
 import 'record_clip_screen.dart';
 import 'speaker_picker.dart';
 
@@ -22,7 +23,10 @@ class RecordStartScreen extends StatefulWidget {
 class _RecordStartScreenState extends State<RecordStartScreen> {
   Speaker? _speaker;
 
-  void _open(Widget screen) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+  Future<void> _open(Widget screen) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +38,8 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
         body: SpeakerPicker(title: strings.chooseSpeaker, onPicked: (picked) => setState(() => _speaker = picked)),
       );
     }
+    final recorded = _recordedBy(context, speaker.id).length;
+    final total = context.services.pack.promptsIn(context.services.region.value).length;
     final modes = [
       (Icons.translate, strings.modePhrase, () => _open(PromptPickerScreen(speaker: speaker))),
       (Icons.chrome_reader_mode, strings.modeRead, () => _open(ReadingPickerScreen(speaker: speaker))),
@@ -61,12 +67,116 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
           const SizedBox(width: 8),
         ],
       ),
-      body: GridView.count(
-        crossAxisCount: 2,
-        padding: const EdgeInsets.all(12),
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        children: [for (final (icon, label, onTap) in modes) BigTile(icon: icon, label: label, onTap: onTap)],
+      body: Column(
+        children: [
+          _ProgressSummary(done: recorded, total: total),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: _Badges(done: recorded, total: total),
+          ),
+          Expanded(
+            child: GridView.count(
+              crossAxisCount: 2,
+              padding: const EdgeInsets.all(12),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              children: [for (final (icon, label, onTap) in modes) BigTile(icon: icon, label: label, onTap: onTap)],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The prompts offered in the chosen country that [speakerId] has recorded.
+Set<String> _recordedBy(BuildContext context, String speakerId) {
+  final services = context.services;
+  final offered = {for (final prompt in services.pack.promptsIn(services.region.value)) prompt.id};
+  return promptsRecordedBy(speakerId, services.store.recordings, offered);
+}
+
+/// How many of the prompts one speaker has recorded, in words and as a bar.
+class _ProgressSummary extends StatelessWidget {
+  const _ProgressSummary({required this.done, required this.total});
+
+  final int done;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 6,
+        children: [
+          Text(context.strings.recordedProgress(done, total)),
+          LinearProgressIndicator(value: total == 0 ? 0 : done / total),
+        ],
+      ),
+    );
+  }
+}
+
+/// A badge for each milestone, lit once one speaker's count reaches it.
+class _Badges extends StatelessWidget {
+  const _Badges({required this.done, required this.total});
+
+  final int done;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final milestone in milestonesFor(total))
+          _Badge(
+            earned: done >= milestone,
+            label: milestone == total ? strings.badgeAll : '$milestone',
+            tooltip: switch ((milestone == total, done >= milestone)) {
+              (true, true) => strings.badgeAllEarned(milestone),
+              (true, false) => strings.badgeAllNotYet(milestone),
+              (false, true) => strings.badgeEarned(milestone),
+              (false, false) => strings.badgeNotYet(milestone),
+            },
+          ),
+      ],
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.earned, required this.label, required this.tooltip});
+
+  final bool earned;
+  final String label;
+  final String tooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colours = theme.colorScheme;
+    return Tooltip(
+      message: tooltip,
+      excludeFromSemantics: true,
+      child: Semantics(
+        label: tooltip,
+        excludeSemantics: true,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: earned ? Colors.amber : colours.surfaceContainerHighest,
+              child: Icon(earned ? Icons.star : Icons.lock_outline, color: earned ? Colors.black87 : colours.outline),
+            ),
+            Text(label, style: theme.textTheme.labelSmall?.copyWith(color: earned ? null : colours.onSurfaceVariant)),
+          ],
+        ),
       ),
     );
   }
@@ -86,11 +196,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
   String? _topic;
   var _query = '';
 
-  Set<String> _recorded() {
-    final services = context.services;
-    final offered = {for (final prompt in services.pack.promptsIn(services.region.value)) prompt.id};
-    return promptsRecordedBy(widget.speaker.id, services.store.recordings, offered);
-  }
+  Set<String> _recorded() => _recordedBy(context, widget.speaker.id);
 
   Future<void> _record(Prompt prompt) async {
     final before = _recorded().length;
@@ -108,10 +214,9 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     final total = context.services.pack.promptsIn(context.services.region.value).length;
     final milestone = milestoneBetween(before: before, after: _recorded().length, total: total);
     if (milestone == null) return;
-    // Replace any message showing rather than queue behind it, as the thanks also confirms the save.
-    ScaffoldMessenger.of(context)
-      ..removeCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.strings.milestoneThanks(milestone))));
+    // Clear any message showing, as the celebration also confirms the save.
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    await celebrateMilestone(context, milestone);
   }
 
   @override
@@ -128,17 +233,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
       appBar: AppBar(title: Text(context.strings.modePhrase)),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 6,
-              children: [
-                Text(context.strings.recordedProgress(said.length, total)),
-                LinearProgressIndicator(value: total == 0 ? 0 : said.length / total),
-              ],
-            ),
-          ),
+          _ProgressSummary(done: said.length, total: total),
           PromptFilterBar(
             topics: services.pack.topics,
             selectedTopic: _topic,

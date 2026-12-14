@@ -157,6 +157,42 @@ abstract class AppLocalizations {
   /// **'{done} of {total} items recorded'**
   String recordedProgress(int done, int total);
 
+  /// No description provided for @badgeEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items: earned'**
+  String badgeEarned(int count);
+
+  /// No description provided for @badgeNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items: not yet'**
+  String badgeNotYet(int count);
+
+  /// No description provided for @badgeAllEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} items: earned'**
+  String badgeAllEarned(int count);
+
+  /// No description provided for @badgeAllNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} items: not yet'**
+  String badgeAllNotYet(int count);
+
+  /// No description provided for @badgeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get badgeAll;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
   /// No description provided for @milestoneThanks.
   ///
   /// In en, this message translates to:

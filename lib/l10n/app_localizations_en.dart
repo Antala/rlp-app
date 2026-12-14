@@ -45,6 +45,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String badgeEarned(int count) {
+    return '$count items: earned';
+  }
+
+  @override
+  String badgeNotYet(int count) {
+    return '$count items: not yet';
+  }
+
+  @override
+  String badgeAllEarned(int count) {
+    return 'All $count items: earned';
+  }
+
+  @override
+  String badgeAllNotYet(int count) {
+    return 'All $count items: not yet';
+  }
+
+  @override
+  String get badgeAll => 'All';
+
+  @override
+  String get keepGoing => 'Keep going';
+
+  @override
   String milestoneThanks(int count) {
     return 'You have recorded $count items. Thank you!';
   }

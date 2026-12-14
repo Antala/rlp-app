@@ -8,10 +8,11 @@ Set<String> promptsRecordedBy(String speakerId, Iterable<Recording> recordings, 
     if (recording.speaker == speakerId && promptIds.contains(recording.promptId)) recording.promptId!,
 };
 
+/// The counts that earn a badge when there are [total] prompts to record:
+/// the fixed milestones below [total], then [total] itself.
+List<int> milestonesFor(int total) => [..._milestones.where((milestone) => milestone < total), if (total > 0) total];
+
 /// The milestone a speaker reaches by going from [before] to [after] of
-/// [total] prompts recorded, [total] itself once all are; null when none.
-int? milestoneBetween({required int before, required int after, required int total}) {
-  if (before < total && after >= total) return total;
-  final reached = _milestones.where((milestone) => milestone < total && before < milestone && after >= milestone);
-  return reached.lastOrNull;
-}
+/// [total] prompts recorded; null when none.
+int? milestoneBetween({required int before, required int after, required int total}) =>
+    milestonesFor(total).where((milestone) => before < milestone && after >= milestone).lastOrNull;

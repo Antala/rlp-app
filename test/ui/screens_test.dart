@@ -426,6 +426,72 @@ void main() {
     expect(tester.widget<Badge>(find.descendant(of: doctor, matching: find.byType(Badge))).isLabelVisible, isFalse);
   });
 
+  testWidgets('after choosing a speaker, record shows only their count and badges', (tester) async {
+    await register(tester, speaker('spk-aaaaaa'));
+    await register(tester, speaker('spk-bbbbbb'));
+    for (final (index, prompt) in pack.prompts.take(25).indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await addRecording(tester, recording('b1', 'spk-bbbbbb'));
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    expect(find.textContaining('items recorded'), findsNothing);
+
+    await tester.tap(find.text('spk-aaaaaa'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('25 of 653 items recorded'), findsOneWidget);
+    expect(find.byTooltip('10 items: earned'), findsOneWidget);
+    expect(find.byTooltip('25 items: earned'), findsOneWidget);
+    expect(find.byTooltip('50 items: not yet'), findsOneWidget);
+    expect(find.byTooltip('All 653 items: not yet'), findsOneWidget);
+    expect(find.text('1 of 653 items recorded'), findsNothing);
+  });
+
+  testWidgets('record\'s count goes up on coming back from a recording', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    await tester.tap(find.text('spk-aaaaaa'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 of 653 items recorded'), findsOneWidget);
+
+    await tester.tap(find.text('Say a phrase'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'need ambulance');
+    await tester.pump();
+    await tester.tap(find.text('I need an ambulance'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleFiles(tester);
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 of 653 items recorded'), findsOneWidget);
+  });
+
+  testWidgets('recording every item earns the All badge', (tester) async {
+    useEditedPack((json) {
+      final first = (json['topics'] as List).first as Map<String, dynamic>;
+      json['topics'] = [first];
+      (json['prompts'] as List).removeWhere((prompt) => (prompt as Map)['topic'] != first['id']);
+    });
+    final prompts = services.pack.prompts;
+    await register(tester, speaker('spk-aaaaaa'));
+    for (final (index, prompt) in prompts.indexed) {
+      await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
+    }
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    await tester.tap(find.text('spk-aaaaaa'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('All ${prompts.length} items: earned'), findsOneWidget);
+  });
+
   testWidgets('record asks for a speaker, then a mode, then a phrase', (tester) async {
     await register(tester, speaker('spk-aaaaaa'));
     await tester.pumpWidget(app(const RecordStartScreen()));
@@ -571,7 +637,7 @@ void main() {
     expect(find.text('1 of 653 items recorded'), findsOneWidget);
   });
 
-  testWidgets('recording a tenth phrase thanks the speaker for the milestone', (tester) async {
+  Future<void> recordTenthItem(WidgetTester tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
     final ids = pack.prompts.map((prompt) => prompt.id).where((id) => id != 'need-ambulance').take(9);
@@ -592,10 +658,32 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await settleFiles(tester);
     await tester.pump(const Duration(milliseconds: 750));
+  }
+
+  testWidgets('recording a tenth item celebrates the milestone with confetti', (tester) async {
+    await recordTenthItem(tester);
 
     expect(find.text('10 of 653 items recorded'), findsOneWidget);
     expect(find.text('You have recorded 10 items. Thank you!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('confetti')), findsOneWidget);
     expect(find.text('Saved'), findsNothing);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('You have recorded 10 items. Thank you!').first),
+      isSemantics(namesRoute: true, scopesRoute: true, label: 'You have recorded 10 items. Thank you!'),
+    );
+
+    await tester.tap(find.text('Keep going'));
+    await tester.pumpAndSettle();
+    expect(find.text('You have recorded 10 items. Thank you!'), findsNothing);
+  });
+
+  testWidgets('a milestone has no confetti when the phone asks for less motion', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await recordTenthItem(tester);
+
+    expect(find.text('You have recorded 10 items. Thank you!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('confetti')), findsNothing);
   });
 
   testWidgets('a recorded phrase is saved with its typed text', (tester) async {
