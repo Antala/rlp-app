@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/domain/language_pack.dart';
+import 'package:rlp_app/domain/prompt_search.dart';
 
 Map<String, dynamic> validPack() => {
   'id': 'demo',
@@ -65,6 +66,7 @@ Map<String, dynamic> validPack() => {
       'topic': 'health',
       'english': 'I need to see a doctor',
       'text': {'Kali': ''},
+      'keywords': ['GP', 'clinic'],
       'picture': {
         'file': 'assets/pictures/openmoji/1FA7A.svg',
         'source': 'openmoji',
@@ -226,6 +228,16 @@ void main() {
     );
   });
 
+  test('reads the keywords a prompt can be found by, and rejects keywords that are not words', () {
+    final pack = parse(validPack());
+    expect(pack.prompts.first.keywords, ['GP', 'clinic']);
+    expect(pack.prompts.last.keywords, isEmpty);
+
+    final json = validPack();
+    ((json['prompts'] as List).first as Map)['keywords'] = [111];
+    expect(() => parse(json), throwsA(isA<LanguagePackException>()));
+  });
+
   group('bundled Karenni pack', () {
     late LanguagePack pack;
 
@@ -240,6 +252,46 @@ void main() {
       pack.requirePicturesIn(files);
       expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(150)));
       expect(pack.pictureSources.map((source) => source.id), ['wikimedia-commons']);
+    });
+
+    test('finds the intended prompt for at least 27 of 30 searches a volunteer might type', () {
+      const searches = {
+        'doctor': 'need-doctor',
+        'GP': 'gp-appointment',
+        'headache': 'have-headache',
+        'head hurts': 'have-headache',
+        'fever': 'have-fever',
+        'temperature': 'have-fever',
+        'painkiller': 'need-something-for-pain',
+        'pregnant': 'im-pregnant',
+        'allergy': 'allergic-reaction',
+        'toilet blocked': 'toilet-blocked',
+        'interpreter': 'need-interpreter',
+        'teacher': 'meet-teacher',
+        'child sick': 'child-is-sick',
+        'child late': 'child-late-today',
+        'uniform': 'school-uniform',
+        'pick up child': 'pick-up-early',
+        'how much': 'how-much-cost',
+        'price': 'how-much-cost',
+        'nappy': 'need-nappies',
+        'rice': 'where-buy-rice',
+        'bus stop': 'where-bus-stop',
+        'cash': 'banknotes',
+        'bank card': 'lost-bank-card',
+        'rent': 'how-much-rent',
+        'heater': 'heater-broken',
+        'phone number': 'your-phone-number',
+        'address': 'my-address-is',
+        'ambulance': 'call-111',
+        'stole': 'was-robbed',
+        'job': 'any-jobs',
+      };
+      final missed = [
+        for (final MapEntry(key: query, value: id) in searches.entries)
+          if (!pack.prompts.any((prompt) => prompt.id == id && matchesSearch(prompt, '', query))) query,
+      ];
+      expect(missed, hasLength(lessThanOrEqualTo(3)), reason: 'missed: $missed');
     });
 
     test('credits every CC BY picture with its title, a named author, its licence and its page', () {
