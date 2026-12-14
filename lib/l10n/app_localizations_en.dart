@@ -249,6 +249,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get regionHeading => 'Country';
 
   @override
+  String get homePoint => 'Point';
+
+  @override
   String packSwitchFailed(String error) {
     return 'Could not open that language: $error';
   }

@@ -19,4 +19,48 @@ void main() {
     final generic = pack.topics.where((topic) => topic.id != 'everyday' && topicIcon(topic) == Icons.chat_bubble);
     expect(generic.map((topic) => topic.id), isEmpty);
   });
+
+  test('the licences credit every picture source with its attribution and licence', () async {
+    final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+    final entries = pictureLicences([pack]).toList();
+    expect(entries.map((entry) => entry.packages), [
+      ['Wikimedia Commons'],
+    ]);
+    final text = entries.single.paragraphs.map((paragraph) => paragraph.text).join('\n');
+    expect(text, contains('Photos from Wikimedia Commons'));
+    expect(text, contains('CC-BY-4.0'));
+    expect(text, contains('https://commons.wikimedia.org/'));
+    expect(text, contains('Clock: "'));
+  });
+
+  test('the licences credit each picture that names its own credit', () {
+    const pack = LanguagePack(
+      id: 'p',
+      name: 'P',
+      languages: [],
+      scripts: [],
+      asrModels: [],
+      topics: [],
+      sources: [PackSource(id: 'commons', name: 'Wikimedia Commons', licence: 'Various')],
+      prompts: [
+        Prompt(
+          id: 'bread',
+          topic: 'food',
+          english: 'Bread',
+          text: {},
+          picture: PromptPicture(file: 'bread.jpg', source: 'commons', credit: 'Loaf by A. Baker, CC BY 4.0'),
+        ),
+        Prompt(
+          id: 'rice',
+          topic: 'food',
+          english: 'Rice',
+          text: {},
+          picture: PromptPicture(file: 'rice.jpg', source: 'commons', credit: 'Rice by B. Grower, CC0'),
+        ),
+      ],
+    );
+    final text = pictureLicences([pack]).single.paragraphs.map((paragraph) => paragraph.text).join('\n');
+    expect(text, contains('Bread: Loaf by A. Baker, CC BY 4.0'));
+    expect(text, contains('Rice: Rice by B. Grower, CC0'));
+  });
 }

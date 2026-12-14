@@ -517,6 +517,12 @@ abstract class AppLocalizations {
   /// **'Country'**
   String get regionHeading;
 
+  /// No description provided for @homePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point'**
+  String get homePoint;
+
   /// No description provided for @packSwitchFailed.
   ///
   /// In en, this message translates to:

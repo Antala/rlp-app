@@ -35,6 +35,35 @@ class PackLanguage {
   final String name;
 }
 
+/// Where a pack's text or pictures come from, and under which licence.
+class PackSource {
+  const PackSource({required this.id, required this.name, required this.licence, this.url, this.attribution});
+
+  final String id;
+  final String name;
+
+  /// SPDX licence identifier, such as `CC-BY-SA-4.0`.
+  final String licence;
+  final String? url;
+
+  /// The credit the licence asks for, shown with the app's licences.
+  final String? attribution;
+}
+
+/// A bundled picture a speaker can point at.
+class PromptPicture {
+  const PromptPicture({required this.file, required this.source, this.credit});
+
+  /// Asset path of a photo bundled with the app.
+  final String file;
+
+  /// The id of one of the pack's sources.
+  final String source;
+
+  /// The credit this picture's own licence asks for, such as its title, author and licence.
+  final String? credit;
+}
+
 /// A country a pack has country-specific prompts for.
 class PackRegion {
   const PackRegion({required this.code, required this.name});
@@ -99,6 +128,7 @@ class Prompt {
     required this.english,
     required this.text,
     this.regions = const [],
+    this.picture,
   });
 
   final String id;
@@ -112,6 +142,9 @@ class Prompt {
 
   /// Text keyed by script code.
   final Map<String, String> text;
+
+  /// A picture to point at; null when the prompt has none.
+  final PromptPicture? picture;
 
   /// The text in [script], empty when the community has not written it yet.
   String textIn(String script) => text[script] ?? '';
@@ -131,6 +164,7 @@ class LanguagePack {
     required this.topics,
     required this.prompts,
     this.regions = const [],
+    this.sources = const [],
   });
 
   /// Parses and validates a pack, throwing [LanguagePackException] on any fault.
@@ -151,6 +185,7 @@ class LanguagePack {
         asrModels: reader.list('asr_models').map(_asrModel).toList(),
         topics: reader.list('topics').map(_topic).toList(),
         regions: reader.optionalList('regions')?.map(_region).toList() ?? const [],
+        sources: reader.optionalList('sources')?.map(_source).toList() ?? const [],
         prompts: reader.list('prompts').map(_prompt).toList(),
       ),
     );
@@ -166,6 +201,25 @@ class LanguagePack {
 
   /// The countries prompts may be for, the first being the default.
   final List<PackRegion> regions;
+
+  final List<PackSource> sources;
+
+  /// The sources at least one picture comes from, in pack order.
+  List<PackSource> get pictureSources {
+    final used = {for (final prompt in prompts) ?prompt.picture?.source};
+    return [
+      for (final source in sources)
+        if (used.contains(source.id)) source,
+    ];
+  }
+
+  /// Throws [LanguagePackException] unless every picture is one of [assets], the bundled file paths.
+  void requirePicturesIn(Set<String> assets) {
+    final missing = prompts.where((prompt) => prompt.picture != null && !assets.contains(prompt.picture!.file));
+    if (missing.isNotEmpty) {
+      throw LanguagePackException('Prompt ${missing.first.id} names missing picture ${missing.first.picture!.file}');
+    }
+  }
 
   List<String> get languageCodes => [for (final language in languages) language.code];
 
@@ -220,9 +274,24 @@ PromptTopic _topic(_Reader reader) => PromptTopic(
   text: reader.optionalStringMap('text') ?? const {},
 );
 
+PackSource _source(_Reader reader) => PackSource(
+  id: reader.string('id'),
+  name: reader.string('name'),
+  licence: reader.string('licence'),
+  url: reader.optionalString('url'),
+  attribution: reader.optionalString('attribution'),
+);
+
+PromptPicture _picture(_Reader reader) => PromptPicture(
+  file: reader.string('file'),
+  source: reader.string('source'),
+  credit: reader.optionalString('credit'),
+);
+
 PackRegion _region(_Reader reader) => PackRegion(code: reader.string('code'), name: reader.string('name'));
 
 Prompt _prompt(_Reader reader) {
+  final picture = reader.optionalObject('picture');
   final regions = reader.optionalStrings('regions');
   if (regions != null && regions.isEmpty) {
     throw LanguagePackException('${reader.path}: lists no countries; leave regions out to suit any country');
@@ -233,6 +302,7 @@ Prompt _prompt(_Reader reader) {
     english: reader.string('english'),
     text: reader.stringMap('text'),
     regions: regions ?? const [],
+    picture: picture == null ? null : _picture(picture),
   );
 }
 
@@ -260,6 +330,20 @@ LanguagePack _validated(LanguagePack pack) {
     if (unknownScripts.isNotEmpty) {
       throw LanguagePackException('Topic ${topic.id} uses undeclared script ${unknownScripts.first}');
     }
+  }
+  final sourceIds = <String>{};
+  for (final source in pack.sources) {
+    if (!sourceIds.add(source.id)) {
+      throw LanguagePackException('Duplicate source id: ${source.id}');
+    }
+  }
+  final unsourced = pack.prompts.where(
+    (prompt) => prompt.picture != null && !sourceIds.contains(prompt.picture!.source),
+  );
+  if (unsourced.isNotEmpty) {
+    throw LanguagePackException(
+      'Prompt ${unsourced.first.id} has a picture from unlisted source ${unsourced.first.picture!.source}',
+    );
   }
   final regionCodes = <String>{};
   for (final region in pack.regions) {
@@ -334,6 +418,8 @@ class _Reader {
     }
     return value;
   }
+
+  _Reader? optionalObject(String key) => _json[key] == null ? null : _Reader(_json[key], '$path.$key');
 
   List<_Reader> list(String key) {
     final value = _json[key];

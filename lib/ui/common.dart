@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app_services.dart';
@@ -10,6 +11,24 @@ extension LocalizationsOf on BuildContext {
   AppServices get services => ServicesScope.of(this);
 
   void showMessage(String message) => ScaffoldMessenger.of(this).showSnackBar(SnackBar(content: Text(message)));
+}
+
+/// A licence entry for each source the packs' pictures come from, crediting it as its licence asks.
+Iterable<LicenseEntry> pictureLicences(List<LanguagePack> packs) sync* {
+  final seen = <String>{};
+  for (final pack in packs) {
+    for (final source in pack.pictureSources) {
+      if (!seen.add(source.id)) continue;
+      final credits = [
+        for (final prompt in pack.prompts)
+          if (prompt.picture?.source == source.id && prompt.picture?.credit != null)
+            '${prompt.english}: ${prompt.picture!.credit}',
+      ];
+      yield LicenseEntryWithLineBreaks([
+        source.name,
+      ], [?source.attribution, 'Licence: ${source.licence}', ?source.url, ...credits].join('\n\n'));
+    }
+  }
 }
 
 /// The icon a topic names, or a speech bubble for a name the app does not know.

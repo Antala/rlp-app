@@ -154,7 +154,8 @@ String? _validRegion(LanguagePack pack, String? code) =>
 Future<List<LanguagePack>> _loadPacks() async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
   final paths = manifest.listAssets().where((path) => path.startsWith('assets/languages/') && path.endsWith('.json'));
-  return [for (final path in paths) LanguagePack.parse(await rootBundle.loadString(path))];
+  final assets = manifest.listAssets().toSet();
+  return [for (final path in paths) LanguagePack.parse(await rootBundle.loadString(path))..requirePicturesIn(assets)];
 }
 
 /// Makes [AppServices] available to every screen below it.
