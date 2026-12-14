@@ -37,8 +37,8 @@ class _RlpAppState extends State<RlpApp> {
       child: MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,
-        theme: _theme(Brightness.light),
-        darkTheme: _theme(Brightness.dark),
+        theme: appTheme(Brightness.light),
+        darkTheme: appTheme(Brightness.dark),
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
@@ -54,11 +54,17 @@ class _RlpAppState extends State<RlpApp> {
   }
 }
 
-ThemeData _theme(Brightness brightness) {
+ThemeData appTheme(Brightness brightness) {
   final base = ThemeData(colorSchemeSeed: const Color(0xFF00696E), brightness: brightness, useMaterial3: true);
   // Large touch targets for users with limited literacy.
+  final colours = base.colorScheme;
   return base.copyWith(
     materialTapTargetSize: MaterialTapTargetSize.padded,
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: colours.surfaceContainerHigh,
+      foregroundColor: colours.primary,
+    ),
+    chipTheme: base.chipTheme.copyWith(selectedColor: colours.surfaceContainerHighest),
     filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(64, 56))),
     outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size(64, 56))),
   );
