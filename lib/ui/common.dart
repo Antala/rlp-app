@@ -161,3 +161,79 @@ class _PlayButtonState extends State<PlayButton> {
     );
   }
 }
+
+/// A search box over prompts, and a chip per topic to narrow them to one.
+class PromptFilterBar extends StatelessWidget {
+  const PromptFilterBar({
+    super.key,
+    required this.topics,
+    required this.selectedTopic,
+    required this.onSearch,
+    required this.onTopic,
+  });
+
+  final List<PromptTopic> topics;
+
+  /// The chosen topic's id; null for all topics.
+  final String? selectedTopic;
+  final ValueChanged<String> onSearch;
+  final ValueChanged<String?> onTopic;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          child: SearchBar(leading: const Icon(Icons.search), hintText: context.strings.search, onChanged: onSearch),
+        ),
+        _TopicChips(
+          topics: topics,
+          script: context.services.script.value,
+          selected: selectedTopic,
+          onSelected: onTopic,
+        ),
+      ],
+    );
+  }
+}
+
+class _TopicChips extends StatelessWidget {
+  const _TopicChips({required this.topics, required this.script, required this.selected, required this.onSelected});
+
+  final List<PromptTopic> topics;
+  final String script;
+  final String? selected;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Row(
+        spacing: 8,
+        children: [
+          ChoiceChip(label: Text(strings.topicAll), selected: selected == null, onSelected: (_) => onSelected(null)),
+          for (final topic in topics)
+            ChoiceChip(
+              avatar: Icon(topicIcon(topic)),
+              label: topic.textIn(script).trim().isEmpty
+                  ? Text(topic.english)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(topic.english),
+                        ScriptText(topic.textIn(script), script: script),
+                      ],
+                    ),
+              selected: selected == topic.id,
+              onSelected: (_) => onSelected(topic.id),
+            ),
+        ],
+      ),
+    );
+  }
+}

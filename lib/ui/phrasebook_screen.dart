@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../domain/consent_policy.dart';
 import '../domain/language_pack.dart';
 import '../domain/phrase_text.dart';
+import '../domain/prompt_search.dart';
 import '../domain/recording.dart';
 import 'common.dart';
 
@@ -18,11 +19,8 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
   String? _topic;
   var _query = '';
 
-  bool _matches(Prompt prompt, String text) {
-    if (_topic != null && prompt.topic != _topic) return false;
-    final query = _query.trim().toLowerCase();
-    return query.isEmpty || prompt.english.toLowerCase().contains(query) || text.toLowerCase().contains(query);
-  }
+  bool _matches(Prompt prompt, String text) =>
+      (_topic == null || prompt.topic == _topic) && matchesSearch(prompt, text, _query);
 
   @override
   Widget build(BuildContext context) {
@@ -50,19 +48,11 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
       appBar: AppBar(title: Text(strings.homePhrasebook)),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-            child: SearchBar(
-              leading: const Icon(Icons.search),
-              hintText: strings.search,
-              onChanged: (value) => setState(() => _query = value),
-            ),
-          ),
-          _TopicChips(
+          PromptFilterBar(
             topics: services.pack.topics,
-            script: script,
-            selected: _topic,
-            onSelected: (topic) => setState(() => _topic = topic),
+            selectedTopic: _topic,
+            onSearch: (query) => setState(() => _query = query),
+            onTopic: (topic) => setState(() => _topic = topic),
           ),
           Expanded(
             child: ListView.separated(
@@ -72,45 +62,6 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                   _PhraseTile(prompt: shown[index].prompt, recordings: shown[index].recordings, script: script),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TopicChips extends StatelessWidget {
-  const _TopicChips({required this.topics, required this.script, required this.selected, required this.onSelected});
-
-  final List<PromptTopic> topics;
-  final String script;
-  final String? selected;
-  final ValueChanged<String?> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = context.strings;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        spacing: 8,
-        children: [
-          ChoiceChip(label: Text(strings.topicAll), selected: selected == null, onSelected: (_) => onSelected(null)),
-          for (final topic in topics)
-            ChoiceChip(
-              avatar: Icon(topicIcon(topic)),
-              label: topic.textIn(script).trim().isEmpty
-                  ? Text(topic.english)
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(topic.english),
-                        ScriptText(topic.textIn(script), script: script),
-                      ],
-                    ),
-              selected: selected == topic.id,
-              onSelected: (_) => onSelected(topic.id),
-            ),
         ],
       ),
     );

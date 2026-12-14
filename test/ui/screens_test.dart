@@ -75,6 +75,8 @@ void main() {
 
   tearDown(() => root.delete(recursive: true));
 
+  final pointGrid = find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable));
+
   Widget app(Widget home, {Future<void> Function(String packId)? switchPack}) => ServicesScope(
     services: services,
     switchPack: switchPack ?? (_) async {},
@@ -156,7 +158,7 @@ void main() {
   testWidgets('point draws a picture as an image filling its tile', (tester) async {
     await tester.pumpWidget(app(const PointScreen()));
     final tile = find.byKey(const ValueKey('clock'));
-    await tester.scrollUntilVisible(tile, 300);
+    await tester.scrollUntilVisible(tile, 300, scrollable: pointGrid);
     final image = tester.widget<Image>(find.descendant(of: tile, matching: find.byType(Image)));
     expect(image.fit, BoxFit.cover);
     expect(image.semanticLabel, 'Clock');
@@ -223,6 +225,44 @@ void main() {
     await tester.pump();
     expect(find.text('I need an ambulance'), findsOneWidget);
     expect(find.text('Hello'), findsNothing);
+  });
+
+  testWidgets('phrasebook search matches words in any order', (tester) async {
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+    await tester.enterText(find.byType(SearchBar), 'child sick');
+    await tester.pump();
+    expect(find.text('My child is sick'), findsOneWidget);
+    expect(find.text('Hello'), findsNothing);
+  });
+
+  testWidgets('point search shows only the matching pictures', (tester) async {
+    await tester.pumpWidget(app(const PointScreen()));
+    await tester.enterText(find.byType(SearchBar), 'thermometers');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('thermometer')), findsOneWidget);
+    expect(find.byKey(const ValueKey('clock')), findsNothing);
+  });
+
+  testWidgets('point filters pictures by topic', (tester) async {
+    await tester.pumpWidget(app(const PointScreen()));
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Pharmacy'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Pharmacy'));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('clock')), findsNothing);
+    expect(find.byKey(const ValueKey('thermometer')), findsOneWidget);
+  });
+
+  testWidgets('the record list searches and filters by topic', (tester) async {
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-00aa11'))));
+    await tester.enterText(find.byType(SearchBar), 'child sick');
+    await tester.pump();
+    expect(find.text('My child is sick'), findsOneWidget);
+    expect(find.text('Hello'), findsNothing);
+
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'School'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'School'));
+    await tester.pump();
+    expect(find.text('My child is sick'), findsNothing);
   });
 
   testWidgets('registering needs the paper form confirmed, then stores a random id', (tester) async {
@@ -301,7 +341,7 @@ void main() {
 
   testWidgets('point shows a picture for every phrase that has one', (tester) async {
     await tester.pumpWidget(app(const PointScreen()));
-    final position = tester.state<ScrollableState>(find.byType(Scrollable)).position;
+    final position = tester.state<ScrollableState>(pointGrid).position;
     final shown = <String>{};
     while (true) {
       for (final tile in find.byType(Card).evaluate()) {
@@ -311,7 +351,7 @@ void main() {
         shown.add(id);
       }
       if (position.pixels >= position.maxScrollExtent) break;
-      await tester.drag(find.byType(Scrollable), const Offset(0, -300));
+      await tester.drag(pointGrid, const Offset(0, -300));
       await tester.pump();
     }
     expect(shown, {
@@ -329,7 +369,7 @@ void main() {
     });
     await tester.pumpWidget(app(const PointScreen()));
 
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400, scrollable: pointGrid);
     await tester.tap(find.byKey(const ValueKey('need-doctor')));
     await tester.pumpAndSettle();
 
@@ -347,7 +387,7 @@ void main() {
     });
     await tester.pumpWidget(app(const PointScreen()));
 
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400, scrollable: pointGrid);
     await tester.tap(find.byKey(const ValueKey('need-doctor')));
     await tester.pumpAndSettle();
 
