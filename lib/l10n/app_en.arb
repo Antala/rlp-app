@@ -54,6 +54,7 @@
     }
   },
   "badgeAll": "All",
+  "keepGoing": "Keep going",
   "milestoneThanks": "You have recorded {count} items. Thank you!",
   "@milestoneThanks": {
     "placeholders": {

@@ -592,7 +592,7 @@ void main() {
     expect(find.text('1 of 653 items recorded'), findsOneWidget);
   });
 
-  testWidgets('recording a tenth phrase thanks the speaker for the milestone', (tester) async {
+  Future<void> recordTenthItem(WidgetTester tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
     final ids = pack.prompts.map((prompt) => prompt.id).where((id) => id != 'need-ambulance').take(9);
@@ -613,10 +613,28 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await settleFiles(tester);
     await tester.pump(const Duration(milliseconds: 750));
+  }
+
+  testWidgets('recording a tenth item celebrates the milestone with confetti', (tester) async {
+    await recordTenthItem(tester);
 
     expect(find.text('10 of 653 items recorded'), findsOneWidget);
     expect(find.text('You have recorded 10 items. Thank you!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('confetti')), findsOneWidget);
     expect(find.text('Saved'), findsNothing);
+
+    await tester.tap(find.text('Keep going'));
+    await tester.pumpAndSettle();
+    expect(find.text('You have recorded 10 items. Thank you!'), findsNothing);
+  });
+
+  testWidgets('a milestone has no confetti when the phone asks for less motion', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await recordTenthItem(tester);
+
+    expect(find.text('You have recorded 10 items. Thank you!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('confetti')), findsNothing);
   });
 
   testWidgets('a recorded phrase is saved with its typed text', (tester) async {

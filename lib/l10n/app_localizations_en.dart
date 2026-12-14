@@ -68,6 +68,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeAll => 'All';
 
   @override
+  String get keepGoing => 'Keep going';
+
+  @override
   String milestoneThanks(int count) {
     return 'You have recorded $count items. Thank you!';
   }

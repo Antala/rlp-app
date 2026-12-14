@@ -8,6 +8,7 @@ import '../domain/recording_progress.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import 'common.dart';
+import 'milestone_celebration.dart';
 import 'record_clip_screen.dart';
 import 'speaker_picker.dart';
 
@@ -208,10 +209,9 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     final total = context.services.pack.promptsIn(context.services.region.value).length;
     final milestone = milestoneBetween(before: before, after: _recorded().length, total: total);
     if (milestone == null) return;
-    // Replace any message showing rather than queue behind it, as the thanks also confirms the save.
-    ScaffoldMessenger.of(context)
-      ..removeCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.strings.milestoneThanks(milestone))));
+    // Clear any message showing, as the celebration also confirms the save.
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    await celebrateMilestone(context, milestone);
   }
 
   @override

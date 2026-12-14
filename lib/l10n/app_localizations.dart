@@ -187,6 +187,12 @@ abstract class AppLocalizations {
   /// **'All'**
   String get badgeAll;
 
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
   /// No description provided for @milestoneThanks.
   ///
   /// In en, this message translates to:
