@@ -1,0 +1,308 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Refugee Language Project';
+
+  @override
+  String get homePhrasebook => 'Phrasebook';
+
+  @override
+  String get homeRecord => 'Record';
+
+  @override
+  String get homeValidate => 'Check';
+
+  @override
+  String get homeSpeakers => 'Speakers';
+
+  @override
+  String get homeExport => 'Export';
+
+  @override
+  String get homeSettings => 'Settings';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categorySchool => 'School';
+
+  @override
+  String get categoryGovernment => 'Government';
+
+  @override
+  String get categoryEveryday => 'Everyday';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get noText => 'No text yet';
+
+  @override
+  String get noRecordingYet => 'No recording yet';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get registerSpeaker => 'New speaker';
+
+  @override
+  String get speakerNumber => 'Speaker number';
+
+  @override
+  String get writeIdOnForm => 'Write this number on the paper consent form.';
+
+  @override
+  String get formSignedConfirm => 'The paper form is signed and shows this number';
+
+  @override
+  String get varietyHeading => 'Which language do they speak?';
+
+  @override
+  String get varietyOther => 'Other';
+
+  @override
+  String get varietyUnknown => 'Not sure';
+
+  @override
+  String get scopesHeading => 'Their recordings may be:';
+
+  @override
+  String get scopePhrasebook => 'Played to others in the phrasebook';
+
+  @override
+  String get scopeTraining => 'Used to train speech and translation tools';
+
+  @override
+  String get scopeShare => 'Shared outside the project';
+
+  @override
+  String get scopesRequired => 'Tick at least one.';
+
+  @override
+  String get consentAudioHeading => 'Spoken consent (optional)';
+
+  @override
+  String get noSpeakers => 'No speakers yet.';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get withdrawTitle => 'Withdraw a speaker';
+
+  @override
+  String withdrawConfirm(String id, int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count recordings', one: '1 recording');
+    return 'Withdraw $id? This deletes $_temp0 and the spoken consent from this phone. It cannot be undone.';
+  }
+
+  @override
+  String get withdrawn => 'Withdrawn';
+
+  @override
+  String withdrawDone(String id) {
+    return '$id withdrawn. Their recordings are deleted.';
+  }
+
+  @override
+  String withdrawFailed(String error) {
+    return 'Withdrawal failed: $error. Try again.';
+  }
+
+  @override
+  String get invalidSpeakerNumber => 'That is not a speaker number';
+
+  @override
+  String get unknownSpeaker => 'No speaker has that number';
+
+  @override
+  String get chooseSpeaker => 'Who is speaking?';
+
+  @override
+  String get chooseValidator => 'Who is checking?';
+
+  @override
+  String get chooseMode => 'What will they record?';
+
+  @override
+  String get modePhrase => 'Say a phrase';
+
+  @override
+  String get modeRead => 'Read aloud';
+
+  @override
+  String get modeTranslate => 'Translate';
+
+  @override
+  String get modeFree => 'Free speech';
+
+  @override
+  String get englishSentence => 'English sentence';
+
+  @override
+  String nothingToRead(String script) {
+    return 'Nothing to read in $script yet.';
+  }
+
+  @override
+  String get record => 'Record';
+
+  @override
+  String get recordAgain => 'Record again';
+
+  @override
+  String secondsLeft(int seconds) {
+    return '$seconds s left';
+  }
+
+  @override
+  String textLabel(String script) {
+    return 'Text in $script (optional)';
+  }
+
+  @override
+  String get transcribe => 'Transcribe';
+
+  @override
+  String transcribeNote(String languages) {
+    return 'A draft from a model trained on $languages. Please correct it.';
+  }
+
+  @override
+  String transcribeFailed(String error) {
+    return 'Transcription failed: $error';
+  }
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String saveFailed(String error) {
+    return 'Could not save: $error';
+  }
+
+  @override
+  String get microphoneDenied => 'Allow the microphone to record.';
+
+  @override
+  String recordingFailed(String error) {
+    return 'Recording failed: $error';
+  }
+
+  @override
+  String get nothingToValidate => 'Nothing to check.';
+
+  @override
+  String get verdictOk => 'Good';
+
+  @override
+  String get verdictBad => 'Bad';
+
+  @override
+  String get correctText => 'Correct the text (optional)';
+
+  @override
+  String exportSummary(int recordings, int speakers, int withdrawn) {
+    return '$recordings recordings · $speakers speakers · $withdrawn withdrawn';
+  }
+
+  @override
+  String get exportButton => 'Export zip';
+
+  @override
+  String get exportNote =>
+      'This zip holds the recordings of every speaker who has not withdrawn, whatever they agreed to. Give it only to the community\'s data keeper.';
+
+  @override
+  String exportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String get scriptHeading => 'Script';
+
+  @override
+  String get languageHeading => 'Language';
+
+  @override
+  String packSwitchFailed(String error) {
+    return 'Could not open that language: $error';
+  }
+
+  @override
+  String get speechModelHeading => 'Speech recognition';
+
+  @override
+  String modelTrainedOn(String languages) {
+    return 'Trained on $languages only.';
+  }
+
+  @override
+  String modelDetails(String licence, int size) {
+    return '$licence · $size MB';
+  }
+
+  @override
+  String get modelInstalled => 'Installed';
+
+  @override
+  String get modelDownload => 'Download';
+
+  @override
+  String get modelImport => 'Import files';
+
+  @override
+  String modelImportHint(String files) {
+    return 'Choose these files: $files';
+  }
+
+  @override
+  String get modelRemove => 'Remove';
+
+  @override
+  String get modelRemovePartial => 'Remove partial download';
+
+  @override
+  String modelFailed(String error) {
+    return 'Failed: $error. Try again to continue.';
+  }
+
+  @override
+  String get noModels => 'No speech model for this language.';
+
+  @override
+  String get licences => 'Licences';
+}

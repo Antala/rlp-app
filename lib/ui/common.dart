@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+
+import '../app_services.dart';
+import '../domain/language_pack.dart';
+import '../l10n/app_localizations.dart';
+
+extension LocalizationsOf on BuildContext {
+  AppLocalizations get strings => AppLocalizations.of(this);
+
+  AppServices get services => ServicesScope.of(this);
+
+  void showMessage(String message) => ScaffoldMessenger.of(this).showSnackBar(SnackBar(content: Text(message)));
+}
+
+IconData categoryIcon(PromptCategory category) => switch (category) {
+  PromptCategory.health => Icons.local_hospital,
+  PromptCategory.school => Icons.school,
+  PromptCategory.government => Icons.account_balance,
+  PromptCategory.everyday => Icons.chat_bubble,
+};
+
+String categoryLabel(AppLocalizations strings, PromptCategory category) => switch (category) {
+  PromptCategory.health => strings.categoryHealth,
+  PromptCategory.school => strings.categorySchool,
+  PromptCategory.government => strings.categoryGovernment,
+  PromptCategory.everyday => strings.categoryEveryday,
+};
+
+/// Names a speaker's variety: a pack language, or other or unknown.
+String varietyLabel(BuildContext context, String variety) => switch (variety) {
+  'other' => context.strings.varietyOther,
+  'unknown' => context.strings.varietyUnknown,
+  _ => context.services.pack.languageName(variety),
+};
+
+/// Text in a pack script, drawn with that script's bundled font.
+class ScriptText extends StatelessWidget {
+  const ScriptText(this.text, {super.key, required this.script, this.style});
+
+  final String text;
+  final String script;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final font = context.services.pack.script(script).font;
+    return Text(text, style: (style ?? const TextStyle()).copyWith(fontFamily: font));
+  }
+}
+
+/// A large icon-led button for the home grid and mode choices.
+class BigTile extends StatelessWidget {
+  const BigTile({super.key, required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colours = Theme.of(context).colorScheme;
+    return Card.filled(
+      color: colours.primaryContainer,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 56, color: colours.onPrimaryContainer),
+              const SizedBox(height: 8),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colours.onPrimaryContainer),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Plays one file through the shared player, showing stop while it plays.
+class PlayButton extends StatefulWidget {
+  const PlayButton({super.key, required this.path, this.size = 48});
+
+  final String path;
+  final double size;
+
+  @override
+  State<PlayButton> createState() => _PlayButtonState();
+}
+
+class _PlayButtonState extends State<PlayButton> {
+  var _playing = false;
+
+  Future<void> _toggle() async {
+    final player = context.services.player;
+    if (_playing) {
+      await player.stop();
+      return;
+    }
+    setState(() => _playing = true);
+    try {
+      await player.play(widget.path);
+    } finally {
+      if (mounted) {
+        setState(() => _playing = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton.filledTonal(
+      iconSize: widget.size,
+      tooltip: _playing ? context.strings.stop : context.strings.play,
+      icon: Icon(_playing ? Icons.stop : Icons.play_arrow),
+      onPressed: _toggle,
+    );
+  }
+}

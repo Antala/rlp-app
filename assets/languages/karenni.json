@@ -1,0 +1,690 @@
+{
+  "id": "karenni",
+  "name": "Karenni",
+  "sources": [
+    {
+      "id": "refugee-phrasebook",
+      "name": "Refugee Phrasebook",
+      "url": "https://refugeephrasebook.de/",
+      "licence": "CC0-1.0",
+      "note": "English taken from its public medical and main phrase spreadsheets, sometimes shortened"
+    },
+    {
+      "id": "rlp",
+      "name": "Refugee Language Project",
+      "licence": "CC0-1.0",
+      "note": "Written for this pack where the phrasebook has no school or government phrase"
+    }
+  ],
+  "languages": [
+    {
+      "code": "kyu",
+      "name": "Western Kayah"
+    },
+    {
+      "code": "eky",
+      "name": "Eastern Kayah"
+    },
+    {
+      "code": "pdu",
+      "name": "Kayan"
+    }
+  ],
+  "scripts": [
+    {
+      "code": "Kali",
+      "name": "Kayah Li",
+      "font": "NotoSansKayahLi"
+    },
+    {
+      "code": "Latn",
+      "name": "Latin"
+    },
+    {
+      "code": "Mymr",
+      "name": "Myanmar"
+    }
+  ],
+  "asr_models": [
+    {
+      "id": "omnilingual-300m-int8",
+      "name": "Meta Omnilingual ASR 300M CTC (int8, sherpa-onnx)",
+      "languages": [
+        "kyu"
+      ],
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main",
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "bytes": 365352120,
+          "sha256": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c"
+        },
+        {
+          "name": "tokens.txt",
+          "bytes": 86423,
+          "sha256": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31"
+        }
+      ],
+      "licence": "Apache-2.0",
+      "size_mb": 349
+    }
+  ],
+  "prompts": [
+    {
+      "id": "need-doctor",
+      "category": "health",
+      "english": "I need to see a doctor",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "need-hospital",
+      "category": "health",
+      "english": "I need to go to the hospital",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "need-ambulance",
+      "category": "health",
+      "english": "I need an ambulance",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "where-fill-prescription",
+      "category": "health",
+      "english": "Where can I fill this prescription?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "when-come-back",
+      "category": "health",
+      "english": "When do I have to come back?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "it-hurts-here",
+      "category": "health",
+      "english": "It hurts here",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "pain-all-the-time",
+      "category": "health",
+      "english": "The pain is there all the time",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "pain-comes-and-goes",
+      "category": "health",
+      "english": "The pain comes and goes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "have-fever",
+      "category": "health",
+      "english": "I have a fever",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "feel-dizzy",
+      "category": "health",
+      "english": "I feel dizzy",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "difficulty-breathing",
+      "category": "health",
+      "english": "I have difficulty breathing",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "have-cough",
+      "category": "health",
+      "english": "I have a cough",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "chest-pain",
+      "category": "health",
+      "english": "I have chest pain",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "stomach-ache",
+      "category": "health",
+      "english": "I have stomach ache",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "have-diarrhoea",
+      "category": "health",
+      "english": "I have diarrhoea",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "have-headache",
+      "category": "health",
+      "english": "I have a headache",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "might-be-pregnant",
+      "category": "health",
+      "english": "I might be pregnant",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "have-diabetes",
+      "category": "health",
+      "english": "I have diabetes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "this-is-my-medication",
+      "category": "health",
+      "english": "This is my medication",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "take-medication-every-day",
+      "category": "health",
+      "english": "I take this medication every day",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "need-more-medication",
+      "category": "health",
+      "english": "I need more of this medication",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "child-is-sick",
+      "category": "health",
+      "english": "My child is sick",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "allergic-reaction",
+      "category": "health",
+      "english": "I am having an allergic reaction",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "child-sick-no-school",
+      "category": "school",
+      "english": "My child is sick and cannot come to school today",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-start-time",
+      "category": "school",
+      "english": "What time does school start?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-finish-time",
+      "category": "school",
+      "english": "What time does school finish?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "bring-lunch",
+      "category": "school",
+      "english": "Does my child need to bring lunch?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "meet-teacher",
+      "category": "school",
+      "english": "I would like to meet my child's teacher",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "which-class",
+      "category": "school",
+      "english": "Which class is my child in?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "school-uniform",
+      "category": "school",
+      "english": "Where can I buy the school uniform?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "interpreter-for-meeting",
+      "category": "school",
+      "english": "Please book an interpreter for the meeting",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "write-that-down",
+      "category": "school",
+      "english": "Can you write that down for me, please?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "need-interpreter",
+      "category": "government",
+      "english": "I need an interpreter",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "what-documents",
+      "category": "government",
+      "english": "What documents must be presented?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "want-appointment",
+      "category": "government",
+      "english": "I would like an appointment",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "how-long-wait",
+      "category": "government",
+      "english": "How long do we have to wait here?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "which-form",
+      "category": "government",
+      "english": "Which form do I need to fill in?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "help-with-form",
+      "category": "government",
+      "english": "Can you help me fill in this form?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "what-letter-means",
+      "category": "government",
+      "english": "What does this letter mean?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "where-sign",
+      "category": "government",
+      "english": "Where do I sign?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "lost-documents",
+      "category": "government",
+      "english": "I have lost my documents",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "call-police",
+      "category": "government",
+      "english": "Please call the police",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "hello",
+      "category": "everyday",
+      "english": "Hello",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "thank-you",
+      "category": "everyday",
+      "english": "Thank you",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "sorry",
+      "category": "everyday",
+      "english": "Sorry",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "please",
+      "category": "everyday",
+      "english": "Please",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "yes",
+      "category": "everyday",
+      "english": "Yes",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "no",
+      "category": "everyday",
+      "english": "No",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "my-name-is",
+      "category": "everyday",
+      "english": "My name is ...",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "what-is-your-name",
+      "category": "everyday",
+      "english": "What is your name?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "dont-understand",
+      "category": "everyday",
+      "english": "I don't understand",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "speak-slowly",
+      "category": "everyday",
+      "english": "Please speak slowly",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "rlp"
+    },
+    {
+      "id": "speak-english",
+      "category": "everyday",
+      "english": "Do you speak English?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "help-me",
+      "category": "everyday",
+      "english": "Please help me!",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "dont-know",
+      "category": "everyday",
+      "english": "I don't know",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    },
+    {
+      "id": "where-toilet",
+      "category": "everyday",
+      "english": "Where is the toilet?",
+      "text": {
+        "Kali": "",
+        "Latn": "",
+        "Mymr": ""
+      },
+      "source": "refugee-phrasebook"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+import 'package:flutter/material.dart';
+
+import '../domain/language_pack.dart';
+import '../domain/phrase_text.dart';
+import '../domain/record_cue.dart';
+import '../domain/recording.dart';
+import '../domain/speaker.dart';
+import 'common.dart';
+import 'record_clip_screen.dart';
+import 'speaker_picker.dart';
+
+/// Picks who is speaking, then what kind of recording to make.
+class RecordStartScreen extends StatefulWidget {
+  const RecordStartScreen({super.key});
+
+  @override
+  State<RecordStartScreen> createState() => _RecordStartScreenState();
+}
+
+class _RecordStartScreenState extends State<RecordStartScreen> {
+  Speaker? _speaker;
+
+  void _open(Widget screen) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    final speaker = _speaker;
+    if (speaker == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(strings.homeRecord)),
+        body: SpeakerPicker(title: strings.chooseSpeaker, onPicked: (picked) => setState(() => _speaker = picked)),
+      );
+    }
+    final modes = [
+      (Icons.translate, strings.modePhrase, () => _open(PromptPickerScreen(speaker: speaker))),
+      (Icons.chrome_reader_mode, strings.modeRead, () => _open(ReadingPickerScreen(speaker: speaker))),
+      (Icons.edit_note, strings.modeTranslate, () => _open(TranslateEntryScreen(speaker: speaker))),
+      (
+        Icons.record_voice_over,
+        strings.modeFree,
+        () => _open(
+          RecordClipScreen(
+            speaker: speaker,
+            cue: const RecordCue(mode: RecordingMode.free),
+          ),
+        ),
+      ),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(strings.chooseMode),
+        actions: [
+          ActionChip(
+            avatar: const Icon(Icons.badge),
+            label: Text(speaker.id),
+            onPressed: () => setState(() => _speaker = null),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: GridView.count(
+        crossAxisCount: 2,
+        padding: const EdgeInsets.all(12),
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        children: [for (final (icon, label, onTap) in modes) BigTile(icon: icon, label: label, onTap: onTap)],
+      ),
+    );
+  }
+}
+
+/// Lists the pack's English prompts, ticking those this speaker has said.
+class PromptPickerScreen extends StatefulWidget {
+  const PromptPickerScreen({super.key, required this.speaker});
+
+  final Speaker speaker;
+
+  @override
+  State<PromptPickerScreen> createState() => _PromptPickerScreenState();
+}
+
+class _PromptPickerScreenState extends State<PromptPickerScreen> {
+  Future<void> _record(Prompt prompt) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RecordClipScreen(
+          speaker: widget.speaker,
+          cue: RecordCue(mode: RecordingMode.phrase, english: prompt.english, promptId: prompt.id),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = context.services;
+    final said = {
+      for (final recording in services.store.recordings)
+        if (recording.speaker == widget.speaker.id) recording.promptId,
+    };
+    final prompts = services.pack.prompts;
+    return Scaffold(
+      appBar: AppBar(title: Text(context.strings.modePhrase)),
+      body: ListView.separated(
+        itemCount: prompts.length,
+        separatorBuilder: (_, _) => const Divider(height: 1),
+        itemBuilder: (context, index) {
+          final prompt = prompts[index];
+          return ListTile(
+            leading: Icon(categoryIcon(prompt.category), size: 32),
+            title: Text(prompt.english, style: Theme.of(context).textTheme.titleMedium),
+            trailing: said.contains(prompt.id)
+                ? const Icon(Icons.check_circle, color: Colors.green)
+                : const Icon(Icons.mic),
+            onTap: () => _record(prompt),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Lists texts in the chosen script for the speaker to read aloud.
+class ReadingPickerScreen extends StatelessWidget {
+  const ReadingPickerScreen({super.key, required this.speaker});
+
+  final Speaker speaker;
+
+  @override
+  Widget build(BuildContext context) {
+    final services = context.services;
+    final script = services.script.value;
+    final texts = readingTexts(
+      pack: services.pack,
+      script: script,
+      recordings: services.store.recordings,
+      speakers: services.store.speakersById,
+    );
+    return Scaffold(
+      appBar: AppBar(title: Text(context.strings.modeRead)),
+      body: texts.isEmpty
+          ? Center(child: Text(context.strings.nothingToRead(services.pack.script(script).name)))
+          : ListView.separated(
+              itemCount: texts.length,
+              separatorBuilder: (_, _) => const Divider(height: 1),
+              itemBuilder: (context, index) {
+                final text = texts[index];
+                return ListTile(
+                  title: ScriptText(text.text, script: script, style: Theme.of(context).textTheme.headlineSmall),
+                  subtitle: text.english == null ? null : Text(text.english!),
+                  trailing: const Icon(Icons.mic),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => RecordClipScreen(
+                        speaker: speaker,
+                        cue: RecordCue(
+                          mode: RecordingMode.read,
+                          english: text.english,
+                          promptId: text.promptId,
+                          text: text.text,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+    );
+  }
+}
+
+/// Takes an English sentence that is not in the pack, for the speaker to say.
+class TranslateEntryScreen extends StatefulWidget {
+  const TranslateEntryScreen({super.key, required this.speaker});
+
+  final Speaker speaker;
+
+  @override
+  State<TranslateEntryScreen> createState() => _TranslateEntryScreenState();
+}
+
+class _TranslateEntryScreenState extends State<TranslateEntryScreen> {
+  final _english = TextEditingController();
+
+  @override
+  void dispose() {
+    _english.dispose();
+    super.dispose();
+  }
+
+  Future<void> _next() async {
+    final english = _english.text.trim();
+    if (english.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RecordClipScreen(
+          speaker: widget.speaker,
+          cue: RecordCue(mode: RecordingMode.translate, english: english),
+        ),
+      ),
+    );
+    _english.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return Scaffold(
+      appBar: AppBar(title: Text(strings.modeTranslate)),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _english,
+              autofocus: true,
+              maxLines: 3,
+              style: Theme.of(context).textTheme.titleLarge,
+              decoration: InputDecoration(labelText: strings.englishSentence, border: const OutlineInputBorder()),
+              onSubmitted: (_) => _next(),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(icon: const Icon(Icons.mic), label: Text(strings.next), onPressed: _next),
+          ],
+        ),
+      ),
+    );
+  }
+}
