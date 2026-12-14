@@ -20,6 +20,7 @@ import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/ui/export_screen.dart';
 import 'package:rlp_app/ui/home_screen.dart';
 import 'package:rlp_app/ui/phrasebook_screen.dart';
+import 'package:rlp_app/ui/point_screen.dart';
 import 'package:rlp_app/ui/record_clip_screen.dart';
 import 'package:rlp_app/ui/record_screens.dart';
 import 'package:rlp_app/ui/register_speaker_screen.dart';
@@ -87,9 +88,9 @@ void main() {
     ),
   );
 
-  testWidgets('home offers the six areas', (tester) async {
+  testWidgets('home offers the seven areas', (tester) async {
     await tester.pumpWidget(app(const HomeScreen()));
-    for (final label in ['Phrasebook', 'Record', 'Check', 'Speakers', 'Export', 'Settings']) {
+    for (final label in ['Phrasebook', 'Point', 'Record', 'Check', 'Speakers', 'Export', 'Settings']) {
       expect(find.text(label), findsOneWidget);
     }
   });
@@ -141,6 +142,16 @@ void main() {
       },
     ]);
   }
+
+  testWidgets('home leaves out Point when the pack has no pictures', (tester) async {
+    useEditedPack((json) {
+      for (final prompt in json['prompts'] as List) {
+        (prompt as Map).remove('picture');
+      }
+    });
+    await tester.pumpWidget(app(const HomeScreen()));
+    expect(find.text('Point'), findsNothing);
+  });
 
   testWidgets('a topic chip also shows the topic name in the chosen script', (tester) async {
     useEditedPack((json) => ((json['topics'] as List).first as Map<String, dynamic>)['text'] = {'Kali': 'ꤊꤢ'});
@@ -278,6 +289,41 @@ void main() {
 
   Future<void> register(WidgetTester tester, Speaker speaker) =>
       tester.runAsync(() => services.store.registerSpeaker(speaker));
+
+  testWidgets('point shows a picture for every phrase that has one', (tester) async {
+    await tester.pumpWidget(app(const PointScreen()));
+    final position = tester.state<ScrollableState>(find.byType(Scrollable)).position;
+    final shown = <String>{};
+    while (true) {
+      for (final tile in find.byType(Card).evaluate()) {
+        final id = (tile.widget.key! as ValueKey<String>).value;
+        final english = pack.prompts.firstWhere((prompt) => prompt.id == id).english;
+        expect(find.descendant(of: find.byKey(ValueKey(id)), matching: find.bySemanticsLabel(english)), findsOneWidget);
+        shown.add(id);
+      }
+      if (position.pixels >= position.maxScrollExtent) break;
+      await tester.drag(find.byType(Scrollable), const Offset(0, -300));
+      await tester.pump();
+    }
+    expect(shown, {
+      for (final prompt in pack.prompts)
+        if (prompt.picture != null) prompt.id,
+    });
+  });
+
+  testWidgets('tapping a picture shows its phrase large and plays its recording', (tester) async {
+    await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));
+    await addRecording(tester, recording('r1', 'spk-aaaaaa', text: 'ꤊꤢ'));
+    await tester.pumpWidget(app(const PointScreen()));
+
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('need-doctor')), 400);
+    await tester.tap(find.byKey(const ValueKey('need-doctor')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('I need to see a doctor'), findsOneWidget);
+    expect(find.text('ꤊꤢ'), findsOneWidget);
+    expect(find.byType(PlayButton), findsOneWidget);
+  });
 
   testWidgets('phrasebook offers playback only of speakers who allowed it', (tester) async {
     await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));

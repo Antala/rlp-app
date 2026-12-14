@@ -46,6 +46,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   crypto: ^3.0.8
+  flutter_svg: ^2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -71,6 +72,7 @@ flutter:
   assets:
     - assets/languages/
     - assets/fonts/NotoSansKayahLi-OFL.txt
+    - assets/pictures/openmoji/
 
   fonts:
     - family: NotoSansKayahLi

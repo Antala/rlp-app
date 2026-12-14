@@ -8,6 +8,7 @@ Every recording does double duty: a volunteer can play it in a doctor's visit to
 
 - **Language packs as data.** Each language is one JSON file in `assets/languages/`; the Dart code knows nothing about Karenni. Adding a language means adding a pack.
 - **Consent first.** Nobody can be recorded until registered. Registration issues a random speaker number (`spk-` and six hex digits from a secure random source) to write on the paper consent form, records the consent scopes (at least one must be ticked) and the speaker's variety, and can record spoken consent.
+- **Point.** When words fail, pick a picture (food, a symptom, a bus, money) to show its phrase large, in English and the chosen script, with its recording.
 - **Phrasebook.** Browse or search phrases by the topics the language pack declares, see the text in the chosen script with the bundled font, and play recordings from speakers who allowed phrasebook use.
 - **Collection.** Four modes: say an English phrase from the pack, read displayed text aloud, say an English sentence typed on the spot (translate), or speak freely. Clips are 16 kHz mono 16-bit WAV, capped at 30 s.
 - **Checking.** A registered speaker listens to others' recordings, marks them good or bad, and can correct the text.
@@ -113,13 +114,13 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
   "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": [{"name": "model.int8.onnx", "bytes": 365352120, "sha256": "<64 hex digits>"}], "licence": "Apache-2.0", "size_mb": 349}],
   "regions": [{"code": "NZ", "name": "New Zealand"}],
   "topics": [{"id": "health", "english": "Health", "icon": "health", "text": {"Kali": ""}}],
-  "prompts": [{"id": "need-doctor", "topic": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook"}]
+  "prompts": [{"id": "need-doctor", "topic": "health", "english": "I need to see a doctor", "text": {"Kali": ""}, "source": "refugee-phrasebook", "picture": {"file": "assets/pictures/openmoji/1FA7A.svg", "source": "openmoji"}}]
 }
 ```
 
-A prompt with `"regions": ["NZ"]` only makes sense in the countries listed, by ISO 3166-1 code; one without suits anywhere. Settings chooses the country, starting with the first in `regions`. Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` names one of the icons in `topicIcon` (`lib/ui/common.dart`), such as `health`, `housing` or `transport`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
+A prompt with `"regions": ["NZ"]` only makes sense in the countries listed, by ISO 3166-1 code; one without suits anywhere. Settings chooses the country, starting with the first in `regions`. A `picture` is an SVG bundled with the app, listed under `assets:` in `pubspec.yaml`, and its `source` is one of the pack's `sources`, each with an SPDX `licence` and the `attribution` its licence asks for, shown with the app's licences. The app will not open a pack that names a missing picture. Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` names one of the icons in `topicIcon` (`lib/ui/common.dart`), such as `health`, `housing` or `transport`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
 
-The Karenni pack's 498 English prompts, in 26 topics, come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill.
+The Karenni pack's 498 English prompts, in 26 topics, come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill. Its 109 pictures are unchanged colour SVGs from [OpenMoji](https://openmoji.org/) 17.0.0 (CC BY-SA 4.0), whose licence is in `assets/pictures/openmoji/LICENSE.txt`. TODO: photos of local places and foods taken by the community, with no identifiable people, once it agrees how pictures are taken and licensed.
 
 ## Licences
 

@@ -164,6 +164,7 @@
   "scriptHeading": "Script",
   "languageHeading": "Language",
   "regionHeading": "Country",
+  "homePoint": "Point",
   "packSwitchFailed": "Could not open that language: {error}",
   "@packSwitchFailed": {
     "placeholders": {

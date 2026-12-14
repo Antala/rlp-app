@@ -49,12 +49,23 @@ Map<String, dynamic> validPack() => {
     {'code': 'NZ', 'name': 'New Zealand'},
     {'code': 'AU', 'name': 'Australia'},
   ],
+  'sources': [
+    {
+      'id': 'openmoji',
+      'name': 'OpenMoji',
+      'url': 'https://openmoji.org/',
+      'licence': 'CC-BY-SA-4.0',
+      'attribution': 'Emoji designed by OpenMoji. License: CC BY-SA 4.0',
+    },
+    {'id': 'rlp', 'name': 'Refugee Language Project', 'licence': 'CC0-1.0'},
+  ],
   'prompts': [
     {
       'id': 'need-doctor',
       'topic': 'health',
       'english': 'I need to see a doctor',
       'text': {'Kali': ''},
+      'picture': {'file': 'assets/pictures/openmoji/1FA7A.svg', 'source': 'openmoji'},
     },
     {'id': 'where-school', 'topic': 'school', 'english': 'Where is the school?', 'text': {}},
     {
@@ -118,6 +129,24 @@ void main() {
     expect(pack.promptsIn(null), hasLength(2));
   });
 
+  test('reads a prompt\'s picture and the sources pictures come from', () {
+    final pack = parse(validPack());
+    expect(pack.prompts.first.picture!.file, 'assets/pictures/openmoji/1FA7A.svg');
+    expect(pack.prompts.last.picture, isNull);
+    expect(pack.pictureSources.map((source) => source.name), ['OpenMoji']);
+    expect(pack.pictureSources.single.attribution, 'Emoji designed by OpenMoji. License: CC BY-SA 4.0');
+    expect(pack.pictureSources.single.licence, 'CC-BY-SA-4.0');
+  });
+
+  test('accepts pictures that are among the bundled files, and rejects a missing one', () {
+    final pack = parse(validPack());
+    pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg'});
+    expect(
+      () => pack.requirePicturesIn({'assets/pictures/openmoji/OTHER.svg'}),
+      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('need-doctor'))),
+    );
+  });
+
   test('treats empty prompt text as missing', () {
     final prompt = parse(validPack()).prompts.first;
     expect(prompt.textIn('Kali'), '');
@@ -152,6 +181,11 @@ void main() {
     expectRejected((json) => json['scripts'] = [], 'no scripts');
     expectRejected((json) => (json['prompts'] as List).first['topic'] = 'sport', 'unknown topic');
     expectRejected((json) => json['topics'] = [], 'no topics');
+    expectRejected(
+      (json) => ((json['prompts'] as List).first['picture'] as Map)['source'] = 'unlisted',
+      'picture from an unlisted source',
+    );
+    expectRejected((json) => (json['sources'] as List).last['id'] = 'openmoji', 'duplicate source id');
     expectRejected((json) => (json['prompts'] as List).last['regions'] = ['FR'], 'prompt for an undeclared country');
     expectRejected((json) => (json['regions'] as List).first['code'] = 'nz', 'country code not two capitals');
     expectRejected((json) => (json['regions'] as List).last['code'] = 'NZ', 'duplicate country');
@@ -192,6 +226,15 @@ void main() {
 
     setUpAll(() {
       pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+    });
+
+    test('has every picture it names, each from a listed source', () {
+      final files = {
+        for (final file in Directory('assets/pictures').listSync(recursive: true).whereType<File>()) file.path,
+      };
+      pack.requirePicturesIn(files);
+      expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(100)));
+      expect(pack.pictureSources.map((source) => source.id), ['openmoji']);
     });
 
     test('declares the three Karenni varieties and three scripts', () {

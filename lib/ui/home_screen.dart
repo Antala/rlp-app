@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'common.dart';
 import 'export_screen.dart';
 import 'phrasebook_screen.dart';
+import 'point_screen.dart';
 import 'record_screens.dart';
 import 'settings_screen.dart';
 import 'speakers_screen.dart';
@@ -19,6 +20,8 @@ class HomeScreen extends StatelessWidget {
     final strings = context.strings;
     final tiles = [
       (Icons.menu_book, strings.homePhrasebook, const PhrasebookScreen()),
+      if (context.services.pack.prompts.any((prompt) => prompt.picture != null))
+        (Icons.touch_app, strings.homePoint, const PointScreen()),
       (Icons.mic, strings.homeRecord, const RecordStartScreen()),
       (Icons.fact_check, strings.homeValidate, const ValidateStartScreen()),
       (Icons.badge, strings.homeSpeakers, const SpeakersScreen()),
