@@ -88,7 +88,7 @@ class AppServices {
   /// What the server holds of [store].
   final SyncLedger ledger;
 
-  /// The pictures speakers chose to find their number by.
+  /// The picture kept for each speaker to find their number by, chosen or shown.
   final SpeakerPictureStore pictures;
   final ModelStore models;
 
@@ -149,7 +149,8 @@ class AppServices {
     return null;
   }
 
-  /// Each current speaker's picture: the one they chose, or else one derived from their id.
+  /// Each current speaker's picture: the one kept for them, or else one derived from their id
+  /// and moved on to the next free one where that is taken.
   Map<String, PictureChoice> get speakerPictures => assignChoices(_currentSpeakerIds(store), pictures.chosen);
 
   /// Keeps the picture shown to each current speaker who has not chosen one,

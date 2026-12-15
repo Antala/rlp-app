@@ -7,8 +7,8 @@ import 'package:uuid/uuid.dart';
 import '../domain/speaker_picture.dart';
 import 'serial_queue.dart';
 
-/// The pictures speakers chose, by speaker id. Kept on this phone only: it
-/// is never exported, uploaded or snapshotted.
+/// The picture kept for each speaker, chosen or shown, by speaker id. Kept on
+/// this phone only: it is never exported, uploaded or snapshotted.
 class SpeakerPictureStore {
   SpeakerPictureStore._(this._file, this._chosen);
 
