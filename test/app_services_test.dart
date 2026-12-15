@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
+import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/services/model_store.dart';
@@ -33,5 +35,23 @@ void main() {
     );
 
     await services.dispose();
+  });
+
+  test('a Keychain that cannot be read leaves the phone not joined', () async {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const paths = MethodChannel('plugins.flutter.io/path_provider');
+    const keychain = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+    messenger.setMockMethodCallHandler(paths, (call) async => '${root.path}/${call.method}');
+    messenger.setMockMethodCallHandler(keychain, (call) async => throw PlatformException(code: 'locked'));
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(paths, null);
+      messenger.setMockMethodCallHandler(keychain, null);
+    });
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(services.link.status.value, LinkStatus.notJoined);
+    expect(services.link.credentials, isNull);
   });
 }

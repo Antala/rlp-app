@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../domain/join_code.dart';
@@ -49,9 +50,15 @@ typedef DeviceCredentials = ({Uri server, String token});
 class BackendLink {
   BackendLink._(this._secrets, this._server, this._token) : status = ValueNotifier(_statusOf(_server, _token));
 
+  /// Opens the link kept in [secrets], or one that is not joined when they
+  /// cannot be read, as before the phone's first unlock.
   static Future<BackendLink> open(SecretStore secrets) async {
-    final server = await secrets.read(_serverKey);
-    return BackendLink._(secrets, server == null ? null : Uri.parse(server), await secrets.read(_tokenKey));
+    try {
+      final server = await secrets.read(_serverKey);
+      return BackendLink._(secrets, server == null ? null : Uri.parse(server), await secrets.read(_tokenKey));
+    } on PlatformException {
+      return BackendLink._(secrets, null, null);
+    }
   }
 
   final SecretStore _secrets;
