@@ -1,0 +1,116 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:uuid/uuid.dart';
+
+import '../domain/upload_item.dart';
+import 'collection_store.dart';
+import 'serial_queue.dart';
+
+enum UploadState { waiting, uploaded, refused }
+
+/// What the server has acknowledged or refused, by item key and digest, so
+/// only what changed is sent again. Holds no audio and no text.
+class SyncLedger {
+  SyncLedger._(this._file, this._server, this._acknowledged, this._refused);
+
+  /// Opens the ledger kept in [file], empty when there is none yet.
+  static Future<SyncLedger> open(File file) async {
+    if (!await file.exists()) return SyncLedger._(file, null, {}, {});
+    final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+    final server = json['server'] as String?;
+    return SyncLedger._(
+      file,
+      server == null ? null : Uri.parse(server),
+      (json['acknowledged'] as Map<String, dynamic>).cast<String, String>(),
+      {
+        for (final MapEntry(:key, :value) in (json['refused'] as Map<String, dynamic>).entries)
+          key: (digest: value['digest'] as String, code: value['code'] as String),
+      },
+    );
+  }
+
+  final File _file;
+  Uri? _server;
+  final Map<String, String> _acknowledged;
+  final Map<String, ({String digest, String code})> _refused;
+  final _writes = SerialQueue();
+
+  /// The server the acknowledgements came from.
+  Uri? get server => _server;
+
+  UploadState stateOf(UploadItem item) {
+    if (_acknowledged[item.key] == item.digest) return UploadState.uploaded;
+    if (_refused[item.key]?.digest == item.digest) return UploadState.refused;
+    return UploadState.waiting;
+  }
+
+  /// The server's reason for refusing [item] as it is, or null.
+  String? refusalOf(UploadItem item) {
+    final refusal = _refused[item.key];
+    return refusal?.digest == item.digest ? refusal!.code : null;
+  }
+
+  Future<void> acknowledge(UploadItem item) {
+    _refused.remove(item.key);
+    _acknowledged[item.key] = item.digest;
+    return _save();
+  }
+
+  Future<void> refuse(UploadItem item, String code) {
+    _acknowledged.remove(item.key);
+    _refused[item.key] = (digest: item.digest, code: code);
+    return _save();
+  }
+
+  /// Makes the item with [key] pending again.
+  Future<void> forget(String key) {
+    _acknowledged.remove(key);
+    _refused.remove(key);
+    return _save();
+  }
+
+  /// Forgets every item [store] no longer holds.
+  Future<void> prune(CollectionStore store) {
+    final held = {for (final item in _itemsOf(store)) item.key};
+    final before = _acknowledged.length + _refused.length;
+    _acknowledged.removeWhere((key, _) => !held.contains(key));
+    _refused.removeWhere((key, _) => !held.contains(key));
+    if (_acknowledged.length + _refused.length == before) return Future.value();
+    return _save();
+  }
+
+  /// Forgets everything acknowledged or refused, as [server] holds none of it.
+  Future<void> startOver(Uri server) {
+    _server = server;
+    _acknowledged.clear();
+    _refused.clear();
+    return _save();
+  }
+
+  /// Replaces the file whole, through a temporary file, so a crash never leaves half a ledger.
+  Future<void> _save() {
+    final contents = jsonEncode({
+      'server': _server?.toString(),
+      'acknowledged': _acknowledged,
+      'refused': {
+        for (final MapEntry(:key, :value) in _refused.entries) key: {'digest': value.digest, 'code': value.code},
+      },
+    });
+    return _writes.run(() async {
+      final temporary = File('${_file.path}.${const Uuid().v4()}.tmp');
+      await temporary.writeAsString(contents, flush: true);
+      await temporary.rename(_file.path);
+    });
+  }
+}
+
+/// What [store] holds that [ledger] has neither acknowledged nor refused as it
+/// is, in the order to send it.
+List<UploadItem> pendingUploads(CollectionStore store, SyncLedger ledger) => [
+  for (final item in _itemsOf(store))
+    if (ledger.stateOf(item) == UploadState.waiting) item,
+];
+
+List<UploadItem> _itemsOf(CollectionStore store) =>
+    uploadItems(speakers: store.speakers, recordings: store.recordings, validations: store.validations);
