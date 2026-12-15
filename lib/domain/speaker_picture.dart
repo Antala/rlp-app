@@ -1,4 +1,5 @@
-// TODO(community): the community chooses the picture set, and the colours, from a sheet of candidates.
+// TODO(community): the community chooses the picture set, and the colours, from a sheet of candidates;
+// check the star against political symbols.
 
 /// A picture a speaker finds their number by.
 enum SpeakerPicture {
