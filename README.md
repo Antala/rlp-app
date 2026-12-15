@@ -14,7 +14,7 @@ The rest of this README is for developers.
 ## Features
 
 - **Language packs as data.** Each language is one JSON file in `assets/languages/`; the Dart code knows nothing about Karenni. Adding a language means adding a pack.
-- **Consent first.** Nobody can be recorded until registered. Registration issues a random speaker number (`spk-` and six hex digits from a secure random source) to write on the paper consent form, records the consent scopes (at least one must be ticked) and the speaker's variety, and can record spoken consent.
+- **Consent first, on the phone.** Nobody can be recorded until registered, and registration takes consent on the phone. It issues a random speaker number (`spk-` and six hex digits from a secure random source), shows and plays the language pack's consent explanation in the speaker's variety, records the consent scopes the speaker answers one by one (at least one must be ticked), the speaker's variety and a spoken confirmation, which is required, and stores the version of the explanation they heard. It ends by showing the number large, for the speaker to keep, for example as a photo. While the pack's explanation is a placeholder, the screen says it is not for real use.
 - **Point.** When words fail, pick a thing from pages of wordless photos (food, clothes, medicine, a bus, money), or search for it, to show it large with its name in English and the chosen script, and its recording.
 - **Phrasebook.** Browse phrases by the topics the language pack declares, or search them, see the text in the chosen script with the bundled font, and play recordings from speakers who allowed phrasebook use.
 - **Search.** The Phrasebook, Point and the phrase list in Record find a prompt by words in any order: each word must start a word of its English or its keywords, ignoring case, punctuation and plural endings, or appear anywhere in its text in the chosen script.
@@ -93,7 +93,7 @@ A zip holding:
 `speakers.jsonl`:
 
 ```json
-{"speaker": "spk-xxxxxx", "variety": "kyu|eky|pdu|other|unknown", "scopes": ["phrasebook", "training", "share"], "consent_audio": "consent/spk-xxxxxx.wav or null", "consented_on": "YYYY-MM-DD", "withdrawn": false}
+{"speaker": "spk-xxxxxx", "variety": "kyu|eky|pdu|other|unknown", "scopes": ["phrasebook", "training", "share"], "consent_audio": "consent/spk-xxxxxx.wav or null", "consented_on": "YYYY-MM-DD", "consent_version": "str or null", "withdrawn": false}
 ```
 
 `validations.jsonl`:
@@ -103,6 +103,7 @@ A zip holding:
 ```
 
 - `language` is the speaker's variety when the pack lists it, otherwise `und`.
+- `consent_version` is the `version` of the pack's consent explanation the speaker heard. It is null only for a speaker registered before the app recorded it, whose row may also leave it out. TODO(community): whether `consented_on` stays is the community's decision (Antala/rlp-app#27).
 - `text_status` is `prompt` for text the speaker read aloud, `transcribed` for text a person typed or confirmed (a model draft only counts once saved), and `validated` once another speaker confirms or corrects it. A correction replaces `text`; the check itself stays in `validations.jsonl`.
 - It holds what an upload would send: every speaker who allowed `training` or `share` and has not withdrawn, with their recordings and spoken consent, and each check whose checker and speaker checked both did. A speaker who allowed only the phrasebook, their recordings, spoken consent and any check they made are left out.
 - A withdrawn speaker keeps a line in `speakers.jsonl` with `withdrawn: true`, no scopes and no consent audio. None of their recordings, consent audio or checks are exported.
@@ -113,14 +114,14 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 ## Data safety
 
 - The app stores no names, phone numbers, locations or device ids. Dates are days only.
-- Speaker numbers come from a secure random source and are never derived from anything about the person. Only the community's data keeper holds the paper forms linking numbers to people.
+- Speaker numbers come from a secure random source and are never derived from anything about the person. The speaker keeps their own number, to withdraw with; the app holds nothing that links it to them.
 - Recording needs a registered, non-withdrawn speaker. Phrasebook playback needs the `phrasebook` scope. Checking someone's recordings needs their `training` scope, since checking exists to build training data.
 - Recordings are excluded from Android and iCloud backup and never leave the phone except through an export the user starts or an upload to the server the phone has joined.
 - Nothing is uploaded until the phone joins a server, and nothing after it leaves or is revoked. Once joined, what an export would hold of each speaker who allowed `training` or `share` goes to that server over HTTPS as soon as it is made, and their withdrawal is sent too, so the server deletes the speaker's recordings, spoken consent and checks. A speaker who allowed only the phrasebook, and their recordings, spoken consent and checks, never leave the phone, by upload or export. Join a phone only to the server run by the data holder the consent explanation names.
 - The device token and the server's address are kept in the iOS Keychain, readable once the phone has been unlocked since starting and never restored to another device, or in storage encrypted with an Android Keystore key. A Keychain that cannot be read at start leaves the phone not joined.
 - `sync.json` beside the collection records which items the server has acknowledged or refused, by id and digest, and which speaker numbers have been sent, with no audio or text. A withdrawal removes the entries for the speaker's recordings, spoken consent and checks, and keeps their number, so the withdrawal can be sent.
 - An export holds what an upload would send, the recordings of every speaker who allowed `training` or `share` and has not withdrawn, and must only be given to the community's data keeper. Consent choices travel in `speakers.jsonl`, and every tool downstream filters on them: `rlp-asr` trains only on speakers who allowed `training`.
-- A speaker cannot be registered without at least one consent choice.
+- A speaker cannot be registered without at least one consent choice and a spoken confirmation.
 - An export zip is deleted as soon as the share sheet closes. Withdrawal, and every start of the app, also deletes any export zips and the copies the share sheet keeps in the app's temporary folder, along with unsaved clips.
 - Opening the collection finishes any withdrawal that was interrupted, and deletes any audio or spoken consent that the lists no longer account for.
 
@@ -129,6 +130,7 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 ```json
 {
   "id": "karenni", "name": "Karenni",
+  "consent_explanation": {"version": "2027-01-01", "english": "...", "languages": {"kyu": {"text": "...", "audio": {"file": "assets/consent/kyu.m4a", "bytes": 123456, "sha256": "<64 hex digits>"}}}},
   "languages": [{"code": "kyu", "name": "Western Kayah"}],
   "scripts": [{"code": "Kali", "name": "Kayah Li", "font": "NotoSansKayahLi"}],
   "asr_models": [{"id": "...", "languages": ["kyu"], "url": "<base url>", "files": [{"name": "model.int8.onnx", "bytes": 365352120, "sha256": "<64 hex digits>"}], "licence": "Apache-2.0", "size_mb": 349}],
@@ -139,6 +141,8 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 ```
 
 A prompt with `"regions": ["NZ"]` only makes sense in the countries listed, by ISO 3166-1 code; one without suits anywhere. Settings chooses the country, starting with the first in `regions`. A `picture` is a photo bundled with the app, listed under `assets:` in `pubspec.yaml`, and its `source` is one of the pack's `sources`, each with an SPDX `licence` and the `attribution` its licence asks for, shown with the app's licences; a picture's own `credit` names its title, author, licence and page where its licence asks for that. The app will not open a pack that names a missing picture. A pack's optional `badges` list holds pictures in the same form, the symbols its community chose for milestone badges: each milestone takes the next, starting again after the last, and a pack without them shows a star. An optional `completion_badge`, in the same form, is always the symbol for having recorded every item, whatever the total. TODO: the Karenni pack has no badges until the community chooses its symbols (see the community questions in [rlp-docs](https://github.com/Antala/rlp-docs)). A prompt's optional `keywords` are English words a search for it might use that its English does not, such as `temperature` for "I have a fever". Topics are shown in the order listed, and every topic needs at least one prompt. A topic's `icon` names one of the icons in `topicIcon` (`lib/ui/common.dart`), such as `health`, `housing` or `transport`; any other name shows a speech bubble. A topic's `text` names it in each script, shown under the English once the community has written it. A font named by a script must be declared in `pubspec.yaml`. Language codes `und`, `other` and `unknown` are reserved. Each model file gives its size in bytes and its SHA-256, which the app checks before installing it.
+
+Every pack has a `consent_explanation`, and the app will not open one without it. It says who holds the recordings, who is planned to hold them later, and which provider stores them and trains on them, and where. Its `version` is stored with each speaker who heard it, so change the version whenever the explanation changes. `english` is shown when the speaker's variety has no explanation of its own. `languages` gives, for every pack language, the explanation's `text` and its `audio`, a recording bundled with the app and listed under `assets:` in `pubspec.yaml`, with its size in bytes and its SHA-256, which the app checks when it opens the pack. An explanation marked `"placeholder": true` stands in for one the community has not agreed: it may leave out languages and audio, and registration shows a banner saying it is not for real use. TODO(community): the Karenni pack's explanation is an English placeholder until the community agrees the explanation, its storage and training provider and region, and records it in each variety.
 
 Of the Karenni pack's 653 English prompts, in 26 topics, the 498 phrases come from the [Refugee Phrasebook](https://refugeephrasebook.de/) (CC0) where it has a suitable phrase, taken from its public medical and main phrase spreadsheets, and were written for this pack otherwise; each prompt's `source` says which. The Kayah text is left empty for the community to fill. The other 155 are things to point at, each with a photo from [Wikimedia Commons](https://commons.wikimedia.org/) under CC0, public domain or CC BY, resized to 480 px with its metadata removed and credited in the app's licences. Condoms alone has no photo, so it stays out of Point and is found by searching. A photo has no identifiable people, no prominent brands and no readable documents. TODO: photos of local places and foods taken by the community, with no identifiable people, once it agrees how pictures are taken and licensed.
 
