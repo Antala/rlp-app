@@ -1055,6 +1055,20 @@ void main() {
     expect(find.widgetWithText(ActionChip, id), findsOneWidget);
   });
 
+  testWidgets('a withdrawn speaker is offered neither for recording nor for checking', (tester) async {
+    await register(tester, speaker('spk-aaaaaa'));
+    await register(tester, speaker('spk-bbbbbb'));
+    await tester.runAsync(() => services.store.withdraw('spk-aaaaaa'));
+
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    expect(find.text('spk-aaaaaa'), findsNothing);
+    expect(find.text('spk-bbbbbb'), findsOneWidget);
+
+    await tester.pumpWidget(app(const ValidateStartScreen()));
+    expect(find.text('spk-aaaaaa'), findsNothing);
+    expect(find.text('spk-bbbbbb'), findsOneWidget);
+  });
+
   testWidgets('a speaker registered from checking who allowed only the phrasebook is not made the checker', (
     tester,
   ) async {
