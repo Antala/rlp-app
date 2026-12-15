@@ -1,9 +1,9 @@
-.PHONY: test coverage test-model test-sync test-acceptance
+.PHONY: test coverage test-model test-sync test-acceptance no-workspace-refs
 
 # Unpacked sherpa-onnx Omnilingual model, kept outside the repository.
 RLP_ASR_MODEL_DIR ?= $(HOME)/.cache/rlp-app-dev/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
 
-test:
+test: no-workspace-refs
 	flutter test
 
 # Line coverage of hand-written code; generated localisation files are left out.
@@ -24,3 +24,7 @@ test-sync:
 # The end-to-end acceptance against a running backend; the test waits on files in HANDSHAKE, as its doc comment says.
 test-acceptance:
 	flutter test integration_test/sync_test.dart -d $(DEVICE) --dart-define=RLP_JOIN='$(JOIN)' --dart-define=RLP_HANDSHAKE=$(HANDSHAKE)
+
+# The public repositories never name the private planning workspace. The name is split so that this file does not.
+no-workspace-refs:
+	@! git grep -n -i "rlp-""software"
