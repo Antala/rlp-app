@@ -2,7 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/file_sharer.dart';
 
@@ -77,4 +80,45 @@ class MemorySecretStore implements SecretStore {
 
   @override
   Future<void> delete(String key) async => values.remove(key);
+}
+
+/// A link that joins any code it is given, or fails with [joinError], without
+/// a server.
+class FakeBackendLink implements BackendLink {
+  final joined = <JoinCode>[];
+  Object? joinError;
+  var left = 0;
+
+  /// Whether leaving reaches the server.
+  var reachable = true;
+
+  @override
+  final status = ValueNotifier(LinkStatus.notJoined);
+
+  @override
+  Uri? server;
+
+  @override
+  DeviceCredentials? get credentials =>
+      status.value == LinkStatus.joined ? (server: server!, token: 'rlpd_${'A' * 43}') : null;
+
+  @override
+  Future<void> join(JoinCode code, {HttpClient? client}) async {
+    final error = joinError;
+    if (error != null) throw error;
+    joined.add(code);
+    server = code.server;
+    status.value = LinkStatus.joined;
+  }
+
+  @override
+  Future<void> markRevoked() async => status.value = LinkStatus.revoked;
+
+  @override
+  Future<bool> leave({HttpClient? client}) async {
+    left++;
+    server = null;
+    status.value = LinkStatus.notJoined;
+    return reachable;
+  }
 }

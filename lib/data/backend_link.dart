@@ -60,6 +60,9 @@ class BackendLink {
 
   final ValueNotifier<LinkStatus> status;
 
+  /// The server joined or revoked from; null when not joined.
+  Uri? get server => _server;
+
   /// Null unless joined.
   DeviceCredentials? get credentials {
     final server = _server;

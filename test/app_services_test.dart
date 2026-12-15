@@ -8,6 +8,8 @@ import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 
+import 'support/fakes.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -27,6 +29,7 @@ void main() {
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: File('${root.path}/settings.json'),
       settings: const AppSettings(),
+      link: FakeBackendLink(),
     );
 
     await services.dispose();

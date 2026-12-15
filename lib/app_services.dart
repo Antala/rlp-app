@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'data/app_settings.dart';
+import 'data/backend_link.dart';
 import 'data/collection_store.dart';
 import 'data/export.dart';
 import 'domain/calendar_date.dart';
@@ -26,6 +27,7 @@ class AppServices {
     required this.scratch,
     required this.settingsFile,
     required AppSettings settings,
+    required this.link,
     this._recorder,
     this.sharer = const FileSharer(),
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
@@ -52,6 +54,7 @@ class AppServices {
       scratch: await ScratchSpace.open(temporary),
       settingsFile: settingsFile,
       settings: settings.copyWith(packId: pack.id),
+      link: await BackendLink.open(const KeychainSecretStore()),
     );
   }
 
@@ -61,6 +64,9 @@ class AppServices {
   final ModelStore models;
 
   final ScratchSpace scratch;
+
+  /// The backend this phone uploads to, once joined.
+  final BackendLink link;
   final FileSharer sharer;
   final File settingsFile;
   AppSettings _settings;

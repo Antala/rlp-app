@@ -269,5 +269,43 @@
     }
   },
   "noModels": "No speech model for this language.",
-  "licences": "Licences"
+  "licences": "Licences",
+  "serverHeading": "Server",
+  "serverNotJoined": "Not joined: nothing is uploaded.",
+  "serverJoined": "Joined {server}",
+  "@serverJoined": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverRevoked": "{server} revoked this phone's access. Join again with a new code.",
+  "@serverRevoked": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverScan": "Scan code",
+  "serverPaste": "Paste code",
+  "serverPasteTitle": "Paste the join code",
+  "serverPasteHint": "The text under the QR code on the dashboard",
+  "serverJoin": "Join",
+  "serverBadCode": "This is not a join code.",
+  "serverRefused": "The server refused this code. It may have been used or have expired, so ask for a new one.",
+  "serverUnreachable": "Could not reach the server. Check the connection and try again.",
+  "serverNotUnderstood": "The server's answer was not understood. Check the code is for this app.",
+  "serverLeave": "Leave",
+  "serverLeaveTitle": "Leave {server}?",
+  "@serverLeaveTitle": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverLeaveBody": "This phone stops uploading. Joining again needs a new code.",
+  "serverLeftUnconfirmed": "Left, but the server could not be reached. Ask its operator to revoke this phone."
 }

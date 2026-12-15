@@ -1,7 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Only for downloading the speech model; everything else works offline. -->
+    <!-- For downloading the speech model and uploading to a joined server; everything else works offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only for scanning the code that joins a server. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- The camera plugin asks for shared storage to save photos, which the scanner never does. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <!-- Recordings must not leave the phone through cloud backup. -->
     <application
         android:label="RLP"

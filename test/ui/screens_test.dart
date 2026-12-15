@@ -8,8 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/app.dart';
 import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
+import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
+import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/record_cue.dart';
 import 'package:rlp_app/domain/recording.dart';
@@ -56,6 +58,7 @@ void main() {
   late CopyingSharer sharer;
   late SilentRecorder recorder;
   late LanguagePack pack;
+  late FakeBackendLink link;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('ui');
@@ -68,6 +71,7 @@ void main() {
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: File('${root.path}/settings.json'),
       settings: const AppSettings(),
+      link: link = FakeBackendLink(),
       recorder: recorder = SilentRecorder(),
       sharer: sharer = CopyingSharer(Directory('${root.path}/temporary')),
     );
@@ -117,6 +121,7 @@ void main() {
       scratch: services.scratch,
       settingsFile: services.settingsFile,
       settings: settings,
+      link: link,
       recorder: recorder,
       sharer: sharer,
     );
@@ -1014,6 +1019,7 @@ void main() {
       scratch: services.scratch,
       settingsFile: services.settingsFile,
       settings: const AppSettings(),
+      link: link,
       recorder: recorder,
     );
     final requested = <String>[];
@@ -1048,5 +1054,123 @@ void main() {
     await settleUntil(tester, () => find.text('Remove partial download').evaluate().isEmpty);
 
     expect(services.models.hasPartialFiles(model), isFalse);
+  });
+
+  group('Server', () {
+    const code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const joinText = '{"rlp":1,"url":"https://rlp.example","code":"$code"}';
+
+    Future<void> openSettings(WidgetTester tester) async {
+      useTallView(tester);
+      await tester.pumpWidget(app(const SettingsScreen()));
+    }
+
+    Future<void> paste(WidgetTester tester, String text) async {
+      await tester.tap(find.text('Paste code'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), text);
+      await tester.tap(find.text('Join'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a phone that has not joined offers to scan or paste a code', (tester) async {
+      await openSettings(tester);
+      expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
+      expect(find.text('Scan code'), findsOneWidget);
+      expect(find.text('Paste code'), findsOneWidget);
+      expect(find.text('Leave'), findsNothing);
+    });
+
+    testWidgets('a pasted code joins the server it names', (tester) async {
+      await openSettings(tester);
+      await paste(tester, joinText);
+
+      expect(link.joined, [JoinCode(server: Uri.parse('https://rlp.example'), code: code)]);
+      expect(find.text('Joined rlp.example'), findsOneWidget);
+      expect(find.text('Leave'), findsOneWidget);
+      expect(find.text('Paste code'), findsNothing);
+    });
+
+    testWidgets('text that is not a join code is refused before reaching the server', (tester) async {
+      await openSettings(tester);
+      await paste(tester, 'https://rlp.example');
+
+      expect(find.text('This is not a join code.'), findsOneWidget);
+      expect(link.joined, isEmpty);
+      expect(find.byType(AlertDialog), findsOneWidget);
+    });
+
+    testWidgets('a code the server refuses says to ask for a new one', (tester) async {
+      link.joinError = JoinRefusedException();
+      await openSettings(tester);
+      await paste(tester, joinText);
+
+      expect(find.textContaining('ask for a new one'), findsOneWidget);
+      expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
+    });
+
+    testWidgets('a server that cannot be reached says so', (tester) async {
+      link.joinError = const SocketException('Connection refused');
+      await openSettings(tester);
+      await paste(tester, joinText);
+
+      expect(find.textContaining('Could not reach the server'), findsOneWidget);
+    });
+
+    testWidgets('a server answer that is not understood says so', (tester) async {
+      link.joinError = const FormatException('Malformed device token');
+      await openSettings(tester);
+      await paste(tester, joinText);
+
+      expect(find.textContaining('not understood'), findsOneWidget);
+    });
+
+    testWidgets('leaving asks first, then leaves', (tester) async {
+      link
+        ..server = Uri.parse('https://rlp.example')
+        ..status.value = LinkStatus.joined;
+      await openSettings(tester);
+
+      await tester.tap(find.text('Leave'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(link.left, 0);
+
+      await tester.tap(find.text('Leave'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Leave')));
+      await tester.pumpAndSettle();
+
+      expect(link.left, 1);
+      expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
+      expect(find.textContaining('revoke'), findsNothing);
+    });
+
+    testWidgets('leaving a server that cannot be reached asks for the operator to revoke the phone', (tester) async {
+      link
+        ..server = Uri.parse('https://rlp.example')
+        ..status.value = LinkStatus.joined
+        ..reachable = false;
+      await openSettings(tester);
+
+      await tester.tap(find.text('Leave'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Leave')));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('revoke this phone'), findsOneWidget);
+    });
+
+    testWidgets('a revoked phone says so and offers to join again', (tester) async {
+      link
+        ..server = Uri.parse('https://rlp.example')
+        ..status.value = LinkStatus.revoked;
+      await openSettings(tester);
+
+      expect(find.textContaining('rlp.example revoked this phone'), findsOneWidget);
+      expect(find.text('Paste code'), findsOneWidget);
+      expect(find.text('Scan code'), findsOneWidget);
+    });
   });
 }

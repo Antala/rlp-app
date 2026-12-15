@@ -338,4 +338,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licences => 'Licences';
+
+  @override
+  String get serverHeading => 'Server';
+
+  @override
+  String get serverNotJoined => 'Not joined: nothing is uploaded.';
+
+  @override
+  String serverJoined(String server) {
+    return 'Joined $server';
+  }
+
+  @override
+  String serverRevoked(String server) {
+    return '$server revoked this phone\'s access. Join again with a new code.';
+  }
+
+  @override
+  String get serverScan => 'Scan code';
+
+  @override
+  String get serverPaste => 'Paste code';
+
+  @override
+  String get serverPasteTitle => 'Paste the join code';
+
+  @override
+  String get serverPasteHint => 'The text under the QR code on the dashboard';
+
+  @override
+  String get serverJoin => 'Join';
+
+  @override
+  String get serverBadCode => 'This is not a join code.';
+
+  @override
+  String get serverRefused =>
+      'The server refused this code. It may have been used or have expired, so ask for a new one.';
+
+  @override
+  String get serverUnreachable => 'Could not reach the server. Check the connection and try again.';
+
+  @override
+  String get serverNotUnderstood => 'The server\'s answer was not understood. Check the code is for this app.';
+
+  @override
+  String get serverLeave => 'Leave';
+
+  @override
+  String serverLeaveTitle(String server) {
+    return 'Leave $server?';
+  }
+
+  @override
+  String get serverLeaveBody => 'This phone stops uploading. Joining again needs a new code.';
+
+  @override
+  String get serverLeftUnconfirmed =>
+      'Left, but the server could not be reached. Ask its operator to revoke this phone.';
 }

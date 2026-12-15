@@ -81,6 +81,7 @@ void main() {
 
     expect(link.status.value, LinkStatus.revoked);
     expect(link.credentials, isNull);
+    expect(link.server, backend.url);
     expect((await BackendLink.open(secrets)).status.value, LinkStatus.revoked);
     expect(secrets.values.values, isNot(contains(startsWith('rlpd_'))));
   });

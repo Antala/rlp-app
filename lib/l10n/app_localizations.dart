@@ -654,6 +654,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licences'**
   String get licences;
+
+  /// No description provided for @serverHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get serverHeading;
+
+  /// No description provided for @serverNotJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not joined: nothing is uploaded.'**
+  String get serverNotJoined;
+
+  /// No description provided for @serverJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {server}'**
+  String serverJoined(String server);
+
+  /// No description provided for @serverRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'{server} revoked this phone\'s access. Join again with a new code.'**
+  String serverRevoked(String server);
+
+  /// No description provided for @serverScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan code'**
+  String get serverScan;
+
+  /// No description provided for @serverPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get serverPaste;
+
+  /// No description provided for @serverPasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the join code'**
+  String get serverPasteTitle;
+
+  /// No description provided for @serverPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The text under the QR code on the dashboard'**
+  String get serverPasteHint;
+
+  /// No description provided for @serverJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get serverJoin;
+
+  /// No description provided for @serverBadCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a join code.'**
+  String get serverBadCode;
+
+  /// No description provided for @serverRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this code. It may have been used or have expired, so ask for a new one.'**
+  String get serverRefused;
+
+  /// No description provided for @serverUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Check the connection and try again.'**
+  String get serverUnreachable;
+
+  /// No description provided for @serverNotUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s answer was not understood. Check the code is for this app.'**
+  String get serverNotUnderstood;
+
+  /// No description provided for @serverLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get serverLeave;
+
+  /// No description provided for @serverLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {server}?'**
+  String serverLeaveTitle(String server);
+
+  /// No description provided for @serverLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone stops uploading. Joining again needs a new code.'**
+  String get serverLeaveBody;
+
+  /// No description provided for @serverLeftUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Left, but the server could not be reached. Ask its operator to revoke this phone.'**
+  String get serverLeftUnconfirmed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
