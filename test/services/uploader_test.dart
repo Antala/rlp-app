@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -5,11 +6,13 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
+import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/upload_item.dart';
 import 'package:rlp_app/domain/validation.dart';
 import 'package:rlp_app/services/sync_client.dart';
@@ -151,6 +154,29 @@ void main() {
     }
     expect(condition(), isTrue);
   }
+
+  test('sends no speaker\'s picture', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    final pictures = await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: {alice});
+    await pictures.choose(alice, (picture: SpeakerPicture.rooster, colour: SpeakerColour.purple));
+
+    for (final item in pendingUploads(store, ledger)) {
+      final row = switch (item) {
+        SpeakerUpload(:final speaker) => speaker.toJson(),
+        RecordingUpload(:final recording) || RecordingAudioUpload(:final recording) => recording.toJson(),
+        ValidationUpload(:final validation) => validation.toJson(),
+        _ => <String, dynamic>{},
+      };
+      expect(jsonEncode(row), isNot(matches(RegExp('picture|colour|rooster|purple'))), reason: item.key);
+    }
+    await uploader.upload();
+
+    expect(backend.requests, isNotEmpty);
+    for (final request in backend.requests) {
+      expect(jsonEncode(request.body), isNot(matches(RegExp('picture|colour|rooster|purple'))), reason: request.path);
+    }
+  });
 
   test('sends the collection in the order the device API asks for', () async {
     await store.registerSpeaker(speaker(cara));
@@ -364,19 +390,22 @@ void main() {
     expect(timers, isEmpty);
   });
 
-  test('a phone whose token the server lost that first meets the limit on failed authentications waits, then stops at 401', () async {
-    backend.tokens.clear();
-    backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
-    await store.registerSpeaker(speaker(alice));
+  test(
+    'a phone whose token the server lost that first meets the limit on failed authentications waits, then stops at 401',
+    () async {
+      backend.tokens.clear();
+      backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
+      await store.registerSpeaker(speaker(alice));
 
-    await uploader.upload();
-    expect(link.status.value, LinkStatus.joined);
-    expect(timers, hasLength(1));
+      await uploader.upload();
+      expect(link.status.value, LinkStatus.joined);
+      expect(timers, hasLength(1));
 
-    backend.failedAuthentications.clear();
-    timers.single.fire();
-    await until(() => link.status.value == LinkStatus.revoked);
-  });
+      backend.failedAuthentications.clear();
+      timers.single.fire();
+      await until(() => link.status.value == LinkStatus.revoked);
+    },
+  );
 
   test('waits longer after each failure, at most the server\'s wait, and starts again after a success', () async {
     await store.registerSpeaker(speaker(alice));
