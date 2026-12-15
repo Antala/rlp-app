@@ -167,7 +167,10 @@ class FakeBackend {
     if (row['withdrawn'] == true) return _withdraw(device, id);
     if (tombstones.contains(id)) return _error(410, 'speaker_withdrawn');
     final known = speakers[id];
-    if (known != null && (known['variety'] != row['variety'] || known['consented_on'] != row['consented_on'])) {
+    if (known != null &&
+        (known['variety'] != row['variety'] ||
+            known['consented_on'] != row['consented_on'] ||
+            known['consent_version'] != row['consent_version'])) {
       return _error(422, 'immutable');
     }
     if (row['consent_audio'] == null) consentAudio.remove(id);
@@ -297,7 +300,15 @@ class FakeBackend {
   }
 }
 
-const _speakerFields = {'speaker', 'variety', 'scopes', 'consent_audio', 'consented_on', 'withdrawn'};
+const _speakerFields = {
+  'speaker',
+  'variety',
+  'scopes',
+  'consent_audio',
+  'consented_on',
+  'consent_version',
+  'withdrawn',
+};
 const _recordingFields = {
   'id',
   'audio',

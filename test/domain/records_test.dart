@@ -12,6 +12,7 @@ void main() {
       scopes: {ConsentScope.training, ConsentScope.phrasebook},
       hasConsentAudio: true,
       consentedOn: CalendarDate(2026, 12, 14),
+      consentVersion: 'demo-1',
     );
 
     test('serialises to exactly the speakers.jsonl fields', () {
@@ -21,8 +22,19 @@ void main() {
         'scopes': ['phrasebook', 'training'],
         'consent_audio': 'consent/spk-0abc01.wav',
         'consented_on': '2026-12-14',
+        'consent_version': 'demo-1',
         'withdrawn': false,
       });
+    });
+
+    test('reads a row from before consent versions as having none', () {
+      final row = speaker.toJson()..remove('consent_version');
+      expect(Speaker.fromJson(row).consentVersion, isNull);
+      expect(Speaker.fromJson(row).toJson()['consent_version'], isNull);
+    });
+
+    test('keeps the consent version through withdrawal', () {
+      expect(speaker.withdraw().consentVersion, 'demo-1');
     });
 
     test('has no consent audio path without a recording', () {

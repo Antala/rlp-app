@@ -15,7 +15,14 @@ import '../support/wav_fixture.dart';
 final today = CalendarDate(2026, 12, 14);
 
 Speaker speaker(String id, {bool consentAudio = false, Set<ConsentScope> scopes = const {ConsentScope.training}}) =>
-    Speaker(id: id, variety: 'eky', scopes: scopes, hasConsentAudio: consentAudio, consentedOn: today);
+    Speaker(
+      id: id,
+      variety: 'eky',
+      scopes: scopes,
+      hasConsentAudio: consentAudio,
+      consentedOn: today,
+      consentVersion: 'demo-1',
+    );
 
 Recording recording(String id, String speakerId) => Recording(
   id: id,
@@ -109,8 +116,17 @@ void main() {
   test('speakers lines carry exactly the speaker fields and list the withdrawn', () async {
     final speakers = jsonLines(await export(), 'speakers.jsonl');
     for (final line in speakers) {
-      expect(line.keys.toSet(), {'speaker', 'variety', 'scopes', 'consent_audio', 'consented_on', 'withdrawn'});
+      expect(line.keys.toSet(), {
+        'speaker',
+        'variety',
+        'scopes',
+        'consent_audio',
+        'consented_on',
+        'consent_version',
+        'withdrawn',
+      });
     }
+    expect(speakers.first['consent_version'], 'demo-1');
     expect(speakers.length, 3);
     final withdrawn = speakers.singleWhere((line) => line['speaker'] == 'spk-000002');
     expect(withdrawn['withdrawn'], isTrue);
