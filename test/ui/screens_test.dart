@@ -966,11 +966,14 @@ void main() {
     });
   });
 
-  testWidgets('export says the zip holds every consenting speaker and is only for the data keeper', (tester) async {
+  testWidgets('export says the zip holds speakers who allowed training or sharing and is only for the data keeper', (
+    tester,
+  ) async {
     await tester.pumpWidget(app(const ExportScreen()));
     expect(
       find.text(
-        'This zip holds the recordings of every speaker who has not withdrawn, whatever they agreed to. '
+        'This zip holds the recordings of every speaker who allowed training or sharing and has not withdrawn. '
+        'Phrasebook-only speakers stay on this phone. '
         'Give it only to the community\'s data keeper.',
       ),
       findsOneWidget,

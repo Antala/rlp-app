@@ -271,7 +271,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportNote =>
-      'This zip holds the recordings of every speaker who has not withdrawn, whatever they agreed to. Give it only to the community\'s data keeper.';
+      'This zip holds the recordings of every speaker who allowed training or sharing and has not withdrawn. Phrasebook-only speakers stay on this phone. Give it only to the community\'s data keeper.';
 
   @override
   String exportFailed(String error) {

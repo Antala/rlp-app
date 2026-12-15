@@ -241,12 +241,12 @@ The phone uploads by itself when the app opens, when you come back to it, and af
 
 <img src="images/export.png" alt="Export screen with the number of recordings and speakers" width="300">
 
-An export is a zip file of everything recorded on this phone, for the community's data keeper.
+An export is a zip file of the recordings on this phone whose speakers allowed training or sharing, for the community's data keeper.
 
 1. Open **Export**. It shows how many recordings and speakers the zip will hold.
 2. Tap **Export zip**.
 3. Choose where to send it, such as Save to Files.
 
-**Give the zip only to the community's data keeper.** It holds every speaker who has not withdrawn, whatever they agreed to, including phrasebook-only speakers.
+**Give the zip only to the community's data keeper.** It holds every speaker who allowed training or sharing and has not withdrawn. Phrasebook-only speakers stay on the phone.
 
 The app deletes its copy of the zip as soon as you close the share screen. A saved copy is not deleted by the app. When a speaker withdraws, the data keeper removes them from every export they hold.
