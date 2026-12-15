@@ -78,7 +78,11 @@ class SpeakerPictureStore {
       );
       await temporary.rename(_file.path);
     } catch (_) {
-      if (await temporary.exists()) await temporary.delete();
+      try {
+        await temporary.delete();
+      } on FileSystemException {
+        // Leave it for the next start-up to remove, so that the error rethrown is the one that matters.
+      }
       rethrow;
     }
   }
