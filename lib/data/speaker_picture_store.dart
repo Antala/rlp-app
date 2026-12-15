@@ -12,16 +12,29 @@ import 'serial_queue.dart';
 class SpeakerPictureStore {
   SpeakerPictureStore._(this._file, this._chosen);
 
-  /// Opens the choices kept in [file], deleting those of anyone not in [speakers].
+  /// Opens the choices kept in [file], deleting those of anyone not in [speakers]
+  /// and any it cannot read.
   static Future<SpeakerPictureStore> open(File file, {required Set<String> speakers}) async {
-    final stored = await file.exists() ? jsonDecode(await file.readAsString()) as Map<String, dynamic> : const {};
+    final stored = await file.exists() ? _decode(await file.readAsBytes()) : const <String, dynamic>{};
     final chosen = <String, PictureChoice>{
-      for (final MapEntry(:key, :value) in stored.entries)
-        if (speakers.contains(key)) key: ?choiceFromJson(value as Map<String, dynamic>),
+      for (final MapEntry(:key, :value) in (stored ?? const {}).entries)
+        if (speakers.contains(key) && value is Map<String, dynamic>) key: ?choiceFromJson(value),
     };
     final pictures = SpeakerPictureStore._(file, chosen);
-    if (chosen.length != stored.length) await pictures._save();
+    if (stored == null || chosen.length != stored.length) await pictures._save();
     return pictures;
+  }
+
+  /// Null when [bytes] hold no JSON object.
+  static Map<String, dynamic>? _decode(List<int> bytes) {
+    try {
+      return switch (jsonDecode(utf8.decode(bytes))) {
+        final Map<String, dynamic> object => object,
+        _ => null,
+      };
+    } on FormatException {
+      return null;
+    }
   }
 
   final File _file;

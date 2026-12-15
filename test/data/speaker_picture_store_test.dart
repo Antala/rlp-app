@@ -64,6 +64,39 @@ void main() {
     expect(pictures.chosen, {'spk-3d4e5f': fish});
   });
 
+  test('opening a file that is not JSON, or not an object, holds nothing and rewrites it', () async {
+    for (final unreadable in ['{"spk-0a1b2c": ', '[1, 2]', '"bird"', 'null']) {
+      file.writeAsStringSync(unreadable);
+      final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
+      expect(pictures.chosen, isEmpty, reason: unreadable);
+      expect(jsonDecode(file.readAsStringSync()), <String, dynamic>{}, reason: unreadable);
+    }
+  });
+
+  test('opening a file with bytes that are not UTF-8 holds nothing and rewrites it', () async {
+    file.writeAsBytesSync([0xFF, 0xFE, 0x7B]);
+    final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
+    expect(pictures.chosen, isEmpty);
+    expect(jsonDecode(file.readAsStringSync()), <String, dynamic>{});
+  });
+
+  test('opening skips malformed entries, keeps the good ones and rewrites the file', () async {
+    file.writeAsStringSync(
+      jsonEncode({
+        'spk-000001': 'bird',
+        'spk-000002': ['bird', 'darkBlue'],
+        'spk-000003': {'picture': 7, 'colour': 'red'},
+        'spk-000004': {'picture': 'bird'},
+        'spk-3d4e5f': choiceToJson(fish),
+      }),
+    );
+    final speakers = {'spk-000001', 'spk-000002', 'spk-000003', 'spk-000004', 'spk-3d4e5f'};
+    final pictures = await SpeakerPictureStore.open(file, speakers: speakers);
+
+    expect(pictures.chosen, {'spk-3d4e5f': fish});
+    expect(jsonDecode(file.readAsStringSync()), {'spk-3d4e5f': choiceToJson(fish)});
+  });
+
   test('counts each change', () async {
     final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
     await pictures.choose('spk-0a1b2c', bird);
