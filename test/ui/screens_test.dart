@@ -10,6 +10,7 @@ import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/domain/language_pack.dart';
@@ -19,6 +20,7 @@ import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/l10n/app_localizations.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
+import 'package:rlp_app/services/sync_client.dart';
 import 'package:rlp_app/ui/export_screen.dart';
 import 'package:rlp_app/ui/home_screen.dart';
 import 'package:rlp_app/ui/phrasebook_screen.dart';
@@ -59,14 +61,17 @@ void main() {
   late SilentRecorder recorder;
   late LanguagePack pack;
   late FakeBackendLink link;
+  late int connections;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('ui');
+    connections = 0;
     pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
     services = AppServices(
       packs: [pack],
       pack: pack,
       store: await CollectionStore.open(Directory('${root.path}/collection')),
+      ledger: await SyncLedger.open(File('${root.path}/collection/sync.json')),
       models: ModelStore(Directory('${root.path}/models')),
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: File('${root.path}/settings.json'),
@@ -74,6 +79,10 @@ void main() {
       link: link = FakeBackendLink(),
       recorder: recorder = SilentRecorder(),
       sharer: sharer = CopyingSharer(Directory('${root.path}/temporary')),
+      connect: (credentials) {
+        connections++;
+        return SyncClient(credentials);
+      },
     );
   });
 
@@ -117,6 +126,7 @@ void main() {
       packs: [edited],
       pack: edited,
       store: services.store,
+      ledger: services.ledger,
       models: services.models,
       scratch: services.scratch,
       settingsFile: services.settingsFile,
@@ -830,6 +840,22 @@ void main() {
     expect(services.store.audioFile(saved.id).existsSync(), isTrue);
   });
 
+  testWidgets('a joined phone uploads when the app starts and when it comes back to the front', (tester) async {
+    link
+      ..server = Uri.parse('https://rlp.example')
+      ..status.value = LinkStatus.joined;
+    await tester.pumpWidget(RlpApp(services: services));
+    await settleUntil(tester, () => connections == 1);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settleUntil(tester, () => connections == 2);
+  });
+
   testWidgets('the app starts on the home screen with its own theme', (tester) async {
     await tester.pumpWidget(RlpApp(services: services));
     await tester.pumpAndSettle();
@@ -1015,6 +1041,7 @@ void main() {
       packs: [pack, other],
       pack: pack,
       store: services.store,
+      ledger: services.ledger,
       models: services.models,
       scratch: services.scratch,
       settingsFile: services.settingsFile,

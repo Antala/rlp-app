@@ -50,7 +50,7 @@ class Uploader {
   void start() {
     store.revision.addListener(_onChange);
     link.status.addListener(_onLinkChange);
-    _kick();
+    uploadSoon();
   }
 
   /// Stops for good: nothing more is sent.
@@ -74,17 +74,18 @@ class Uploader {
 
   void _onChange() {
     if (_wait != null) return;
-    _kick();
+    uploadSoon();
   }
 
   void _onLinkChange() {
-    if (link.status.value == LinkStatus.joined) return _kick();
+    if (link.status.value == LinkStatus.joined) return uploadSoon();
     _wait?.cancel();
     _wait = null;
   }
 
   /// Uploads in the background, trying again later after an error on the phone.
-  void _kick() => unawaited(upload().catchError((Object _) => _retryLater(null), test: (error) => error is Exception));
+  void uploadSoon() =>
+      unawaited(upload().catchError((Object _) => _retryLater(null), test: (error) => error is Exception));
 
   Future<void> _pass() async {
     final credentials = link.credentials;
@@ -146,7 +147,7 @@ class Uploader {
     if (_stopped) return;
     final backoff = backoffDelay(_failures++, _random);
     _wait?.cancel();
-    _wait = _schedule(after != null && after > backoff ? after : backoff, _kick);
+    _wait = _schedule(after != null && after > backoff ? after : backoff, uploadSoon);
   }
 }
 

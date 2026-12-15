@@ -16,6 +16,20 @@ class RlpApp extends StatefulWidget {
 
 class _RlpAppState extends State<RlpApp> {
   late AppServices _services = widget.services;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => _services.uploader.uploadSoon());
+    _services.uploader.start();
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   Future<void> _switchPack(String packId) async {
     final next = await AppServices.load(packId: packId);
@@ -26,6 +40,7 @@ class _RlpAppState extends State<RlpApp> {
     }
     final previous = _services;
     setState(() => _services = next);
+    next.uploader.start();
     await previous.dispose();
   }
 
