@@ -1,6 +1,6 @@
 # rlp-app
 
-The Refugee Language Project's Flutter app for Android and iOS: phrasebook, consent, recording, checking, on-device transcription and export. The workspace rules, above all on community data, are in `Antala/rlp-software`'s `CLAUDE.md`. The README documents the app and its export.
+The Refugee Language Project's Flutter app for Android and iOS: phrasebook, consent, recording, checking, on-device transcription and export. Its community data rules, at the end, outrank every other rule here. The README documents the app and its export.
 
 ```
 lib/domain    pure types and rules: speakers, consent policy, language packs
@@ -18,3 +18,13 @@ Verify with `make test`, `flutter analyze`, and `make coverage`; build with `flu
 - `lib/domain/consent_policy.dart` decides who may be registered, recorded and played. Loosening it is a community decision, not a fix.
 - A language is a pack, not code. Model files in a pack carry their byte size and sha256, checked before install.
 - Tests use generated audio and made-up text. Never commit a recording, a transcript or an export.
+
+## Community data
+
+The people whose voices this project collects are refugees, some with family in an active conflict zone. Their safety outranks every other goal here.
+
+- Recordings, transcripts, consent, exports and anything else from a speaker never go into git, an issue, a PR, a log or a message. Test with generated audio and made-up text.
+- No names, locations, phone numbers, device ids or clock times attach to a recording. A speaker is a random id issued at consent.
+- A speaker who withdraws is removed everywhere: on the phone, on the server, in exports and in any dataset built from them.
+- Nothing is collected until the community has agreed the variety, script and data licence. Choices the community has not made are TODOs, not defaults.
+- Community contacts are named in the repository only once they have agreed to it.
