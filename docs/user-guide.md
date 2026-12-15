@@ -26,7 +26,7 @@ Home has a button for each task. The name at the top is the language.
 - **Record:** record a speaker.
 - **Check:** listen to other people's recordings and mark them.
 - **Speakers:** register speakers, and withdraw them.
-- **Export:** make a zip for the community's data keeper.
+- **Export:** make a zip for the community's data keeper (the data steward on the server's dashboard).
 - **Uploads:** see what the server has.
 - **Settings:** script, country, server and speech model.
 
@@ -60,7 +60,9 @@ Point is for when words fail. It shows photos of everyday things, such as food, 
 
 Nobody can be recorded until they are registered. Registering records what the speaker agreed to. It never records their name.
 
-Before you start, the speaker needs the consent explanation and a paper consent form.
+Before you start, the speaker needs the consent explanation and a paper consent form. The community writes the explanation; templates are in [rlp-docs](https://github.com/Antala/rlp-docs).
+
+TODO: whether consent stays on paper or is taken on the phone is the community's decision (Antala/rlp-app#27); this section describes the app as it is today.
 
 <img src="images/register-speaker-number.png" alt="New speaker screen showing a speaker number" width="300"> <img src="images/register-speaker-consent.png" alt="New speaker screen with choices ticked and the paper form confirmed" width="300">
 
@@ -91,7 +93,7 @@ A speaker who agreed only to the phrasebook stays on this phone. Their recording
 2. Tap the speaker's number. If they are new, tap **New speaker** and register them first.
 3. Choose what they will record: **Say a phrase**, **Read aloud**, **Translate** or **Free speech**.
 
-The top shows how many of the phrases and pictures this speaker has recorded. A badge lights up at 10, 25, 50, 100, 250 and 500, and when they have recorded everything. Reaching one shows a short celebration. The app never compares speakers.
+The top shows how many of the phrases and pictures this speaker has recorded. A badge lights up at 10, 25, 50, 100, 250 and 500, and when they have recorded everything. Reaching one while saying phrases shows a short celebration. The app never compares speakers.
 
 To change speaker, tap the speaker number at the top right.
 
@@ -100,7 +102,8 @@ Every recording works the same way:
 - Tap the red microphone to start. A bar shows how much time is left. A recording can be up to 30 seconds.
 - Tap stop when they finish.
 - Tap play to listen back. Tap the red button to record again.
-- Tap **Save**.
+- If you can, type what they said in the language, or tap **Transcribe** if a speech model is installed. This is optional, and must be done before you save.
+- Tap **Save**. The screen closes, so the text cannot be added afterwards.
 
 ### Say a phrase
 
@@ -109,8 +112,7 @@ Every recording works the same way:
 The speaker sees an English phrase and says it in their language.
 
 1. Find the phrase by topic or Search, and tap it.
-2. Record and save, as above.
-3. If you can, type what they said in the language in the text box. It is optional.
+2. Record, type what they said if you can, and save, as above.
 
 A green tick in the list marks a phrase this speaker has already recorded.
 
@@ -120,7 +122,7 @@ If a speech model is installed (see [Speech model](#speech-model)), a **Transcri
 
 <img src="images/record-read-aloud.png" alt="Read aloud with nothing to read yet" width="300">
 
-The speaker reads text in the language out loud. The list holds the phrasebook's text in the chosen script, and text that speakers have typed and confirmed.
+The speaker reads text in the language out loud. The list holds the phrasebook's text in the chosen script, and confirmed text typed for speakers who agreed to the phrasebook. Tap a text to record it.
 
 Until the community writes text in the language, the list is empty and says "Nothing to read in Kayah Li yet", as here.
 
@@ -132,13 +134,13 @@ Use this for something that is not in the phrasebook.
 
 1. Type the English sentence.
 2. Tap **Next**.
-3. The speaker says it in their language. Record and save.
+3. The speaker says it in their language. Record, type what they said if you can, and save.
 
 ### Free speech
 
 <img src="images/record-free-speech.png" alt="A free speech recording ready to save" width="300">
 
-The speaker talks about anything they like. Record and save. Typing what they said is optional.
+The speaker talks about anything they like. Record, type what they said if you can, and save.
 
 ## Check other people's recordings
 
@@ -166,8 +168,8 @@ A speaker can withdraw at any time, without giving a reason.
 <img src="images/withdraw-confirm.png" alt="Confirming a speaker's withdrawal" width="300"> <img src="images/speakers-withdrawn.png" alt="The speaker now shows as withdrawn" width="300">
 
 1. Open **Speakers**.
-2. Tap the person icon with a minus at the end of the speaker's row. Or, if you only have the number from their paper form, tap the same icon at the top right and type the number.
-3. Check the number is right, and tap **Withdraw**.
+2. Tap the person icon with a minus at the end of the speaker's row, check the number is right, and tap **Withdraw**.
+3. Or, if you only have the number from their paper form, tap the same icon at the top right, type the six characters after `spk-`, and tap **Next**. Check the number is right, and tap **Withdraw**.
 
 This cannot be undone. On this phone it deletes their recordings, their spoken consent, and every check they made or that was made of their recordings. If the phone has joined a server, the withdrawal is sent the next time the phone is online, and the server deletes them too.
 
@@ -204,9 +206,9 @@ If the phone says the code was refused, the code has been used or is more than a
 1. In **Settings**, tap **Leave**.
 2. Tap **Leave** again to confirm.
 
-The phone stops uploading. Recordings stay on the phone. Joining again needs a new code.
+The phone stops uploading. Recordings stay on the phone. To join again as the same phone, ask the operator for a **rejoin code**. A new join code would make it a new phone, and the server would then refuse the speakers it already uploaded.
 
-If Settings says the server revoked this phone's access, the operator has stopped it uploading. Ask them for a new code.
+If Settings says the server revoked this phone's access, the operator has stopped it uploading. Ask them for a rejoin code.
 
 ### Speech model
 
