@@ -37,6 +37,7 @@ void main() {
     const pack = LanguagePack(
       id: 'p',
       name: 'P',
+      consentExplanation: ConsentExplanation(version: 'p-1', english: 'Made-up explanation.'),
       languages: [],
       scripts: [],
       asrModels: [],
@@ -68,6 +69,7 @@ void main() {
     const pack = LanguagePack(
       id: 'p',
       name: 'P',
+      consentExplanation: ConsentExplanation(version: 'p-1', english: 'Made-up explanation.'),
       languages: [],
       scripts: [],
       asrModels: [],
