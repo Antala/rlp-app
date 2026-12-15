@@ -118,8 +118,8 @@ class SyncClient {
   final Duration timeout;
 
   final HttpClient _http;
-  var _closed = false;
   final bool _ownsClient;
+  var _closed = false;
 
   Future<SyncOutcome> putSpeaker(Speaker speaker) => _putRow(['speakers', speaker.id], speaker.toJson());
 
