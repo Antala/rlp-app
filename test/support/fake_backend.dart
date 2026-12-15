@@ -134,6 +134,7 @@ class FakeBackend {
     if (known != null && (known['variety'] != row['variety'] || known['consented_on'] != row['consented_on'])) {
       return _error(422, 'immutable');
     }
+    if (row['consent_audio'] == null) consentAudio.remove(id);
     return _store(speakers, id, row, device);
   }
 
@@ -186,12 +187,16 @@ class FakeBackend {
   }
 
   (int, Object?) _putRecordingAudio(String device, String id, List<int> bytes) {
+    final headers = _refuseAudioHeaders();
+    if (headers != null) return headers;
     if (!recordings.containsKey(id)) return _error(409, 'recording_unknown');
     if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
     return _storeAudio(recordingAudio, id, bytes);
   }
 
   (int, Object?) _putConsentAudio(String device, String id, List<int> bytes) {
+    final headers = _refuseAudioHeaders();
+    if (headers != null) return headers;
     final parent = _refuseSpeaker(device, id);
     if (parent != null) return parent;
     if (speakers[id]!['consent_audio'] == null) return _error(422, 'invalid', field: 'consent_audio');
@@ -199,17 +204,25 @@ class FakeBackend {
   }
 
   (int, Object?) _storeAudio(Map<String, String> stored, String id, List<int> bytes) {
-    final request = requests.last;
-    if (request.headers['content-type'] != 'audio/wav') return _error(415, 'unsupported_media_type');
-    if (bytes.isEmpty || bytes.length > 1048576) return _error(413, 'too_large');
-    final digest = sha256.convert(bytes).toString();
-    if (request.headers['content-sha256'] != digest) return _error(422, 'invalid_audio');
-    if (String.fromCharCodes(bytes.take(4)) != 'RIFF') return _error(422, 'invalid_audio');
+    final digest = requests.last.headers['content-sha256']!;
     final known = stored[id];
     if (known == digest) return (200, {'result': 'unchanged'});
     if (known != null) return _error(409, 'audio_exists');
+    if (sha256.convert(bytes).toString() != digest) return _error(422, 'invalid_audio');
+    if (String.fromCharCodes(bytes.take(4)) != 'RIFF') return _error(422, 'invalid_audio');
     stored[id] = digest;
     return (201, {'result': 'stored'});
+  }
+
+  /// Refuses audio whose headers the server checks before the body, or returns null.
+  (int, Object?)? _refuseAudioHeaders() {
+    final headers = requests.last.headers;
+    if (headers['content-type'] != 'audio/wav') return _error(415, 'unsupported_media_type');
+    final length = int.tryParse(headers['content-length'] ?? '') ?? 0;
+    if (length > 1048576) return _error(413, 'too_large');
+    if (length == 0) return _error(422, 'invalid_audio');
+    if (!_sha256Hex.hasMatch(headers['content-sha256'] ?? '')) return _error(422, 'invalid_audio');
+    return null;
   }
 
   /// Refuses a speaker this device may not attach anything to, or returns null.
@@ -263,6 +276,8 @@ const _recordingFields = {
   'recorded_on',
   'app_version',
 };
+final _sha256Hex = RegExp(r'^[0-9a-f]{64}$');
+
 const _validationFields = {'recording', 'validator', 'verdict', 'corrected_text'};
 
 /// Refuses a body that is not exactly a row with [fields] whose ids match the path, or returns null.

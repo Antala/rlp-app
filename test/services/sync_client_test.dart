@@ -227,6 +227,12 @@ void main() {
       expect(backend.requests, hasLength(asked));
     });
 
+    test('an empty audio file fails as damaged without asking the server', () async {
+      final asked = backend.requests.length;
+      expect(await client.putRecordingAudio(clip, wav('empty', Uint8List(0))), const Failed('invalid_audio'));
+      expect(backend.requests, hasLength(asked));
+    });
+
     test('audio over the limit fails without asking the server', () async {
       final asked = backend.requests.length;
       final large = wav('large', Uint8List(1048577));
@@ -269,6 +275,7 @@ void main() {
 
     final failures = {
       400: 'bad_json',
+      404: 'not_found',
       409: 'owned_elsewhere',
       413: 'too_large',
       415: 'unsupported_media_type',
@@ -281,7 +288,7 @@ void main() {
     }
 
     test('an answer outside the contract fails with its status', () async {
-      expect(await answer(404, body: 'Not found'), const Failed('http_404'));
+      expect(await answer(405, body: 'Method not allowed'), const Failed('http_405'));
     });
 
     test('409 audio_exists is done', () async {

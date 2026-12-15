@@ -149,7 +149,8 @@ class SyncClient {
     } on FileSystemException {
       return const Failed('missing_audio');
     }
-    if (bytes.isEmpty || bytes.length > _maxAudioBytes) return const Failed('too_large');
+    if (bytes.isEmpty) return const Failed('invalid_audio');
+    if (bytes.length > _maxAudioBytes) return const Failed('too_large');
     return _put(path, bytes, ContentType('audio', 'wav'), {'Content-SHA256': sha256.convert(bytes).toString()});
   }
 
