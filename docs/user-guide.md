@@ -85,7 +85,7 @@ The app then shows the speaker number large, with a picture on a coloured circle
 
 The picture helps the speaker find their number when several people share the phone. Let them tap a colour, then a picture. Pictures that another speaker on this phone already has in that colour are not shown. If they do not choose, they keep the one shown. Tap **Done** when they have their number and picture.
 
-A speaker who agreed only to the phrasebook stays on this phone. Their recordings are never uploaded.
+A speaker who agreed only to the phrasebook stays on this phone. Their recordings are never uploaded or exported, and they cannot check other people's recordings. If they withdraw, an export carries their number as withdrawn.
 
 ## Record
 
@@ -154,7 +154,7 @@ TODO: retake the screenshot `check-recording.png`, which now shows the checker's
 
 <img src="images/check-recording.png" alt="Checking a recording with Good and Bad buttons" width="300">
 
-A registered speaker listens to recordings made by other people, and says whether they are good.
+A speaker who agreed to training or sharing listens to recordings made by other people, and says whether they are good. Speakers who agreed only to the phrasebook are not listed, because their checks would never leave the phone.
 
 1. Open **Check** and tap the number of the person checking.
 2. Tap play to listen.
@@ -251,6 +251,7 @@ The phone uploads by itself when the app opens, when you come back to it, and af
 
 ## Export
 
+<!-- TODO: retake export.png with the new note -->
 <img src="images/export.png" alt="Export screen with the number of recordings and speakers" width="300">
 
 An export is a zip file of the recordings on this phone whose speakers allowed training or sharing, for the community's data keeper.
@@ -259,6 +260,6 @@ An export is a zip file of the recordings on this phone whose speakers allowed t
 2. Tap **Export zip**.
 3. Choose where to send it, such as Save to Files.
 
-**Give the zip only to the community's data keeper.** It holds every speaker who allowed training or sharing and has not withdrawn. Phrasebook-only speakers stay on the phone.
+**Give the zip only to the community's data keeper.** It holds every speaker who allowed training or sharing and has not withdrawn, and the number of every speaker who has withdrawn, so the data keeper can remove them. The recordings of phrasebook-only speakers stay on the phone.
 
 The app deletes its copy of the zip as soon as you close the share screen. A saved copy is not deleted by the app. When a speaker withdraws, the data keeper removes them from every export they hold.
