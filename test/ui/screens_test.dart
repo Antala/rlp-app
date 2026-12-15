@@ -885,7 +885,10 @@ void main() {
       await tester.pumpWidget(app(const ExportScreen()));
 
       await tester.tap(find.text('Export zip'));
-      await settleFiles(tester);
+      await settleUntil(
+        tester,
+        () => sharer.shared.isNotEmpty && filesUnder(temporary()).where((path) => path.endsWith('.zip')).length == 1,
+      );
 
       expect(sharer.shared, hasLength(1));
       expect(filesUnder(temporary()).where((path) => path.endsWith('.zip')), [
@@ -1194,7 +1197,7 @@ void main() {
     await tester.runAsync(() => services.withdraw('spk-aaaaaa'));
 
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    await settleFiles(tester);
+    await settleUntil(tester, () => find.textContaining('Could not save').evaluate().isNotEmpty);
 
     expect(find.textContaining('Could not save'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNotNull);
