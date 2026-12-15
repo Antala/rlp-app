@@ -158,11 +158,13 @@ Future<AppServices> startApp(WidgetTester tester) async {
   return services;
 }
 
-/// Joins by pasting [joinText] in Settings, then returns home.
+/// Joins by pasting [joinText] in Settings and confirming, then returns home.
 Future<void> join(WidgetTester tester, AppServices services, String joinText) async {
   await open(tester, 'Settings');
   await tapVisible(tester, find.text('Paste code'));
   await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), joinText);
+  await tester.tap(find.text('Join'));
+  await settle(tester);
   await tester.tap(find.text('Join'));
   await waitFor(tester, () => services.link.status.value == LinkStatus.joined);
   await home(tester);

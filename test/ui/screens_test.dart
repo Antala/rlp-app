@@ -1102,6 +1102,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    Future<void> pasteAndConfirm(WidgetTester tester, String text) async {
+      await paste(tester, text);
+      await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Join')));
+      await tester.pumpAndSettle();
+    }
+
     testWidgets('a phone that has not joined offers to scan or paste a code', (tester) async {
       await openSettings(tester);
       expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
@@ -1112,12 +1118,24 @@ void main() {
 
     testWidgets('a pasted code joins the server it names', (tester) async {
       await openSettings(tester);
-      await paste(tester, joinText);
+      await pasteAndConfirm(tester, joinText);
 
       expect(link.joined, [JoinCode(server: Uri.parse('https://rlp.example'), code: code)]);
       expect(find.text('Joined rlp.example'), findsOneWidget);
       expect(find.text('Leave'), findsOneWidget);
       expect(find.text('Paste code'), findsNothing);
+    });
+
+    testWidgets('a code names its server and joins only once confirmed', (tester) async {
+      await openSettings(tester);
+      await paste(tester, joinText);
+
+      expect(find.text('Join rlp.example?'), findsOneWidget);
+      expect(link.joined, isEmpty);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(link.joined, isEmpty);
+      expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
     });
 
     testWidgets('text that is not a join code is refused before reaching the server', (tester) async {
@@ -1132,7 +1150,7 @@ void main() {
     testWidgets('a code the server refuses says to ask for a new one', (tester) async {
       link.joinError = JoinRefusedException();
       await openSettings(tester);
-      await paste(tester, joinText);
+      await pasteAndConfirm(tester, joinText);
 
       expect(find.textContaining('ask for a new one'), findsOneWidget);
       expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
@@ -1141,7 +1159,7 @@ void main() {
     testWidgets('a server that cannot be reached says so', (tester) async {
       link.joinError = const SocketException('Connection refused');
       await openSettings(tester);
-      await paste(tester, joinText);
+      await pasteAndConfirm(tester, joinText);
 
       expect(find.textContaining('Could not reach the server'), findsOneWidget);
     });
@@ -1149,7 +1167,7 @@ void main() {
     testWidgets('a server answer that is not understood says so', (tester) async {
       link.joinError = const FormatException('Malformed device token');
       await openSettings(tester);
-      await paste(tester, joinText);
+      await pasteAndConfirm(tester, joinText);
 
       expect(find.textContaining('not understood'), findsOneWidget);
     });

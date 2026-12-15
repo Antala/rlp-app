@@ -371,6 +371,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverJoin => 'Join';
 
   @override
+  String serverJoinTitle(String server) {
+    return 'Join $server?';
+  }
+
+  @override
+  String get serverJoinBody =>
+      'This phone will upload to this server. Join only the server of the data holder the consent explanation names.';
+
+  @override
   String get serverBadCode => 'This is not a join code.';
 
   @override

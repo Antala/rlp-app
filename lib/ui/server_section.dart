@@ -47,6 +47,18 @@ class _ServerSectionState extends State<ServerSection> {
 
   Future<void> _join(JoinCode code) async {
     final strings = context.strings;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(strings.serverJoinTitle(code.server.host)),
+        content: Text(strings.serverJoinBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(strings.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(strings.serverJoin)),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
     setState(() => _joining = true);
     try {
       await _link.join(code);

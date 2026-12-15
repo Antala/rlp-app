@@ -709,6 +709,18 @@ abstract class AppLocalizations {
   /// **'Join'**
   String get serverJoin;
 
+  /// No description provided for @serverJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {server}?'**
+  String serverJoinTitle(String server);
+
+  /// No description provided for @serverJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone will upload to this server. Join only the server of the data holder the consent explanation names.'**
+  String get serverJoinBody;
+
   /// No description provided for @serverBadCode.
   ///
   /// In en, this message translates to:
