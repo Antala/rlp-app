@@ -80,6 +80,24 @@ void main() {
     expect(jsonDecode(file.readAsStringSync()), <String, dynamic>{});
   });
 
+  test('opening a file that cannot be read holds nothing', () async {
+    file.writeAsStringSync(jsonEncode({'spk-0a1b2c': choiceToJson(fish)}));
+    Process.runSync('chmod', ['000', file.path]);
+    addTearDown(() => Process.runSync('chmod', ['600', file.path]));
+
+    final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
+    expect(pictures.chosen, isEmpty);
+  });
+
+  test('opening an unreadable file it cannot rewrite holds nothing', () async {
+    file.writeAsStringSync('{"spk-0a1b2c": ');
+    Process.runSync('chmod', ['555', root.path]);
+    addTearDown(() => Process.runSync('chmod', ['755', root.path]));
+
+    final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
+    expect(pictures.chosen, isEmpty);
+  });
+
   test('opening skips malformed entries, keeps the good ones and rewrites the file', () async {
     file.writeAsStringSync(
       jsonEncode({

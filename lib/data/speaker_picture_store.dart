@@ -15,24 +15,33 @@ class SpeakerPictureStore {
   /// Opens the choices kept in [file], deleting those of anyone not in [speakers]
   /// and any it cannot read.
   static Future<SpeakerPictureStore> open(File file, {required Set<String> speakers}) async {
-    final stored = await file.exists() ? _decode(await file.readAsBytes()) : const <String, dynamic>{};
+    final stored = await _read(file);
     final chosen = <String, PictureChoice>{
       for (final MapEntry(:key, :value) in (stored ?? const {}).entries)
         if (speakers.contains(key) && value is Map<String, dynamic>) key: ?choiceFromJson(value),
     };
     final pictures = SpeakerPictureStore._(file, chosen);
-    if (stored == null || chosen.length != stored.length) await pictures._save();
+    if (stored == null || chosen.length != stored.length) {
+      try {
+        await pictures._save();
+      } on FileSystemException {
+        // The next change saves the file.
+      }
+    }
     return pictures;
   }
 
-  /// Null when [bytes] hold no JSON object.
-  static Map<String, dynamic>? _decode(List<int> bytes) {
+  /// Null when [file] cannot be read or holds no JSON object.
+  static Future<Map<String, dynamic>?> _read(File file) async {
     try {
-      return switch (jsonDecode(utf8.decode(bytes))) {
+      if (!await file.exists()) return const {};
+      return switch (jsonDecode(utf8.decode(await file.readAsBytes()))) {
         final Map<String, dynamic> object => object,
         _ => null,
       };
     } on FormatException {
+      return null;
+    } on FileSystemException {
       return null;
     }
   }
