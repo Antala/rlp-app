@@ -501,16 +501,18 @@ void main() {
         await store.registerSpeaker(speaker(bryn));
       }),
     );
-    backend.reply(503);
+    addTearDown(changing.stop);
     backend.reply(503);
 
     changing.start();
     await until(() => timers.isNotEmpty);
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    changing.stop();
     expect(changed, isTrue);
     expect(backend.requests, hasLength(1));
     expect(timers.single.delay, lessThan(const Duration(seconds: 7)));
+
+    timers.single.fire();
+    await until(() => backend.speakers.containsKey(alice) && backend.speakers.containsKey(bryn));
   });
 
   test('joining starts uploading what was collected before', () async {
