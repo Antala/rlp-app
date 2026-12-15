@@ -126,7 +126,10 @@ class FakeBackend {
     final refused = _refuseRow(body, _speakerFields, {'speaker': id});
     if (refused != null) return refused;
     final row = body as Map<String, dynamic>;
-    if (row['withdrawn'] != true && (row['scopes'] as List).isEmpty) return _error(422, 'consent_refused');
+    final scopes = row['scopes'] as List;
+    if (row['withdrawn'] != true && !scopes.contains('training') && !scopes.contains('share')) {
+      return _error(422, 'consent_refused');
+    }
     if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
     if (row['withdrawn'] == true) return _withdraw(device, id);
     if (tombstones.contains(id)) return _error(410, 'speaker_withdrawn');

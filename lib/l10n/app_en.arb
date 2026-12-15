@@ -342,6 +342,22 @@
       }
     }
   },
+  "uploadsStayOnPhone": "{count} {count, plural, =1{stays} other{stay}} on this phone",
+  "@uploadsStayOnPhone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsStaysOnPhone": "{speaker} · Phrasebook only, so it stays on this phone.",
+  "@uploadsStaysOnPhone": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
   "uploadsNow": "Upload now",
   "uploadsEmpty": "Nothing recorded yet.",
   "uploadsRefusedBecause": "{speaker} · {reason}",

@@ -426,6 +426,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String uploadsStayOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'stay', one: 'stays');
+    return '$count $_temp0 on this phone';
+  }
+
+  @override
+  String uploadsStaysOnPhone(String speaker) {
+    return '$speaker · Phrasebook only, so it stays on this phone.';
+  }
+
+  @override
   String get uploadsNow => 'Upload now';
 
   @override

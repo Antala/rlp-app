@@ -25,7 +25,10 @@ class UploadsScreen extends StatelessWidget {
         ]),
         builder: (context, _) {
           final recordings = services.store.recordings.reversed.toList();
-          final statuses = [for (final recording in recordings) services.ledger.recordingStatus(recording)];
+          final statuses = [
+            for (final recording in recordings)
+              services.ledger.recordingStatus(recording, services.store.speaker(recording.speaker)),
+          ];
           int counted(UploadState state) => statuses.where((status) => status.state == state).length;
           final joined = link.status.value == LinkStatus.joined;
           final sending = services.uploader.sending.value;
@@ -58,6 +61,10 @@ class UploadsScreen extends StatelessWidget {
                           avatar: Icon(_icons[UploadState.refused]),
                           label: Text(strings.uploadsRefused(counted(UploadState.refused))),
                         ),
+                        Chip(
+                          avatar: Icon(_icons[UploadState.staysOnPhone]),
+                          label: Text(strings.uploadsStayOnPhone(counted(UploadState.staysOnPhone))),
+                        ),
                       ],
                     ),
                     if (sending) const LinearProgressIndicator(),
@@ -89,6 +96,7 @@ const _icons = {
   UploadState.waiting: Icons.schedule,
   UploadState.uploaded: Icons.cloud_done,
   UploadState.refused: Icons.block,
+  UploadState.staysOnPhone: Icons.phone_android,
 };
 
 class _RecordingTile extends StatelessWidget {
@@ -100,15 +108,14 @@ class _RecordingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final reason = status.reason;
     return ListTile(
       leading: Icon(_icons[status.state]),
       title: Text(recording.english ?? _modeName(context, recording.mode)),
-      subtitle: Text(
-        reason == null
-            ? recording.speaker
-            : strings.uploadsRefusedBecause(recording.speaker, _refusalText(context, reason)),
-      ),
+      subtitle: Text(switch ((status.state, status.reason)) {
+        (UploadState.staysOnPhone, _) => strings.uploadsStaysOnPhone(recording.speaker),
+        (_, null) => recording.speaker,
+        (_, final reason?) => strings.uploadsRefusedBecause(recording.speaker, _refusalText(context, reason)),
+      }),
     );
   }
 }

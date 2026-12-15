@@ -64,6 +64,7 @@ void main() {
     await store.addValidation(
       const Validation(recording: clip, validator: bryn, verdict: Verdict.ok, correctedText: null),
     );
+    await ledger.willSend(cara);
     await store.withdraw(cara);
   }
 
@@ -115,6 +116,17 @@ void main() {
     expect(pending(), ['speakers/$bryn']);
   });
 
+  test('a withdrawal is pending only for a speaker sent to the server, also after reopening', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.registerSpeaker(speaker(bryn));
+    await ledger.willSend(alice);
+    await store.withdraw(alice);
+    await store.withdraw(bryn);
+
+    expect(pending(), ['speakers/$alice']);
+    expect(pendingUploads(store, await SyncLedger.open(ledgerFile())).map((item) => item.key), ['speakers/$alice']);
+  });
+
   test('a refused item waits for a change, keeping the reason', () async {
     await store.registerSpeaker(speaker(alice));
     final item = pendingUploads(store, ledger).single;
@@ -161,7 +173,8 @@ void main() {
     await acknowledgeAll();
     await ledger.startOver(Uri.parse('https://other.example'));
 
-    expect(pending(), hasLength(7));
+    expect(pending(), hasLength(6));
+    expect(pending(), isNot(contains('speakers/$cara')));
     expect((await SyncLedger.open(ledgerFile())).server, Uri.parse('https://other.example'));
   });
 
@@ -171,13 +184,16 @@ void main() {
     final clipped = store.recordings.single;
     final [_, row, audio] = pendingUploads(store, ledger);
 
-    expect(ledger.recordingStatus(clipped), (state: UploadState.waiting, reason: null));
+    expect(ledger.recordingStatus(clipped, store.speaker(alice)), (state: UploadState.waiting, reason: null));
     await ledger.acknowledge(row);
-    expect(ledger.recordingStatus(clipped), (state: UploadState.waiting, reason: null));
+    expect(ledger.recordingStatus(clipped, store.speaker(alice)), (state: UploadState.waiting, reason: null));
     await ledger.refuse(audio, 'invalid_audio');
-    expect(ledger.recordingStatus(clipped), (state: UploadState.refused, reason: 'invalid_audio'));
+    expect(ledger.recordingStatus(clipped, store.speaker(alice)), (
+      state: UploadState.refused,
+      reason: 'invalid_audio',
+    ));
     await ledger.acknowledge(audio);
-    expect(ledger.recordingStatus(clipped), (state: UploadState.uploaded, reason: null));
+    expect(ledger.recordingStatus(clipped, store.speaker(alice)), (state: UploadState.uploaded, reason: null));
   });
 
   test('every change moves the revision on', () async {

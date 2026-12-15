@@ -793,6 +793,18 @@ abstract class AppLocalizations {
   /// **'{count} refused'**
   String uploadsRefused(int count);
 
+  /// No description provided for @uploadsStayOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{stays} other{stay}} on this phone'**
+  String uploadsStayOnPhone(int count);
+
+  /// No description provided for @uploadsStaysOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} · Phrasebook only, so it stays on this phone.'**
+  String uploadsStaysOnPhone(String speaker);
+
   /// No description provided for @uploadsNow.
   ///
   /// In en, this message translates to:

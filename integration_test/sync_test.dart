@@ -28,7 +28,8 @@ import '../test/support/fakes.dart';
 /// leaves each file below in that directory and waits for the reply:
 ///
 /// - `uploaded` holds `a=<id> b=<id> c=<id> d=<id>`: C allowed the phrasebook
-///   only, D checked one of A's clips, and the server holds it all. Withdraw A
+///   only, so C and C's clip stay on the phone; D checked one of A's clips, and
+///   the server holds the rest. Withdraw A
 ///   with `rlp-backend withdraw`, then leave `officer-withdrew`.
 /// - `phone-withdrew`: the phone met the server's 410 for A and withdrew A,
 ///   then withdrew B itself. Leave `rejoin` holding the text of
@@ -190,6 +191,7 @@ Future<void> waitForUploads(WidgetTester tester, AppServices services) async {
     speakers: services.store.speakers,
     recordings: services.store.recordings,
     validations: services.store.validations,
+    sentSpeakers: services.ledger.sentSpeakers,
   );
   expect([
     for (final item in items)

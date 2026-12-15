@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
+import 'consent_policy.dart';
 import 'recording.dart';
 import 'speaker.dart';
 import 'validation.dart';
@@ -127,20 +128,35 @@ String recordingKey(String recordingId) => 'recordings/$recordingId';
 /// Everything the collection holds for the server, in the order the device
 /// API asks for: withdrawals, speakers, recordings, recording audio, spoken
 /// consent, then checks.
+///
+/// Holds only what [mayUpload] lets go, and the withdrawals of [sentSpeakers]:
+/// the server never had the others.
 List<UploadItem> uploadItems({
   required List<Speaker> speakers,
   required List<Recording> recordings,
   required List<Validation> validations,
-}) => [
-  for (final speaker in speakers)
-    if (speaker.withdrawn) SpeakerUpload(speaker),
-  for (final speaker in speakers)
-    if (!speaker.withdrawn) SpeakerUpload(speaker),
-  for (final recording in recordings) RecordingUpload(recording),
-  for (final recording in recordings) RecordingAudioUpload(recording),
-  for (final speaker in speakers)
-    if (!speaker.withdrawn && speaker.hasConsentAudio) ConsentAudioUpload(speaker),
-  for (final validation in validations) ValidationUpload(validation),
-];
+  required Set<String> sentSpeakers,
+}) {
+  final uploading = {
+    for (final speaker in speakers)
+      if (mayUpload(speaker)) speaker.id,
+  };
+  final speakerOf = {for (final recording in recordings) recording.id: recording.speaker};
+  return [
+    for (final speaker in speakers)
+      if (speaker.withdrawn && sentSpeakers.contains(speaker.id)) SpeakerUpload(speaker),
+    for (final speaker in speakers)
+      if (uploading.contains(speaker.id)) SpeakerUpload(speaker),
+    for (final recording in recordings)
+      if (uploading.contains(recording.speaker)) RecordingUpload(recording),
+    for (final recording in recordings)
+      if (uploading.contains(recording.speaker)) RecordingAudioUpload(recording),
+    for (final speaker in speakers)
+      if (uploading.contains(speaker.id) && speaker.hasConsentAudio) ConsentAudioUpload(speaker),
+    for (final validation in validations)
+      if (uploading.contains(validation.validator) && uploading.contains(speakerOf[validation.recording]))
+        ValidationUpload(validation),
+  ];
+}
 
 String _rowDigest(Map<String, dynamic> row) => sha256.convert(utf8.encode(jsonEncode(row))).toString();

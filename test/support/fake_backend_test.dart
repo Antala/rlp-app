@@ -83,6 +83,12 @@ void main() {
     expect((status, errorOf(body)), (422, 'consent_refused'));
   });
 
+  test('a speaker row allowing only the phrasebook is consent_refused', () async {
+    final (status, body) = await putJson('/v1/speakers/$alice', speakerRow(scopes: ['phrasebook']));
+    expect((status, errorOf(body)), (422, 'consent_refused'));
+    expect(backend.speakers, isEmpty);
+  });
+
   group('audio headers are checked before the parent row', () {
     const unknownClip = '9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b';
 

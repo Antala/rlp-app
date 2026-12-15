@@ -1271,6 +1271,23 @@ void main() {
       expect(find.text('spk-aaaaaa · Another phone sent this speaker first.'), findsOneWidget);
     });
 
+    testWidgets('a phrasebook-only speaker\'s recordings are counted and shown as staying on this phone', (
+      tester,
+    ) async {
+      useTallView(tester);
+      join();
+      await collect(tester);
+      await register(tester, speaker('spk-bbbbbb', scopes: {ConsentScope.phrasebook}));
+      await addRecording(tester, recording('r4', 'spk-bbbbbb').copyWith(english: 'Thank you'));
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      expect(find.text('1 waiting'), findsOneWidget);
+      expect(find.text('1 stays on this phone'), findsOneWidget);
+      final tile = tester.widget<ListTile>(find.widgetWithText(ListTile, 'Thank you'));
+      expect((tile.leading as Icon).icon, Icons.phone_android);
+      expect(find.text('spk-bbbbbb · Phrasebook only, so it stays on this phone.'), findsOneWidget);
+    });
+
     testWidgets('follows uploads as the server acknowledges them', (tester) async {
       join();
       await collect(tester);

@@ -21,8 +21,8 @@ import '../support/wav_fixture.dart';
 
 final today = CalendarDate(2026, 12, 14);
 
-Speaker speaker(String id, {bool consentAudio = false}) =>
-    Speaker(id: id, variety: 'kyu', scopes: {ConsentScope.training}, hasConsentAudio: consentAudio, consentedOn: today);
+Speaker speaker(String id, {bool consentAudio = false, Set<ConsentScope> scopes = const {ConsentScope.training}}) =>
+    Speaker(id: id, variety: 'kyu', scopes: scopes, hasConsentAudio: consentAudio, consentedOn: today);
 
 Recording recording(String id, String speakerId) => Recording(
   id: id,
@@ -78,6 +78,20 @@ class StallingClient extends SyncClient {
 
   @override
   Future<SyncOutcome> putRecording(Recording recording) => Completer<SyncOutcome>().future;
+}
+
+/// A client whose speaker upload never answers, as if the app were killed while sending it.
+class StallingSpeakerClient extends SyncClient {
+  StallingSpeakerClient(super.credentials, this.reached);
+
+  /// Completes once a speaker is being sent.
+  final Completer<void> reached;
+
+  @override
+  Future<SyncOutcome> putSpeaker(Speaker speaker) {
+    reached.complete();
+    return Completer<SyncOutcome>().future;
+  }
 }
 
 void main() {
@@ -140,6 +154,8 @@ void main() {
 
   test('sends the collection in the order the device API asks for', () async {
     await store.registerSpeaker(speaker(cara));
+    await uploader.upload();
+    backend.requests.clear();
     await store.registerSpeaker(speaker(alice, consentAudio: true), consentAudio: await wav('consent'));
     await store.registerSpeaker(speaker(bryn));
     await store.addRecording(recording(clip, alice), await wav('clip'));
@@ -159,6 +175,61 @@ void main() {
     ]);
     expect(pendingUploads(store, ledger), isEmpty);
     expect(backend.tombstones, {cara});
+  });
+
+  test(
+    'a speaker who allowed only the phrasebook, with their recordings, spoken consent and checks, stays on the phone',
+    () async {
+      await store.registerSpeaker(speaker(alice));
+      await store.registerSpeaker(speaker(bryn));
+      await store.registerSpeaker(
+        speaker(cara, consentAudio: true, scopes: {ConsentScope.phrasebook}),
+        consentAudio: await wav('consent'),
+      );
+      await store.addRecording(recording(clip, alice), await wav('clip'));
+      await store.addRecording(recording(second, cara), await wav('second'));
+      await store.addValidation(check(clip, cara));
+      await store.addValidation(check(clip, bryn));
+
+      await uploader.upload();
+
+      expect(sent(), [
+        'speakers/$alice',
+        'speakers/$bryn',
+        'recordings/$clip',
+        'recordings/$clip/audio',
+        'validations/$clip/$bryn',
+      ]);
+      expect(pendingUploads(store, ledger), isEmpty);
+    },
+  );
+
+  test('withdrawing a speaker who allowed only the phrasebook sends nothing', () async {
+    await store.registerSpeaker(speaker(cara, scopes: {ConsentScope.phrasebook}));
+    await store.addRecording(recording(second, cara), await wav('second'));
+    await uploader.upload();
+
+    await store.withdraw(cara);
+    await uploader.upload();
+
+    expect(sent(), isEmpty);
+    expect(backend.tombstones, isEmpty);
+  });
+
+  test('withdrawing a speaker whose first upload got no answer still sends the withdrawal', () async {
+    await store.registerSpeaker(speaker(alice));
+    final reached = Completer<void>();
+    unawaited(
+      uploaderFor(store, ledger, connect: (credentials) => StallingSpeakerClient(credentials, reached)).upload(),
+    );
+    await reached.future;
+
+    await store.withdraw(alice);
+    final reopened = await SyncLedger.open(File('${root.path}/collection/sync.json'));
+    await uploaderFor(store, reopened).upload();
+
+    expect(sent(), ['speakers/$alice']);
+    expect(backend.tombstones, {alice});
   });
 
   test('sends nothing again once the server holds it', () async {
@@ -264,7 +335,12 @@ void main() {
     await store.addRecording(recording(clip, alice), await wav('clip'));
 
     await uploader.upload();
-    final items = uploadItems(speakers: store.speakers, recordings: store.recordings, validations: []);
+    final items = uploadItems(
+      speakers: store.speakers,
+      recordings: store.recordings,
+      validations: [],
+      sentSpeakers: ledger.sentSpeakers,
+    );
     expect(
       [for (final item in items) ledger.refusalOf(item)],
       ['owned_elsewhere', 'owned_elsewhere', 'owned_elsewhere'],
