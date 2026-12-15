@@ -1,3 +1,4 @@
+import 'language_pack.dart';
 import 'recording.dart';
 import 'speaker.dart';
 import 'validation.dart';
@@ -5,6 +6,10 @@ import 'validation.dart';
 /// Whether a speaker who agreed to [scopes] may be registered: a recording
 /// nobody may use for anything must never be made.
 bool mayRegister(Set<ConsentScope> scopes) => scopes.isNotEmpty;
+
+/// Whether a speaker may be registered under [explanation]: one the
+/// community has not agreed may be used only in a [debug] build.
+bool mayRegisterUnder(ConsentExplanation explanation, {required bool debug}) => !explanation.placeholder || debug;
 
 /// Whether [speaker] may be recorded: registered, not withdrawn, and agreed to
 /// at least one use.
