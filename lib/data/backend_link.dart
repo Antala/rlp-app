@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -81,23 +82,32 @@ class BackendLink {
   /// Redeems [code] for a device token and keeps it.
   ///
   /// Fails with [JoinRefusedException] when the server refuses the code, and
-  /// with an [IOException] when it cannot be reached or answers otherwise.
-  Future<void> join(JoinCode code, {HttpClient? client}) async {
-    final http = client ?? HttpClient();
+  /// with an [IOException] when it cannot be reached, answers otherwise or
+  /// has not answered within [timeout].
+  Future<void> join(JoinCode code, {HttpClient? client, Duration timeout = const Duration(seconds: 60)}) async {
+    final http = client ?? (HttpClient()..connectionTimeout = connectTimeout);
     try {
-      final request = await http.postUrl(_endpoint(code.server, '/v1/enrolments/redeem'));
-      request.headers.contentType = ContentType.json;
-      request.write(jsonEncode({'code': code.code}));
-      final response = await request.close();
-      final body = await utf8.decodeStream(response);
-      if (response.statusCode == HttpStatus.unauthorized) throw JoinRefusedException();
-      if (response.statusCode != HttpStatus.created) {
-        throw HttpException('HTTP ${response.statusCode} redeeming a code');
+      final String body;
+      try {
+        body = await _redeem(http, code).timeout(timeout);
+      } on TimeoutException {
+        throw const HttpException('No answer redeeming a code');
       }
       await _keep(code.server, _deviceToken(body));
     } finally {
-      if (client == null) http.close();
+      if (client == null) http.close(force: true);
     }
+  }
+
+  Future<String> _redeem(HttpClient http, JoinCode code) async {
+    final request = await http.postUrl(_endpoint(code.server, '/v1/enrolments/redeem'));
+    request.headers.contentType = ContentType.json;
+    request.write(jsonEncode({'code': code.code}));
+    final response = await request.close();
+    final body = await utf8.decodeStream(response);
+    if (response.statusCode == HttpStatus.unauthorized) throw JoinRefusedException();
+    if (response.statusCode != HttpStatus.created) throw HttpException('HTTP ${response.statusCode} redeeming a code');
+    return body;
   }
 
   /// Forgets the token after the server has refused it, keeping the server so
@@ -153,6 +163,9 @@ class BackendLink {
     status.value = _statusOf(_server, _token);
   }
 }
+
+/// How long to wait for a connection to the server.
+const connectTimeout = Duration(seconds: 20);
 
 const _serverKey = 'backend_server';
 const _tokenKey = 'backend_token';

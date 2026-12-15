@@ -103,7 +103,7 @@ class FakeBackendLink implements BackendLink {
       status.value == LinkStatus.joined ? (server: server!, token: 'rlpd_${'A' * 43}') : null;
 
   @override
-  Future<void> join(JoinCode code, {HttpClient? client}) async {
+  Future<void> join(JoinCode code, {HttpClient? client, Duration timeout = const Duration(seconds: 60)}) async {
     final error = joinError;
     if (error != null) throw error;
     joined.add(code);

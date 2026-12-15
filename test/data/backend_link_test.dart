@@ -60,6 +60,14 @@ void main() {
     expect(secrets.values, isEmpty);
   });
 
+  test('a server that never answers is a network failure and stores nothing', () async {
+    backend.silent = true;
+    final link = await BackendLink.open(secrets);
+    await expectLater(link.join(joinCode(), timeout: const Duration(milliseconds: 200)), throwsA(isA<IOException>()));
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(secrets.values, isEmpty);
+  }, timeout: const Timeout(Duration(seconds: 5)));
+
   test('a server error stores nothing', () async {
     backend.reply(500, body: {'error': 'internal', 'message': 'Refused.'});
     final link = await BackendLink.open(secrets);

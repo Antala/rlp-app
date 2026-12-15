@@ -109,7 +109,7 @@ class Unauthorised extends SyncOutcome {
 /// Sends export rows and audio to the backend, one request per item.
 class SyncClient {
   SyncClient(this.credentials, {HttpClient? client, this.timeout = const Duration(seconds: 60)})
-    : _http = client ?? (HttpClient()..connectionTimeout = const Duration(seconds: 20)),
+    : _http = client ?? (HttpClient()..connectionTimeout = connectTimeout),
       _ownsClient = client == null;
 
   final DeviceCredentials credentials;
