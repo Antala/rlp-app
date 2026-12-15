@@ -98,6 +98,15 @@ void main() {
       expect(await client.putSpeaker(speaker(alice)), const Withdrawn());
     });
 
+    test('a speaker another phone withdrew fails rather than withdrawing here', () async {
+      final other = SyncClient((server: backend.url, token: backend.issueToken()));
+      addTearDown(other.close);
+      await other.putSpeaker(speaker(alice).withdraw());
+
+      expect(await client.putSpeaker(speaker(alice)), const Failed('owned_elsewhere'));
+      expect(await client.putRecording(recording(clip, alice)), const Failed('owned_elsewhere'));
+    });
+
     test('a speaker another phone uploaded fails', () async {
       final other = SyncClient((server: backend.url, token: backend.issueToken()));
       addTearDown(other.close);
@@ -144,6 +153,19 @@ void main() {
       expect(await client.putValidation(check(bryn)), const Done());
       expect(backend.requests.last.path, '/v1/validations/$clip/$bryn');
       expect(backend.requests.last.body, check(bryn).toJson());
+    });
+
+    test('a check by an unknown validator needs the validator first', () async {
+      await client.putSpeaker(speaker(alice));
+      await client.putRecording(recording(clip, alice));
+      expect(await client.putValidation(check(bryn)), const NeedsParent('speaker_unknown'));
+    });
+
+    test('a check by a withdrawn validator is reported withdrawn', () async {
+      await client.putSpeaker(speaker(alice));
+      await client.putRecording(recording(clip, alice));
+      await client.putSpeaker(speaker(bryn).withdraw());
+      expect(await client.putValidation(check(bryn)), const Withdrawn());
     });
 
     test('a speaker checking their own recording is refused', () async {
@@ -210,6 +232,21 @@ void main() {
       final large = wav('large', Uint8List(1048577));
       expect(await client.putRecordingAudio(clip, large), const Failed('too_large'));
       expect(backend.requests, hasLength(asked));
+    });
+
+    test('audio of a recording another phone uploaded fails', () async {
+      final other = SyncClient((server: backend.url, token: backend.issueToken()));
+      addTearDown(other.close);
+      await other.putSpeaker(speaker(bryn));
+      const theirs = '9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b';
+      await other.putRecording(recording(theirs, bryn));
+
+      expect(await client.putRecordingAudio(theirs, wav('clip', silentWav())), const Failed('owned_elsewhere'));
+    });
+
+    test('spoken consent for a speaker with none on record fails', () async {
+      await client.putSpeaker(speaker(bryn));
+      expect(await client.putConsentAudio(bryn, wav('consent', silentWav())), const Failed('invalid'));
     });
 
     test('audio the server finds damaged fails', () async {

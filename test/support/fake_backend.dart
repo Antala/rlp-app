@@ -214,9 +214,9 @@ class FakeBackend {
 
   /// Refuses a speaker this device may not attach anything to, or returns null.
   (int, Object?)? _refuseSpeaker(String device, String id) {
+    if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
     if (tombstones.contains(id)) return _error(410, 'speaker_withdrawn');
     if (!speakers.containsKey(id)) return _error(409, 'speaker_unknown');
-    if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
     return null;
   }
 
