@@ -150,6 +150,7 @@ Of the Karenni pack's 653 English prompts, in 26 topics, the 498 phrases come fr
 
 - App code: [AGPL-3.0](LICENSE).
 - Noto Sans Kayah Li font: SIL Open Font License 1.1, [assets/fonts/NotoSansKayahLi-OFL.txt](assets/fonts/NotoSansKayahLi-OFL.txt).
+- Speaker pictures: [Noto Emoji](https://github.com/googlefonts/noto-emoji) images by Google, Apache-2.0, [assets/pictures/speakers/NotoEmoji-Apache-2.0.txt](assets/pictures/speakers/NotoEmoji-Apache-2.0.txt), taken unchanged from `png/128` at commit `41e31b11`, the last whose LICENSE file was Apache-2.0.
 - Omnilingual ASR model: Apache-2.0, downloaded separately and never bundled.
 - Refugee Phrasebook prompts: CC0.
 - Point photos: from Wikimedia Commons under CC0, public domain, or CC BY 2.0, 2.5, 3.0 or 4.0, each credited by title, author, licence and page in the pack and in the app's licences.
