@@ -9,6 +9,7 @@ import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/upload_item.dart';
@@ -151,6 +152,7 @@ Future<AppServices> startApp(WidgetTester tester) async {
     pack: pack,
     store: store,
     ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
+    pictures: await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: const {}),
     models: ModelStore(Directory('${root.path}/models')),
     scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
     settingsFile: File('${root.path}/settings.json'),

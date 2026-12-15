@@ -4,6 +4,7 @@ import '../data/backend_link.dart';
 import '../data/sync_ledger.dart';
 import '../domain/recording.dart';
 import 'common.dart';
+import 'speaker_badge.dart';
 
 /// Shows what the server holds of each recording, and uploads on request.
 class UploadsScreen extends StatelessWidget {
@@ -111,11 +112,19 @@ class _RecordingTile extends StatelessWidget {
     return ListTile(
       leading: Icon(_icons[status.state]),
       title: Text(recording.english ?? _modeName(context, recording.mode)),
-      subtitle: Text(switch ((status.state, status.reason)) {
-        (UploadState.staysOnPhone, _) => strings.uploadsStaysOnPhone(recording.speaker),
-        (_, null) => recording.speaker,
-        (_, final reason?) => strings.uploadsRefusedBecause(recording.speaker, _refusalText(context, reason)),
-      }),
+      subtitle: Row(
+        spacing: 6,
+        children: [
+          SpeakerBadge(speakerId: recording.speaker, radius: 10),
+          Flexible(
+            child: Text(switch ((status.state, status.reason)) {
+              (UploadState.staysOnPhone, _) => strings.uploadsStaysOnPhone(recording.speaker),
+              (_, null) => recording.speaker,
+              (_, final reason?) => strings.uploadsRefusedBecause(recording.speaker, _refusalText(context, reason)),
+            }),
+          ),
+        ],
+      ),
     );
   }
 }

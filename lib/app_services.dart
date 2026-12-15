@@ -8,9 +8,11 @@ import 'data/app_settings.dart';
 import 'data/backend_link.dart';
 import 'data/collection_store.dart';
 import 'data/export.dart';
+import 'data/speaker_picture_store.dart';
 import 'data/sync_ledger.dart';
 import 'domain/calendar_date.dart';
 import 'domain/language_pack.dart';
+import 'domain/speaker_picture.dart';
 import 'services/clip_player.dart';
 import 'services/clip_recorder.dart';
 import 'services/file_sharer.dart';
@@ -27,6 +29,7 @@ class AppServices {
     required this.pack,
     required this.store,
     required this.ledger,
+    required this.pictures,
     required this.models,
     required this.scratch,
     required this.settingsFile,
@@ -59,6 +62,10 @@ class AppServices {
       pack: pack,
       store: store,
       ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
+      pictures: await SpeakerPictureStore.open(
+        File('${store.root.path}/pictures.json'),
+        speakers: _currentSpeakerIds(store).toSet(),
+      ),
       models: ModelStore(Directory('${support.path}/models')),
       scratch: await ScratchSpace.open(temporary),
       settingsFile: settingsFile,
@@ -73,6 +80,9 @@ class AppServices {
 
   /// What the server holds of [store].
   final SyncLedger ledger;
+
+  /// The pictures speakers chose to find their number by.
+  final SpeakerPictureStore pictures;
   final ModelStore models;
 
   final ScratchSpace scratch;
@@ -132,14 +142,19 @@ class AppServices {
     return null;
   }
 
+  /// Each current speaker's picture: the one they chose, or else one derived from their id.
+  Map<String, PictureChoice> get speakerPictures => assignChoices(_currentSpeakerIds(store), pictures.chosen);
+
   /// Withdraws [speakerId] from the collection and deletes every export,
-  /// as each holds a copy of their recordings, and the ledger's record of them.
+  /// as each holds a copy of their recordings, the ledger's record of them
+  /// and their picture.
   Future<void> withdraw(String speakerId) async {
     try {
       await store.withdraw(speakerId);
     } finally {
       await scratch.deleteExports();
     }
+    await pictures.forget(speakerId);
     await ledger.prune(store);
   }
 
@@ -165,6 +180,12 @@ class AppServices {
     await _player?.dispose();
   }
 }
+
+/// The speakers who have not withdrawn, in registration order.
+List<String> _currentSpeakerIds(CollectionStore store) => [
+  for (final speaker in store.speakers)
+    if (!speaker.withdrawn) speaker.id,
+];
 
 String _validScript(LanguagePack pack, String? code) =>
     pack.scripts.any((script) => script.code == code) ? code! : pack.scripts.first.code;

@@ -74,6 +74,7 @@ flutter:
     - assets/languages/
     - assets/fonts/NotoSansKayahLi-OFL.txt
     - assets/pictures/photos/
+    - assets/pictures/speakers/
 
   fonts:
     - family: NotoSansKayahLi

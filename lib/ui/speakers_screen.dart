@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../domain/speaker.dart';
 import '../domain/speaker_id.dart';
 import 'common.dart';
+import 'speaker_badge.dart';
 import 'register_speaker_screen.dart';
 
 IconData scopeIcon(ConsentScope scope) => switch (scope) {
@@ -11,7 +12,7 @@ IconData scopeIcon(ConsentScope scope) => switch (scope) {
   ConsentScope.share => Icons.public,
 };
 
-/// Lists speakers by number only, and handles registering and withdrawal.
+/// Lists speakers by number and picture, and handles registering, changing a picture and withdrawal.
 class SpeakersScreen extends StatefulWidget {
   const SpeakersScreen({super.key});
 
@@ -121,6 +122,13 @@ class _SpeakerTile extends StatelessWidget {
     final theme = Theme.of(context);
     return ListTile(
       enabled: !speaker.withdrawn,
+      leading: speaker.withdrawn
+          ? null
+          : IconButton(
+              tooltip: strings.changePicture,
+              icon: SpeakerBadge(speakerId: speaker.id, radius: 24),
+              onPressed: () => showSpeakerPictureSheet(context, speaker.id),
+            ),
       title: Text(speaker.id, style: theme.textTheme.titleLarge?.copyWith(fontFamily: 'monospace')),
       subtitle: Text(
         speaker.withdrawn ? strings.withdrawn : '${varietyLabel(context, speaker.variety)} · ${speaker.consentedOn}',

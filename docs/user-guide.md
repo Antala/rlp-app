@@ -64,7 +64,7 @@ Consent is taken on the phone. The app shows the consent explanation, and plays 
 
 If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation. Do not register real speakers.
 
-TODO: retake the screenshots `register-speaker-*.png` of the new registration screen and the speaker-number screen.
+TODO: retake the screenshots `register-speaker-*.png` of the new registration screen and the speaker-number screen, which now has the picture chooser.
 
 <img src="images/register-speaker-number.png" alt="New speaker screen showing a speaker number" width="300"> <img src="images/register-speaker-consent.png" alt="New speaker screen with choices ticked" width="300">
 
@@ -81,7 +81,9 @@ TODO: retake the screenshots `register-speaker-*.png` of the new registration sc
 
 Save stays grey until a choice is ticked and the spoken confirmation is recorded.
 
-The app then shows the speaker number large. The speaker keeps it, for example by taking a photo of the screen: they need it to withdraw later. Tap **Done** when they have it.
+The app then shows the speaker number large, with a picture on a coloured circle beside it. The speaker keeps the number, for example by taking a photo of the screen: they need it to withdraw later.
+
+The picture helps the speaker find their number when several people share the phone. Let them tap a colour, then a picture. Pictures that another speaker on this phone already has in that colour are not shown. If they do not choose, they keep the one shown. Tap **Done** when they have their number and picture.
 
 A speaker who agreed only to the phrasebook stays on this phone. Their recordings are never uploaded.
 
@@ -92,12 +94,14 @@ A speaker who agreed only to the phrasebook stays on this phone. Their recording
 <img src="images/record-choose-speaker.png" alt="Record asks who is speaking, listing speaker numbers" width="300"> <img src="images/record-modes.png" alt="The four kinds of recording, with progress and badges" width="300">
 
 1. Open **Record**.
-2. Tap the speaker's number. If they are new, tap **New speaker** and register them first.
+2. Tap the speaker's number, with their picture beside it. If they are new, tap **New speaker** and register them first.
 3. Choose what they will record: **Say a phrase**, **Read aloud**, **Translate** or **Free speech**.
 
 The top shows how many of the phrases and pictures this speaker has recorded. A badge lights up at 10, 25, 50, 100, 250 and 500, and when they have recorded everything. Reaching one while saying phrases shows a short celebration. The app never compares speakers.
 
 To change speaker, tap the speaker number at the top right.
+
+TODO: retake the screenshots `record-choose-speaker.png`, `record-modes.png`, `record-phrase-recording.png`, `record-phrase-recorded.png`, `record-translate-sentence.png` and `record-free-speech.png`, which now show the speaker's picture.
 
 Every recording works the same way:
 
@@ -146,6 +150,8 @@ The speaker talks about anything they like. Record, type what they said if you c
 
 ## Check other people's recordings
 
+TODO: retake the screenshot `check-recording.png`, which now shows the checker's picture.
+
 <img src="images/check-recording.png" alt="Checking a recording with Good and Bad buttons" width="300">
 
 A registered speaker listens to recordings made by other people, and says whether they are good.
@@ -161,7 +167,9 @@ The number at the top right shows how many recordings are left. Nobody checks th
 
 <img src="images/speakers.png" alt="List of speakers with their choices shown as icons" width="300">
 
-**Speakers** lists every speaker by number, with their language and the day they registered. The three icons are the three choices: phrasebook, training, and shared outside the project. A faint icon means they did not agree to it.
+TODO: retake the screenshots `speakers.png` and `speakers-withdrawn.png`, which now show each speaker's picture.
+
+**Speakers** lists every speaker by number and picture, with their language and the day they registered. To change a speaker's picture, tap it, then choose a colour and a picture and tap **Done**. A withdrawn speaker has no picture. The three icons are the three choices: phrasebook, training, and shared outside the project. A faint icon means they did not agree to it.
 
 ### Withdraw a speaker
 
@@ -173,7 +181,7 @@ A speaker can withdraw at any time, without giving a reason.
 2. Tap the person icon with a minus at the end of the speaker's row, check the number is right, and tap **Withdraw**.
 3. Or, if the speaker gives you their number, tap the same icon at the top right, type the six characters after `spk-`, and tap **Next**. Check the number is right, and tap **Withdraw**.
 
-This cannot be undone. On this phone it deletes their recordings, their spoken consent, and every check they made or that was made of their recordings. If the phone has joined a server, the withdrawal is sent the next time the phone is online, and the server deletes them too.
+This cannot be undone. On this phone it deletes their recordings, their spoken consent, their picture, and every check they made or that was made of their recordings. If the phone has joined a server, the withdrawal is sent the next time the phone is online, and the server deletes them too.
 
 The withdrawn speaker stays in the list as "Withdrawn", so their number is never used again.
 
@@ -230,7 +238,9 @@ The app checks every file before installing it, and deletes one that does not ma
 
 <img src="images/uploads-not-joined.png" alt="Uploads before joining, with recordings waiting" width="300"> <img src="images/uploads.png" alt="Uploads after joining, with recordings uploaded" width="300">
 
-**Uploads** shows what the server holds of each recording. The first picture is before the phone joined a server. The second is after.
+TODO: retake the screenshots `uploads-not-joined.png` and `uploads.png`, which now show each speaker's picture.
+
+**Uploads** shows what the server holds of each recording, with the speaker's number and picture. The first picture is before the phone joined a server. The second is after.
 
 - **Waiting:** it will be sent next time the phone is online and joined.
 - **Uploaded:** the server has it.

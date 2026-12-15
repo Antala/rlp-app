@@ -4,6 +4,7 @@ import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import '../domain/validation.dart';
 import 'common.dart';
+import 'speaker_badge.dart';
 import 'speaker_picker.dart';
 
 /// Picks the checking speaker, then steps through others' recordings.
@@ -79,7 +80,10 @@ class _ValidateQueueState extends State<_ValidateQueue> {
       appBar: AppBar(
         title: Text(strings.homeValidate),
         actions: [
-          Chip(avatar: const Icon(Icons.badge), label: Text(widget.validator.id)),
+          Chip(
+            avatar: SpeakerBadge(speakerId: widget.validator.id, radius: 12),
+            label: Text(widget.validator.id),
+          ),
           const SizedBox(width: 8),
         ],
       ),

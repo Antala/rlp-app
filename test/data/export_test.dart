@@ -5,9 +5,11 @@ import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/data/export.dart';
+import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
+import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/validation.dart';
 
 import '../support/wav_fixture.dart';
@@ -87,6 +89,21 @@ void main() {
       'audio/r1.wav',
       'consent/spk-000001.wav',
     });
+  });
+
+  test('holds no speaker\'s picture', () async {
+    final pictures = await SpeakerPictureStore.open(File('${root.path}/pictures.json'), speakers: {'spk-000001'});
+    await pictures.choose('spk-000001', (picture: SpeakerPicture.rooster, colour: SpeakerColour.purple));
+
+    final archive = await export();
+    expect(archive.findFile('pictures.json'), isNull);
+    for (final file in archive.files.where((file) => file.isFile && !file.name.endsWith('.wav'))) {
+      expect(
+        utf8.decode(file.readBytes()!),
+        isNot(matches(RegExp('picture|colour|rooster|purple'))),
+        reason: file.name,
+      );
+    }
   });
 
   test('manifest lines carry exactly the manifest fields', () async {

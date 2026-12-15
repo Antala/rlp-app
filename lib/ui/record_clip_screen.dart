@@ -10,6 +10,7 @@ import '../domain/speaker.dart';
 import '../domain/wav.dart';
 import 'clip_recorder_panel.dart';
 import 'common.dart';
+import 'speaker_badge.dart';
 
 /// Shows the cue, records one clip, takes optional text and saves it.
 class RecordClipScreen extends StatefulWidget {
@@ -96,7 +97,16 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
     final installed = services.installedTranscriber;
     final cue = widget.cue;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.speaker.id)),
+      appBar: AppBar(
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
+          children: [
+            SpeakerBadge(speakerId: widget.speaker.id, radius: 16),
+            Text(widget.speaker.id),
+          ],
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
