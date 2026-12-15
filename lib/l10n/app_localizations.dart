@@ -265,18 +265,6 @@ abstract class AppLocalizations {
   /// **'Speaker number'**
   String get speakerNumber;
 
-  /// No description provided for @writeIdOnForm.
-  ///
-  /// In en, this message translates to:
-  /// **'Write this number on the paper consent form.'**
-  String get writeIdOnForm;
-
-  /// No description provided for @formSignedConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'The paper form is signed and shows this number'**
-  String get formSignedConfirm;
-
   /// No description provided for @varietyHeading.
   ///
   /// In en, this message translates to:
@@ -328,8 +316,38 @@ abstract class AppLocalizations {
   /// No description provided for @consentAudioHeading.
   ///
   /// In en, this message translates to:
-  /// **'Spoken consent (optional)'**
+  /// **'Spoken confirmation'**
   String get consentAudioHeading;
+
+  /// No description provided for @consentAudioRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the speaker saying they agree.'**
+  String get consentAudioRequired;
+
+  /// No description provided for @consentExplanationHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Play or read this to the speaker'**
+  String get consentExplanationHeading;
+
+  /// No description provided for @placeholderExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder explanation: not for real use'**
+  String get placeholderExplanation;
+
+  /// No description provided for @keepNumberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this number'**
+  String get keepNumberTitle;
+
+  /// No description provided for @keepNumberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the speaker\'s number. They keep it, for example as a photo of this screen, to withdraw later.'**
+  String get keepNumberBody;
 
   /// No description provided for @noSpeakers.
   ///

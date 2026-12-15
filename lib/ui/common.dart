@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app_services.dart';
 import '../domain/language_pack.dart';
 import '../l10n/app_localizations.dart';
+import '../services/clip_player.dart';
 
 extension LocalizationsOf on BuildContext {
   AppLocalizations get strings => AppLocalizations.of(this);
@@ -128,9 +129,11 @@ class BigTile extends StatelessWidget {
 
 /// Plays one file through the shared player, showing stop while it plays.
 class PlayButton extends StatefulWidget {
-  const PlayButton({super.key, required this.path, this.size = 48});
+  PlayButton({super.key, required String path, this.size = 48}) : _play = ((player) => player.play(path));
 
-  final String path;
+  PlayButton.asset({super.key, required String asset, this.size = 48}) : _play = ((player) => player.playAsset(asset));
+
+  final Future<void> Function(ClipPlayer player) _play;
   final double size;
 
   @override
@@ -148,7 +151,7 @@ class _PlayButtonState extends State<PlayButton> {
     }
     setState(() => _playing = true);
     try {
-      await player.play(widget.path);
+      await widget._play(player);
     } finally {
       if (mounted) {
         setState(() => _playing = false);

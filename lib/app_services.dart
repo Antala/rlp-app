@@ -176,7 +176,13 @@ Future<List<LanguagePack>> _loadPacks() async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
   final paths = manifest.listAssets().where((path) => path.startsWith('assets/languages/') && path.endsWith('.json'));
   final assets = manifest.listAssets().toSet();
-  return [for (final path in paths) LanguagePack.parse(await rootBundle.loadString(path))..requirePicturesIn(assets)];
+  final packs = [
+    for (final path in paths) LanguagePack.parse(await rootBundle.loadString(path))..requirePicturesIn(assets),
+  ];
+  for (final pack in packs) {
+    await pack.requireConsentAudioIn(assets, (file) async => (await rootBundle.load(file)).buffer.asUint8List());
+  }
+  return packs;
 }
 
 /// Makes [AppServices] available to every screen below it.

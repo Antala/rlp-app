@@ -93,6 +93,25 @@ void main() {
       expect(store.consentAudioFile('spk-000001').path, endsWith('consent/spk-000001.wav'));
     });
 
+    test('keeps the version of the explanation a speaker heard, and reads an older row as having none', () async {
+      final heard = Speaker(
+        id: 'spk-000001',
+        variety: 'kyu',
+        scopes: const {ConsentScope.training},
+        hasConsentAudio: false,
+        consentedOn: today,
+        consentVersion: 'demo-1',
+      );
+      await store.registerSpeaker(heard);
+      final older = speaker('spk-000002').toJson()..remove('consent_version');
+      final speakers = File('${root.path}/${CollectionStore.speakersFileName}');
+      await speakers.writeAsString('${await speakers.readAsString()}${jsonEncode(older)}\n');
+
+      final reopened = await CollectionStore.open(root);
+      expect(reopened.speaker('spk-000001')!.consentVersion, 'demo-1');
+      expect(reopened.speaker('spk-000002')!.consentVersion, isNull);
+    });
+
     test('requires consent audio exactly when the speaker says it has some', () async {
       await expectLater(store.registerSpeaker(speaker('spk-000001', consentAudio: true)), throwsArgumentError);
       await expectLater(

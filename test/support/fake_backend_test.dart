@@ -22,6 +22,7 @@ void main() {
     'scopes': scopes,
     'consent_audio': consentAudio ? 'consent/$alice.wav' : null,
     'consented_on': '2026-12-14',
+    'consent_version': 'demo-1',
     'withdrawn': false,
   };
 

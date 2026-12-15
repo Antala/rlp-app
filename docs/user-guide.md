@@ -60,26 +60,28 @@ Point is for when words fail. It shows photos of everyday things, such as food, 
 
 Nobody can be recorded until they are registered. Registering records what the speaker agreed to. It never records their name.
 
-Before you start, the speaker needs the consent explanation and a paper consent form. The community writes the explanation; templates are in [rlp-docs](https://github.com/Antala/rlp-docs).
+Consent is taken on the phone. The app shows the consent explanation, and plays it in the speaker's language where it has a recording. The community agrees the explanation; templates are in [rlp-docs](https://github.com/Antala/rlp-docs).
 
-TODO: whether consent stays on paper or is taken on the phone is the community's decision (Antala/rlp-app#27); this section describes the app as it is today.
+If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation. Do not register real speakers.
 
-<img src="images/register-speaker-number.png" alt="New speaker screen showing a speaker number" width="300"> <img src="images/register-speaker-consent.png" alt="New speaker screen with choices ticked and the paper form confirmed" width="300">
+TODO: retake the screenshots `register-speaker-*.png` of the new registration screen and the speaker-number screen.
+
+<img src="images/register-speaker-number.png" alt="New speaker screen showing a speaker number" width="300"> <img src="images/register-speaker-consent.png" alt="New speaker screen with choices ticked" width="300">
 
 1. Open **Speakers** and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking.
-2. The app makes a new speaker number, such as `spk-75cda1`. It is random and says nothing about the person. **Write this number on the paper consent form.**
+2. The app makes a new speaker number, such as `spk-75cda1`. It is random and says nothing about the person.
 3. Under "Which language do they speak?", tap the speaker's language. Choose Other or Not sure if none fits.
-4. Under "Their recordings may be:", tick what the speaker agreed to. Tick at least one.
+4. Under "Play or read this to the speaker", tap play to play the explanation, or read it to them. Answer their questions.
+5. Under "Their recordings may be:", ask about each use in turn, and tick only what the speaker agrees to. Tick at least one.
    - **Played to others in the phrasebook.**
    - **Used to train speech and translation tools.**
    - **Shared outside the project.**
-5. Spoken consent is optional. If the speaker wants to give consent out loud, tap the red microphone, let them speak, and tap stop. Tap play to listen back, or the red button to try again.
-6. Check the paper form is signed and shows the number. Then tick **The paper form is signed and shows this number**.
+6. Under "Spoken confirmation", tap the red microphone, let the speaker say they agree, and tap stop. Tap play to listen back, or the red button to try again.
 7. Tap **Save**.
 
-Save stays grey until a choice is ticked and the paper form is confirmed.
+Save stays grey until a choice is ticked and the spoken confirmation is recorded.
 
-Keep the paper form safe. Only the community's data keeper should hold it, as it is the only link between the number and the person.
+The app then shows the speaker number large. The speaker keeps it, for example by taking a photo of the screen: they need it to withdraw later. Tap **Done** when they have it.
 
 A speaker who agreed only to the phrasebook stays on this phone. Their recordings are never uploaded.
 
@@ -169,7 +171,7 @@ A speaker can withdraw at any time, without giving a reason.
 
 1. Open **Speakers**.
 2. Tap the person icon with a minus at the end of the speaker's row, check the number is right, and tap **Withdraw**.
-3. Or, if you only have the number from their paper form, tap the same icon at the top right, type the six characters after `spk-`, and tap **Next**. Check the number is right, and tap **Withdraw**.
+3. Or, if the speaker gives you their number, tap the same icon at the top right, type the six characters after `spk-`, and tap **Next**. Check the number is right, and tap **Withdraw**.
 
 This cannot be undone. On this phone it deletes their recordings, their spoken consent, and every check they made or that was made of their recordings. If the phone has joined a server, the withdrawal is sent the next time the phone is online, and the server deletes them too.
 

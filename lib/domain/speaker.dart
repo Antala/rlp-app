@@ -24,6 +24,7 @@ class Speaker {
     required this.scopes,
     required this.hasConsentAudio,
     required this.consentedOn,
+    this.consentVersion,
     this.withdrawn = false,
   });
 
@@ -33,6 +34,7 @@ class Speaker {
     scopes: {for (final name in (json['scopes'] as List).cast<String>()) ConsentScope.values.byName(name)},
     hasConsentAudio: json['consent_audio'] != null,
     consentedOn: CalendarDate.parse(json['consented_on'] as String),
+    consentVersion: json['consent_version'] as String?,
     withdrawn: json['withdrawn'] as bool,
   );
 
@@ -43,6 +45,9 @@ class Speaker {
   final Set<ConsentScope> scopes;
   final bool hasConsentAudio;
   final CalendarDate consentedOn;
+
+  /// The version of the pack's consent explanation the speaker heard; null for a speaker registered before versions.
+  final String? consentVersion;
   final bool withdrawn;
 
   String? get consentAudioPath => hasConsentAudio ? 'consent/$id.wav' : null;
@@ -59,6 +64,7 @@ class Speaker {
     scopes: scopes ?? this.scopes,
     hasConsentAudio: hasConsentAudio ?? this.hasConsentAudio,
     consentedOn: consentedOn,
+    consentVersion: consentVersion,
     withdrawn: withdrawn ?? this.withdrawn,
   );
 
@@ -71,6 +77,7 @@ class Speaker {
     ],
     'consent_audio': consentAudioPath,
     'consented_on': consentedOn.toString(),
+    'consent_version': consentVersion,
     'withdrawn': withdrawn,
   };
 
@@ -82,9 +89,17 @@ class Speaker {
       setEquals(other.scopes, scopes) &&
       other.hasConsentAudio == hasConsentAudio &&
       other.consentedOn == consentedOn &&
+      other.consentVersion == consentVersion &&
       other.withdrawn == withdrawn;
 
   @override
-  int get hashCode =>
-      Object.hash(id, variety, Object.hashAllUnordered(scopes), hasConsentAudio, consentedOn, withdrawn);
+  int get hashCode => Object.hash(
+    id,
+    variety,
+    Object.hashAllUnordered(scopes),
+    hasConsentAudio,
+    consentedOn,
+    consentVersion,
+    withdrawn,
+  );
 }

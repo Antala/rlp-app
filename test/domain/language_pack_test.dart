@@ -1,13 +1,30 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/prompt_search.dart';
 
+final explanationAudio = List<int>.generate(64, (index) => index);
+
+Map<String, dynamic> consentAudio(String language) => {
+  'file': 'assets/consent/$language.wav',
+  'bytes': explanationAudio.length,
+  'sha256': sha256.convert(explanationAudio).toString(),
+};
+
 Map<String, dynamic> validPack() => {
   'id': 'demo',
   'name': 'Demo',
+  'consent_explanation': {
+    'version': 'demo-1',
+    'english': 'A made-up explanation of who keeps the recordings.',
+    'languages': {
+      'kyu': {'text': 'Made-up Western Kayah explanation', 'audio': consentAudio('kyu')},
+      'eky': {'text': 'Made-up Eastern Kayah explanation', 'audio': consentAudio('eky')},
+    },
+  },
   'languages': [
     {'code': 'kyu', 'name': 'Western Kayah'},
     {'code': 'eky', 'name': 'Eastern Kayah'},
@@ -312,6 +329,95 @@ void main() {
     expect(() => parse(json), throwsA(isA<LanguagePackException>()));
   });
 
+  group('consent explanation', () {
+    test('reads its version, English and each language\'s text and audio', () {
+      final explanation = parse(validPack()).consentExplanation;
+      expect(explanation.version, 'demo-1');
+      expect(explanation.placeholder, isFalse);
+      expect(explanation.english, 'A made-up explanation of who keeps the recordings.');
+      expect(explanation.languages.keys, ['kyu', 'eky']);
+      expect(explanation.languages['eky']!.text, 'Made-up Eastern Kayah explanation');
+      expect(explanation.languages['kyu']!.audio!.file, 'assets/consent/kyu.wav');
+      expect(explanation.languages['kyu']!.audio!.bytes, 64);
+      expect(explanation.audio.map((audio) => audio.file), ['assets/consent/kyu.wav', 'assets/consent/eky.wav']);
+    });
+
+    test('a pack without one is rejected, saying so', () {
+      expect(
+        () => parse(validPack()..remove('consent_explanation')),
+        throwsA(
+          isA<LanguagePackException>().having((error) => error.message, 'message', contains('consent_explanation')),
+        ),
+      );
+    });
+
+    test('a placeholder may have English text only and no audio', () {
+      final json = validPack();
+      json['consent_explanation'] = {'version': 'placeholder-1', 'placeholder': true, 'english': 'Made-up text.'};
+      final explanation = parse(json).consentExplanation;
+      expect(explanation.placeholder, isTrue);
+      expect(explanation.languages, isEmpty);
+      expect(explanation.audio, isEmpty);
+
+      json['consent_explanation'] = {
+        'version': 'placeholder-1',
+        'placeholder': true,
+        'english': 'Made-up text.',
+        'languages': {
+          'kyu': {'text': 'Made-up text'},
+        },
+      };
+      expect(parse(json).consentExplanation.languages['kyu']!.audio, isNull);
+    });
+
+    test('finds the explanation in a speaker\'s language, or none for a language it lacks', () {
+      final explanation = parse(validPack()).consentExplanation;
+      expect(explanation.inLanguage('eky')!.text, 'Made-up Eastern Kayah explanation');
+      expect(explanation.inLanguage('other'), isNull);
+    });
+
+    test('rejects a malformed explanation', () {
+      Map<String, dynamic> explanation(Map<String, dynamic> json) =>
+          json['consent_explanation'] as Map<String, dynamic>;
+      Map<String, dynamic> language(Map<String, dynamic> json, String code) =>
+          (explanation(json)['languages'] as Map)[code] as Map<String, dynamic>;
+      expectRejected((json) => explanation(json).remove('version'), 'no version');
+      expectRejected((json) => explanation(json)['version'] = 3, 'version not text');
+      expectRejected((json) => explanation(json).remove('english'), 'no English text');
+      expectRejected((json) => explanation(json)['placeholder'] = 'yes', 'placeholder not true or false');
+      expectRejected((json) => (explanation(json)['languages'] as Map).remove('eky'), 'a pack language missing');
+      expectRejected((json) => language(json, 'kyu').remove('audio'), 'a real explanation without audio');
+      expectRejected((json) => language(json, 'kyu')['text'] = '', 'empty text');
+      expectRejected(
+        (json) => (explanation(json)['languages'] as Map)['abc'] = {'text': 'x', 'audio': consentAudio('abc')},
+        'a language the pack does not declare',
+      );
+      expectRejected((json) => (language(json, 'kyu')['audio'] as Map)['sha256'] = 'abc', 'malformed checksum');
+      expectRejected((json) => (language(json, 'kyu')['audio'] as Map)['bytes'] = 0, 'empty audio');
+      expectRejected((json) => (language(json, 'kyu')['audio'] as Map).remove('file'), 'audio without a file');
+    });
+
+    test('accepts bundled audio that matches its size and checksum, and rejects any other', () async {
+      final pack = parse(validPack());
+      final bundled = {'assets/consent/kyu.wav', 'assets/consent/eky.wav'};
+      Future<List<int>> read(String file) async => explanationAudio;
+
+      await pack.requireConsentAudioIn(bundled, read);
+      await expectLater(
+        pack.requireConsentAudioIn({'assets/consent/kyu.wav'}, read),
+        throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('eky.wav'))),
+      );
+      await expectLater(
+        pack.requireConsentAudioIn(bundled, (file) async => [...explanationAudio]..[0] = 99),
+        throwsA(isA<LanguagePackException>()),
+      );
+      await expectLater(
+        pack.requireConsentAudioIn(bundled, (file) async => explanationAudio.sublist(1)),
+        throwsA(isA<LanguagePackException>()),
+      );
+    });
+  });
+
   group('bundled Karenni pack', () {
     late LanguagePack pack;
 
@@ -376,6 +482,16 @@ void main() {
               prompt.id,
       ];
       expect(uncredited, isEmpty);
+    });
+
+    test('ships a placeholder consent explanation, in English, naming Antala and the planned trust', () {
+      final explanation = pack.consentExplanation;
+      expect(explanation.placeholder, isTrue);
+      expect(explanation.audio, isEmpty);
+      expect(explanation.english, contains('Antala'));
+      expect(explanation.english, contains('trust'));
+      expect(explanation.english, contains('still to be agreed with the community'));
+      expect(explanation.english, isNot(contains('TODO')));
     });
 
     test('declares the three Karenni varieties and three scripts', () {

@@ -60,6 +60,7 @@ void main() {
     final pack = LanguagePack(
       id: 'demo',
       name: 'Demo',
+      consentExplanation: const ConsentExplanation(version: 'demo-1', english: 'Made-up explanation.'),
       languages: const [PackLanguage(code: 'kyu', name: 'Western Kayah')],
       scripts: const [PackScript(code: 'Kali', name: 'Kayah Li')],
       asrModels: const [],

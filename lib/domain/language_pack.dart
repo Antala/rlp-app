@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
+
 /// Language codes the app itself uses for speech of no listed variety.
 const reservedLanguageCodes = {'und', 'other', 'unknown'};
 
@@ -95,6 +97,52 @@ class ModelFile {
   final String sha256;
 }
 
+/// An audio file bundled with the app, with the size and checksum it must match.
+class PackAudio {
+  const PackAudio({required this.file, required this.bytes, required this.sha256});
+
+  /// Asset path of the bundled file.
+  final String file;
+  final int bytes;
+
+  /// Lower-case hex SHA-256 of the whole file.
+  final String sha256;
+}
+
+/// The consent explanation in one of the pack's languages.
+class ConsentTranslation {
+  const ConsentTranslation({required this.text, this.audio});
+
+  final String text;
+
+  /// The explanation spoken; null only in a placeholder.
+  final PackAudio? audio;
+}
+
+/// What a speaker is told before agreeing to anything: who holds their recordings and where they go.
+class ConsentExplanation {
+  const ConsentExplanation({
+    required this.version,
+    required this.english,
+    this.placeholder = false,
+    this.languages = const {},
+  });
+
+  /// Recorded with each speaker who heard this explanation.
+  final String version;
+
+  /// Whether this stands in for an explanation the community has not yet agreed, so must not be used with real speakers.
+  final bool placeholder;
+  final String english;
+
+  /// The explanation keyed by pack language code.
+  final Map<String, ConsentTranslation> languages;
+
+  ConsentTranslation? inLanguage(String code) => languages[code];
+
+  List<PackAudio> get audio => [for (final translation in languages.values) ?translation.audio];
+}
+
 class AsrModelInfo {
   const AsrModelInfo({
     required this.id,
@@ -162,6 +210,7 @@ class LanguagePack {
   const LanguagePack({
     required this.id,
     required this.name,
+    required this.consentExplanation,
     required this.languages,
     required this.scripts,
     required this.asrModels,
@@ -186,6 +235,10 @@ class LanguagePack {
       LanguagePack(
         id: reader.string('id'),
         name: reader.string('name'),
+        consentExplanation: _consentExplanation(
+          reader.optionalObject('consent_explanation') ??
+              (throw LanguagePackException('A pack needs a consent explanation in consent_explanation')),
+        ),
         languages: reader.list('languages').map(_language).toList(),
         scripts: reader.list('scripts').map(_script).toList(),
         asrModels: reader.list('asr_models').map(_asrModel).toList(),
@@ -204,6 +257,7 @@ class LanguagePack {
 
   final String id;
   final String name;
+  final ConsentExplanation consentExplanation;
   final List<PackLanguage> languages;
   final List<PackScript> scripts;
   final List<AsrModelInfo> asrModels;
@@ -259,6 +313,20 @@ class LanguagePack {
     }
   }
 
+  /// Throws [LanguagePackException] unless every consent audio file is one of [assets], the bundled file paths,
+  /// and the bytes [read] gives for it match its size and checksum.
+  Future<void> requireConsentAudioIn(Set<String> assets, Future<List<int>> Function(String file) read) async {
+    for (final audio in consentExplanation.audio) {
+      if (!assets.contains(audio.file)) {
+        throw LanguagePackException('Pack names missing consent audio ${audio.file}');
+      }
+      final bytes = await read(audio.file);
+      if (bytes.length != audio.bytes || sha256.convert(bytes).toString() != audio.sha256) {
+        throw LanguagePackException('Consent audio ${audio.file} does not match its size and checksum');
+      }
+    }
+  }
+
   List<String> get languageCodes => [for (final language in languages) language.code];
 
   String languageName(String code) => languages.where((language) => language.code == code).firstOrNull?.name ?? code;
@@ -293,16 +361,47 @@ AsrModelInfo _asrModel(_Reader reader) => AsrModelInfo(
 
 final _sha256Pattern = RegExp(r'^[0-9a-f]{64}$');
 
-ModelFile _modelFile(_Reader reader) {
+ModelFile _modelFile(_Reader reader) =>
+    ModelFile(name: reader.string('name'), bytes: _fileSize(reader), sha256: _fileChecksum(reader));
+
+PackAudio _audio(_Reader reader) =>
+    PackAudio(file: reader.string('file'), bytes: _fileSize(reader), sha256: _fileChecksum(reader));
+
+int _fileSize(_Reader reader) {
   final bytes = reader.integer('bytes');
   if (bytes <= 0) {
     throw LanguagePackException('${reader.path}.bytes: expected a positive size');
   }
-  final sha256 = reader.string('sha256');
-  if (!_sha256Pattern.hasMatch(sha256)) {
+  return bytes;
+}
+
+String _fileChecksum(_Reader reader) {
+  final checksum = reader.string('sha256');
+  if (!_sha256Pattern.hasMatch(checksum)) {
     throw LanguagePackException('${reader.path}.sha256: expected 64 lower-case hex digits');
   }
-  return ModelFile(name: reader.string('name'), bytes: bytes, sha256: sha256);
+  return checksum;
+}
+
+ConsentExplanation _consentExplanation(_Reader reader) {
+  final placeholder = reader.optionalBoolean('placeholder') ?? false;
+  final languages = reader.optionalObjectMap('languages') ?? const {};
+  return ConsentExplanation(
+    version: reader.string('version'),
+    placeholder: placeholder,
+    english: reader.string('english'),
+    languages: {
+      for (final MapEntry(key: code, value: translation) in languages.entries)
+        code: ConsentTranslation(
+          text: translation.string('text'),
+          audio: switch (translation.optionalObject('audio')) {
+            final audio? => _audio(audio),
+            null when placeholder => null,
+            null => throw LanguagePackException('${translation.path}.audio: only a placeholder may leave out audio'),
+          },
+        ),
+    },
+  );
 }
 
 PromptTopic _topic(_Reader reader) => PromptTopic(
@@ -422,6 +521,15 @@ LanguagePack _validated(LanguagePack pack) {
       throw LanguagePackException('Prompt ${prompt.id} uses undeclared script ${unknownScripts.first}');
     }
   }
+  final explained = pack.consentExplanation.languages.keys;
+  final undeclared = explained.where((code) => !pack.languageCodes.contains(code)).firstOrNull;
+  if (undeclared != null) {
+    throw LanguagePackException('Consent explanation names undeclared language $undeclared');
+  }
+  final unexplained = pack.languageCodes.where((code) => !explained.contains(code)).firstOrNull;
+  if (unexplained != null && !pack.consentExplanation.placeholder) {
+    throw LanguagePackException('Consent explanation has nothing in $unexplained');
+  }
   for (final model in pack.asrModels) {
     final unknown = model.languages.where((code) => !pack.languageCodes.contains(code));
     if (unknown.isNotEmpty) {
@@ -462,6 +570,14 @@ class _Reader {
     return value;
   }
 
+  bool? optionalBoolean(String key) {
+    final value = _json[key];
+    if (value != null && value is! bool) {
+      throw LanguagePackException('$path.$key: expected true or false');
+    }
+    return value as bool?;
+  }
+
   _Reader? optionalObject(String key) => _json[key] == null ? null : _Reader(_json[key], '$path.$key');
 
   List<_Reader> list(String key) {
@@ -486,6 +602,17 @@ class _Reader {
       throw LanguagePackException('$path.$key: expected an object of text');
     }
     return value.cast<String, String>();
+  }
+
+  Map<String, _Reader>? optionalObjectMap(String key) {
+    final value = _json[key];
+    if (value == null) {
+      return null;
+    }
+    if (value is! Map<String, dynamic>) {
+      throw LanguagePackException('$path.$key: expected an object');
+    }
+    return {for (final entry in value.entries) entry.key: _Reader(entry.value, '$path.$key.${entry.key}')};
   }
 
   List<_Reader>? optionalList(String key) => _json[key] == null ? null : list(key);

@@ -1,6 +1,12 @@
 {
   "id": "karenni",
   "name": "Karenni",
+  "consent_explanation": {
+    "version": "placeholder-2026-12-15",
+    "placeholder": true,
+    "todo": "TODO(community): agree the explanation and record it in each variety, naming the storage and training provider and region once the community has chosen them.",
+    "english": "Antala keeps your recordings. Later, Antala plans to hand them to a community trust, which will then keep them. Which company stores your recordings and trains speech tools on them, and in which country, is still to be agreed with the community. You choose what your recordings may be used for. You can withdraw at any time with your speaker number, and your recordings will be deleted."
+  },
   "sources": [
     {
       "id": "refugee-phrasebook",

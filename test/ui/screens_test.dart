@@ -298,31 +298,6 @@ void main() {
     expect(find.text('My child is sick'), findsNothing);
   });
 
-  testWidgets('registering needs the paper form confirmed, then stores a random id', (tester) async {
-    tester.view.physicalSize = const Size(1080, 4000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
-    final idText = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
-    expect(RegExp(r'^spk-[0-9a-f]{6}$').hasMatch(idText), isTrue);
-
-    final save = find.widgetWithText(FilledButton, 'Save');
-    expect(tester.widget<FilledButton>(save).onPressed, isNull);
-
-    await tester.tap(find.text('Used to train speech and translation tools'));
-    await tester.tap(find.text('The paper form is signed and shows this number'));
-    await tester.pump();
-    await tester.runAsync(() async {
-      await tester.tap(save);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
-
-    final speaker = services.store.speaker(idText)!;
-    expect(speaker.scopes, {ConsentScope.training});
-    expect(speaker.variety, 'unknown');
-    expect(speaker.hasConsentAudio, isFalse);
-  });
-
   testWidgets('speakers list shows withdrawn speakers as withdrawn', (tester) async {
     await tester.runAsync(() async {
       await services.store.registerSpeaker(
@@ -980,18 +955,99 @@ void main() {
     );
   });
 
-  testWidgets('registering refuses a speaker with no consent choice ticked', (tester) async {
+  Future<void> recordConfirmation(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+  }
+
+  testWidgets('registering needs a consent choice and the spoken confirmation', (tester) async {
     useTallView(tester);
     await tester.pumpWidget(app(const RegisterSpeakerScreen()));
-    await tester.tap(find.text('The paper form is signed and shows this number'));
-    await tester.pump();
-
     final save = find.widgetWithText(FilledButton, 'Save');
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+
+    await recordConfirmation(tester);
     expect(tester.widget<FilledButton>(save).onPressed, isNull);
 
     await tester.tap(find.text('Shared outside the project'));
     await tester.pump();
     expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+  });
+
+  testWidgets('registering stays unsaveable without the spoken confirmation', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    await tester.tap(find.text('Used to train speech and translation tools'));
+    await tester.pump();
+    expect(find.text('Record the speaker saying they agree.'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNull);
+  });
+
+  testWidgets('registering stores a random id with the explanation version, then shows the number to keep', (
+    tester,
+  ) async {
+    useTallView(tester);
+    await openOverBlank(tester, const RegisterSpeakerScreen());
+    final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+    expect(RegExp(r'^spk-[0-9a-f]{6}$').hasMatch(id), isTrue);
+
+    await tester.tap(find.text('Used to train speech and translation tools'));
+    await tester.pump();
+    await recordConfirmation(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+    await tester.pumpAndSettle();
+
+    final stored = services.store.speaker(id)!;
+    expect(stored.scopes, {ConsentScope.training});
+    expect(stored.variety, 'unknown');
+    expect(stored.hasConsentAudio, isTrue);
+    expect(stored.consentVersion, pack.consentExplanation.version);
+    expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsOneWidget);
+    expect(find.text(id), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Keep this number'), findsNothing);
+    expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('registration shows the explanation, with a banner while it is a placeholder', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    expect(find.text(pack.consentExplanation.english), findsOneWidget);
+    expect(find.text('Placeholder explanation: not for real use'), findsOneWidget);
+    expect(find.byTooltip('Play'), findsNothing);
+    expect(find.textContaining('paper'), findsNothing);
+  });
+
+  testWidgets('registration shows the explanation in the speaker\'s language and offers to play it', (tester) async {
+    useTallView(tester);
+    useEditedPack((json) {
+      Map<String, dynamic> translation(String language) => {
+        'text': 'Made-up explanation for $language',
+        'audio': {'file': 'assets/consent/$language.wav', 'bytes': 64, 'sha256': '0' * 64},
+      };
+      json['consent_explanation'] = {
+        'version': 'agreed-1',
+        'english': 'A made-up explanation in English.',
+        'languages': {
+          for (final language in ['kyu', 'eky', 'pdu']) language: translation(language),
+        },
+      };
+    });
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    expect(find.text('Placeholder explanation: not for real use'), findsNothing);
+    expect(find.text('A made-up explanation in English.'), findsOneWidget);
+    expect(find.byTooltip('Play'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Eastern Kayah'));
+    await tester.pump();
+    expect(find.text('Made-up explanation for eky'), findsOneWidget);
+    expect(find.text('A made-up explanation in English.'), findsNothing);
+    expect(find.byTooltip('Play'), findsOneWidget);
   });
 
   testWidgets('a failed recording save says so and lets the user try again', (tester) async {
@@ -1026,8 +1082,8 @@ void main() {
     await register(tester, speaker(id));
 
     await tester.tap(find.text('Used to train speech and translation tools'));
-    await tester.tap(find.text('The paper form is signed and shows this number'));
     await tester.pump();
+    await recordConfirmation(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await settleFiles(tester);
 
