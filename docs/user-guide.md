@@ -251,7 +251,8 @@ The phone uploads by itself when the app opens, when you come back to it, and af
 
 ## Export
 
-<!-- TODO: retake export.png with the new note -->
+TODO: retake the screenshot `export.png`, which now shows the new note.
+
 <img src="images/export.png" alt="Export screen with the number of recordings and speakers" width="300">
 
 An export is a zip file of the recordings on this phone whose speakers allowed training or sharing, for the community's data keeper.
