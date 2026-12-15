@@ -44,6 +44,12 @@ void main() {
     expect(derived.length, greaterThan(50), reason: 'ids spread across the choices');
   });
 
+  test('derives the same choice from an id in every release, whatever the order of the enums', () {
+    expect(derivedChoice('spk-0a1b2c'), (picture: SpeakerPicture.sun, colour: SpeakerColour.paleYellow));
+    expect(derivedChoice('spk-6a7b8c'), (picture: SpeakerPicture.leaf, colour: SpeakerColour.red));
+    expect(derivedChoice('spk-abcdef'), (picture: SpeakerPicture.fish, colour: SpeakerColour.turquoise));
+  });
+
   test('a speaker without a choice gets the one derived from their id', () {
     expect(assignChoices(['spk-0a1b2c'], const {}), {'spk-0a1b2c': derivedChoice('spk-0a1b2c')});
   });
