@@ -64,9 +64,7 @@ Consent is taken on the phone. The app shows the consent explanation, and plays 
 
 If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation. Do not register real speakers.
 
-TODO: retake the screenshots `register-speaker-*.png` of the new registration screen and the speaker-number screen, which now has the picture chooser.
-
-<img src="images/register-speaker-number.png" alt="New speaker screen showing a speaker number" width="300"> <img src="images/register-speaker-consent.png" alt="New speaker screen with choices ticked" width="300">
+TODO: take screenshots of the registration screen and the speaker-number screen, with its picture chooser, and show them here.
 
 1. Open **Speakers** and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking.
 2. The app makes a new speaker number, such as `spk-75cda1`. It is random and says nothing about the person.
