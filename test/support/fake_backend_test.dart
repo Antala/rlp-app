@@ -16,10 +16,10 @@ void main() {
   const alice = 'spk-0a1b2c';
   const clip = '4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60';
 
-  Map<String, Object?> speakerRow({bool consentAudio = true}) => {
+  Map<String, Object?> speakerRow({bool consentAudio = true, List<String> scopes = const ['training']}) => {
     'speaker': alice,
     'variety': 'kyu',
-    'scopes': ['training'],
+    'scopes': scopes,
     'consent_audio': consentAudio ? 'consent/$alice.wav' : null,
     'consented_on': '2026-12-14',
     'withdrawn': false,
@@ -74,6 +74,13 @@ void main() {
   test('an unknown endpoint is not_found', () async {
     final (status, body) = await putJson('/v1/devices/$alice', speakerRow());
     expect((status, errorOf(body)), (404, 'not_found'));
+  });
+
+  test('a speaker row with no scope is consent_refused before tombstones and ownership', () async {
+    backend.tombstones.add(alice);
+    backend.owners[alice] = backend.issueToken();
+    final (status, body) = await putJson('/v1/speakers/$alice', speakerRow(consentAudio: false, scopes: []));
+    expect((status, errorOf(body)), (422, 'consent_refused'));
   });
 
   group('audio headers are checked before the parent row', () {
