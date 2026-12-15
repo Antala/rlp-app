@@ -119,6 +119,7 @@ class SyncClient {
 
   final HttpClient _http;
   final bool _ownsClient;
+  var _closed = false;
 
   Future<SyncOutcome> putSpeaker(Speaker speaker) => _putRow(['speakers', speaker.id], speaker.toJson());
 
@@ -133,7 +134,9 @@ class SyncClient {
   Future<SyncOutcome> putConsentAudio(String speakerId, File audio) =>
       _putAudio(['speakers', speakerId, 'consent-audio'], audio);
 
+  /// Sends nothing more: a request not yet started is dropped.
   void close() {
+    _closed = true;
     if (_ownsClient) _http.close(force: true);
   }
 
@@ -157,6 +160,7 @@ class SyncClient {
   Future<SyncOutcome> _put(List<String> path, List<int> body, ContentType type, Map<String, String> headers) async {
     final server = credentials.server;
     final url = server.replace(pathSegments: [...server.pathSegments, 'v1', ...path]);
+    if (_closed) return const RetryLater(null);
     try {
       return await _send(url, body, type, headers).timeout(timeout);
     } on IOException {
