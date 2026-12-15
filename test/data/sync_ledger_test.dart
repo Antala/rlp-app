@@ -164,4 +164,30 @@ void main() {
     expect(pending(), hasLength(7));
     expect((await SyncLedger.open(ledgerFile())).server, Uri.parse('https://other.example'));
   });
+
+  test('a recording is uploaded once its row and audio are, and refused when either is', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    final clipped = store.recordings.single;
+    final [_, row, audio] = pendingUploads(store, ledger);
+
+    expect(ledger.recordingStatus(clipped), (state: UploadState.waiting, reason: null));
+    await ledger.acknowledge(row);
+    expect(ledger.recordingStatus(clipped), (state: UploadState.waiting, reason: null));
+    await ledger.refuse(audio, 'invalid_audio');
+    expect(ledger.recordingStatus(clipped), (state: UploadState.refused, reason: 'invalid_audio'));
+    await ledger.acknowledge(audio);
+    expect(ledger.recordingStatus(clipped), (state: UploadState.uploaded, reason: null));
+  });
+
+  test('every change moves the revision on', () async {
+    await store.registerSpeaker(speaker(alice));
+    final item = pendingUploads(store, ledger).single;
+    final before = ledger.revision.value;
+
+    await ledger.acknowledge(item);
+    await ledger.refuse(item, 'invalid');
+    await ledger.forget(item.key);
+    expect(ledger.revision.value, before + 3);
+  });
 }

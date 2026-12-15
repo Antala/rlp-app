@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/recording.dart';
 import '../domain/upload_item.dart';
 import 'collection_store.dart';
 import 'serial_queue.dart';
@@ -36,6 +38,9 @@ class SyncLedger {
   final Map<String, ({String digest, String code})> _refused;
   final _writes = SerialQueue();
 
+  /// Counts the changes made since opening.
+  final revision = ValueNotifier(0);
+
   /// The server the acknowledgements came from.
   Uri? get server => _server;
 
@@ -49,6 +54,17 @@ class SyncLedger {
   String? refusalOf(UploadItem item) {
     final refusal = _refused[item.key];
     return refusal?.digest == item.digest ? refusal!.code : null;
+  }
+
+  /// Whether the server holds [recording] and its audio, or refused either.
+  ({UploadState state, String? reason}) recordingStatus(Recording recording) {
+    final parts = [RecordingUpload(recording), RecordingAudioUpload(recording)];
+    for (final part in parts) {
+      final reason = refusalOf(part);
+      if (reason != null) return (state: UploadState.refused, reason: reason);
+    }
+    final uploaded = parts.every((part) => stateOf(part) == UploadState.uploaded);
+    return (state: uploaded ? UploadState.uploaded : UploadState.waiting, reason: null);
   }
 
   /// The server's reason for refusing the item with [key] as last sent, or null.
@@ -93,6 +109,7 @@ class SyncLedger {
 
   /// Replaces the file whole, through a temporary file, so a crash never leaves half a ledger.
   Future<void> _save() {
+    revision.value++;
     final contents = jsonEncode({
       'server': _server?.toString(),
       'acknowledged': _acknowledged,
