@@ -1,0 +1,130 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/domain/join_code.dart';
+
+import '../support/fake_backend.dart';
+import '../support/fakes.dart';
+
+void main() {
+  const code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  late FakeBackend backend;
+  late MemorySecretStore secrets;
+
+  setUp(() async {
+    backend = await FakeBackend.start();
+    backend.codes.add(code);
+    secrets = MemorySecretStore();
+  });
+
+  tearDown(() => backend.stop());
+
+  JoinCode joinCode() => JoinCode(server: backend.url, code: code);
+
+  test('a phone that has never joined is not joined', () async {
+    final link = await BackendLink.open(secrets);
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(link.credentials, isNull);
+  });
+
+  test('redeeming a code stores the server and the device token', () async {
+    final link = await BackendLink.open(secrets);
+    await link.join(joinCode());
+
+    final request = backend.requests.single;
+    expect((request.method, request.path, request.authorisation), ('POST', '/v1/enrolments/redeem', null));
+    expect(request.body, {'code': code});
+    expect(link.status.value, LinkStatus.joined);
+    expect(link.credentials!.server, backend.url);
+    expect(backend.tokens, {link.credentials!.token});
+
+    final reopened = await BackendLink.open(secrets);
+    expect(reopened.status.value, LinkStatus.joined);
+    expect(reopened.credentials!.token, link.credentials!.token);
+  });
+
+  test('a refused code stores nothing', () async {
+    backend.codes.clear();
+    final link = await BackendLink.open(secrets);
+    await expectLater(link.join(joinCode()), throwsA(isA<JoinRefusedException>()));
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(secrets.values, isEmpty);
+  });
+
+  test('an unreachable server stores nothing', () async {
+    await backend.stop();
+    final link = await BackendLink.open(secrets);
+    await expectLater(link.join(joinCode()), throwsA(isA<IOException>()));
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(secrets.values, isEmpty);
+  });
+
+  test('a server error stores nothing', () async {
+    backend.reply(500, body: {'error': 'internal', 'message': 'Refused.'});
+    final link = await BackendLink.open(secrets);
+    await expectLater(link.join(joinCode()), throwsA(isA<HttpException>()));
+    expect(secrets.values, isEmpty);
+  });
+
+  test('a malformed device token stores nothing', () async {
+    backend.reply(201, body: {'device_token': 'not-a-token'});
+    final link = await BackendLink.open(secrets);
+    await expectLater(link.join(joinCode()), throwsFormatException);
+    expect(secrets.values, isEmpty);
+  });
+
+  test('a revoked token is forgotten and the server remembered', () async {
+    final link = await BackendLink.open(secrets);
+    await link.join(joinCode());
+    await link.markRevoked();
+
+    expect(link.status.value, LinkStatus.revoked);
+    expect(link.credentials, isNull);
+    expect((await BackendLink.open(secrets)).status.value, LinkStatus.revoked);
+    expect(secrets.values.values, isNot(contains(startsWith('rlpd_'))));
+  });
+
+  test('leaving revokes the token on the server and forgets the link', () async {
+    final link = await BackendLink.open(secrets);
+    await link.join(joinCode());
+    final token = link.credentials!.token;
+
+    expect(await link.leave(), isTrue);
+    expect(backend.requests.last, (method: 'DELETE', path: '/v1/device', authorisation: 'Bearer $token', body: null));
+    expect(backend.tokens, isEmpty);
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(secrets.values, isEmpty);
+  });
+
+  test('leaving with a token the server already revoked still forgets the link', () async {
+    final link = await BackendLink.open(secrets);
+    await link.join(joinCode());
+    backend.tokens.clear();
+
+    expect(await link.leave(), isTrue);
+    expect(secrets.values, isEmpty);
+  });
+
+  test('leaving an unreachable server forgets the link and says the server was not told', () async {
+    final link = await BackendLink.open(secrets);
+    await link.join(joinCode());
+    await backend.stop();
+
+    expect(await link.leave(), isFalse);
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(secrets.values, isEmpty);
+  });
+
+  test('leaving after a revocation forgets the server without asking it', () async {
+    final link = await BackendLink.open(secrets);
+    await link.join(joinCode());
+    await link.markRevoked();
+    final asked = backend.requests.length;
+
+    expect(await link.leave(), isTrue);
+    expect(backend.requests, hasLength(asked));
+    expect(link.status.value, LinkStatus.notJoined);
+    expect(secrets.values, isEmpty);
+  });
+}

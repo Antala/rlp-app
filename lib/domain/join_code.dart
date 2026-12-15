@@ -21,7 +21,10 @@ class JoinCode {
     if (code is! String || !_code.hasMatch(code)) throw const FormatException('Malformed enrolment code');
     final url = json['url'];
     if (url is! String) throw const FormatException('No server URL');
-    return JoinCode(server: _parseServer(url, allowLocalServer: allowLocalServer), code: code);
+    return JoinCode(
+      server: _parseServer(url, allowLocalServer: allowLocalServer),
+      code: code,
+    );
   }
 
   /// The server's base URL, without a trailing slash.

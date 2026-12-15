@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/file_sharer.dart';
 
@@ -62,4 +63,18 @@ class CopyingSharer implements FileSharer {
     final copies = Directory('${temporary.path}/share_plus')..createSync(recursive: true);
     file.copySync('${copies.path}/${file.uri.pathSegments.last}');
   }
+}
+
+/// Keeps secrets in memory instead of the Keychain or Keystore.
+class MemorySecretStore implements SecretStore {
+  final values = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
 }
