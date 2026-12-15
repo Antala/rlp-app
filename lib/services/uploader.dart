@@ -68,8 +68,10 @@ class Uploader {
   Future<void> upload() {
     _wait?.cancel();
     _wait = null;
-    return _queued ??= _passes.run(() {
+    return _queued ??= _passes.run(() async {
       _queued = null;
+      // A pass that failed while this one was queued has set a wait, so leave the retry to it.
+      if (_wait != null) return;
       return _pass();
     });
   }
