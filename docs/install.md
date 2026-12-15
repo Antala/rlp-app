@@ -2,7 +2,7 @@
 
 For organisers setting up phones for a community. It takes about ten minutes a phone once a test build exists.
 
-Before any phone joins a real server, the community must have agreed the consent wording, the provider and the region (see `docs/stewardship.md` in `rlp-software`). Until then, join only a test server and record only made-up phrases.
+Before any phone joins a real server, the community must have agreed the consent wording, the provider and the region (see the stewardship and consent templates in [rlp-docs](https://github.com/Antala/rlp-docs)). Until then, join only a test server and record only made-up phrases.
 
 TODO: the app is not yet in Google Play or the App Store (issue Antala/rlp-app#18). Until it is, someone with a Mac and Flutter makes a test build, as below.
 

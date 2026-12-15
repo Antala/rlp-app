@@ -5,7 +5,6 @@ import 'common.dart';
 
 /// Builds the export zip and hands it to the system share sheet, from which
 /// it can be saved to files or passed to the data keeper.
-// TODO: sync to community-controlled storage once custody is agreed (rlp-software roadmap phase 1)
 class ExportScreen extends StatefulWidget {
   const ExportScreen({super.key});
 

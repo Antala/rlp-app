@@ -4,7 +4,7 @@ Publisher: Antala. Category: Education on both stores.
 
 ## Name
 
-TODO: Toby to choose the name (rlp-software `docs/research/2026-12-app-name.md` recommends "Words from Home"). App Store names are at most 30 characters, Play titles at most 30.
+TODO: choose the app's name. App Store names are at most 30 characters, Play titles at most 30.
 
 ## App Store subtitle (30)
 
