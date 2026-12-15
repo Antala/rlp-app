@@ -100,6 +100,12 @@ void main() {
       await waitFor(tester, () => store.validations.any((validation) => validation.validator == d));
       await home(tester);
       await waitForUploads(tester, services);
+      await open(tester, 'Uploads');
+      expect(find.text('5 uploaded'), findsOneWidget);
+      expect(find.text('0 refused'), findsOneWidget);
+      expect(find.text('1 stays on this phone'), findsOneWidget);
+      expect(find.text('$c · Phrasebook only, so it stays on this phone.'), findsOneWidget);
+      await home(tester);
       await tell(host, 'uploaded', 'a=$a b=$b c=$c d=$d');
 
       await awaitHost(tester, host, 'officer-withdrew');
