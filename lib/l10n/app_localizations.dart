@@ -676,7 +676,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverRevoked.
   ///
   /// In en, this message translates to:
-  /// **'{server} revoked this phone\'s access. Join again with a new code.'**
+  /// **'{server} revoked this phone\'s access. To join again as this phone, ask the operator for a rejoin code.'**
   String serverRevoked(String server);
 
   /// No description provided for @serverScan.
@@ -760,7 +760,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverLeaveBody.
   ///
   /// In en, this message translates to:
-  /// **'This phone stops uploading. Joining again needs a new code.'**
+  /// **'This phone stops uploading. To join again as this phone, ask the operator for a rejoin code.'**
   String get serverLeaveBody;
 
   /// No description provided for @serverLeftUnconfirmed.

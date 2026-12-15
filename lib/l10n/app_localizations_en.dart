@@ -352,7 +352,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String serverRevoked(String server) {
-    return '$server revoked this phone\'s access. Join again with a new code.';
+    return '$server revoked this phone\'s access. To join again as this phone, ask the operator for a rejoin code.';
   }
 
   @override
@@ -401,7 +401,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get serverLeaveBody => 'This phone stops uploading. Joining again needs a new code.';
+  String get serverLeaveBody =>
+      'This phone stops uploading. To join again as this phone, ask the operator for a rejoin code.';
 
   @override
   String get serverLeftUnconfirmed =>
