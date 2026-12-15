@@ -592,6 +592,21 @@ void main() {
     expect(services.store.validations.single.validator, 'spk-bbbbbb');
   });
 
+  testWidgets('checking offers only speakers who allowed training or sharing, and recording offers every speaker', (
+    tester,
+  ) async {
+    await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));
+    await register(tester, speaker('spk-bbbbbb', scopes: {ConsentScope.share}));
+
+    await tester.pumpWidget(app(const ValidateStartScreen()));
+    expect(find.text('spk-aaaaaa'), findsNothing);
+    expect(find.text('spk-bbbbbb'), findsOneWidget);
+
+    await tester.pumpWidget(app(const RecordStartScreen()));
+    expect(find.text('spk-aaaaaa'), findsOneWidget);
+    expect(find.text('spk-bbbbbb'), findsOneWidget);
+  });
+
   testWidgets('export summarises what the zip will hold', (tester) async {
     await register(tester, speaker('spk-aaaaaa'));
     await register(tester, speaker('spk-bbbbbb'));
@@ -1018,6 +1033,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Keep this number'), findsNothing);
     expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('a speaker registered from checking who allowed only the phrasebook is not made the checker', (
+    tester,
+  ) async {
+    useTallView(tester);
+    await openOverBlank(tester, const ValidateStartScreen());
+    await tester.tap(find.text('New speaker'));
+    await tester.pumpAndSettle();
+    final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+    await tester.tap(find.text('Played to others in the phrasebook'));
+    await tester.pump();
+    await recordConfirmation(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+    await settleFiles(tester);
+    await tester.pumpAndSettle();
+
+    expect(services.store.speaker(id), isNotNull);
+    expect(find.text('Who is checking?'), findsOneWidget);
+    expect(find.text(id), findsNothing);
   });
 
   testWidgets('registration shows the explanation, with a banner while it is a placeholder', (tester) async {
