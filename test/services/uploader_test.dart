@@ -110,6 +110,19 @@ class StoppingAudioClient extends SyncClient {
   }
 }
 
+/// A client that awaits [sending] as a speaker upload begins, then sends it.
+class ChangingClient extends SyncClient {
+  ChangingClient(super.credentials, this.sending);
+
+  final Future<void> Function() sending;
+
+  @override
+  Future<SyncOutcome> putSpeaker(Speaker speaker) async {
+    await sending();
+    return super.putSpeaker(speaker);
+  }
+}
+
 void main() {
   late Directory root;
   late FakeBackend backend;
@@ -474,6 +487,32 @@ void main() {
     await store.registerSpeaker(speaker(cara));
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(backend.requests, hasLength(asked));
+  });
+
+  test('a change during a failing pass waits out the backoff', () async {
+    await store.registerSpeaker(speaker(alice));
+    var changed = false;
+    final changing = uploaderFor(
+      store,
+      ledger,
+      connect: (credentials) => ChangingClient(credentials, () async {
+        if (changed) return;
+        changed = true;
+        await store.registerSpeaker(speaker(bryn));
+      }),
+    );
+    addTearDown(changing.stop);
+    backend.reply(503);
+
+    changing.start();
+    await until(() => timers.isNotEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(changed, isTrue);
+    expect(backend.requests, hasLength(1));
+    expect(timers.single.delay, lessThan(const Duration(seconds: 7)));
+
+    timers.single.fire();
+    await until(() => backend.speakers.containsKey(alice) && backend.speakers.containsKey(bryn));
   });
 
   test('joining starts uploading what was collected before', () async {

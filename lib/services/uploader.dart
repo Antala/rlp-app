@@ -64,12 +64,15 @@ class Uploader {
   }
 
   /// Sends everything pending now, without waiting out a failure, and
-  /// completes once the server holds it all or refuses to go on.
+  /// completes once the server holds it all or refuses to go on, or once a
+  /// pass already under way fails and sets a wait.
   Future<void> upload() {
     _wait?.cancel();
     _wait = null;
-    return _queued ??= _passes.run(() {
+    return _queued ??= _passes.run(() async {
       _queued = null;
+      // A pass that failed while this one was queued has set a wait, so leave the retry to it.
+      if (_wait != null) return;
       return _pass();
     });
   }
