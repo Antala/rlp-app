@@ -23,6 +23,8 @@ The interface is English, with strings in `lib/l10n/app_en.arb`. Adding `app_kyu
 
 ## Build and run
 
+To set up phones for a community, follow [`docs/install.md`](docs/install.md). This section is for developers.
+
 Needs Flutter 3.47 or later. Android needs API 24 or later.
 
 ```sh

@@ -1,0 +1,64 @@
+# Installing the app and joining a server
+
+For organisers setting up phones for a community. It takes about ten minutes a phone once a test build exists.
+
+Before any phone joins a real server, the community must have agreed the consent wording, the provider and the region (see `docs/stewardship.md` in `rlp-software`). Until then, join only a test server and record only made-up phrases.
+
+TODO: the app is not yet in Google Play or the App Store (issue Antala/rlp-app#18). Until it is, someone with a Mac and Flutter makes a test build, as below.
+
+## 1. Get a test build
+
+### Android
+
+A developer runs this in a checkout of this repository:
+
+```sh
+flutter build apk --release
+```
+
+The file is `build/app/outputs/flutter-apk/app-release.apk`. It is signed with a development key, so it is for testing only.
+
+On each phone, which needs Android 7.0 or later:
+
+1. Copy the file to the phone, by USB or a cloud drive the organiser controls.
+2. Open it. Android asks to allow installs from that app; allow it once, then turn the permission off again afterwards in Settings, Apps.
+3. Install.
+
+### iPhone
+
+iPhones install test builds through TestFlight, which needs an Apple Developer account for Antala.
+
+A developer:
+
+1. Sets the signing team in Xcode (`ios/Runner.xcworkspace`, Runner, Signing & Capabilities).
+2. Runs `flutter build ipa` and uploads `build/ios/ipa/*.ipa` with Apple's Transporter app.
+3. In App Store Connect, adds each tester's Apple ID email to the build under TestFlight.
+
+Each tester installs TestFlight from the App Store and accepts the email invitation. The build expires after 90 days.
+
+## 2. Join the server
+
+The phone must join the server run by the data holder the consent explanation names. A phone that has not joined uploads nothing; everything stays on it until it is exported by hand.
+
+1. **The operator makes a code.** On the dashboard, Devices: enter a label such as "Phone 3" (never a person's name) and choose Make a join code. The page shows a QR code and the text under it. The code works once, within an hour.
+2. **On the phone:** Settings, Server, Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, choose Paste code and paste the text instead.
+3. **Check the server's name.** The phone asks "Join *server*?". Join only if the name is the server you expect.
+4. Settings now says Joined, with the server's name.
+
+If the phone says the code was refused, it has been used or is more than an hour old: ask the operator for a new one.
+
+## 3. Check uploads
+
+The phone uploads when the app opens, when it comes back to the front and after every recording, whenever it is online. Home, Uploads shows each recording:
+
+- **uploaded:** the server holds it;
+- **waiting:** it will go next time the phone is online; Upload now tries straight away;
+- **stays on this phone:** its speaker agreed to the phrasebook only, so it never uploads;
+- **refused:** the server would not take it, with the reason. Tell the operator.
+
+## Moving, losing or retiring a phone
+
+- **Leaving:** Settings, Server, Leave. The phone stops uploading and the server forgets its access. Recordings stay on the phone.
+- **Rejoining the same phone:** ask the operator for a rejoin code for that device (dashboard, Devices). An ordinary join code makes the phone a new device, and the server then refuses its earlier speakers.
+- **A lost phone:** the operator revokes it on the dashboard at once. What it uploaded stays on the server; what it had not uploaded is lost with it.
+- **Withdrawals:** a speaker who withdraws is withdrawn on the phone (Speakers), or by the privacy officer on the dashboard. A withdrawal on the phone reaches the server next time the phone is online. One by the privacy officer reaches the phone the next time it sends something for that speaker, such as a new recording. A phrasebook-only speaker was never uploaded, so they are withdrawn on the phone.
