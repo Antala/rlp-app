@@ -45,6 +45,7 @@ class Uploader {
   Timer? _wait;
   var _failures = 0;
   var _stopped = false;
+  SyncClient? _client;
 
   /// Uploads now, then whenever the collection changes or the phone joins.
   void start() {
@@ -59,6 +60,7 @@ class Uploader {
     store.revision.removeListener(_onChange);
     link.status.removeListener(_onLinkChange);
     _wait?.cancel();
+    _client?.close();
   }
 
   /// Sends everything pending now, without waiting out a failure, and
@@ -93,12 +95,13 @@ class Uploader {
     if (ledger.server != credentials.server) await ledger.startOver(credentials.server);
     await ledger.prune(store);
 
-    final client = _connect(credentials);
+    final client = _client = _connect(credentials);
     sending.value = true;
     try {
       await _sendPending(client, credentials);
     } finally {
       client.close();
+      _client = null;
       sending.value = false;
     }
   }

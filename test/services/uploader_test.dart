@@ -97,6 +97,19 @@ class StallingSpeakerClient extends SyncClient {
   }
 }
 
+/// A client that calls [starting] as a recording's audio upload begins, then sends it.
+class StoppingAudioClient extends SyncClient {
+  StoppingAudioClient(super.credentials, this.starting);
+
+  final void Function() starting;
+
+  @override
+  Future<SyncOutcome> putRecordingAudio(String recordingId, File audio) {
+    starting();
+    return super.putRecordingAudio(recordingId, audio);
+  }
+}
+
 void main() {
   late Directory root;
   late FakeBackend backend;
@@ -494,7 +507,27 @@ void main() {
     });
 
     await uploader.upload();
+    expect(ledger.sentSpeakers, contains(alice));
     expect(sent(), isEmpty);
+  });
+
+  test('stopping as an audio upload begins sends nothing more', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    var started = false;
+    late final Uploader stopping;
+    stopping = uploaderFor(
+      store,
+      ledger,
+      connect: (credentials) => StoppingAudioClient(credentials, () {
+        started = true;
+        stopping.stop();
+      }),
+    );
+
+    await stopping.upload();
+    expect(started, isTrue);
+    expect(sent(), ['speakers/$alice', 'recordings/$clip']);
   });
 
   test('a phone killed mid-upload sends only what the server has not acknowledged', () async {
