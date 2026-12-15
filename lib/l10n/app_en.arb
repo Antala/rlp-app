@@ -280,7 +280,7 @@
       }
     }
   },
-  "serverRevoked": "{server} revoked this phone's access. Join again with a new code.",
+  "serverRevoked": "{server} revoked this phone's access. To join again as this phone, ask the operator for a rejoin code.",
   "@serverRevoked": {
     "placeholders": {
       "server": {
@@ -315,7 +315,7 @@
       }
     }
   },
-  "serverLeaveBody": "This phone stops uploading. Joining again needs a new code.",
+  "serverLeaveBody": "This phone stops uploading. To join again as this phone, ask the operator for a rejoin code.",
   "serverLeftUnconfirmed": "Left, but the server could not be reached. Ask its operator to revoke this phone.",
   "homeUploads": "Uploads",
   "uploadsWaiting": "{count} waiting",

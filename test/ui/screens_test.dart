@@ -1180,6 +1180,7 @@ void main() {
 
       await tester.tap(find.text('Leave'));
       await tester.pumpAndSettle();
+      expect(find.textContaining('rejoin code'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(link.left, 0);
@@ -1216,6 +1217,7 @@ void main() {
       await openSettings(tester);
 
       expect(find.textContaining('rlp.example revoked this phone'), findsOneWidget);
+      expect(find.textContaining('rejoin code'), findsOneWidget);
       expect(find.text('Paste code'), findsOneWidget);
       expect(find.text('Scan code'), findsOneWidget);
     });
