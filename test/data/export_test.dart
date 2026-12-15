@@ -10,6 +10,7 @@ import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
+import 'package:rlp_app/domain/upload_item.dart';
 import 'package:rlp_app/domain/validation.dart';
 
 import '../support/wav_fixture.dart';
@@ -178,6 +179,18 @@ void main() {
     expect(jsonLines(archive, 'manifest.jsonl').map((line) => line['speaker']), isNot(contains('spk-000004')));
   });
 
+  test('carries the withdrawal of a speaker who allowed only the phrasebook', () async {
+    await store.registerSpeaker(speaker('spk-000004', scopes: {ConsentScope.phrasebook}));
+    await store.addRecording(recording('r4', 'spk-000004'), await wav('d'));
+    await store.withdraw('spk-000004');
+
+    final archive = await export();
+    final withdrawn = jsonLines(archive, 'speakers.jsonl').singleWhere((line) => line['speaker'] == 'spk-000004');
+    expect(withdrawn['withdrawn'], isTrue);
+    expect(withdrawn['scopes'], isEmpty);
+    expect(jsonLines(archive, 'manifest.jsonl').map((line) => line['speaker']), isNot(contains('spk-000004')));
+  });
+
   group('plan', () {
     test('exports a speaker who allowed training or share, and leaves out one who allowed only the phrasebook', () {
       final plan = ExportPlan.from(
@@ -209,6 +222,53 @@ void main() {
         ],
       );
       expect(plan.validations.map((v) => v.validator), ['spk-000002']);
+    });
+
+    test('holds the same speakers, recordings and checks as an upload, besides withdrawals', () {
+      Validation check(String recordingId, String checkerId) =>
+          Validation(recording: recordingId, validator: checkerId, verdict: Verdict.bad, correctedText: null);
+      final speakers = [
+        speaker('spk-000001', consentAudio: true),
+        speaker('spk-000002', scopes: {ConsentScope.share}),
+        speaker('spk-000003', consentAudio: true, scopes: {ConsentScope.phrasebook}),
+        speaker('spk-000004').withdraw(),
+        speaker('spk-000005', scopes: {ConsentScope.phrasebook}).withdraw(),
+      ];
+      final recordings = [
+        recording('r1', 'spk-000001'),
+        recording('r2', 'spk-000002'),
+        recording('r3', 'spk-000003'),
+        recording('r4', 'spk-000004'),
+      ];
+      final validations = [
+        check('r1', 'spk-000002'),
+        check('r2', 'spk-000001'),
+        check('r1', 'spk-000003'),
+        check('r3', 'spk-000001'),
+        check('r1', 'spk-000004'),
+        check('r4', 'spk-000002'),
+      ];
+
+      final plan = ExportPlan.from(speakers: speakers, recordings: recordings, validations: validations);
+      final items = uploadItems(
+        speakers: speakers,
+        recordings: recordings,
+        validations: validations,
+        sentSpeakers: const {},
+      );
+
+      expect(
+        [
+          for (final speaker in plan.speakers)
+            if (!speaker.withdrawn) speaker,
+        ],
+        [for (final item in items.whereType<SpeakerUpload>()) item.speaker],
+      );
+      expect(plan.recordings, [for (final item in items.whereType<RecordingUpload>()) item.recording]);
+      expect(plan.validations, [for (final item in items.whereType<ValidationUpload>()) item.validation]);
+      expect(plan.consentAudioSpeakers, [for (final item in items.whereType<ConsentAudioUpload>()) item.speaker.id]);
+      expect(plan.speakers.map((speaker) => speaker.id), ['spk-000001', 'spk-000002', 'spk-000004', 'spk-000005']);
+      expect(plan.validations, [check('r1', 'spk-000002'), check('r2', 'spk-000001')]);
     });
 
     test('excludes a withdrawn speaker\'s recordings even if they are still listed', () {
