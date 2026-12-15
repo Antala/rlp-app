@@ -62,10 +62,15 @@ class SpeakerPictureStore {
   /// Replaces the file whole, through a temporary file, so a crash never leaves half of it.
   Future<void> _save() async {
     final temporary = File('${_file.path}.${const Uuid().v4()}.tmp');
-    await temporary.writeAsString(
-      jsonEncode({for (final MapEntry(:key, :value) in _chosen.entries) key: choiceToJson(value)}),
-      flush: true,
-    );
-    await temporary.rename(_file.path);
+    try {
+      await temporary.writeAsString(
+        jsonEncode({for (final MapEntry(:key, :value) in _chosen.entries) key: choiceToJson(value)}),
+        flush: true,
+      );
+      await temporary.rename(_file.path);
+    } catch (_) {
+      if (await temporary.exists()) await temporary.delete();
+      rethrow;
+    }
   }
 }

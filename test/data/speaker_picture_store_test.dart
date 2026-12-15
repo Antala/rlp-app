@@ -97,6 +97,15 @@ void main() {
     expect(jsonDecode(file.readAsStringSync()), {'spk-3d4e5f': choiceToJson(fish)});
   });
 
+  test('a write that fails leaves no temporary file behind', () async {
+    final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
+    Directory(file.path).createSync();
+
+    await expectLater(pictures.choose('spk-0a1b2c', bird), throwsA(isA<FileSystemException>()));
+
+    expect(root.listSync().map((entry) => entry.path).where((path) => path.endsWith('.tmp')), isEmpty);
+  });
+
   test('counts each change', () async {
     final pictures = await SpeakerPictureStore.open(file, speakers: {'spk-0a1b2c'});
     await pictures.choose('spk-0a1b2c', bird);
