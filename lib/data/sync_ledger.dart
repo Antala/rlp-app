@@ -51,6 +51,9 @@ class SyncLedger {
     return refusal?.digest == item.digest ? refusal!.code : null;
   }
 
+  /// The server's reason for refusing the item with [key] as last sent, or null.
+  String? refusal(String key) => _refused[key]?.code;
+
   Future<void> acknowledge(UploadItem item) {
     _refused.remove(item.key);
     _acknowledged[item.key] = item.digest;

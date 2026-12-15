@@ -1,0 +1,376 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/sync_ledger.dart';
+import 'package:rlp_app/domain/calendar_date.dart';
+import 'package:rlp_app/domain/join_code.dart';
+import 'package:rlp_app/domain/recording.dart';
+import 'package:rlp_app/domain/speaker.dart';
+import 'package:rlp_app/domain/upload_item.dart';
+import 'package:rlp_app/domain/validation.dart';
+import 'package:rlp_app/services/sync_client.dart';
+import 'package:rlp_app/services/uploader.dart';
+
+import '../support/fake_backend.dart';
+import '../support/fakes.dart';
+import '../support/wav_fixture.dart';
+
+final today = CalendarDate(2026, 12, 14);
+
+Speaker speaker(String id, {bool consentAudio = false}) =>
+    Speaker(id: id, variety: 'kyu', scopes: {ConsentScope.training}, hasConsentAudio: consentAudio, consentedOn: today);
+
+Recording recording(String id, String speakerId) => Recording(
+  id: id,
+  language: 'kyu',
+  script: 'Kali',
+  text: 'made-up words',
+  textStatus: TextStatus.transcribed,
+  english: 'Where is the bus stop?',
+  mode: RecordingMode.phrase,
+  promptId: 'bus-stop',
+  speaker: speakerId,
+  durationSeconds: 1,
+  recordedOn: today,
+  appVersion: '1.0.0',
+);
+
+Validation check(String recording, String validator, {String? correctedText}) =>
+    Validation(recording: recording, validator: validator, verdict: Verdict.ok, correctedText: correctedText);
+
+const alice = 'spk-0a1b2c';
+const bryn = 'spk-3d4e5f';
+const cara = 'spk-6a7b8c';
+const clip = '4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60';
+const second = '9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b';
+const code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/// A timer that only fires when the test says so.
+class HeldTimer implements Timer {
+  HeldTimer(this.delay, this._callback);
+
+  final Duration delay;
+  final void Function() _callback;
+  var _active = true;
+
+  void fire() {
+    _active = false;
+    _callback();
+  }
+
+  @override
+  void cancel() => _active = false;
+
+  @override
+  bool get isActive => _active;
+
+  @override
+  int get tick => 0;
+}
+
+/// A client whose recording upload never answers, as if the app were killed while sending it.
+class StallingClient extends SyncClient {
+  StallingClient(super.credentials);
+
+  @override
+  Future<SyncOutcome> putRecording(Recording recording) => Completer<SyncOutcome>().future;
+}
+
+void main() {
+  late Directory root;
+  late FakeBackend backend;
+  late CollectionStore store;
+  late SyncLedger ledger;
+  late BackendLink link;
+  late List<HeldTimer> timers;
+  late Uploader uploader;
+
+  Uploader uploaderFor(CollectionStore store, SyncLedger ledger, {Connect connect = SyncClient.new}) => Uploader(
+    store: store,
+    ledger: ledger,
+    link: link,
+    withdraw: store.withdraw,
+    connect: connect,
+    schedule: (delay, callback) {
+      final timer = HeldTimer(delay, callback);
+      timers.add(timer);
+      return timer;
+    },
+    random: Random(1),
+  );
+
+  setUp(() async {
+    root = await Directory.systemTemp.createTemp('uploader');
+    backend = await FakeBackend.start();
+    backend.codes.add(code);
+    store = await CollectionStore.open(Directory('${root.path}/collection'));
+    ledger = await SyncLedger.open(File('${root.path}/collection/sync.json'));
+    link = await BackendLink.open(MemorySecretStore());
+    await link.join(JoinCode(server: backend.url, code: code));
+    backend.requests.clear();
+    timers = [];
+    uploader = uploaderFor(store, ledger);
+  });
+
+  tearDown(() async {
+    uploader.stop();
+    await backend.stop();
+    await root.delete(recursive: true);
+  });
+
+  Future<File> wav(String name) => File('${root.path}/$name.wav').writeAsBytes(silentWav());
+
+  List<String> sent() => [for (final request in backend.requests) request.path.replaceFirst('/v1/', '')];
+
+  Future<void> until(bool Function() condition) async {
+    for (var i = 0; i < 200 && !condition(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(condition(), isTrue);
+  }
+
+  test('sends the collection in the order the device API asks for', () async {
+    await store.registerSpeaker(speaker(cara));
+    await store.registerSpeaker(speaker(alice, consentAudio: true), consentAudio: await wav('consent'));
+    await store.registerSpeaker(speaker(bryn));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    await store.addValidation(check(clip, bryn));
+    await store.withdraw(cara);
+
+    await uploader.upload();
+
+    expect(sent(), [
+      'speakers/$cara',
+      'speakers/$alice',
+      'speakers/$bryn',
+      'recordings/$clip',
+      'recordings/$clip/audio',
+      'speakers/$alice/consent-audio',
+      'validations/$clip/$bryn',
+    ]);
+    expect(pendingUploads(store, ledger), isEmpty);
+    expect(backend.tombstones, {cara});
+  });
+
+  test('sends nothing again once the server holds it', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    await uploader.upload();
+    backend.requests.clear();
+
+    await uploader.upload();
+    expect(sent(), isEmpty);
+  });
+
+  test('sends a corrected recording again, without its audio', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.registerSpeaker(speaker(bryn));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    await uploader.upload();
+    backend.requests.clear();
+
+    await store.addValidation(check(clip, bryn, correctedText: 'other made-up words'));
+    await uploader.upload();
+
+    expect(sent(), ['recordings/$clip', 'validations/$clip/$bryn']);
+    expect(backend.recordings[clip]!['text'], 'other made-up words');
+  });
+
+  test('sends nothing unless joined', () async {
+    await link.leave();
+    backend.requests.clear();
+    await store.registerSpeaker(speaker(alice));
+
+    await uploader.upload();
+    expect(sent(), isEmpty);
+  });
+
+  test('sends a speaker the server has lost before their recording', () async {
+    await store.registerSpeaker(speaker(alice));
+    await uploader.upload();
+    backend.speakers.clear();
+    backend.requests.clear();
+
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    await uploader.upload();
+
+    expect(sent(), ['recordings/$clip', 'speakers/$alice', 'recordings/$clip', 'recordings/$clip/audio']);
+    expect(pendingUploads(store, ledger), isEmpty);
+  });
+
+  test('a speaker withdrawn on the server is withdrawn on the phone', () async {
+    backend.tombstones.add(alice);
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+
+    await uploader.upload();
+
+    expect(store.speaker(alice)!.withdrawn, isTrue);
+    expect(store.recordings, isEmpty);
+    expect(sent(), ['speakers/$alice', 'speakers/$alice']);
+    expect(pendingUploads(store, ledger), isEmpty);
+  });
+
+  test('a check refused as withdrawn withdraws its validator, not the speaker checked', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.registerSpeaker(speaker(bryn));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    await uploader.upload();
+    backend.tombstones.add(bryn);
+
+    await store.addValidation(check(clip, bryn));
+    await uploader.upload();
+
+    expect(store.speaker(bryn)!.withdrawn, isTrue);
+    expect(store.speaker(alice)!.withdrawn, isFalse);
+    expect(store.recordings, hasLength(1));
+  });
+
+  test('a speaker another phone owns is refused, with everything of theirs, and never sent again', () async {
+    final other = SyncClient((server: backend.url, token: backend.issueToken()));
+    addTearDown(other.close);
+    await other.putSpeaker(speaker(alice));
+    backend.requests.clear();
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+
+    await uploader.upload();
+    final items = uploadItems(speakers: store.speakers, recordings: store.recordings, validations: []);
+    expect(
+      [for (final item in items) ledger.refusalOf(item)],
+      ['owned_elsewhere', 'owned_elsewhere', 'owned_elsewhere'],
+    );
+    expect(timers, isEmpty);
+
+    backend.requests.clear();
+    await uploader.upload();
+    expect(sent(), isEmpty);
+  });
+
+  test('a revoked token stops uploading and says the phone is revoked', () async {
+    backend.tokens.clear();
+    await store.registerSpeaker(speaker(alice));
+    await store.registerSpeaker(speaker(bryn));
+
+    await uploader.upload();
+
+    expect(sent(), ['speakers/$alice']);
+    expect(link.status.value, LinkStatus.revoked);
+    expect(timers, isEmpty);
+  });
+
+  test('waits longer after each failure, at most the server\'s wait, and starts again after a success', () async {
+    await store.registerSpeaker(speaker(alice));
+    final waits = <Duration>[];
+    for (var i = 0; i < 3; i++) {
+      backend.reply(503);
+      await uploader.upload();
+      waits.add(timers.last.delay);
+    }
+    backend.reply(429, headers: {'Retry-After': '3600'});
+    await uploader.upload();
+    waits.add(timers.last.delay);
+
+    expect(waits[0].inMilliseconds, inInclusiveRange(4000, 6000));
+    expect(waits[1].inMilliseconds, inInclusiveRange(8000, 12000));
+    expect(waits[2].inMilliseconds, inInclusiveRange(16000, 24000));
+    expect(waits[3], const Duration(hours: 1));
+
+    await uploader.upload();
+    expect(pendingUploads(store, ledger), isEmpty);
+    await store.registerSpeaker(speaker(bryn));
+    backend.reply(503);
+    await uploader.upload();
+    expect(timers.last.delay.inMilliseconds, inInclusiveRange(4000, 6000));
+  });
+
+  test('never waits more than 15 minutes, give or take a fifth', () async {
+    await store.registerSpeaker(speaker(alice));
+    for (var i = 0; i < 12; i++) {
+      backend.reply(503);
+      await uploader.upload();
+    }
+    expect(timers.last.delay.inMilliseconds, inInclusiveRange(720000, 1080000));
+  });
+
+  test('tries again when the wait is over', () async {
+    await store.registerSpeaker(speaker(alice));
+    backend.reply(503);
+    await uploader.upload();
+
+    timers.single.fire();
+    await until(() => backend.speakers.containsKey(alice));
+  });
+
+  test('a change to the collection starts uploading, unless waiting after a failure', () async {
+    uploader.start();
+    await store.registerSpeaker(speaker(alice));
+    await until(() => backend.speakers.containsKey(alice));
+
+    backend.reply(503);
+    await store.registerSpeaker(speaker(bryn));
+    await until(() => timers.length == 1);
+    final asked = backend.requests.length;
+    await store.registerSpeaker(speaker(cara));
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(backend.requests, hasLength(asked));
+  });
+
+  test('joining starts uploading what was collected before', () async {
+    await link.leave();
+    await store.registerSpeaker(speaker(alice));
+    uploader.start();
+    backend.codes.add(code);
+
+    await link.join(JoinCode(server: backend.url, code: code));
+    await until(() => backend.speakers.containsKey(alice));
+  });
+
+  test('stopping cancels the wait and ignores changes', () async {
+    uploader.start();
+    backend.reply(503);
+    await store.registerSpeaker(speaker(alice));
+    await until(() => timers.length == 1);
+
+    uploader.stop();
+    expect(timers.single.isActive, isFalse);
+    final asked = backend.requests.length;
+    await store.registerSpeaker(speaker(bryn));
+    await uploader.upload();
+    expect(backend.requests, hasLength(asked));
+  });
+
+  test('a phone killed mid-upload sends only what the server has not acknowledged', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.addRecording(recording(clip, alice), await wav('clip'));
+    unawaited(uploaderFor(store, ledger, connect: StallingClient.new).upload());
+    await until(
+      () =>
+          backend.speakers.containsKey(alice) && ledger.stateOf(SpeakerUpload(speaker(alice))) == UploadState.uploaded,
+    );
+    backend.requests.clear();
+
+    final reopened = await CollectionStore.open(Directory('${root.path}/collection'));
+    final reopenedLedger = await SyncLedger.open(File('${root.path}/collection/sync.json'));
+    await uploaderFor(reopened, reopenedLedger).upload();
+
+    expect(sent(), ['recordings/$clip', 'recordings/$clip/audio']);
+  });
+
+  test('joining another server sends everything again', () async {
+    await store.registerSpeaker(speaker(alice));
+    await uploader.upload();
+    final other = await FakeBackend.start();
+    addTearDown(other.stop);
+    other.codes.add(code);
+    await link.leave();
+
+    await link.join(JoinCode(server: other.url, code: code));
+    await uploader.upload();
+    expect(other.speakers.keys, [alice]);
+  });
+}
