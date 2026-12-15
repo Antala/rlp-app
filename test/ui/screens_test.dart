@@ -10,6 +10,7 @@ import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/join_code.dart';
@@ -74,6 +75,7 @@ void main() {
       pack: pack,
       store: await CollectionStore.open(Directory('${root.path}/collection')),
       ledger: await SyncLedger.open(File('${root.path}/collection/sync.json')),
+      pictures: await SpeakerPictureStore.open(File('${root.path}/collection/pictures.json'), speakers: const {}),
       models: ModelStore(Directory('${root.path}/models')),
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: File('${root.path}/settings.json'),
@@ -129,6 +131,7 @@ void main() {
       pack: edited,
       store: services.store,
       ledger: services.ledger,
+      pictures: services.pictures,
       models: services.models,
       scratch: services.scratch,
       settingsFile: services.settingsFile,
@@ -1103,6 +1106,7 @@ void main() {
       pack: pack,
       store: services.store,
       ledger: services.ledger,
+      pictures: services.pictures,
       models: services.models,
       scratch: services.scratch,
       settingsFile: services.settingsFile,

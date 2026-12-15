@@ -17,8 +17,7 @@ class SpeakerPictureStore {
     final stored = await file.exists() ? jsonDecode(await file.readAsString()) as Map<String, dynamic> : const {};
     final chosen = <String, PictureChoice>{
       for (final MapEntry(:key, :value) in stored.entries)
-        if (speakers.contains(key))
-          if (choiceFromJson(value as Map<String, dynamic>) case final choice?) key: choice,
+        if (speakers.contains(key)) key: ?choiceFromJson(value as Map<String, dynamic>),
     };
     final pictures = SpeakerPictureStore._(file, chosen);
     if (chosen.length != stored.length) await pictures._save();

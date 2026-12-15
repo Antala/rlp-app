@@ -67,10 +67,7 @@ PictureChoice derivedChoice(String speakerId) {
 /// or else its derived one, moving on to the next free choice where an
 /// earlier speaker or a chosen one already holds it.
 Map<String, PictureChoice> assignChoices(List<String> speakerIds, Map<String, PictureChoice> chosen) {
-  final assigned = {
-    for (final id in speakerIds)
-      if (chosen[id] case final choice?) id: choice,
-  };
+  final assigned = {for (final id in speakerIds) id: ?chosen[id]};
   final taken = assigned.values.toSet();
   for (final id in speakerIds) {
     if (assigned.containsKey(id)) continue;
