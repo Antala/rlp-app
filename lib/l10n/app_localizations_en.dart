@@ -109,12 +109,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speakerNumber => 'Speaker number';
 
   @override
-  String get writeIdOnForm => 'Write this number on the paper consent form.';
-
-  @override
-  String get formSignedConfirm => 'The paper form is signed and shows this number';
-
-  @override
   String get varietyHeading => 'Which language do they speak?';
 
   @override
@@ -139,7 +133,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scopesRequired => 'Tick at least one.';
 
   @override
-  String get consentAudioHeading => 'Spoken consent (optional)';
+  String get consentAudioHeading => 'Spoken confirmation';
+
+  @override
+  String get consentAudioRequired => 'Record the speaker saying they agree.';
+
+  @override
+  String get consentExplanationHeading => 'Play or read this to the speaker';
+
+  @override
+  String get placeholderExplanation => 'Placeholder explanation: not for real use';
+
+  @override
+  String get keepNumberTitle => 'Keep this number';
+
+  @override
+  String get keepNumberBody =>
+      'This is the speaker\'s number. They keep it, for example as a photo of this screen, to withdraw later.';
 
   @override
   String get noSpeakers => 'No speakers yet.';

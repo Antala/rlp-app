@@ -47,8 +47,8 @@ void main() {
       final store = services.store;
       await join(tester, services, joinText);
 
-      final withdrawing = await registerSpeaker(tester, spokenConsent: true);
-      final staying = await registerSpeaker(tester, spokenConsent: false);
+      final withdrawing = await registerSpeaker(tester);
+      final staying = await registerSpeaker(tester);
       for (final speaker in [withdrawing, staying]) {
         await recordFreeSpeech(tester, speaker, 'made-up words one');
         await recordFreeSpeech(tester, speaker, 'made-up words two');
@@ -82,10 +82,10 @@ void main() {
       final store = services.store;
       await join(tester, services, joinText);
 
-      final a = await registerSpeaker(tester, spokenConsent: true);
-      final b = await registerSpeaker(tester, spokenConsent: false);
-      final c = await registerSpeaker(tester, spokenConsent: false, scope: 'Played to others in the phrasebook');
-      final d = await registerSpeaker(tester, spokenConsent: true);
+      final a = await registerSpeaker(tester);
+      final b = await registerSpeaker(tester);
+      final c = await registerSpeaker(tester, scope: 'Played to others in the phrasebook');
+      final d = await registerSpeaker(tester);
       await recordFreeSpeech(tester, a, 'made-up words one');
       await recordFreeSpeech(tester, a, 'made-up words two');
       await recordFreeSpeech(tester, b, 'made-up words three');
@@ -227,11 +227,10 @@ Future<String> awaitHost(WidgetTester tester, Directory host, String name) async
   return (await file.readAsString()).trim();
 }
 
-/// Registers a speaker who agreed to [scope], with silent spoken consent when
-/// [spokenConsent], and returns their number.
+/// Registers a speaker who agreed to [scope], with a silent spoken
+/// confirmation, and returns their number.
 Future<String> registerSpeaker(
   WidgetTester tester, {
-  required bool spokenConsent,
   String scope = 'Used to train speech and translation tools',
 }) async {
   await open(tester, 'Speakers');
@@ -240,9 +239,10 @@ Future<String> registerSpeaker(
   final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
 
   await tapVisible(tester, find.text(scope));
-  if (spokenConsent) await recordClip(tester);
-  await tapVisible(tester, find.text('The paper form is signed and shows this number'));
+  await recordClip(tester);
   await tapVisible(tester, find.widgetWithText(FilledButton, 'Save'));
+  await waitFor(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+  await tapVisible(tester, find.widgetWithText(FilledButton, 'Done'));
   await waitFor(tester, () => find.byType(SelectableText).evaluate().isEmpty);
   await home(tester);
   return id;

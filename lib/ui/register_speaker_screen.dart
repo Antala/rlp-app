@@ -8,10 +8,11 @@ import '../domain/speaker.dart';
 import '../domain/speaker_id.dart';
 import 'clip_recorder_panel.dart';
 import 'common.dart';
+import 'speaker_number_screen.dart';
 import 'speakers_screen.dart';
 
-/// Registers a consenting speaker under a fresh random number. Pops with the
-/// new [Speaker], or null if cancelled.
+/// Registers a consenting speaker under a fresh random number, then shows
+/// them the number to keep. Pops with the new [Speaker], or null if cancelled.
 class RegisterSpeakerScreen extends StatefulWidget {
   const RegisterSpeakerScreen({super.key});
 
@@ -25,7 +26,6 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
   );
   var _variety = 'unknown';
   final _scopes = <ConsentScope>{};
-  var _formSigned = false;
   File? _consentAudio;
   var _saving = false;
 
@@ -40,18 +40,19 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
   }
 
   Future<void> _save() async {
-    final store = context.services.store;
+    final services = context.services;
     final strings = context.strings;
     setState(() => _saving = true);
     final speaker = Speaker(
       id: _id,
       variety: _variety,
       scopes: {..._scopes},
-      hasConsentAudio: _consentAudio != null,
+      hasConsentAudio: true,
       consentedOn: CalendarDate.today(),
+      consentVersion: services.pack.consentExplanation.version,
     );
     try {
-      await store.registerSpeaker(speaker, consentAudio: _consentAudio);
+      await services.store.registerSpeaker(speaker, consentAudio: _consentAudio);
     } on Object catch (error) {
       if (mounted) context.showMessage(strings.saveFailed('$error'));
       return;
@@ -59,6 +60,8 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
       if (mounted) setState(() => _saving = false);
     }
     _consentAudio = null;
+    if (!mounted) return;
+    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => SpeakerNumberScreen(id: speaker.id)));
     if (mounted) Navigator.pop(context, speaker);
   }
 
@@ -66,12 +69,29 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
   Widget build(BuildContext context) {
     final strings = context.strings;
     final theme = Theme.of(context);
-    final varieties = [for (final language in context.services.pack.languages) language.code, 'other', 'unknown'];
+    final pack = context.services.pack;
+    final varieties = [for (final language in pack.languages) language.code, 'other', 'unknown'];
+    final explanation = pack.consentExplanation;
+    final translation = explanation.inLanguage(_variety);
     return Scaffold(
       appBar: AppBar(title: Text(strings.registerSpeaker)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (explanation.placeholder) ...[
+            Material(
+              color: theme.colorScheme.errorContainer,
+              borderRadius: BorderRadius.circular(12),
+              child: ListTile(
+                leading: Icon(Icons.warning_amber, size: 32, color: theme.colorScheme.onErrorContainer),
+                title: Text(
+                  strings.placeholderExplanation,
+                  style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onErrorContainer),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
           Card.outlined(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -84,14 +104,6 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
                       fontFamily: 'monospace',
                       fontWeight: FontWeight.bold,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(Icons.edit_document, size: 32),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(strings.writeIdOnForm)),
-                    ],
                   ),
                 ],
               ),
@@ -111,6 +123,19 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
             ],
           ),
           const SizedBox(height: 16),
+          Text(strings.consentExplanationHeading, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Text(translation?.text ?? explanation.english, style: theme.textTheme.bodyLarge)),
+              if (translation?.audio case final audio?) ...[
+                const SizedBox(width: 8),
+                PlayButton.asset(asset: audio.file, size: 48),
+              ],
+            ],
+          ),
+          const SizedBox(height: 16),
           Text(strings.scopesHeading, style: theme.textTheme.titleMedium),
           for (final scope in ConsentScope.values)
             CheckboxListTile(
@@ -125,18 +150,16 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
           Text(strings.consentAudioHeading, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           ClipRecorderPanel(onChanged: (clip) => setState(() => _consentAudio = clip)),
-          const Divider(height: 32),
-          CheckboxListTile(
-            secondary: const Icon(Icons.assignment_turned_in, size: 32),
-            title: Text(strings.formSignedConfirm),
-            value: _formSigned,
-            onChanged: (checked) => setState(() => _formSigned = checked!),
-          ),
+          if (_consentAudio == null)
+            Text(
+              strings.consentAudioRequired,
+              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.error),
+            ),
           const SizedBox(height: 16),
           FilledButton.icon(
             icon: const Icon(Icons.check),
             label: Text(strings.save),
-            onPressed: _formSigned && mayRegister(_scopes) && !_saving ? _save : null,
+            onPressed: _consentAudio != null && mayRegister(_scopes) && !_saving ? _save : null,
           ),
         ],
       ),
