@@ -383,11 +383,25 @@ String _fileChecksum(_Reader reader) {
   return checksum;
 }
 
+// The server and the dataset builder refuse a speaker whose version is longer, counting code points.
+const _consentVersionLimit = 64;
+
+String _consentVersion(_Reader reader) {
+  final version = reader.string('version');
+  if (version.runes.length > _consentVersionLimit) {
+    throw LanguagePackException('${reader.path}.version: expected at most $_consentVersionLimit characters');
+  }
+  if (version.trim() != version) {
+    throw LanguagePackException('${reader.path}.version: expected no space before or after');
+  }
+  return version;
+}
+
 ConsentExplanation _consentExplanation(_Reader reader) {
   final placeholder = reader.optionalBoolean('placeholder') ?? false;
   final languages = reader.optionalObjectMap('languages') ?? const {};
   return ConsentExplanation(
-    version: reader.string('version'),
+    version: _consentVersion(reader),
     placeholder: placeholder,
     english: reader.string('english'),
     languages: {
