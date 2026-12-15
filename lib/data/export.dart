@@ -4,13 +4,14 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 
 import '../domain/calendar_date.dart';
+import '../domain/consent_policy.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import '../domain/validation.dart';
 import 'collection_store.dart';
 
-/// What an export contains, after leaving out everything a withdrawn speaker
-/// contributed.
+/// What an export contains: what [outgoing] lets leave the phone, and the
+/// withdrawal of every withdrawn speaker.
 class ExportPlan {
   const ExportPlan._({
     required this.speakers,
@@ -24,30 +25,23 @@ class ExportPlan {
     required List<Recording> recordings,
     required List<Validation> validations,
   }) {
-    final consented = {
-      for (final speaker in speakers)
-        if (!speaker.withdrawn) speaker.id,
-    };
-    final exported = [
-      for (final recording in recordings)
-        if (consented.contains(recording.speaker)) recording,
-    ];
-    final exportedIds = {for (final recording in exported) recording.id};
+    final leaving = outgoing(speakers: speakers, recordings: recordings, validations: validations);
+    final leavingIds = {for (final speaker in leaving.speakers) speaker.id};
     return ExportPlan._(
-      speakers: [for (final speaker in speakers) speaker.withdrawn ? speaker.withdraw() : speaker],
-      recordings: exported,
-      validations: [
-        for (final validation in validations)
-          if (exportedIds.contains(validation.recording) && consented.contains(validation.validator)) validation,
-      ],
-      consentAudioSpeakers: [
+      speakers: [
         for (final speaker in speakers)
-          if (!speaker.withdrawn && speaker.hasConsentAudio) speaker.id,
+          if (speaker.withdrawn) speaker.withdraw() else if (leavingIds.contains(speaker.id)) speaker,
+      ],
+      recordings: leaving.recordings,
+      validations: leaving.validations,
+      consentAudioSpeakers: [
+        for (final speaker in leaving.speakers)
+          if (speaker.hasConsentAudio) speaker.id,
       ],
     );
   }
 
-  /// Every speaker, withdrawn ones included so their withdrawal is passed on.
+  /// The speakers exported, withdrawn ones included so their withdrawal is passed on.
   final List<Speaker> speakers;
   final List<Recording> recordings;
   final List<Validation> validations;

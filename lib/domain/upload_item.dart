@@ -129,7 +129,7 @@ String recordingKey(String recordingId) => 'recordings/$recordingId';
 /// API asks for: withdrawals, speakers, recordings, recording audio, spoken
 /// consent, then checks.
 ///
-/// Holds only what [mayUpload] lets go, and the withdrawals of [sentSpeakers]:
+/// Holds only what [outgoing] lets go, and the withdrawals of [sentSpeakers]:
 /// the server never had the others.
 List<UploadItem> uploadItems({
   required List<Speaker> speakers,
@@ -137,25 +137,16 @@ List<UploadItem> uploadItems({
   required List<Validation> validations,
   required Set<String> sentSpeakers,
 }) {
-  final uploading = {
-    for (final speaker in speakers)
-      if (mayUpload(speaker)) speaker.id,
-  };
-  final speakerOf = {for (final recording in recordings) recording.id: recording.speaker};
+  final leaving = outgoing(speakers: speakers, recordings: recordings, validations: validations);
   return [
     for (final speaker in speakers)
       if (speaker.withdrawn && sentSpeakers.contains(speaker.id)) SpeakerUpload(speaker),
-    for (final speaker in speakers)
-      if (uploading.contains(speaker.id)) SpeakerUpload(speaker),
-    for (final recording in recordings)
-      if (uploading.contains(recording.speaker)) RecordingUpload(recording),
-    for (final recording in recordings)
-      if (uploading.contains(recording.speaker)) RecordingAudioUpload(recording),
-    for (final speaker in speakers)
-      if (uploading.contains(speaker.id) && speaker.hasConsentAudio) ConsentAudioUpload(speaker),
-    for (final validation in validations)
-      if (uploading.contains(validation.validator) && uploading.contains(speakerOf[validation.recording]))
-        ValidationUpload(validation),
+    for (final speaker in leaving.speakers) SpeakerUpload(speaker),
+    for (final recording in leaving.recordings) RecordingUpload(recording),
+    for (final recording in leaving.recordings) RecordingAudioUpload(recording),
+    for (final speaker in leaving.speakers)
+      if (speaker.hasConsentAudio) ConsentAudioUpload(speaker),
+    for (final validation in leaving.validations) ValidationUpload(validation),
   ];
 }
 
