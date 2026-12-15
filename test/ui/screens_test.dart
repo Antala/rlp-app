@@ -1029,6 +1029,49 @@ void main() {
     expect(find.textContaining('paper'), findsNothing);
   });
 
+  group('a placeholder explanation', () {
+    const registrationOff = 'Registration is off until the community agrees the explanation.';
+
+    Future<FilledButton> completeForm(WidgetTester tester, {required bool release}) async {
+      useTallView(tester);
+      await tester.pumpWidget(app(RegisterSpeakerScreen(release: release)));
+      await tester.tap(find.text('Used to train speech and translation tools'));
+      await tester.pump();
+      await recordConfirmation(tester);
+      return tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save'));
+    }
+
+    testWidgets('keeps Save disabled in a release build, saying why', (tester) async {
+      expect((await completeForm(tester, release: true)).onPressed, isNull);
+      expect(find.text('Placeholder explanation: not for real use'), findsOneWidget);
+      expect(find.text(registrationOff), findsOneWidget);
+    });
+
+    testWidgets('still allows Save in a debug build', (tester) async {
+      expect((await completeForm(tester, release: false)).onPressed, isNotNull);
+      expect(find.text('Placeholder explanation: not for real use'), findsOneWidget);
+      expect(find.text(registrationOff), findsNothing);
+    });
+
+    testWidgets('once agreed, allows Save in a release build', (tester) async {
+      useEditedPack((json) {
+        json['consent_explanation'] = {
+          'version': 'agreed-1',
+          'english': 'A made-up explanation in English.',
+          'languages': {
+            for (final language in ['kyu', 'eky', 'pdu'])
+              language: {
+                'text': 'Made-up explanation for $language',
+                'audio': {'file': 'assets/consent/$language.wav', 'bytes': 64, 'sha256': '0' * 64},
+              },
+          },
+        };
+      });
+      expect((await completeForm(tester, release: true)).onPressed, isNotNull);
+      expect(find.text(registrationOff), findsNothing);
+    });
+  });
+
   testWidgets('registration shows the explanation in the speaker\'s language and offers to play it', (tester) async {
     useTallView(tester);
     useEditedPack((json) {

@@ -62,7 +62,7 @@ Nobody can be recorded until they are registered. Registering records what the s
 
 Consent is taken on the phone. The app shows the consent explanation, and plays it in the speaker's language where it has a recording. The community agrees the explanation; templates are in [rlp-docs](https://github.com/Antala/rlp-docs).
 
-If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation. Do not register real speakers.
+If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation, and Save stays grey: registration is off until they do. A development build still lets you save, for testing only; do not register real speakers on it.
 
 TODO: take screenshots of the registration screen and the speaker-number screen, with its picture chooser, and show them here.
 
