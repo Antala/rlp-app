@@ -1,5 +1,6 @@
 import 'recording.dart';
 import 'speaker.dart';
+import 'validation.dart';
 
 /// Whether a speaker who agreed to [scopes] may be registered: a recording
 /// nobody may use for anything must never be made.
@@ -33,3 +34,31 @@ bool mayValidate(Speaker? speaker) => speaker?.allows(ConsentScope.training) ?? 
 /// the phrasebook stays on the phone.
 bool mayUpload(Speaker? speaker) =>
     (speaker?.allows(ConsentScope.training) ?? false) || (speaker?.allows(ConsentScope.share) ?? false);
+
+/// What of a collection may leave the phone, by upload or by export: the
+/// speakers [mayUpload] lets go with their recordings, and each check whose
+/// checker and checked speaker it both lets go.
+({List<Speaker> speakers, List<Recording> recordings, List<Validation> validations}) outgoing({
+  required List<Speaker> speakers,
+  required List<Recording> recordings,
+  required List<Validation> validations,
+}) {
+  final leaving = [
+    for (final speaker in speakers)
+      if (mayUpload(speaker)) speaker,
+  ];
+  final leavingIds = {for (final speaker in leaving) speaker.id};
+  final speakerOf = {for (final recording in recordings) recording.id: recording.speaker};
+  return (
+    speakers: leaving,
+    recordings: [
+      for (final recording in recordings)
+        if (leavingIds.contains(recording.speaker)) recording,
+    ],
+    validations: [
+      for (final validation in validations)
+        if (leavingIds.contains(validation.validator) && leavingIds.contains(speakerOf[validation.recording]))
+          validation,
+    ],
+  );
+}

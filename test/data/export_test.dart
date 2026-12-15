@@ -14,8 +14,8 @@ import '../support/wav_fixture.dart';
 
 final today = CalendarDate(2026, 12, 14);
 
-Speaker speaker(String id, {bool consentAudio = false}) =>
-    Speaker(id: id, variety: 'eky', scopes: {ConsentScope.training}, hasConsentAudio: consentAudio, consentedOn: today);
+Speaker speaker(String id, {bool consentAudio = false, Set<ConsentScope> scopes = const {ConsentScope.training}}) =>
+    Speaker(id: id, variety: 'eky', scopes: scopes, hasConsentAudio: consentAudio, consentedOn: today);
 
 Recording recording(String id, String speakerId) => Recording(
   id: id,
@@ -130,7 +130,58 @@ void main() {
     }
   });
 
+  test('leaves out everything of a speaker who allowed only the phrasebook', () async {
+    await store.registerSpeaker(
+      speaker('spk-000004', consentAudio: true, scopes: {ConsentScope.phrasebook}),
+      consentAudio: await wav('c4'),
+    );
+    await store.addRecording(recording('r4', 'spk-000004'), await wav('d'));
+    await store.addValidation(
+      const Validation(recording: 'r1', validator: 'spk-000004', verdict: Verdict.ok, correctedText: null),
+    );
+
+    final archive = await export();
+    final names = archive.files.map((file) => file.name).toSet();
+    expect(names, isNot(contains('audio/r4.wav')));
+    expect(names, isNot(contains('consent/spk-000004.wav')));
+    expect(jsonLines(archive, 'speakers.jsonl').map((line) => line['speaker']), isNot(contains('spk-000004')));
+    expect(jsonLines(archive, 'manifest.jsonl').map((line) => line['speaker']), isNot(contains('spk-000004')));
+    expect(jsonLines(archive, 'validations.jsonl').map((line) => line['validator']), isNot(contains('spk-000004')));
+  });
+
   group('plan', () {
+    test('exports a speaker who allowed training or share, and leaves out one who allowed only the phrasebook', () {
+      final plan = ExportPlan.from(
+        speakers: [
+          speaker('spk-000001', consentAudio: true),
+          speaker('spk-000002', consentAudio: true, scopes: {ConsentScope.share}),
+          speaker('spk-000003', consentAudio: true, scopes: {ConsentScope.phrasebook}),
+        ],
+        recordings: [recording('r1', 'spk-000001'), recording('r2', 'spk-000002'), recording('r3', 'spk-000003')],
+        validations: const [],
+      );
+      expect(plan.speakers.map((s) => s.id), ['spk-000001', 'spk-000002']);
+      expect(plan.recordings.map((r) => r.id), ['r1', 'r2']);
+      expect(plan.consentAudioSpeakers, ['spk-000001', 'spk-000002']);
+    });
+
+    test('leaves out a check unless both its checker and the speaker checked may leave the phone', () {
+      final plan = ExportPlan.from(
+        speakers: [
+          speaker('spk-000001'),
+          speaker('spk-000002'),
+          speaker('spk-000003', scopes: {ConsentScope.phrasebook}),
+        ],
+        recordings: [recording('r1', 'spk-000001'), recording('r3', 'spk-000003')],
+        validations: const [
+          Validation(recording: 'r1', validator: 'spk-000002', verdict: Verdict.ok, correctedText: null),
+          Validation(recording: 'r1', validator: 'spk-000003', verdict: Verdict.ok, correctedText: null),
+          Validation(recording: 'r3', validator: 'spk-000001', verdict: Verdict.ok, correctedText: null),
+        ],
+      );
+      expect(plan.validations.map((v) => v.validator), ['spk-000002']);
+    });
+
     test('excludes a withdrawn speaker\'s recordings even if they are still listed', () {
       final plan = ExportPlan.from(
         speakers: [speaker('spk-000001').withdraw(), speaker('spk-000003')],
