@@ -10,16 +10,6 @@ class SpeakerNumberScreen extends StatelessWidget {
 
   final String id;
 
-  /// Keeps the picture shown, so that it stays the speaker's whoever registers or withdraws later.
-  Future<void> _done(BuildContext context) async {
-    final services = context.services;
-    final navigator = Navigator.of(context);
-    if (!services.pictures.chosen.containsKey(id)) {
-      if (services.speakerPictures[id] case final shown?) await services.pictures.choose(id, shown);
-    }
-    navigator.pop();
-  }
-
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
@@ -59,7 +49,7 @@ class SpeakerNumberScreen extends StatelessWidget {
             FilledButton.icon(
               icon: const Icon(Icons.check),
               label: Text(strings.done),
-              onPressed: () => _done(context),
+              onPressed: () => Navigator.pop(context),
             ),
           ],
         ),

@@ -1544,6 +1544,24 @@ void main() {
       expect(services.pictures.chosen[id], derivedChoice(id));
     });
 
+    testWidgets('registration keeps the picture shown when the number screen is left by going back', (tester) async {
+      useTallView(tester);
+      await openOverBlank(tester, const RegisterSpeakerScreen());
+      final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+      await tester.tap(find.text('Used to train speech and translation tools'));
+      await tester.pump();
+      await recordConfirmation(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+      await tester.pumpAndSettle();
+
+      await tester.binding.handlePopRoute();
+      await settleFiles(tester);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
+      expect(services.pictures.chosen[id], derivedChoice(id));
+    });
+
     testWidgets('tapping a speaker\'s picture changes it, offering only free pictures, and the change is kept', (
       tester,
     ) async {

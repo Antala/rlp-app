@@ -52,7 +52,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
       consentVersion: services.pack.consentExplanation.version,
     );
     try {
-      await services.store.registerSpeaker(speaker, consentAudio: _consentAudio);
+      await services.registerSpeaker(speaker, consentAudio: _consentAudio);
     } on Object catch (error) {
       if (mounted) context.showMessage(strings.saveFailed('$error'));
       return;

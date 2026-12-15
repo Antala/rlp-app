@@ -12,6 +12,7 @@ import 'data/speaker_picture_store.dart';
 import 'data/sync_ledger.dart';
 import 'domain/calendar_date.dart';
 import 'domain/language_pack.dart';
+import 'domain/speaker.dart';
 import 'domain/speaker_picture.dart';
 import 'services/clip_player.dart';
 import 'services/clip_recorder.dart';
@@ -57,7 +58,7 @@ class AppServices {
     final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
 
     final store = await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}'));
-    return AppServices(
+    final services = AppServices(
       packs: packs,
       pack: pack,
       store: store,
@@ -72,6 +73,8 @@ class AppServices {
       settings: settings.copyWith(packId: pack.id),
       link: await BackendLink.open(const KeychainSecretStore()),
     );
+    await services.keepShownPictures();
+    return services;
   }
 
   final List<LanguagePack> packs;
@@ -144,6 +147,24 @@ class AppServices {
 
   /// Each current speaker's picture: the one they chose, or else one derived from their id.
   Map<String, PictureChoice> get speakerPictures => assignChoices(_currentSpeakerIds(store), pictures.chosen);
+
+  /// Keeps the picture shown to each current speaker who has not chosen one,
+  /// so that it stays theirs whoever registers or withdraws later.
+  Future<void> keepShownPictures() async {
+    final chosen = pictures.chosen;
+    final unkept = {
+      for (final MapEntry(:key, :value) in speakerPictures.entries)
+        if (!chosen.containsKey(key)) key: value,
+    };
+    if (unkept.isEmpty) return;
+    await pictures.chooseAll(unkept);
+  }
+
+  /// Registers [speaker] as [CollectionStore.registerSpeaker] does, and keeps the picture shown to them.
+  Future<void> registerSpeaker(Speaker speaker, {File? consentAudio}) async {
+    await store.registerSpeaker(speaker, consentAudio: consentAudio);
+    await keepShownPictures();
+  }
 
   /// Withdraws [speakerId] from the collection and deletes every export,
   /// as each holds a copy of their recordings, the ledger's record of them

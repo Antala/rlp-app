@@ -48,6 +48,9 @@ class SpeakerPictureStore {
 
   Future<void> choose(String speakerId, PictureChoice choice) => _change(() => _chosen[speakerId] = choice);
 
+  /// Keeps every choice in [choices], in one write.
+  Future<void> chooseAll(Map<String, PictureChoice> choices) => _change(() => _chosen.addAll(choices));
+
   Future<void> forget(String speakerId) => _change(() => _chosen.remove(speakerId));
 
   Future<void> _change(void Function() edit) => _writes.run(() async {
