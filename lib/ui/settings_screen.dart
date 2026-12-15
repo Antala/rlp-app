@@ -8,6 +8,7 @@ import '../app_services.dart';
 import '../domain/language_pack.dart';
 import '../services/model_store.dart';
 import 'common.dart';
+import 'server_section.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -68,6 +69,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 24),
           ],
+          const ServerSection(),
+          const SizedBox(height: 24),
           Text(strings.speechModelHeading, style: theme.textTheme.titleMedium),
           if (services.pack.asrModels.isEmpty) Text(strings.noModels),
           for (final model in services.pack.asrModels) _ModelCard(model: model),

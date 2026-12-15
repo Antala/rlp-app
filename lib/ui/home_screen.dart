@@ -7,6 +7,7 @@ import 'point_screen.dart';
 import 'record_screens.dart';
 import 'settings_screen.dart';
 import 'speakers_screen.dart';
+import 'uploads_screen.dart';
 import 'validate_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -26,6 +27,7 @@ class HomeScreen extends StatelessWidget {
       (Icons.fact_check, strings.homeValidate, const ValidateStartScreen()),
       (Icons.badge, strings.homeSpeakers, const SpeakersScreen()),
       (Icons.ios_share, strings.homeExport, const ExportScreen()),
+      (Icons.cloud_upload, strings.homeUploads, const UploadsScreen()),
       (Icons.settings, strings.homeSettings, const SettingsScreen()),
     ];
     return Scaffold(

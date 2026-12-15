@@ -654,6 +654,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licences'**
   String get licences;
+
+  /// No description provided for @serverHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get serverHeading;
+
+  /// No description provided for @serverNotJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not joined: nothing is uploaded.'**
+  String get serverNotJoined;
+
+  /// No description provided for @serverJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {server}'**
+  String serverJoined(String server);
+
+  /// No description provided for @serverRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'{server} revoked this phone\'s access. Join again with a new code.'**
+  String serverRevoked(String server);
+
+  /// No description provided for @serverScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan code'**
+  String get serverScan;
+
+  /// No description provided for @serverPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get serverPaste;
+
+  /// No description provided for @serverPasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the join code'**
+  String get serverPasteTitle;
+
+  /// No description provided for @serverPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The text under the QR code on the dashboard'**
+  String get serverPasteHint;
+
+  /// No description provided for @serverJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get serverJoin;
+
+  /// No description provided for @serverJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {server}?'**
+  String serverJoinTitle(String server);
+
+  /// No description provided for @serverJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone will upload to this server. Join only the server of the data holder the consent explanation names.'**
+  String get serverJoinBody;
+
+  /// No description provided for @serverBadCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a join code.'**
+  String get serverBadCode;
+
+  /// No description provided for @serverRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this code. It may have been used or have expired, so ask for a new one.'**
+  String get serverRefused;
+
+  /// No description provided for @serverUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Check the connection and try again.'**
+  String get serverUnreachable;
+
+  /// No description provided for @serverNotUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s answer was not understood. Check the code is for this app.'**
+  String get serverNotUnderstood;
+
+  /// No description provided for @serverLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get serverLeave;
+
+  /// No description provided for @serverLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {server}?'**
+  String serverLeaveTitle(String server);
+
+  /// No description provided for @serverLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone stops uploading. Joining again needs a new code.'**
+  String get serverLeaveBody;
+
+  /// No description provided for @serverLeftUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Left, but the server could not be reached. Ask its operator to revoke this phone.'**
+  String get serverLeftUnconfirmed;
+
+  /// No description provided for @homeUploads.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads'**
+  String get homeUploads;
+
+  /// No description provided for @uploadsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting'**
+  String uploadsWaiting(int count);
+
+  /// No description provided for @uploadsUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} uploaded'**
+  String uploadsUploaded(int count);
+
+  /// No description provided for @uploadsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} refused'**
+  String uploadsRefused(int count);
+
+  /// No description provided for @uploadsStayOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{stays} other{stay}} on this phone'**
+  String uploadsStayOnPhone(int count);
+
+  /// No description provided for @uploadsStaysOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} · Phrasebook only, so it stays on this phone.'**
+  String uploadsStaysOnPhone(String speaker);
+
+  /// No description provided for @uploadsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload now'**
+  String get uploadsNow;
+
+  /// No description provided for @uploadsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get uploadsEmpty;
+
+  /// No description provided for @uploadsRefusedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} · {reason}'**
+  String uploadsRefusedBecause(String speaker, String reason);
+
+  /// No description provided for @refusalOwnedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Another phone sent this speaker first.'**
+  String get refusalOwnedElsewhere;
+
+  /// No description provided for @refusalConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'The server found no consent for this.'**
+  String get refusalConsent;
+
+  /// No description provided for @refusalAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'The audio is damaged or missing.'**
+  String get refusalAudio;
+
+  /// No description provided for @refusalTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Too large for the server.'**
+  String get refusalTooLarge;
+
+  /// No description provided for @refusalImmutable.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed in a way the server does not accept.'**
+  String get refusalImmutable;
+
+  /// No description provided for @refusalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server ({code}).'**
+  String refusalOther(String code);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

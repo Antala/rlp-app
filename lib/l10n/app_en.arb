@@ -269,5 +269,119 @@
     }
   },
   "noModels": "No speech model for this language.",
-  "licences": "Licences"
+  "licences": "Licences",
+  "serverHeading": "Server",
+  "serverNotJoined": "Not joined: nothing is uploaded.",
+  "serverJoined": "Joined {server}",
+  "@serverJoined": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverRevoked": "{server} revoked this phone's access. Join again with a new code.",
+  "@serverRevoked": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverScan": "Scan code",
+  "serverPaste": "Paste code",
+  "serverPasteTitle": "Paste the join code",
+  "serverPasteHint": "The text under the QR code on the dashboard",
+  "serverJoin": "Join",
+  "serverJoinTitle": "Join {server}?",
+  "@serverJoinTitle": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverJoinBody": "This phone will upload to this server. Join only the server of the data holder the consent explanation names.",
+  "serverBadCode": "This is not a join code.",
+  "serverRefused": "The server refused this code. It may have been used or have expired, so ask for a new one.",
+  "serverUnreachable": "Could not reach the server. Check the connection and try again.",
+  "serverNotUnderstood": "The server's answer was not understood. Check the code is for this app.",
+  "serverLeave": "Leave",
+  "serverLeaveTitle": "Leave {server}?",
+  "@serverLeaveTitle": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverLeaveBody": "This phone stops uploading. Joining again needs a new code.",
+  "serverLeftUnconfirmed": "Left, but the server could not be reached. Ask its operator to revoke this phone.",
+  "homeUploads": "Uploads",
+  "uploadsWaiting": "{count} waiting",
+  "@uploadsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsUploaded": "{count} uploaded",
+  "@uploadsUploaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsRefused": "{count} refused",
+  "@uploadsRefused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsStayOnPhone": "{count} {count, plural, =1{stays} other{stay}} on this phone",
+  "@uploadsStayOnPhone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsStaysOnPhone": "{speaker} · Phrasebook only, so it stays on this phone.",
+  "@uploadsStaysOnPhone": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadsNow": "Upload now",
+  "uploadsEmpty": "Nothing recorded yet.",
+  "uploadsRefusedBecause": "{speaker} · {reason}",
+  "@uploadsRefusedBecause": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalOwnedElsewhere": "Another phone sent this speaker first.",
+  "refusalConsent": "The server found no consent for this.",
+  "refusalAudio": "The audio is damaged or missing.",
+  "refusalTooLarge": "Too large for the server.",
+  "refusalImmutable": "Changed in a way the server does not accept.",
+  "refusalOther": "Refused by the server ({code}).",
+  "@refusalOther": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

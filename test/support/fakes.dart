@@ -2,6 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
+
+import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/file_sharer.dart';
 
@@ -61,5 +65,60 @@ class CopyingSharer implements FileSharer {
     shared.add(file.path);
     final copies = Directory('${temporary.path}/share_plus')..createSync(recursive: true);
     file.copySync('${copies.path}/${file.uri.pathSegments.last}');
+  }
+}
+
+/// Keeps secrets in memory instead of the Keychain or Keystore.
+class MemorySecretStore implements SecretStore {
+  final values = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+}
+
+/// A link that joins any code it is given, or fails with [joinError], without
+/// a server.
+class FakeBackendLink implements BackendLink {
+  final joined = <JoinCode>[];
+  Object? joinError;
+  var left = 0;
+
+  /// Whether leaving reaches the server.
+  var reachable = true;
+
+  @override
+  final status = ValueNotifier(LinkStatus.notJoined);
+
+  @override
+  Uri? server;
+
+  @override
+  DeviceCredentials? get credentials =>
+      status.value == LinkStatus.joined ? (server: server!, token: 'rlpd_${'A' * 43}') : null;
+
+  @override
+  Future<void> join(JoinCode code, {HttpClient? client, Duration timeout = const Duration(seconds: 60)}) async {
+    final error = joinError;
+    if (error != null) throw error;
+    joined.add(code);
+    server = code.server;
+    status.value = LinkStatus.joined;
+  }
+
+  @override
+  Future<void> markRevoked() async => status.value = LinkStatus.revoked;
+
+  @override
+  Future<bool> leave({HttpClient? client}) async {
+    left++;
+    server = null;
+    status.value = LinkStatus.notJoined;
+    return reachable;
   }
 }

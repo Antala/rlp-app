@@ -5,8 +5,10 @@ import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'data/app_settings.dart';
+import 'data/backend_link.dart';
 import 'data/collection_store.dart';
 import 'data/export.dart';
+import 'data/sync_ledger.dart';
 import 'domain/calendar_date.dart';
 import 'domain/language_pack.dart';
 import 'services/clip_player.dart';
@@ -14,7 +16,9 @@ import 'services/clip_recorder.dart';
 import 'services/file_sharer.dart';
 import 'services/model_store.dart';
 import 'services/scratch_space.dart';
+import 'services/sync_client.dart';
 import 'services/transcriber.dart';
+import 'services/uploader.dart';
 
 /// Everything the screens share, for the language pack in use.
 class AppServices {
@@ -22,15 +26,20 @@ class AppServices {
     required this.packs,
     required this.pack,
     required this.store,
+    required this.ledger,
     required this.models,
     required this.scratch,
     required this.settingsFile,
     required AppSettings settings,
+    required this.link,
     this._recorder,
     this.sharer = const FileSharer(),
+    Connect connect = SyncClient.new,
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
        region = ValueNotifier(_validRegion(pack, settings.region)),
-       _settings = settings;
+       _settings = settings {
+    uploader = Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect);
+  }
 
   /// Loads every bundled pack and opens the collection for the chosen one.
   static Future<AppServices> load({String? packId}) async {
@@ -44,23 +53,33 @@ class AppServices {
     final chosen = packId ?? settings.packId;
     final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
 
+    final store = await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}'));
     return AppServices(
       packs: packs,
       pack: pack,
-      store: await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}')),
+      store: store,
+      ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
       models: ModelStore(Directory('${support.path}/models')),
       scratch: await ScratchSpace.open(temporary),
       settingsFile: settingsFile,
       settings: settings.copyWith(packId: pack.id),
+      link: await BackendLink.open(const KeychainSecretStore()),
     );
   }
 
   final List<LanguagePack> packs;
   final LanguagePack pack;
   final CollectionStore store;
+
+  /// What the server holds of [store].
+  final SyncLedger ledger;
   final ModelStore models;
 
   final ScratchSpace scratch;
+
+  /// The backend this phone uploads to, once joined.
+  final BackendLink link;
+  late final Uploader uploader;
   final FileSharer sharer;
   final File settingsFile;
   AppSettings _settings;
@@ -114,13 +133,14 @@ class AppServices {
   }
 
   /// Withdraws [speakerId] from the collection and deletes every export,
-  /// as each holds a copy of their recordings.
+  /// as each holds a copy of their recordings, and the ledger's record of them.
   Future<void> withdraw(String speakerId) async {
     try {
       await store.withdraw(speakerId);
     } finally {
       await scratch.deleteExports();
     }
+    await ledger.prune(store);
   }
 
   /// Writes an export zip and hands it to the share sheet, deleting it once
@@ -140,6 +160,7 @@ class AppServices {
   }
 
   Future<void> dispose() async {
+    uploader.stop();
     await _recorder?.dispose();
     await _player?.dispose();
   }

@@ -338,4 +338,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licences => 'Licences';
+
+  @override
+  String get serverHeading => 'Server';
+
+  @override
+  String get serverNotJoined => 'Not joined: nothing is uploaded.';
+
+  @override
+  String serverJoined(String server) {
+    return 'Joined $server';
+  }
+
+  @override
+  String serverRevoked(String server) {
+    return '$server revoked this phone\'s access. Join again with a new code.';
+  }
+
+  @override
+  String get serverScan => 'Scan code';
+
+  @override
+  String get serverPaste => 'Paste code';
+
+  @override
+  String get serverPasteTitle => 'Paste the join code';
+
+  @override
+  String get serverPasteHint => 'The text under the QR code on the dashboard';
+
+  @override
+  String get serverJoin => 'Join';
+
+  @override
+  String serverJoinTitle(String server) {
+    return 'Join $server?';
+  }
+
+  @override
+  String get serverJoinBody =>
+      'This phone will upload to this server. Join only the server of the data holder the consent explanation names.';
+
+  @override
+  String get serverBadCode => 'This is not a join code.';
+
+  @override
+  String get serverRefused =>
+      'The server refused this code. It may have been used or have expired, so ask for a new one.';
+
+  @override
+  String get serverUnreachable => 'Could not reach the server. Check the connection and try again.';
+
+  @override
+  String get serverNotUnderstood => 'The server\'s answer was not understood. Check the code is for this app.';
+
+  @override
+  String get serverLeave => 'Leave';
+
+  @override
+  String serverLeaveTitle(String server) {
+    return 'Leave $server?';
+  }
+
+  @override
+  String get serverLeaveBody => 'This phone stops uploading. Joining again needs a new code.';
+
+  @override
+  String get serverLeftUnconfirmed =>
+      'Left, but the server could not be reached. Ask its operator to revoke this phone.';
+
+  @override
+  String get homeUploads => 'Uploads';
+
+  @override
+  String uploadsWaiting(int count) {
+    return '$count waiting';
+  }
+
+  @override
+  String uploadsUploaded(int count) {
+    return '$count uploaded';
+  }
+
+  @override
+  String uploadsRefused(int count) {
+    return '$count refused';
+  }
+
+  @override
+  String uploadsStayOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'stay', one: 'stays');
+    return '$count $_temp0 on this phone';
+  }
+
+  @override
+  String uploadsStaysOnPhone(String speaker) {
+    return '$speaker · Phrasebook only, so it stays on this phone.';
+  }
+
+  @override
+  String get uploadsNow => 'Upload now';
+
+  @override
+  String get uploadsEmpty => 'Nothing recorded yet.';
+
+  @override
+  String uploadsRefusedBecause(String speaker, String reason) {
+    return '$speaker · $reason';
+  }
+
+  @override
+  String get refusalOwnedElsewhere => 'Another phone sent this speaker first.';
+
+  @override
+  String get refusalConsent => 'The server found no consent for this.';
+
+  @override
+  String get refusalAudio => 'The audio is damaged or missing.';
+
+  @override
+  String get refusalTooLarge => 'Too large for the server.';
+
+  @override
+  String get refusalImmutable => 'Changed in a way the server does not accept.';
+
+  @override
+  String refusalOther(String code) {
+    return 'Refused by the server ($code).';
+  }
 }

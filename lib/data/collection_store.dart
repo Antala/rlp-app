@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 
 import '../domain/consent_policy.dart';
@@ -52,6 +53,9 @@ class CollectionStore {
   final List<Validation> _validations;
   final _writes = SerialQueue();
 
+  /// Counts the changes made since opening.
+  final revision = ValueNotifier(0);
+
   List<Speaker> get speakers => List.unmodifiable(_speakers);
   List<Recording> get recordings => List.unmodifiable(_recordings);
   List<Validation> get validations => List.unmodifiable(_validations);
@@ -68,7 +72,7 @@ class CollectionStore {
   ///
   /// Throws [ConsentException] unless the speaker agreed to at least one use.
   Future<void> registerSpeaker(Speaker speaker, {File? consentAudio}) =>
-      _writes.run(() => _registerSpeaker(speaker, consentAudio));
+      _change(() => _registerSpeaker(speaker, consentAudio));
 
   Future<void> _registerSpeaker(Speaker speaker, File? consentAudio) async {
     if (!mayRegister(speaker.scopes)) {
@@ -97,7 +101,7 @@ class CollectionStore {
   /// Adds [recording], moving [audio] into the collection.
   ///
   /// Throws [ConsentException] unless the speaker is registered and has not withdrawn.
-  Future<void> addRecording(Recording recording, File audio) => _writes.run(() => _addRecording(recording, audio));
+  Future<void> addRecording(Recording recording, File audio) => _change(() => _addRecording(recording, audio));
 
   Future<void> _addRecording(Recording recording, File audio) async {
     if (!mayRecord(speaker(recording.speaker))) {
@@ -131,7 +135,7 @@ class CollectionStore {
   }
 
   /// Records [validation] and applies any correction to its recording.
-  Future<void> addValidation(Validation validation) => _writes.run(() => _addValidation(validation));
+  Future<void> addValidation(Validation validation) => _change(() => _addValidation(validation));
 
   Future<void> _addValidation(Validation validation) async {
     if (!mayRecord(speaker(validation.validator))) {
@@ -155,7 +159,7 @@ class CollectionStore {
 
   /// Withdraws [speakerId]: marks them withdrawn, then deletes their
   /// recordings, consent audio and every validation they touched.
-  Future<void> withdraw(String speakerId) => _writes.run(() => _withdraw(speakerId));
+  Future<void> withdraw(String speakerId) => _change(() => _withdraw(speakerId));
 
   Future<void> _withdraw(String speakerId) async {
     final index = _speakers.indexWhere((speaker) => speaker.id == speakerId);
@@ -216,6 +220,11 @@ class CollectionStore {
       }
     }
   }
+
+  Future<void> _change(Future<void> Function() task) => _writes.run(() async {
+    await task();
+    revision.value++;
+  });
 
   Future<void> _saveSpeakers(List<Speaker> speakers) => _writeLines(File('${root.path}/$speakersFileName'), speakers);
 

@@ -92,6 +92,23 @@ void main() {
     });
   });
 
+  group('mayUpload', () {
+    test('needs training or share', () {
+      expect(mayUpload(speaker('spk-000001', {ConsentScope.training})), isTrue);
+      expect(mayUpload(speaker('spk-000001', {ConsentScope.share})), isTrue);
+      expect(mayUpload(speaker('spk-000001', {ConsentScope.phrasebook, ConsentScope.share})), isTrue);
+    });
+
+    test('keeps a phrasebook-only speaker on the phone', () {
+      expect(mayUpload(speaker('spk-000001', {ConsentScope.phrasebook})), isFalse);
+    });
+
+    test('refuses a withdrawn or unknown speaker', () {
+      expect(mayUpload(speaker('spk-000001', {ConsentScope.training}, withdrawn: true)), isFalse);
+      expect(mayUpload(null), isFalse);
+    });
+  });
+
   group('mayValidate', () {
     test('lets others check a recording only when its speaker allowed training', () {
       expect(mayValidate(speaker('spk-000001', {ConsentScope.training})), isTrue);

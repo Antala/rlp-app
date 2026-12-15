@@ -27,3 +27,9 @@ String recordingLanguage(String variety, List<String> packLanguageCodes) =>
 /// Whether another speaker may listen to and check [speaker]'s recordings,
 /// which serves training, so needs that scope.
 bool mayValidate(Speaker? speaker) => speaker?.allows(ConsentScope.training) ?? false;
+
+/// Whether [speaker], their recordings, spoken consent and checks may go to
+/// the server, which serves training and sharing: a speaker who allowed only
+/// the phrasebook stays on the phone.
+bool mayUpload(Speaker? speaker) =>
+    (speaker?.allows(ConsentScope.training) ?? false) || (speaker?.allows(ConsentScope.share) ?? false);
