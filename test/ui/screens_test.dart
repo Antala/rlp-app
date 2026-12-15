@@ -1035,6 +1035,26 @@ void main() {
     expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
   });
 
+  testWidgets('a speaker registered from recording becomes the one being recorded', (tester) async {
+    useTallView(tester);
+    await openOverBlank(tester, const RecordStartScreen());
+    await tester.tap(find.text('New speaker'));
+    await tester.pumpAndSettle();
+    final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+    await tester.tap(find.text('Played to others in the phrasebook'));
+    await tester.pump();
+    await recordConfirmation(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+    await settleFiles(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.text('What will they record?'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, id), findsOneWidget);
+  });
+
   testWidgets('a speaker registered from checking who allowed only the phrasebook is not made the checker', (
     tester,
   ) async {
