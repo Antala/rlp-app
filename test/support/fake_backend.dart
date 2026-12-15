@@ -1,14 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
+
 /// One request as the fake backend saw it.
-typedef SeenRequest = ({String method, String path, String? authorisation, Object? body});
+typedef SeenRequest = ({String method, String path, String? authorisation, Object? body, Map<String, String?> headers});
 
 /// A canned reply that replaces the fake's own handling of the next request.
-typedef CannedReply = ({int status, Map<String, Object?>? body, Map<String, String> headers});
+typedef CannedReply = ({int status, Object? body, Map<String, String> headers});
 
 /// An in-process backend that follows the device API in rlp-backend's
 /// `docs/api.md`, served under `/rlp` so callers must keep the server's path.
+///
+/// It checks what decides the client's next step (ownership, parents,
+/// withdrawal, consent, digests) and leaves the field formats to the real server.
 class FakeBackend {
   FakeBackend._(this._server) : url = Uri.parse('http://127.0.0.1:${_server.port}/rlp');
 
@@ -19,6 +24,7 @@ class FakeBackend {
   }
 
   final HttpServer _server;
+  final Uri url;
 
   /// Enrolment codes not yet redeemed.
   final codes = <String>{};
@@ -26,63 +32,251 @@ class FakeBackend {
   /// Device tokens issued and not revoked.
   final tokens = <String>{};
 
+  final speakers = <String, Map<String, dynamic>>{};
+  final recordings = <String, Map<String, dynamic>>{};
+
+  /// Validations by `<recording>/<validator>`.
+  final validations = <String, Map<String, dynamic>>{};
+
+  /// Withdrawn speaker ids.
+  final tombstones = <String>{};
+
+  /// The sha256 of stored audio, by recording id and by speaker id.
+  final recordingAudio = <String, String>{};
+  final consentAudio = <String, String>{};
+
+  /// The token that first uploaded each speaker, recording and validation.
+  final owners = <String, String>{};
+
   final requests = <SeenRequest>[];
+
+  /// The status and body of each answer sent.
+  final answers = <({int status, Object? body})>[];
   final _canned = <CannedReply>[];
   var _issued = 0;
 
-  final Uri url;
+  /// Whether requests are left unanswered.
+  var silent = false;
 
-  /// Answers the next request with [status] and an error [body], whatever it asks.
-  void reply(int status, {Map<String, Object?>? body, Map<String, String> headers = const {}}) =>
+  /// Answers the next request with [status] and [body], whatever it asks.
+  void reply(int status, {Object? body, Map<String, String> headers = const {}}) =>
       _canned.add((status: status, body: body, headers: headers));
+
+  /// Issues a token as if another phone had joined.
+  String issueToken() {
+    final token = 'rlpd_${'$_issued'.padLeft(43, 'A')}';
+    _issued++;
+    tokens.add(token);
+    return token;
+  }
 
   Future<void> stop() => _server.close(force: true);
 
   Future<void> _handle(HttpRequest request) async {
-    final text = await utf8.decodeStream(request);
+    final bytes = await request.fold<List<int>>([], (all, chunk) => all..addAll(chunk));
     final path = request.uri.path.replaceFirst('/rlp', '');
-    request.response.headers.contentType = ContentType.json;
+    final json = request.headers.contentType?.mimeType == 'application/json';
     requests.add((
       method: request.method,
       path: path,
       authorisation: request.headers.value(HttpHeaders.authorizationHeader),
-      body: text.isEmpty ? null : jsonDecode(text),
+      body: json && bytes.isNotEmpty ? jsonDecode(utf8.decode(bytes)) : (bytes.isEmpty ? null : bytes),
+      headers: {
+        for (final name in ['content-type', 'content-length', 'content-sha256']) name: request.headers.value(name),
+      },
     ));
+    if (silent) return;
     if (_canned.isNotEmpty) {
       final canned = _canned.removeAt(0);
       canned.headers.forEach(request.response.headers.set);
       return _send(request, canned.status, canned.body);
     }
-    final route = '${request.method} $path';
-    if (route == 'POST /v1/enrolments/redeem') return _redeem(request, requests.last.body);
-    if (!_authorised(request)) return _send(request, 401, _error('unauthorised'));
-    if (route == 'GET /v1/device') return _send(request, 204, null);
-    if (route == 'DELETE /v1/device') {
-      tokens.remove(_bearer(request));
-      return _send(request, 204, null);
+    final (status, body) = _route(request.method, path, _bearer(request), requests.last.body, bytes);
+    return _send(request, status, body);
+  }
+
+  (int, Object?) _route(String method, String path, String? token, Object? body, List<int> bytes) {
+    if (method == 'POST' && path == '/v1/enrolments/redeem') return _redeem(body);
+    if (!tokens.contains(token)) return _error(401, 'unauthorised');
+    final device = token!;
+    final segments = path.split('/').skip(1).toList();
+    if (method == 'GET' && path == '/v1/device') return (204, null);
+    if (method == 'DELETE' && path == '/v1/device') {
+      tokens.remove(device);
+      return (204, null);
     }
-    return _send(request, 404, _error('not_found'));
+    if (method != 'PUT') return _error(404, 'not_found');
+    return switch (segments) {
+      ['v1', 'speakers', final id] => _putSpeaker(device, id, body),
+      ['v1', 'recordings', final id] => _putRecording(device, id, body),
+      ['v1', 'validations', final recording, final validator] => _putValidation(device, recording, validator, body),
+      ['v1', 'recordings', final id, 'audio'] => _putRecordingAudio(device, id, bytes),
+      ['v1', 'speakers', final id, 'consent-audio'] => _putConsentAudio(device, id, bytes),
+      _ => _error(404, 'not_found'),
+    };
   }
 
-  Future<void> _redeem(HttpRequest request, Object? body) {
+  (int, Object?) _redeem(Object? body) {
     final code = body is Map ? body['code'] : null;
-    if (!codes.remove(code)) return _send(request, 401, _error('unauthorised'));
-    final token = 'rlpd_${'$_issued'.padLeft(43, 'A')}';
-    _issued++;
-    tokens.add(token);
-    return _send(request, 201, {'device_token': token});
+    if (!codes.remove(code)) return _error(401, 'unauthorised');
+    return (201, {'device_token': issueToken()});
   }
 
-  bool _authorised(HttpRequest request) => tokens.contains(_bearer(request));
+  (int, Object?) _putSpeaker(String device, String id, Object? body) {
+    final refused = _refuseRow(body, _speakerFields, {'speaker': id});
+    if (refused != null) return refused;
+    final row = body as Map<String, dynamic>;
+    if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
+    if (row['withdrawn'] == true) return _withdraw(device, id);
+    if (tombstones.contains(id)) return _error(410, 'speaker_withdrawn');
+    if ((row['scopes'] as List).isEmpty) return _error(422, 'consent_refused');
+    final known = speakers[id];
+    if (known != null && (known['variety'] != row['variety'] || known['consented_on'] != row['consented_on'])) {
+      return _error(422, 'immutable');
+    }
+    return _store(speakers, id, row, device);
+  }
+
+  (int, Object?) _withdraw(String device, String id) {
+    speakers.remove(id);
+    consentAudio.remove(id);
+    final theirs = [
+      for (final MapEntry(:key, :value) in recordings.entries)
+        if (value['speaker'] == id) key,
+    ];
+    for (final recording in theirs) {
+      recordings.remove(recording);
+      recordingAudio.remove(recording);
+    }
+    validations.removeWhere((_, row) => theirs.contains(row['recording']) || row['validator'] == id);
+    tombstones.add(id);
+    owners.putIfAbsent(id, () => device);
+    return (200, {'result': 'withdrawn'});
+  }
+
+  (int, Object?) _putRecording(String device, String id, Object? body) {
+    final refused = _refuseRow(body, _recordingFields, {'id': id});
+    if (refused != null) return refused;
+    final row = body as Map<String, dynamic>;
+    final speaker = row['speaker'] as String;
+    final parent = _refuseSpeaker(device, speaker);
+    if (parent != null) return parent;
+    if ((speakers[speaker]!['scopes'] as List).isEmpty) return _error(422, 'consent_refused');
+    if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
+    final known = recordings[id];
+    if (known != null && (known['speaker'] != speaker || known['recorded_on'] != row['recorded_on'])) {
+      return _error(422, 'immutable');
+    }
+    return _store(recordings, id, row, device);
+  }
+
+  (int, Object?) _putValidation(String device, String recording, String validator, Object? body) {
+    final refused = _refuseRow(body, _validationFields, {'recording': recording, 'validator': validator});
+    if (refused != null) return refused;
+    final checked = recordings[recording];
+    if (checked == null) return _error(409, 'recording_unknown');
+    if (_ownedElsewhere(device, recording)) return _error(409, 'owned_elsewhere');
+    final parent = _refuseSpeaker(device, validator);
+    if (parent != null) return parent;
+    final speaker = speakers[checked['speaker']]!;
+    if (validator == checked['speaker'] || !(speaker['scopes'] as List).contains('training')) {
+      return _error(422, 'consent_refused');
+    }
+    return _store(validations, '$recording/$validator', body as Map<String, dynamic>, device);
+  }
+
+  (int, Object?) _putRecordingAudio(String device, String id, List<int> bytes) {
+    if (!recordings.containsKey(id)) return _error(409, 'recording_unknown');
+    if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
+    return _storeAudio(recordingAudio, id, bytes);
+  }
+
+  (int, Object?) _putConsentAudio(String device, String id, List<int> bytes) {
+    final parent = _refuseSpeaker(device, id);
+    if (parent != null) return parent;
+    if (speakers[id]!['consent_audio'] == null) return _error(422, 'invalid', field: 'consent_audio');
+    return _storeAudio(consentAudio, id, bytes);
+  }
+
+  (int, Object?) _storeAudio(Map<String, String> stored, String id, List<int> bytes) {
+    final request = requests.last;
+    if (request.headers['content-type'] != 'audio/wav') return _error(415, 'unsupported_media_type');
+    if (bytes.isEmpty || bytes.length > 1048576) return _error(413, 'too_large');
+    final digest = sha256.convert(bytes).toString();
+    if (request.headers['content-sha256'] != digest) return _error(422, 'invalid_audio');
+    if (String.fromCharCodes(bytes.take(4)) != 'RIFF') return _error(422, 'invalid_audio');
+    final known = stored[id];
+    if (known == digest) return (200, {'result': 'unchanged'});
+    if (known != null) return _error(409, 'audio_exists');
+    stored[id] = digest;
+    return (201, {'result': 'stored'});
+  }
+
+  /// Refuses a speaker this device may not attach anything to, or returns null.
+  (int, Object?)? _refuseSpeaker(String device, String id) {
+    if (tombstones.contains(id)) return _error(410, 'speaker_withdrawn');
+    if (!speakers.containsKey(id)) return _error(409, 'speaker_unknown');
+    if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
+    return null;
+  }
+
+  bool _ownedElsewhere(String device, String id) => (owners[id] ?? device) != device;
+
+  (int, Object?) _store(Map<String, Map<String, dynamic>> rows, String id, Map<String, dynamic> row, String device) {
+    owners.putIfAbsent(id, () => device);
+    if (jsonEncode(rows[id]) == jsonEncode(row)) return (200, {'result': 'unchanged'});
+    rows[id] = row;
+    return (200, {'result': 'stored'});
+  }
 
   String? _bearer(HttpRequest request) =>
       request.headers.value(HttpHeaders.authorizationHeader)?.replaceFirst('Bearer ', '');
 
-  Future<void> _send(HttpRequest request, int status, Map<String, Object?>? body) async {
+  Future<void> _send(HttpRequest request, int status, Object? body) async {
+    answers.add((status: status, body: body));
     request.response.statusCode = status;
-    if (body != null) request.response.write(jsonEncode(body));
+    if (body is Map) {
+      request.response.headers.contentType = ContentType.json;
+      request.response.write(jsonEncode(body));
+    } else if (body is String) {
+      request.response.headers.contentType = ContentType.html;
+      request.response.write(body);
+    }
     await request.response.close();
   }
 }
 
-Map<String, Object?> _error(String code) => {'error': code, 'message': 'Refused.'};
+const _speakerFields = {'speaker', 'variety', 'scopes', 'consent_audio', 'consented_on', 'withdrawn'};
+const _recordingFields = {
+  'id',
+  'audio',
+  'language',
+  'script',
+  'text',
+  'text_status',
+  'english',
+  'mode',
+  'prompt_id',
+  'speaker',
+  'duration_s',
+  'sample_rate',
+  'recorded_on',
+  'app_version',
+};
+const _validationFields = {'recording', 'validator', 'verdict', 'corrected_text'};
+
+/// Refuses a body that is not exactly a row with [fields] whose ids match the path, or returns null.
+(int, Object?)? _refuseRow(Object? body, Set<String> fields, Map<String, String> pathIds) {
+  if (body is! Map<String, dynamic>) return _error(400, 'bad_json');
+  final unknown = body.keys.where((key) => !fields.contains(key));
+  if (unknown.isNotEmpty) return _error(422, 'unknown_field', field: unknown.first);
+  final missing = fields.where((field) => !body.containsKey(field));
+  if (missing.isNotEmpty) return _error(422, 'invalid', field: missing.first);
+  for (final MapEntry(:key, :value) in pathIds.entries) {
+    if (body[key] != value) return _error(422, 'invalid', field: key);
+  }
+  return null;
+}
+
+(int, Object?) _error(int status, String code, {String? field}) =>
+    (status, {'error': code, 'message': 'Refused.', 'field': ?field});

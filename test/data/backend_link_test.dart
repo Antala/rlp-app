@@ -92,7 +92,8 @@ void main() {
     final token = link.credentials!.token;
 
     expect(await link.leave(), isTrue);
-    expect(backend.requests.last, (method: 'DELETE', path: '/v1/device', authorisation: 'Bearer $token', body: null));
+    final request = backend.requests.last;
+    expect((request.method, request.path, request.authorisation), ('DELETE', '/v1/device', 'Bearer $token'));
     expect(backend.tokens, isEmpty);
     expect(link.status.value, LinkStatus.notJoined);
     expect(secrets.values, isEmpty);
