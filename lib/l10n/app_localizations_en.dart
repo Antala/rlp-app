@@ -397,4 +397,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get serverLeftUnconfirmed =>
       'Left, but the server could not be reached. Ask its operator to revoke this phone.';
+
+  @override
+  String get homeUploads => 'Uploads';
+
+  @override
+  String uploadsWaiting(int count) {
+    return '$count waiting';
+  }
+
+  @override
+  String uploadsUploaded(int count) {
+    return '$count uploaded';
+  }
+
+  @override
+  String uploadsRefused(int count) {
+    return '$count refused';
+  }
+
+  @override
+  String get uploadsNow => 'Upload now';
+
+  @override
+  String get uploadsEmpty => 'Nothing recorded yet.';
+
+  @override
+  String uploadsRefusedBecause(String speaker, String reason) {
+    return '$speaker · $reason';
+  }
+
+  @override
+  String get refusalOwnedElsewhere => 'Another phone sent this speaker first.';
+
+  @override
+  String get refusalConsent => 'The server found no consent for this.';
+
+  @override
+  String get refusalAudio => 'The audio is damaged or missing.';
+
+  @override
+  String get refusalTooLarge => 'Too large for the server.';
+
+  @override
+  String get refusalImmutable => 'Changed in a way the server does not accept.';
+
+  @override
+  String refusalOther(String code) {
+    return 'Refused by the server ($code).';
+  }
 }

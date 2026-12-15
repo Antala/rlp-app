@@ -307,5 +307,56 @@
     }
   },
   "serverLeaveBody": "This phone stops uploading. Joining again needs a new code.",
-  "serverLeftUnconfirmed": "Left, but the server could not be reached. Ask its operator to revoke this phone."
+  "serverLeftUnconfirmed": "Left, but the server could not be reached. Ask its operator to revoke this phone.",
+  "homeUploads": "Uploads",
+  "uploadsWaiting": "{count} waiting",
+  "@uploadsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsUploaded": "{count} uploaded",
+  "@uploadsUploaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsRefused": "{count} refused",
+  "@uploadsRefused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadsNow": "Upload now",
+  "uploadsEmpty": "Nothing recorded yet.",
+  "uploadsRefusedBecause": "{speaker} · {reason}",
+  "@uploadsRefusedBecause": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalOwnedElsewhere": "Another phone sent this speaker first.",
+  "refusalConsent": "The server found no consent for this.",
+  "refusalAudio": "The audio is damaged or missing.",
+  "refusalTooLarge": "Too large for the server.",
+  "refusalImmutable": "Changed in a way the server does not accept.",
+  "refusalOther": "Refused by the server ({code}).",
+  "@refusalOther": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -756,6 +756,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Left, but the server could not be reached. Ask its operator to revoke this phone.'**
   String get serverLeftUnconfirmed;
+
+  /// No description provided for @homeUploads.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads'**
+  String get homeUploads;
+
+  /// No description provided for @uploadsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting'**
+  String uploadsWaiting(int count);
+
+  /// No description provided for @uploadsUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} uploaded'**
+  String uploadsUploaded(int count);
+
+  /// No description provided for @uploadsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} refused'**
+  String uploadsRefused(int count);
+
+  /// No description provided for @uploadsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload now'**
+  String get uploadsNow;
+
+  /// No description provided for @uploadsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get uploadsEmpty;
+
+  /// No description provided for @uploadsRefusedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} · {reason}'**
+  String uploadsRefusedBecause(String speaker, String reason);
+
+  /// No description provided for @refusalOwnedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Another phone sent this speaker first.'**
+  String get refusalOwnedElsewhere;
+
+  /// No description provided for @refusalConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'The server found no consent for this.'**
+  String get refusalConsent;
+
+  /// No description provided for @refusalAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'The audio is damaged or missing.'**
+  String get refusalAudio;
+
+  /// No description provided for @refusalTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Too large for the server.'**
+  String get refusalTooLarge;
+
+  /// No description provided for @refusalImmutable.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed in a way the server does not accept.'**
+  String get refusalImmutable;
+
+  /// No description provided for @refusalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server ({code}).'**
+  String refusalOther(String code);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

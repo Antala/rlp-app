@@ -17,6 +17,7 @@ import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/record_cue.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
+import 'package:rlp_app/domain/upload_item.dart';
 import 'package:rlp_app/l10n/app_localizations.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
@@ -30,6 +31,7 @@ import 'package:rlp_app/ui/record_screens.dart';
 import 'package:rlp_app/ui/register_speaker_screen.dart';
 import 'package:rlp_app/ui/settings_screen.dart';
 import 'package:rlp_app/ui/speakers_screen.dart';
+import 'package:rlp_app/ui/uploads_screen.dart';
 import 'package:rlp_app/ui/common.dart';
 import 'package:rlp_app/ui/validate_screen.dart';
 
@@ -103,9 +105,9 @@ void main() {
     ),
   );
 
-  testWidgets('home offers the seven areas', (tester) async {
+  testWidgets('home offers the eight areas', (tester) async {
     await tester.pumpWidget(app(const HomeScreen()));
-    for (final label in ['Phrasebook', 'Point', 'Record', 'Check', 'Speakers', 'Export', 'Settings']) {
+    for (final label in ['Phrasebook', 'Point', 'Record', 'Check', 'Speakers', 'Export', 'Uploads', 'Settings']) {
       expect(find.text(label), findsOneWidget);
     }
   });
@@ -1198,6 +1200,100 @@ void main() {
       expect(find.textContaining('rlp.example revoked this phone'), findsOneWidget);
       expect(find.text('Paste code'), findsOneWidget);
       expect(find.text('Scan code'), findsOneWidget);
+    });
+  });
+
+  group('Uploads', () {
+    Future<void> collect(WidgetTester tester) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await addRecording(tester, recording('r1', 'spk-aaaaaa'));
+      await addRecording(
+        tester,
+        recording('r2', 'spk-aaaaaa').copyWith(mode: RecordingMode.free, english: null, promptId: null),
+      );
+      await addRecording(tester, recording('r3', 'spk-aaaaaa').copyWith(english: 'Where is the bus stop?'));
+      await tester.runAsync(() async {
+        final [r1, r2, r3] = services.store.recordings;
+        await services.ledger.acknowledge(RecordingUpload(r1));
+        await services.ledger.acknowledge(RecordingAudioUpload(r1));
+        await services.ledger.acknowledge(RecordingUpload(r2));
+        await services.ledger.refuse(RecordingUpload(r3), 'owned_elsewhere');
+      });
+    }
+
+    void join() => link
+      ..server = Uri.parse('https://rlp.example')
+      ..status.value = LinkStatus.joined;
+
+    testWidgets('home opens uploads', (tester) async {
+      useTallView(tester);
+      await tester.pumpWidget(app(const HomeScreen()));
+      await tester.tap(find.text('Uploads'));
+      await tester.pumpAndSettle();
+      expect(find.byType(UploadsScreen), findsOneWidget);
+    });
+
+    testWidgets('counts each status and lists recordings by prompt or mode, with the reason for a refusal', (
+      tester,
+    ) async {
+      useTallView(tester);
+      join();
+      await collect(tester);
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      expect(find.text('1 waiting'), findsOneWidget);
+      expect(find.text('1 uploaded'), findsOneWidget);
+      expect(find.text('1 refused'), findsOneWidget);
+
+      ListTile tile(String title) => tester.widget<ListTile>(find.widgetWithText(ListTile, title));
+      expect((tile('I need to see a doctor').leading as Icon).icon, Icons.cloud_done);
+      expect((tile('Free speech').leading as Icon).icon, Icons.schedule);
+      expect((tile('Where is the bus stop?').leading as Icon).icon, Icons.block);
+      expect(find.text('spk-aaaaaa'), findsNWidgets(2));
+      expect(find.text('spk-aaaaaa · Another phone sent this speaker first.'), findsOneWidget);
+    });
+
+    testWidgets('follows uploads as the server acknowledges them', (tester) async {
+      join();
+      await collect(tester);
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      await tester.runAsync(() => services.ledger.acknowledge(RecordingAudioUpload(services.store.recordings[1])));
+      await tester.pump();
+      expect(find.text('0 waiting'), findsOneWidget);
+      expect(find.text('2 uploaded'), findsOneWidget);
+    });
+
+    testWidgets('upload now sends what is waiting', (tester) async {
+      join();
+      await tester.pumpWidget(app(const UploadsScreen()));
+      expect(find.text('Joined rlp.example'), findsOneWidget);
+
+      await tester.tap(find.text('Upload now'));
+      await settleUntil(tester, () => connections == 1);
+    });
+
+    testWidgets('a phone that has not joined uploads nothing and says so', (tester) async {
+      await collect(tester);
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Upload now')).onPressed, isNull);
+    });
+
+    testWidgets('a revoked phone says so', (tester) async {
+      link
+        ..server = Uri.parse('https://rlp.example')
+        ..status.value = LinkStatus.revoked;
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      expect(find.textContaining('rlp.example revoked this phone'), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Upload now')).onPressed, isNull);
+    });
+
+    testWidgets('an empty collection says there is nothing to upload', (tester) async {
+      await tester.pumpWidget(app(const UploadsScreen()));
+      expect(find.text('Nothing recorded yet.'), findsOneWidget);
     });
   });
 }
