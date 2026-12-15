@@ -337,6 +337,12 @@ abstract class AppLocalizations {
   /// **'Placeholder explanation: not for real use'**
   String get placeholderExplanation;
 
+  /// No description provided for @placeholderRegistrationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration is off until the community agrees the explanation.'**
+  String get placeholderRegistrationOff;
+
   /// No description provided for @keepNumberTitle.
   ///
   /// In en, this message translates to:

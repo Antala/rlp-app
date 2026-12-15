@@ -86,6 +86,7 @@
   "consentAudioRequired": "Record the speaker saying they agree.",
   "consentExplanationHeading": "Play or read this to the speaker",
   "placeholderExplanation": "Placeholder explanation: not for real use",
+  "placeholderRegistrationOff": "Registration is off until the community agrees the explanation.",
   "keepNumberTitle": "Keep this number",
   "keepNumberBody": "This is the speaker's number. They keep it, for example as a photo of this screen, to withdraw later.",
   "noSpeakers": "No speakers yet.",

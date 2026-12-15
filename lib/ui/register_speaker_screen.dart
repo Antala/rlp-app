@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/calendar_date.dart';
@@ -14,7 +15,10 @@ import 'speakers_screen.dart';
 /// Registers a consenting speaker under a fresh random number, then shows
 /// them the number to keep. Pops with the new [Speaker], or null if cancelled.
 class RegisterSpeakerScreen extends StatefulWidget {
-  const RegisterSpeakerScreen({super.key});
+  const RegisterSpeakerScreen({super.key, this.debug = kDebugMode});
+
+  /// Whether this is a debug build, the only kind that may register anyone under a placeholder explanation.
+  final bool debug;
 
   @override
   State<RegisterSpeakerScreen> createState() => _RegisterSpeakerScreenState();
@@ -73,6 +77,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
     final varieties = [for (final language in pack.languages) language.code, 'other', 'unknown'];
     final explanation = pack.consentExplanation;
     final translation = explanation.inLanguage(_variety);
+    final refused = !mayRegisterUnder(explanation, debug: widget.debug);
     return Scaffold(
       appBar: AppBar(title: Text(strings.registerSpeaker)),
       body: ListView(
@@ -88,6 +93,12 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
                   strings.placeholderExplanation,
                   style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onErrorContainer),
                 ),
+                subtitle: refused
+                    ? Text(
+                        strings.placeholderRegistrationOff,
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onErrorContainer),
+                      )
+                    : null,
               ),
             ),
             const SizedBox(height: 16),
@@ -159,7 +170,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
           FilledButton.icon(
             icon: const Icon(Icons.check),
             label: Text(strings.save),
-            onPressed: _consentAudio != null && mayRegister(_scopes) && !_saving ? _save : null,
+            onPressed: !refused && _consentAudio != null && mayRegister(_scopes) && !_saving ? _save : null,
           ),
         ],
       ),

@@ -370,6 +370,23 @@ void main() {
       expect(parse(json).consentExplanation.languages['kyu']!.audio, isNull);
     });
 
+    test('accepts a version of up to 64 characters, counting one outside the basic plane as one', () {
+      final version = '${'v' * 63}\u{1F333}';
+      expect(version.length, 65);
+      final json = validPack();
+      (json['consent_explanation'] as Map)['version'] = version;
+      expect(parse(json).consentExplanation.version, version);
+    });
+
+    test('rejects a version over 64 characters or with surrounding space', () {
+      Map<String, dynamic> explanation(Map<String, dynamic> json) =>
+          json['consent_explanation'] as Map<String, dynamic>;
+      expectRejected((json) => explanation(json)['version'] = 'v' * 65, '65 characters');
+      expectRejected((json) => explanation(json)['version'] = '${'v' * 64}\u{1F333}', '65 characters, one astral');
+      expectRejected((json) => explanation(json)['version'] = ' demo-1', 'leading space');
+      expectRejected((json) => explanation(json)['version'] = 'demo-1\n', 'trailing newline');
+    });
+
     test('finds the explanation in a speaker\'s language, or none for a language it lacks', () {
       final explanation = parse(validPack()).consentExplanation;
       expect(explanation.inLanguage('eky')!.text, 'Made-up Eastern Kayah explanation');

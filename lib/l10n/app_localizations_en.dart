@@ -145,6 +145,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderExplanation => 'Placeholder explanation: not for real use';
 
   @override
+  String get placeholderRegistrationOff => 'Registration is off until the community agrees the explanation.';
+
+  @override
   String get keepNumberTitle => 'Keep this number';
 
   @override
