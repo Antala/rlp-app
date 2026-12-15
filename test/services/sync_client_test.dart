@@ -273,6 +273,12 @@ void main() {
       expect(await client.putSpeaker(speaker(alice)), const Unauthorised());
     });
 
+    test('a revoked token past the server\'s limit on failed authentications is retried later', () async {
+      backend.tokens.clear();
+      backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
+      expect(await client.putSpeaker(speaker(alice)), isA<RetryLater>());
+    });
+
     final failures = {
       400: 'bad_json',
       404: 'not_found',
@@ -281,6 +287,10 @@ void main() {
       415: 'unsupported_media_type',
       422: 'unknown_field',
     };
+
+    test('422 consent_refused fails with its code', () async {
+      expect(await answer(422, body: error('consent_refused')), const Failed('consent_refused'));
+    });
     for (final MapEntry(key: status, value: code) in failures.entries) {
       test('$status $code fails with its code', () async {
         expect(await answer(status, body: error(code)), Failed(code));

@@ -364,6 +364,20 @@ void main() {
     expect(timers, isEmpty);
   });
 
+  test('a revoked phone that first meets the limit on failed authentications waits, then stops at 401', () async {
+    backend.tokens.clear();
+    backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
+    await store.registerSpeaker(speaker(alice));
+
+    await uploader.upload();
+    expect(link.status.value, LinkStatus.joined);
+    expect(timers, hasLength(1));
+
+    backend.failedAuthentications.clear();
+    timers.single.fire();
+    await until(() => link.status.value == LinkStatus.revoked);
+  });
+
   test('waits longer after each failure, at most the server\'s wait, and starts again after a success', () async {
     await store.registerSpeaker(speaker(alice));
     final waits = <Duration>[];

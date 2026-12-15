@@ -25,6 +25,23 @@ void main() {
     'withdrawn': false,
   };
 
+  Map<String, Object?> recordingRow() => {
+    'id': clip,
+    'audio': 'audio/$clip.wav',
+    'language': 'kyu',
+    'script': 'Kali',
+    'text': 'made-up words',
+    'text_status': 'transcribed',
+    'english': null,
+    'mode': 'free',
+    'prompt_id': null,
+    'speaker': alice,
+    'duration_s': 1.0,
+    'sample_rate': 16000,
+    'recorded_on': '2026-12-14',
+    'app_version': '1.0.0',
+  };
+
   Future<(int, Object?)> put(String path, List<int> body, {Map<String, String?> headers = const {}}) async {
     final request = await http.putUrl(backend.url.replace(path: '${backend.url.path}$path'));
     request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
@@ -89,6 +106,27 @@ void main() {
     expect(backend.speakers, isEmpty);
   });
 
+  test('a recording whose stored speaker allowed neither training nor share is consent_refused', () async {
+    backend.speakers[alice] = speakerRow(consentAudio: false, scopes: ['phrasebook']);
+    backend.owners[alice] = token;
+    final (status, body) = await putJson('/v1/recordings/$clip', recordingRow());
+    expect((status, errorOf(body)), (422, 'consent_refused'));
+  });
+
+  test('past 10 failed authentications a minute, a bad token is rate_limited, and a valid one is not', () async {
+    final valid = token;
+    token = 'rlpd_${'Z' * 43}';
+    for (var i = 0; i < 10; i++) {
+      expect((await putJson('/v1/speakers/$alice', speakerRow())).$1, 401);
+    }
+    final (status, body) = await putJson('/v1/speakers/$alice', speakerRow());
+    expect((status, errorOf(body)), (429, 'rate_limited'));
+    expect(backend.answers.last.headers['retry-after'], isNotNull);
+
+    token = valid;
+    expect((await putJson('/v1/speakers/$alice', speakerRow())).$1, 200);
+  });
+
   group('audio headers are checked before the parent row', () {
     const unknownClip = '9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b';
 
@@ -135,22 +173,7 @@ void main() {
 
   test('audio already stored is answered from the digest alone', () async {
     await putJson('/v1/speakers/$alice', speakerRow());
-    await putJson('/v1/recordings/$clip', {
-      'id': clip,
-      'audio': 'audio/$clip.wav',
-      'language': 'kyu',
-      'script': 'Kali',
-      'text': 'made-up words',
-      'text_status': 'transcribed',
-      'english': null,
-      'mode': 'free',
-      'prompt_id': null,
-      'speaker': alice,
-      'duration_s': 1.0,
-      'sample_rate': 16000,
-      'recorded_on': '2026-12-14',
-      'app_version': '1.0.0',
-    });
+    await putJson('/v1/recordings/$clip', recordingRow());
     final bytes = silentWav();
     expect((await putAudio('/v1/recordings/$clip/audio', bytes)).$1, 201);
     expect((await putAudio('/v1/recordings/$clip/audio', bytes)).$1, 200);

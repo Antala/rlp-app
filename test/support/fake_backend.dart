@@ -50,8 +50,11 @@ class FakeBackend {
 
   final requests = <SeenRequest>[];
 
-  /// The status and body of each answer sent.
-  final answers = <({int status, Object? body})>[];
+  /// The status, body and headers of each answer sent.
+  final answers = <({int status, Object? body, Map<String, String> headers})>[];
+
+  /// When each request with a missing, unknown or revoked token came.
+  final failedAuthentications = <DateTime>[];
   final _canned = <CannedReply>[];
   var _issued = 0;
 
@@ -88,16 +91,32 @@ class FakeBackend {
     if (silent) return;
     if (_canned.isNotEmpty) {
       final canned = _canned.removeAt(0);
-      canned.headers.forEach(request.response.headers.set);
-      return _send(request, canned.status, canned.body);
+      return _send(request, canned.status, canned.body, canned.headers);
     }
-    final (status, body) = _route(request.method, path, _bearer(request), requests.last.body, bytes);
+    final token = _bearer(request);
+    if (!(request.method == 'POST' && path == '/v1/enrolments/redeem') && !tokens.contains(token)) {
+      return _refuseAuthentication(request);
+    }
+    final (status, body) = _route(request.method, path, token, requests.last.body, bytes);
     return _send(request, status, body);
+  }
+
+  /// Answers 401, or 429 past 10 failed authentications a minute in total.
+  Future<void> _refuseAuthentication(HttpRequest request) {
+    final now = DateTime.now();
+    failedAuthentications
+      ..removeWhere((at) => now.difference(at) >= const Duration(minutes: 1))
+      ..add(now);
+    if (failedAuthentications.length <= 10) {
+      final (status, body) = _error(401, 'unauthorised');
+      return _send(request, status, body);
+    }
+    final (status, body) = _error(429, 'rate_limited');
+    return _send(request, status, body, {'retry-after': '60'});
   }
 
   (int, Object?) _route(String method, String path, String? token, Object? body, List<int> bytes) {
     if (method == 'POST' && path == '/v1/enrolments/redeem') return _redeem(body);
-    if (!tokens.contains(token)) return _error(401, 'unauthorised');
     final device = token!;
     final segments = path.split('/').skip(1).toList();
     if (method == 'GET' && path == '/v1/device') return (204, null);
@@ -165,7 +184,8 @@ class FakeBackend {
     final speaker = row['speaker'] as String;
     final parent = _refuseSpeaker(device, speaker);
     if (parent != null) return parent;
-    if ((speakers[speaker]!['scopes'] as List).isEmpty) return _error(422, 'consent_refused');
+    final scopes = speakers[speaker]!['scopes'] as List;
+    if (!scopes.contains('training') && !scopes.contains('share')) return _error(422, 'consent_refused');
     if (_ownedElsewhere(device, id)) return _error(409, 'owned_elsewhere');
     final known = recordings[id];
     if (known != null && (known['speaker'] != speaker || known['recorded_on'] != row['recorded_on'])) {
@@ -248,9 +268,10 @@ class FakeBackend {
   String? _bearer(HttpRequest request) =>
       request.headers.value(HttpHeaders.authorizationHeader)?.replaceFirst('Bearer ', '');
 
-  Future<void> _send(HttpRequest request, int status, Object? body) async {
-    answers.add((status: status, body: body));
+  Future<void> _send(HttpRequest request, int status, Object? body, [Map<String, String> headers = const {}]) async {
+    answers.add((status: status, body: body, headers: headers));
     request.response.statusCode = status;
+    headers.forEach(request.response.headers.set);
     if (body is Map) {
       request.response.headers.contentType = ContentType.json;
       request.response.write(jsonEncode(body));
