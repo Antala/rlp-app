@@ -29,7 +29,7 @@ void main() {
       for (final b in SpeakerColour.values) {
         if (a.index >= b.index) continue;
         final (light, dark) = (max(luminance(a), luminance(b)), min(luminance(a), luminance(b)));
-        expect((light + 0.05) / (dark + 0.05), greaterThanOrEqualTo(1.4), reason: '$a and $b');
+        expect((light + 0.05) / (dark + 0.05), greaterThanOrEqualTo(1.48), reason: '$a and $b');
       }
     }
   });

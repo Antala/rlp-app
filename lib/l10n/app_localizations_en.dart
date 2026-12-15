@@ -563,7 +563,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colourOrange => 'Orange';
 
   @override
-  String get colourLightGreen => 'Light green';
+  String get colourTurquoise => 'Turquoise';
 
   @override
   String get colourPaleYellow => 'Pale yellow';

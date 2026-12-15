@@ -1045,11 +1045,11 @@ abstract class AppLocalizations {
   /// **'Orange'**
   String get colourOrange;
 
-  /// No description provided for @colourLightGreen.
+  /// No description provided for @colourTurquoise.
   ///
   /// In en, this message translates to:
-  /// **'Light green'**
-  String get colourLightGreen;
+  /// **'Turquoise'**
+  String get colourTurquoise;
 
   /// No description provided for @colourPaleYellow.
   ///

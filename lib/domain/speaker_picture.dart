@@ -37,7 +37,7 @@ enum SpeakerColour {
   purple(0xFF8E24AA),
   red(0xFFE53935),
   orange(0xFFFB8C00),
-  lightGreen(0xFFAED581),
+  turquoise(0xFF77DDDD),
   paleYellow(0xFFFFF9C4);
 
   const SpeakerColour(this.argb);
