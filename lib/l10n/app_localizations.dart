@@ -562,7 +562,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportNote.
   ///
   /// In en, this message translates to:
-  /// **'This zip holds the recordings of every speaker who allowed training or sharing and has not withdrawn. Phrasebook-only speakers stay on this phone. Give it only to the community\'s data keeper.'**
+  /// **'This zip holds the recordings of every speaker who allowed training or sharing and has not withdrawn, and the number of every speaker who has withdrawn. The recordings of phrasebook-only speakers stay on this phone. Give it only to the community\'s data keeper.'**
   String get exportNote;
 
   /// No description provided for @exportFailed.
