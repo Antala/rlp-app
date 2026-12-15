@@ -273,7 +273,13 @@ void main() {
       expect(await client.putSpeaker(speaker(alice)), const Unauthorised());
     });
 
-    test('a revoked token past the server\'s limit on failed authentications is retried later', () async {
+    test('a revoked token past the server\'s limit on failed authentications is still unauthorised', () async {
+      backend.revokeAll();
+      backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
+      expect(await client.putSpeaker(speaker(alice)), const Unauthorised());
+    });
+
+    test('a token the server does not know, past its limit on failed authentications, is retried later', () async {
       backend.tokens.clear();
       backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
       expect(await client.putSpeaker(speaker(alice)), isA<RetryLater>());

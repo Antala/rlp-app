@@ -53,7 +53,10 @@ class FakeBackend {
   /// The status, body and headers of each answer sent.
   final answers = <({int status, Object? body, Map<String, String> headers})>[];
 
-  /// When each request with a missing, unknown or revoked token came.
+  /// Device tokens revoked, by the phone leaving or by [revokeAll].
+  final revokedTokens = <String?>{};
+
+  /// When each request with a missing or unknown token came.
   final failedAuthentications = <DateTime>[];
   final _canned = <CannedReply>[];
   var _issued = 0;
@@ -94,6 +97,10 @@ class FakeBackend {
       return _send(request, canned.status, canned.body, canned.headers);
     }
     final token = _bearer(request);
+    if (revokedTokens.contains(token)) {
+      final (status, body) = _error(401, 'unauthorised');
+      return _send(request, status, body);
+    }
     if (!(request.method == 'POST' && path == '/v1/enrolments/redeem') && !tokens.contains(token)) {
       return _refuseAuthentication(request);
     }
@@ -101,7 +108,13 @@ class FakeBackend {
     return _send(request, status, body);
   }
 
-  /// Answers 401, or 429 past 10 failed authentications a minute in total.
+  /// Revokes every device token issued so far.
+  void revokeAll() {
+    revokedTokens.addAll(tokens);
+    tokens.clear();
+  }
+
+  /// Answers 401, or 429 past 10 failed authentications a minute in total. A revoked token never counts.
   Future<void> _refuseAuthentication(HttpRequest request) {
     final now = DateTime.now();
     failedAuthentications
@@ -122,6 +135,7 @@ class FakeBackend {
     if (method == 'GET' && path == '/v1/device') return (204, null);
     if (method == 'DELETE' && path == '/v1/device') {
       tokens.remove(device);
+      revokedTokens.add(device);
       return (204, null);
     }
     if (method != 'PUT') return _error(404, 'not_found');

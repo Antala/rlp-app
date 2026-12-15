@@ -364,7 +364,7 @@ void main() {
     expect(timers, isEmpty);
   });
 
-  test('a revoked phone that first meets the limit on failed authentications waits, then stops at 401', () async {
+  test('a phone whose token the server lost that first meets the limit on failed authentications waits, then stops at 401', () async {
     backend.tokens.clear();
     backend.failedAuthentications.addAll(List.filled(10, DateTime.now()));
     await store.registerSpeaker(speaker(alice));
