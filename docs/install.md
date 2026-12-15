@@ -45,7 +45,7 @@ The phone must join the server run by the data holder the consent explanation na
 3. **Check the server's name.** The phone asks "Join *server*?". Join only if the name is the server you expect.
 4. Settings now says Joined, with the server's name.
 
-If the phone says the code was refused, it has been used or is more than an hour old: ask the operator for a new one.
+If the phone says the code was refused, it has been used or is more than an hour old: ask the operator for a new one. If it says it could not reach the server, try again; if the retry is refused, the first attempt may have reached the server after all, so ask the operator to revoke the extra device on the Devices page and make a new code.
 
 ## 3. Check uploads
 
@@ -59,6 +59,6 @@ The phone uploads when the app opens, when it comes back to the front and after 
 ## Moving, losing or retiring a phone
 
 - **Leaving:** Settings, Server, Leave. The phone stops uploading and the server forgets its access. Recordings stay on the phone.
-- **Rejoining the same phone:** ask the operator for a rejoin code for that device (dashboard, Devices). An ordinary join code makes the phone a new device, and the server then refuses its earlier speakers.
+- **Rejoining the same phone:** ask the operator for a rejoin code for that device (dashboard, Devices). An ordinary join code makes the phone a new device, and the server then refuses its earlier speakers. The same applies when Settings says the server revoked this phone's access after the operator restored a backup: ask for a rejoin code.
 - **A lost phone:** the operator revokes it on the dashboard at once. What it uploaded stays on the server; what it had not uploaded is lost with it.
 - **Withdrawals:** a speaker who withdraws is withdrawn on the phone (Speakers), or by the privacy officer on the dashboard. A withdrawal on the phone reaches the server next time the phone is online. One by the privacy officer reaches the phone the next time it sends something for that speaker, such as a new recording. A phrasebook-only speaker was never uploaded, so they are withdrawn on the phone.
