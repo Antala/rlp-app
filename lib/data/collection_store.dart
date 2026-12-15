@@ -117,10 +117,13 @@ class CollectionStore {
     _recordings.add(recording);
   }
 
-  /// Recordings that [validatorId] may still check: not their own, not yet
-  /// checked by them, and from speakers who allowed training.
+  /// Recordings that [validatorId] may still check: none unless they may
+  /// check others, and then not their own, not yet checked by them, and from
+  /// speakers who allowed training.
   List<Recording> recordingsToValidate(String validatorId) {
     final speakers = speakersById;
+    if (!mayCheck(speakers[validatorId])) return const [];
+
     final checked = {
       for (final validation in _validations)
         if (validation.validator == validatorId) validation.recording,
@@ -135,11 +138,14 @@ class CollectionStore {
   }
 
   /// Records [validation] and applies any correction to its recording.
+  ///
+  /// Throws [ConsentException] unless its checker may check others and the
+  /// speaker checked allowed it.
   Future<void> addValidation(Validation validation) => _change(() => _addValidation(validation));
 
   Future<void> _addValidation(Validation validation) async {
-    if (!mayRecord(speaker(validation.validator))) {
-      throw ConsentException('${validation.validator} is not a consented speaker');
+    if (!mayCheck(speaker(validation.validator))) {
+      throw ConsentException('${validation.validator} may not check others\' recordings');
     }
     final index = _recordings.indexWhere((recording) => recording.id == validation.recording);
     if (index < 0) {

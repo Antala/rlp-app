@@ -204,7 +204,7 @@ void main() {
   });
 
   test(
-    'a speaker who allowed only the phrasebook, with their recordings, spoken consent and checks, stays on the phone',
+    'a speaker who allowed only the phrasebook, with their recordings and spoken consent, stays on the phone',
     () async {
       await store.registerSpeaker(speaker(alice));
       await store.registerSpeaker(speaker(bryn));
@@ -214,7 +214,6 @@ void main() {
       );
       await store.addRecording(recording(clip, alice), await wav('clip'));
       await store.addRecording(recording(second, cara), await wav('second'));
-      await store.addValidation(check(clip, cara));
       await store.addValidation(check(clip, bryn));
 
       await uploader.upload();

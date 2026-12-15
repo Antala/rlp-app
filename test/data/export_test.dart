@@ -169,9 +169,6 @@ void main() {
       consentAudio: await wav('c4'),
     );
     await store.addRecording(recording('r4', 'spk-000004'), await wav('d'));
-    await store.addValidation(
-      const Validation(recording: 'r1', validator: 'spk-000004', verdict: Verdict.ok, correctedText: null),
-    );
 
     final archive = await export();
     final names = archive.files.map((file) => file.name).toSet();
@@ -179,7 +176,6 @@ void main() {
     expect(names, isNot(contains('consent/spk-000004.wav')));
     expect(jsonLines(archive, 'speakers.jsonl').map((line) => line['speaker']), isNot(contains('spk-000004')));
     expect(jsonLines(archive, 'manifest.jsonl').map((line) => line['speaker']), isNot(contains('spk-000004')));
-    expect(jsonLines(archive, 'validations.jsonl').map((line) => line['validator']), isNot(contains('spk-000004')));
   });
 
   group('plan', () {
