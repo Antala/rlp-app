@@ -1,0 +1,250 @@
+# User guide
+
+For organisers, volunteers and speakers using the app. It goes task by task. To install the app and join a phone to a server, see [Installing the app and joining a server](install.md) first.
+
+The pictures show the Karenni language. Every speaker number and recording in them is made up.
+
+- [Home](#home)
+- [Find a phrase in the Phrasebook](#find-a-phrase-in-the-phrasebook)
+- [Point at a picture](#point-at-a-picture)
+- [Register a new speaker](#register-a-new-speaker)
+- [Record](#record)
+- [Check other people's recordings](#check-other-peoples-recordings)
+- [Speakers and withdrawal](#speakers-and-withdrawal)
+- [Settings](#settings)
+- [Uploads](#uploads)
+- [Export](#export)
+
+## Home
+
+<img src="images/home.png" alt="Home screen with eight large buttons" width="300">
+
+Home has a button for each task. The name at the top is the language.
+
+- **Phrasebook:** find a phrase and play it.
+- **Point:** show a picture when words fail.
+- **Record:** record a speaker.
+- **Check:** listen to other people's recordings and mark them.
+- **Speakers:** register speakers, and withdraw them.
+- **Export:** make a zip for the community's data keeper.
+- **Uploads:** see what the server has.
+- **Settings:** script, country, server and speech model.
+
+The back arrow at the top left of every screen returns you here.
+
+## Find a phrase in the Phrasebook
+
+<img src="images/phrasebook.png" alt="Phrasebook list, with play buttons next to two phrases" width="300"> <img src="images/phrasebook-search.png" alt="Phrasebook searched for doctor" width="300">
+
+The Phrasebook lists phrases in English, with the text in the language underneath once the community has written it. Until then it says "No text yet".
+
+1. Tap a topic, such as Greetings or Health, to see only those phrases. Tap All to see every phrase again.
+2. Or type in Search. Words can come in any order. "doctor" finds every phrase about a doctor. You can also search the text in the language.
+3. Tap the play button to hear a speaker say the phrase.
+
+A phrase with no recording shows a crossed-out speaker. A small number on the play button means several people recorded it. Tap the phrase to hear each one, as people say things differently.
+
+Only recordings from speakers who agreed to the phrasebook are played here.
+
+## Point at a picture
+
+<img src="images/point.png" alt="Point screen with photos grouped by topic" width="300"> <img src="images/point-picture.png" alt="One photo shown large with its name" width="300">
+
+Point is for when words fail. It shows photos of everyday things, such as food, clothes, medicine, a bus or money.
+
+1. Find the thing by topic or by Search, as in the Phrasebook.
+2. Tap the photo. It fills the screen with its name in English and in the language.
+3. Show the screen to the other person. Tap play, if there is a recording, to say it out loud.
+
+## Register a new speaker
+
+Nobody can be recorded until they are registered. Registering records what the speaker agreed to. It never records their name.
+
+Before you start, the speaker needs the consent explanation and a paper consent form.
+
+<img src="images/register-speaker-number.png" alt="New speaker screen showing a speaker number" width="300"> <img src="images/register-speaker-consent.png" alt="New speaker screen with choices ticked and the paper form confirmed" width="300">
+
+1. Open **Speakers** and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking.
+2. The app makes a new speaker number, such as `spk-75cda1`. It is random and says nothing about the person. **Write this number on the paper consent form.**
+3. Under "Which language do they speak?", tap the speaker's language. Choose Other or Not sure if none fits.
+4. Under "Their recordings may be:", tick what the speaker agreed to. Tick at least one.
+   - **Played to others in the phrasebook.**
+   - **Used to train speech and translation tools.**
+   - **Shared outside the project.**
+5. Spoken consent is optional. If the speaker wants to give consent out loud, tap the red microphone, let them speak, and tap stop. Tap play to listen back, or the red button to try again.
+6. Check the paper form is signed and shows the number. Then tick **The paper form is signed and shows this number**.
+7. Tap **Save**.
+
+Save stays grey until a choice is ticked and the paper form is confirmed.
+
+Keep the paper form safe. Only the community's data keeper should hold it, as it is the only link between the number and the person.
+
+A speaker who agreed only to the phrasebook stays on this phone. Their recordings are never uploaded.
+
+## Record
+
+### Choose the speaker
+
+<img src="images/record-choose-speaker.png" alt="Record asks who is speaking, listing speaker numbers" width="300"> <img src="images/record-modes.png" alt="The four kinds of recording, with progress and badges" width="300">
+
+1. Open **Record**.
+2. Tap the speaker's number. If they are new, tap **New speaker** and register them first.
+3. Choose what they will record: **Say a phrase**, **Read aloud**, **Translate** or **Free speech**.
+
+The top shows how many of the phrases and pictures this speaker has recorded. A badge lights up at 10, 25, 50, 100, 250 and 500, and when they have recorded everything. Reaching one shows a short celebration. The app never compares speakers.
+
+To change speaker, tap the speaker number at the top right.
+
+Every recording works the same way:
+
+- Tap the red microphone to start. A bar shows how much time is left. A recording can be up to 30 seconds.
+- Tap stop when they finish.
+- Tap play to listen back. Tap the red button to record again.
+- Tap **Save**.
+
+### Say a phrase
+
+<img src="images/record-phrase-list.png" alt="List of English phrases to say" width="300"> <img src="images/record-phrase-recording.png" alt="Recording a phrase, with the time left" width="300"> <img src="images/record-phrase-recorded.png" alt="A recorded phrase ready to save" width="300">
+
+The speaker sees an English phrase and says it in their language.
+
+1. Find the phrase by topic or Search, and tap it.
+2. Record and save, as above.
+3. If you can, type what they said in the language in the text box. It is optional.
+
+A green tick in the list marks a phrase this speaker has already recorded.
+
+If a speech model is installed (see [Speech model](#speech-model)), a **Transcribe** button fills the text box with a draft. The draft is often wrong, so correct it before you save.
+
+### Read aloud
+
+<img src="images/record-read-aloud.png" alt="Read aloud with nothing to read yet" width="300">
+
+The speaker reads text in the language out loud. The list holds the phrasebook's text in the chosen script, and text that speakers have typed and confirmed.
+
+Until the community writes text in the language, the list is empty and says "Nothing to read in Kayah Li yet", as here.
+
+### Translate
+
+<img src="images/record-translate-sentence.png" alt="Typing an English sentence to translate" width="300">
+
+Use this for something that is not in the phrasebook.
+
+1. Type the English sentence.
+2. Tap **Next**.
+3. The speaker says it in their language. Record and save.
+
+### Free speech
+
+<img src="images/record-free-speech.png" alt="A free speech recording ready to save" width="300">
+
+The speaker talks about anything they like. Record and save. Typing what they said is optional.
+
+## Check other people's recordings
+
+<img src="images/check-recording.png" alt="Checking a recording with Good and Bad buttons" width="300">
+
+A registered speaker listens to recordings made by other people, and says whether they are good.
+
+1. Open **Check** and tap the number of the person checking.
+2. Tap play to listen.
+3. If the text is wrong or missing, type the correct text. This is optional.
+4. Tap **Good** or **Bad**. The next recording appears.
+
+The number at the top right shows how many recordings are left. Nobody checks their own recordings. Only recordings from speakers who agreed to training appear here.
+
+## Speakers and withdrawal
+
+<img src="images/speakers.png" alt="List of speakers with their choices shown as icons" width="300">
+
+**Speakers** lists every speaker by number, with their language and the day they registered. The three icons are the three choices: phrasebook, training, and shared outside the project. A faint icon means they did not agree to it.
+
+### Withdraw a speaker
+
+A speaker can withdraw at any time, without giving a reason.
+
+<img src="images/withdraw-confirm.png" alt="Confirming a speaker's withdrawal" width="300"> <img src="images/speakers-withdrawn.png" alt="The speaker now shows as withdrawn" width="300">
+
+1. Open **Speakers**.
+2. Tap the person icon with a minus at the end of the speaker's row. Or, if you only have the number from their paper form, tap the same icon at the top right and type the number.
+3. Check the number is right, and tap **Withdraw**.
+
+This cannot be undone. On this phone it deletes their recordings, their spoken consent, and every check they made or that was made of their recordings. If the phone has joined a server, the withdrawal is sent the next time the phone is online, and the server deletes them too.
+
+The withdrawn speaker stays in the list as "Withdrawn", so their number is never used again.
+
+## Settings
+
+<img src="images/settings.png" alt="Settings with script, country, server and speech model" width="300">
+
+### Script and country
+
+- **Script:** the writing system for text in the language. For Karenni it is Kayah Li, Latin or Myanmar.
+- **Country:** where you are. Some phrases only make sense in one country, so they appear only when that country is chosen.
+- **Language:** appears only when the phone has more than one language installed.
+
+### Join a server
+
+A phone that has not joined a server uploads nothing. Everything stays on the phone until it is exported. [Installing the app](install.md#2-join-the-server) explains where the code comes from.
+
+<img src="images/server-paste-code.png" alt="Pasting the join code" width="300"> <img src="images/server-confirm.png" alt="The phone asks whether to join the server" width="300"> <img src="images/settings-joined.png" alt="Settings shows the phone has joined" width="300">
+
+1. In **Settings**, under Server, tap **Scan code** and point the camera at the QR code on the dashboard. Or tap **Paste code**, paste the text under the QR code, and tap **Join**.
+2. The phone asks "Join *server*?" and shows the server's name. **Join only if it is the server of the data holder the consent explanation names.** Otherwise tap Cancel.
+3. Tap **Join**. Settings now says "Joined" and the server's name.
+
+These pictures come from a test server running on the same computer, which is why the name is "localhost". A real server has its own name.
+
+If the phone says the code was refused, the code has been used or is more than an hour old. Ask for a new one.
+
+### Leave a server
+
+<img src="images/server-leave.png" alt="The phone asks whether to leave the server" width="300">
+
+1. In **Settings**, tap **Leave**.
+2. Tap **Leave** again to confirm.
+
+The phone stops uploading. Recordings stay on the phone. Joining again needs a new code.
+
+If Settings says the server revoked this phone's access, the operator has stopped it uploading. Ask them for a new code.
+
+### Speech model
+
+<img src="images/settings-speech-model.png" alt="Speech recognition with Download and Import files" width="300">
+
+A speech model lets the app suggest the text of a recording. It is optional and large, about 350 MB. Settings says which language it was trained on. For Karenni it knows Western Kayah only, so its drafts for other languages are rough.
+
+- **Download:** tap Download on Wi-Fi. If it stops, tap Download again and it carries on. **Remove partial download** throws away an unfinished download.
+- **Import files:** where the internet is slow, download the two files named on the card once on a computer, copy them to the phone, then tap Import files and choose both.
+- **Remove:** deletes an installed model to free space.
+
+The app checks every file before installing it, and deletes one that does not match.
+
+**Licences** lists the licences for the app, its font and its photos.
+
+## Uploads
+
+<img src="images/uploads-not-joined.png" alt="Uploads before joining, with recordings waiting" width="300"> <img src="images/uploads.png" alt="Uploads after joining, with recordings uploaded" width="300">
+
+**Uploads** shows what the server holds of each recording. The first picture is before the phone joined a server. The second is after.
+
+- **Waiting:** it will be sent next time the phone is online and joined.
+- **Uploaded:** the server has it.
+- **Refused:** the server would not take it. The reason is shown under the recording. Tell the server's operator.
+- **Stays on this phone:** its speaker agreed to the phrasebook only, so it is never uploaded.
+
+The phone uploads by itself when the app opens, when you come back to it, and after every recording. **Upload now** tries straight away.
+
+## Export
+
+<img src="images/export.png" alt="Export screen with the number of recordings and speakers" width="300">
+
+An export is a zip file of everything recorded on this phone, for the community's data keeper.
+
+1. Open **Export**. It shows how many recordings and speakers the zip will hold.
+2. Tap **Export zip**.
+3. Choose where to send it, such as Save to Files.
+
+**Give the zip only to the community's data keeper.** It holds every speaker who has not withdrawn, whatever they agreed to, including phrasebook-only speakers.
+
+The app deletes its copy of the zip as soon as you close the share screen. A saved copy is not deleted by the app. When a speaker withdraws, the data keeper removes them from every export they hold.
