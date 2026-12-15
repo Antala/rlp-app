@@ -73,7 +73,11 @@ class AppServices {
       settings: settings.copyWith(packId: pack.id),
       link: await BackendLink.open(const KeychainSecretStore()),
     );
-    await services.keepShownPictures();
+    try {
+      await services.keepShownPictures();
+    } on FileSystemException {
+      // The next start-up keeps the pictures.
+    }
     return services;
   }
 
@@ -163,7 +167,11 @@ class AppServices {
   /// Registers [speaker] as [CollectionStore.registerSpeaker] does, and keeps the picture shown to them.
   Future<void> registerSpeaker(Speaker speaker, {File? consentAudio}) async {
     await store.registerSpeaker(speaker, consentAudio: consentAudio);
-    await keepShownPictures();
+    try {
+      await keepShownPictures();
+    } on FileSystemException {
+      // The next start-up keeps the picture.
+    }
   }
 
   /// Withdraws [speakerId] from the collection and deletes every export,

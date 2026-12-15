@@ -241,4 +241,24 @@ void main() {
 
     expect(services.speakerPictures[later], shown);
   });
+  test('registering succeeds when the picture cannot be written', () async {
+    final services = await open();
+    Directory('${services.store.root.path}/pictures.json').createSync();
+
+    await services.registerSpeaker(madeUp('spk-0a1b2c'));
+
+    expect(services.store.speaker('spk-0a1b2c'), isNotNull);
+  });
+
+  test('starting opens when the pictures cannot be written', () async {
+    fakePlatform();
+    final store = await CollectionStore.open(loadedCollection());
+    await store.registerSpeaker(madeUp('spk-0a1b2c'));
+    Directory('${loadedCollection().path}/pictures.json').createSync();
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(services.speakerPictures.keys, ['spk-0a1b2c']);
+  });
 }
