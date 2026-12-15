@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/consent_policy.dart';
+import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 
@@ -48,6 +49,21 @@ void main() {
 
     test('refuses a speaker who agreed to no use', () {
       expect(mayRecord(speaker('spk-000001', {})), isFalse);
+    });
+  });
+
+  group('mayRegisterUnder', () {
+    const agreed = ConsentExplanation(version: 'v1', english: 'Agreed.');
+    const placeholder = ConsentExplanation(version: 'p1', english: 'Not yet agreed.', placeholder: true);
+
+    test('an agreed explanation allows registration in any build', () {
+      expect(mayRegisterUnder(agreed, debug: false), isTrue);
+      expect(mayRegisterUnder(agreed, debug: true), isTrue);
+    });
+
+    test('a placeholder allows registration only in a debug build', () {
+      expect(mayRegisterUnder(placeholder, debug: false), isFalse);
+      expect(mayRegisterUnder(placeholder, debug: true), isTrue);
     });
   });
 
