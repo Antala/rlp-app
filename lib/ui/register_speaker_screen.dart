@@ -15,9 +15,9 @@ import 'speakers_screen.dart';
 /// Registers a consenting speaker under a fresh random number, then shows
 /// them the number to keep. Pops with the new [Speaker], or null if cancelled.
 class RegisterSpeakerScreen extends StatefulWidget {
-  const RegisterSpeakerScreen({super.key, this.release = kReleaseMode});
+  const RegisterSpeakerScreen({super.key, this.release = !kDebugMode});
 
-  /// Whether this is a release build, which refuses to register anyone under a placeholder explanation.
+  /// Whether this is a release or profile build, which refuses to register anyone under a placeholder explanation.
   final bool release;
 
   @override
