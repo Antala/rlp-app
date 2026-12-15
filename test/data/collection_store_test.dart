@@ -373,4 +373,23 @@ void main() {
       expect(store.recordings.single.id, 'r1');
     });
   });
+
+  test('every change moves the revision on, and a refused one does not', () async {
+    final seen = <int>[];
+    store.revision.addListener(() => seen.add(store.revision.value));
+
+    await store.registerSpeaker(speaker('spk-000001'));
+    await store.registerSpeaker(speaker('spk-000002'));
+    await store.addRecording(recording('r1', 'spk-000001'), await wav('a'));
+    await expectLater(
+      store.addRecording(recording('r2', 'spk-000009'), await wav('b')),
+      throwsA(isA<ConsentException>()),
+    );
+    await store.addValidation(
+      const Validation(recording: 'r1', validator: 'spk-000002', verdict: Verdict.ok, correctedText: null),
+    );
+    await store.withdraw('spk-000001');
+
+    expect(seen, [1, 2, 3, 4, 5]);
+  });
 }
