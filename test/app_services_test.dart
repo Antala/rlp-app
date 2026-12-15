@@ -197,6 +197,7 @@ void main() {
 
     expect(services.pictures.chosen.keys, ['spk-0a1b2c']);
   });
+
   test('starting keeps the picture shown to every current speaker who has not chosen one, in one write', () async {
     fakePlatform();
     final store = await CollectionStore.open(loadedCollection());
@@ -241,6 +242,7 @@ void main() {
 
     expect(services.speakerPictures[later], shown);
   });
+
   test('registering succeeds when the picture cannot be written', () async {
     final services = await open();
     Directory('${services.store.root.path}/pictures.json').createSync();
