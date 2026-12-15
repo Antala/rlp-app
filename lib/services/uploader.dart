@@ -105,9 +105,12 @@ class Uploader {
 
   Future<void> _sendPending(SyncClient client, DeviceCredentials credentials) async {
     final parentsSent = <String>{};
+    final withdrawnAs = <({String key, String digest})>{};
     while (!_stopped && link.credentials == credentials) {
       final item = pendingUploads(store, ledger).firstOrNull;
       if (item == null) return;
+      // A withdrawal on the phone that left the item as it was would only meet 410 again.
+      if (withdrawnAs.contains((key: item.key, digest: item.digest))) return _retryLater(null);
       switch (await _send(client, item)) {
         case Done():
           _failures = 0;
@@ -123,6 +126,7 @@ class Uploader {
             await ledger.forget(parent);
           }
         case Withdrawn():
+          withdrawnAs.add((key: item.key, digest: item.digest));
           await withdraw(item.speakerId);
         case Failed(:final code):
           await ledger.refuse(item, code);

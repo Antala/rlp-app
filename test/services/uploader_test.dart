@@ -89,11 +89,16 @@ void main() {
   late List<HeldTimer> timers;
   late Uploader uploader;
 
-  Uploader uploaderFor(CollectionStore store, SyncLedger ledger, {Connect connect = SyncClient.new}) => Uploader(
+  Uploader uploaderFor(
+    CollectionStore store,
+    SyncLedger ledger, {
+    Connect connect = SyncClient.new,
+    Future<void> Function(String speakerId)? withdraw,
+  }) => Uploader(
     store: store,
     ledger: ledger,
     link: link,
-    withdraw: store.withdraw,
+    withdraw: withdraw ?? store.withdraw,
     connect: connect,
     schedule: (delay, callback) {
       final timer = HeldTimer(delay, callback);
@@ -213,6 +218,26 @@ void main() {
     expect(store.recordings, isEmpty);
     expect(sent(), ['speakers/$alice', 'speakers/$alice']);
     expect(pendingUploads(store, ledger), isEmpty);
+  });
+
+  test('a withdrawal on the phone that leaves the item as it was waits instead of sending it again', () async {
+    backend.tombstones.add(alice);
+    await store.registerSpeaker(speaker(alice));
+    final withdrawals = <String>[];
+    uploader = uploaderFor(
+      store,
+      ledger,
+      withdraw: (speakerId) async {
+        withdrawals.add(speakerId);
+        if (withdrawals.length == 3) uploader.stop();
+      },
+    );
+
+    await uploader.upload();
+
+    expect(sent(), ['speakers/$alice']);
+    expect(withdrawals, [alice]);
+    expect(timers, hasLength(1));
   });
 
   test('a check refused as withdrawn withdraws its validator, not the speaker checked', () async {
