@@ -180,6 +180,26 @@ void main() {
       );
     });
 
+    test('refuses a checker who allowed only the phrasebook', () async {
+      await store.registerSpeaker(
+        Speaker(
+          id: 'spk-000003',
+          variety: 'kyu',
+          scopes: const {ConsentScope.phrasebook},
+          hasConsentAudio: false,
+          consentedOn: today,
+        ),
+      );
+      expect(store.recordingsToValidate('spk-000003'), isEmpty);
+      await expectLater(
+        store.addValidation(
+          const Validation(recording: 'r1', validator: 'spk-000003', verdict: Verdict.bad, correctedText: null),
+        ),
+        throwsA(isA<ConsentException>()),
+      );
+      expect(store.validations, isEmpty);
+    });
+
     test('lists recordings the validator may check', () async {
       expect(store.recordingsToValidate('spk-000002').map((r) => r.id), ['r1']);
       expect(store.recordingsToValidate('spk-000001'), isEmpty);

@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../domain/consent_policy.dart';
 import '../domain/speaker.dart';
 import 'common.dart';
 import 'speaker_badge.dart';
 import 'register_speaker_screen.dart';
 
-/// Lists consented speakers to pick from, with a way to register a new one,
-/// so nobody is recorded without consent.
+/// Lists the speakers [offers] lets be picked, with a way to register a new
+/// one, so nobody is recorded without consent.
 class SpeakerPicker extends StatelessWidget {
-  const SpeakerPicker({super.key, required this.title, required this.onPicked});
+  const SpeakerPicker({super.key, required this.title, required this.onPicked, this.offers = mayRecord});
 
   final String title;
   final ValueChanged<Speaker> onPicked;
+  final bool Function(Speaker) offers;
 
   Future<void> _register(BuildContext context) async {
     final speaker = await Navigator.of(context)
         .push(MaterialPageRoute<Speaker>(builder: (_) => const RegisterSpeakerScreen()));
-    if (speaker != null) onPicked(speaker);
+    if (speaker != null && offers(speaker)) onPicked(speaker);
   }
 
   @override
@@ -24,7 +26,7 @@ class SpeakerPicker extends StatelessWidget {
     final strings = context.strings;
     final speakers = [
       for (final speaker in context.services.store.speakers.reversed)
-        if (!speaker.withdrawn) speaker,
+        if (offers(speaker)) speaker,
     ];
     return ListView(
       padding: const EdgeInsets.all(16),

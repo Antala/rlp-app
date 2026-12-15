@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../domain/consent_policy.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import '../domain/validation.dart';
@@ -25,7 +26,11 @@ class _ValidateStartScreenState extends State<ValidateStartScreen> {
     if (validator == null) {
       return Scaffold(
         appBar: AppBar(title: Text(strings.homeValidate)),
-        body: SpeakerPicker(title: strings.chooseValidator, onPicked: (picked) => setState(() => _validator = picked)),
+        body: SpeakerPicker(
+          title: strings.chooseValidator,
+          offers: mayCheck,
+          onPicked: (picked) => setState(() => _validator = picked),
+        ),
       );
     }
     return _ValidateQueue(validator: validator);

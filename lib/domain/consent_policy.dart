@@ -40,6 +40,11 @@ bool mayValidate(Speaker? speaker) => speaker?.allows(ConsentScope.training) ?? 
 bool mayUpload(Speaker? speaker) =>
     (speaker?.allows(ConsentScope.training) ?? false) || (speaker?.allows(ConsentScope.share) ?? false);
 
+/// Whether [speaker] may check others' recordings: only one [mayUpload] lets
+/// go, since a check that stays on the phone would leave a recording marked
+/// bad looking unchecked to every export and upload.
+bool mayCheck(Speaker? speaker) => mayUpload(speaker);
+
 /// What of a collection may leave the phone, by upload or by export: the
 /// speakers [mayUpload] lets go with their recordings, and each check whose
 /// checker and checked speaker it both lets go.
