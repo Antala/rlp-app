@@ -467,7 +467,7 @@ void main() {
     await tester.tap(find.byTooltip('Stop'));
     await settleFiles(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    await settleFiles(tester);
+    await settleUntil(tester, () => services.store.recordings.length == 1);
     await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
@@ -704,7 +704,7 @@ void main() {
     await tester.tap(find.byTooltip('Stop'));
     await settleFiles(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    await settleFiles(tester);
+    await settleUntil(tester, () => services.store.recordings.length == 10);
     await tester.pump(const Duration(milliseconds: 750));
   }
 
@@ -793,7 +793,7 @@ void main() {
     await tester.tap(find.byTooltip('Stop'));
     await settleFiles(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    await settleFiles(tester);
+    await settleUntil(tester, () => services.store.recordings.length == prompts.length);
     await tester.pump(const Duration(milliseconds: 750));
 
     expect(find.text('You have recorded ${prompts.length} items. Thank you!'), findsOneWidget);
@@ -826,7 +826,7 @@ void main() {
     await settleFiles(tester);
     await tester.enterText(find.byType(TextField), ' ꤊꤢ ');
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    await settleFiles(tester);
+    await settleUntil(tester, () => services.store.recordings.isNotEmpty);
 
     final saved = services.store.recordings.single;
     expect(saved.promptId, 'need-ambulance');
@@ -885,7 +885,10 @@ void main() {
       await tester.pumpWidget(app(const ExportScreen()));
 
       await tester.tap(find.text('Export zip'));
-      await settleFiles(tester);
+      await settleUntil(
+        tester,
+        () => sharer.shared.isNotEmpty && filesUnder(temporary()).where((path) => path.endsWith('.zip')).length == 1,
+      );
 
       expect(sharer.shared, hasLength(1));
       expect(filesUnder(temporary()).where((path) => path.endsWith('.zip')), [
@@ -1194,7 +1197,7 @@ void main() {
     await tester.runAsync(() => services.withdraw('spk-aaaaaa'));
 
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    await settleFiles(tester);
+    await settleUntil(tester, () => find.textContaining('Could not save').evaluate().isNotEmpty);
 
     expect(find.textContaining('Could not save'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNotNull);
@@ -1658,6 +1661,24 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+      await settleFiles(tester);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
+      expect(services.pictures.chosen[id], derivedChoice(id));
+    });
+
+    testWidgets('registration keeps the picture shown when the number screen is left by going back', (tester) async {
+      useTallView(tester);
+      await openOverBlank(tester, const RegisterSpeakerScreen());
+      final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+      await tester.tap(find.text('Used to train speech and translation tools'));
+      await tester.pump();
+      await recordConfirmation(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+      await tester.pumpAndSettle();
+
+      await tester.binding.handlePopRoute();
       await settleFiles(tester);
       await tester.pumpAndSettle();
       expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);

@@ -5,16 +5,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
 
-/// Two made-up ids that derive the same picture and colour.
-(String, String) collidingIds() {
-  final seen = <PictureChoice, String>{};
-  for (var n = 0; ; n++) {
-    final id = 'spk-${n.toRadixString(16).padLeft(6, '0')}';
-    final earlier = seen[derivedChoice(id)];
-    if (earlier != null) return (earlier, id);
-    seen[derivedChoice(id)] = id;
-  }
-}
+import '../support/colliding_ids.dart';
 
 void main() {
   test('every picture is bundled', () {
@@ -29,7 +20,7 @@ void main() {
       for (final b in SpeakerColour.values) {
         if (a.index >= b.index) continue;
         final (light, dark) = (max(luminance(a), luminance(b)), min(luminance(a), luminance(b)));
-        expect((light + 0.05) / (dark + 0.05), greaterThanOrEqualTo(1.4), reason: '$a and $b');
+        expect((light + 0.05) / (dark + 0.05), greaterThanOrEqualTo(1.48), reason: '$a and $b');
       }
     }
   });
@@ -42,6 +33,12 @@ void main() {
     expect(derivedChoice('spk-0a1b2c'), derivedChoice('spk-0a1b2c'));
     final derived = {for (var n = 0; n < 200; n++) derivedChoice('spk-${n.toRadixString(16).padLeft(6, '0')}')};
     expect(derived.length, greaterThan(50), reason: 'ids spread across the choices');
+  });
+
+  test('derives the same choice from an id in every release, whatever the order of the enums', () {
+    expect(derivedChoice('spk-0a1b2c'), (picture: SpeakerPicture.sun, colour: SpeakerColour.paleYellow));
+    expect(derivedChoice('spk-6a7b8c'), (picture: SpeakerPicture.leaf, colour: SpeakerColour.red));
+    expect(derivedChoice('spk-abcdef'), (picture: SpeakerPicture.fish, colour: SpeakerColour.turquoise));
   });
 
   test('a speaker without a choice gets the one derived from their id', () {

@@ -249,7 +249,7 @@ String colourLabel(BuildContext context, SpeakerColour colour) {
     SpeakerColour.purple => strings.colourPurple,
     SpeakerColour.red => strings.colourRed,
     SpeakerColour.orange => strings.colourOrange,
-    SpeakerColour.lightGreen => strings.colourLightGreen,
+    SpeakerColour.turquoise => strings.colourTurquoise,
     SpeakerColour.paleYellow => strings.colourPaleYellow,
   };
 }
