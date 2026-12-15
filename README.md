@@ -43,6 +43,8 @@ xcrun simctl launch booted nz.co.antala.rlpApp
 flutter run -d <ios-device>
 ```
 
+`make test-sync DEVICE=<simulator-id> JOIN='<join text>'` runs the app on a booted iOS simulator against a running `rlp-backend` at `http://localhost`. It pastes the join text, registers two made-up speakers, uploads their silent clips, withdraws one, and prints both speaker numbers so the server's snapshot can be checked. Get the join text from the backend's `enrol --label sim`; each text joins once. The test keeps its collection and token in a temporary folder and memory, never the Keychain.
+
 ## Speech model
 
 The app uses [Meta Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) 300M CTC, int8, as converted by [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/index.html). It is trained on **Western Kayah (`kyu_Kali`) only** and writes Kayah Li script; output for Eastern Kayah or Kayan speech is a rough draft at best. It is not bundled: it is about 350 MB.

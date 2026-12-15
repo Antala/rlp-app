@@ -1,4 +1,4 @@
-.PHONY: test coverage test-model
+.PHONY: test coverage test-model test-sync
 
 # Unpacked sherpa-onnx Omnilingual model, kept outside the repository.
 RLP_ASR_MODEL_DIR ?= $(HOME)/.cache/rlp-app-dev/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
@@ -15,3 +15,8 @@ coverage:
 test-model:
 	RLP_ASR_MODEL_DIR=$(RLP_ASR_MODEL_DIR) flutter test test/services/sherpa_transcriber_test.dart
 	flutter test integration_test/transcribe_test.dart -d $(DEVICE) --dart-define=RLP_ASR_MODEL_DIR=$(RLP_ASR_MODEL_DIR)
+
+# Joins a running backend from a booted iOS simulator, uploads two speakers and withdraws one.
+# JOIN is the text the backend's `enrol` command prints.
+test-sync:
+	flutter test integration_test/sync_test.dart -d $(DEVICE) --dart-define=RLP_JOIN='$(JOIN)'
