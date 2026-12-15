@@ -477,4 +477,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalOther(String code) {
     return 'Refused by the server ($code).';
   }
+
+  @override
+  String get pictureBird => 'Bird';
+
+  @override
+  String get pictureFish => 'Fish';
+
+  @override
+  String get pictureTree => 'Tree';
+
+  @override
+  String get pictureFlower => 'Flower';
+
+  @override
+  String get pictureMoon => 'Moon';
+
+  @override
+  String get pictureSun => 'Sun';
+
+  @override
+  String get pictureStar => 'Star';
+
+  @override
+  String get pictureLeaf => 'Leaf';
+
+  @override
+  String get pictureButterfly => 'Butterfly';
+
+  @override
+  String get pictureElephant => 'Elephant';
+
+  @override
+  String get pictureTurtle => 'Turtle';
+
+  @override
+  String get pictureRabbit => 'Rabbit';
+
+  @override
+  String get pictureCat => 'Cat';
+
+  @override
+  String get pictureDog => 'Dog';
+
+  @override
+  String get pictureHorse => 'Horse';
+
+  @override
+  String get pictureBuffalo => 'Buffalo';
+
+  @override
+  String get pictureRooster => 'Rooster';
+
+  @override
+  String get pictureFrog => 'Frog';
+
+  @override
+  String get pictureMountain => 'Mountain';
+
+  @override
+  String get pictureRainbow => 'Rainbow';
+
+  @override
+  String get pictureRice => 'Rice';
+
+  @override
+  String get pictureBanana => 'Banana';
+
+  @override
+  String get pictureMango => 'Mango';
+
+  @override
+  String get pictureCorn => 'Corn';
+
+  @override
+  String get colourDarkBlue => 'Dark blue';
+
+  @override
+  String get colourPurple => 'Purple';
+
+  @override
+  String get colourRed => 'Red';
+
+  @override
+  String get colourOrange => 'Orange';
+
+  @override
+  String get colourLightGreen => 'Light green';
+
+  @override
+  String get colourPaleYellow => 'Pale yellow';
+
+  @override
+  String speakerPicture(String picture, String colour) {
+    return '$picture, $colour';
+  }
+
+  @override
+  String get changePicture => 'Change picture';
+
+  @override
+  String get choosePicture => 'Choose a picture and a colour. They show beside the number, to find it by.';
 }

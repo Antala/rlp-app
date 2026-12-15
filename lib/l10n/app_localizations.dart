@@ -876,6 +876,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refused by the server ({code}).'**
   String refusalOther(String code);
+
+  /// No description provided for @pictureBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird'**
+  String get pictureBird;
+
+  /// No description provided for @pictureFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get pictureFish;
+
+  /// No description provided for @pictureTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get pictureTree;
+
+  /// No description provided for @pictureFlower.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower'**
+  String get pictureFlower;
+
+  /// No description provided for @pictureMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get pictureMoon;
+
+  /// No description provided for @pictureSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get pictureSun;
+
+  /// No description provided for @pictureStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get pictureStar;
+
+  /// No description provided for @pictureLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get pictureLeaf;
+
+  /// No description provided for @pictureButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'Butterfly'**
+  String get pictureButterfly;
+
+  /// No description provided for @pictureElephant.
+  ///
+  /// In en, this message translates to:
+  /// **'Elephant'**
+  String get pictureElephant;
+
+  /// No description provided for @pictureTurtle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turtle'**
+  String get pictureTurtle;
+
+  /// No description provided for @pictureRabbit.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbit'**
+  String get pictureRabbit;
+
+  /// No description provided for @pictureCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cat'**
+  String get pictureCat;
+
+  /// No description provided for @pictureDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Dog'**
+  String get pictureDog;
+
+  /// No description provided for @pictureHorse.
+  ///
+  /// In en, this message translates to:
+  /// **'Horse'**
+  String get pictureHorse;
+
+  /// No description provided for @pictureBuffalo.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffalo'**
+  String get pictureBuffalo;
+
+  /// No description provided for @pictureRooster.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooster'**
+  String get pictureRooster;
+
+  /// No description provided for @pictureFrog.
+  ///
+  /// In en, this message translates to:
+  /// **'Frog'**
+  String get pictureFrog;
+
+  /// No description provided for @pictureMountain.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain'**
+  String get pictureMountain;
+
+  /// No description provided for @pictureRainbow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainbow'**
+  String get pictureRainbow;
+
+  /// No description provided for @pictureRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice'**
+  String get pictureRice;
+
+  /// No description provided for @pictureBanana.
+  ///
+  /// In en, this message translates to:
+  /// **'Banana'**
+  String get pictureBanana;
+
+  /// No description provided for @pictureMango.
+  ///
+  /// In en, this message translates to:
+  /// **'Mango'**
+  String get pictureMango;
+
+  /// No description provided for @pictureCorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Corn'**
+  String get pictureCorn;
+
+  /// No description provided for @colourDarkBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark blue'**
+  String get colourDarkBlue;
+
+  /// No description provided for @colourPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get colourPurple;
+
+  /// No description provided for @colourRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colourRed;
+
+  /// No description provided for @colourOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colourOrange;
+
+  /// No description provided for @colourLightGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Light green'**
+  String get colourLightGreen;
+
+  /// No description provided for @colourPaleYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pale yellow'**
+  String get colourPaleYellow;
+
+  /// A speaker's picture and the colour behind it, as a screen reader says them.
+  ///
+  /// In en, this message translates to:
+  /// **'{picture}, {colour}'**
+  String speakerPicture(String picture, String colour);
+
+  /// No description provided for @changePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Change picture'**
+  String get changePicture;
+
+  /// No description provided for @choosePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture and a colour. They show beside the number, to find it by.'**
+  String get choosePicture;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

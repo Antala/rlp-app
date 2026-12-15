@@ -386,5 +386,49 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pictureBird": "Bird",
+  "pictureFish": "Fish",
+  "pictureTree": "Tree",
+  "pictureFlower": "Flower",
+  "pictureMoon": "Moon",
+  "pictureSun": "Sun",
+  "pictureStar": "Star",
+  "pictureLeaf": "Leaf",
+  "pictureButterfly": "Butterfly",
+  "pictureElephant": "Elephant",
+  "pictureTurtle": "Turtle",
+  "pictureRabbit": "Rabbit",
+  "pictureCat": "Cat",
+  "pictureDog": "Dog",
+  "pictureHorse": "Horse",
+  "pictureBuffalo": "Buffalo",
+  "pictureRooster": "Rooster",
+  "pictureFrog": "Frog",
+  "pictureMountain": "Mountain",
+  "pictureRainbow": "Rainbow",
+  "pictureRice": "Rice",
+  "pictureBanana": "Banana",
+  "pictureMango": "Mango",
+  "pictureCorn": "Corn",
+  "colourDarkBlue": "Dark blue",
+  "colourPurple": "Purple",
+  "colourRed": "Red",
+  "colourOrange": "Orange",
+  "colourLightGreen": "Light green",
+  "colourPaleYellow": "Pale yellow",
+  "speakerPicture": "{picture}, {colour}",
+  "@speakerPicture": {
+    "description": "A speaker's picture and the colour behind it, as a screen reader says them.",
+    "placeholders": {
+      "picture": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "changePicture": "Change picture",
+  "choosePicture": "Choose a picture and a colour. They show beside the number, to find it by."
 }

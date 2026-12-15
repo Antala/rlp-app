@@ -18,6 +18,7 @@ import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/record_cue.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
+import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/upload_item.dart';
 import 'package:rlp_app/l10n/app_localizations.dart';
 import 'package:rlp_app/services/model_store.dart';
@@ -31,6 +32,7 @@ import 'package:rlp_app/ui/record_clip_screen.dart';
 import 'package:rlp_app/ui/record_screens.dart';
 import 'package:rlp_app/ui/register_speaker_screen.dart';
 import 'package:rlp_app/ui/settings_screen.dart';
+import 'package:rlp_app/ui/speaker_badge.dart';
 import 'package:rlp_app/ui/speakers_screen.dart';
 import 'package:rlp_app/ui/uploads_screen.dart';
 import 'package:rlp_app/ui/common.dart';
@@ -1012,6 +1014,7 @@ void main() {
     expect(find.text(id), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+    await settleFiles(tester);
     await tester.pumpAndSettle();
     expect(find.text('Keep this number'), findsNothing);
     expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
@@ -1394,6 +1397,180 @@ void main() {
     testWidgets('an empty collection says there is nothing to upload', (tester) async {
       await tester.pumpWidget(app(const UploadsScreen()));
       expect(find.text('Nothing recorded yet.'), findsOneWidget);
+    });
+  });
+
+  group('Speaker pictures', () {
+    const bird = (picture: SpeakerPicture.bird, colour: SpeakerColour.darkBlue);
+    const fish = (picture: SpeakerPicture.fish, colour: SpeakerColour.orange);
+
+    Future<void> twoSpeakers(WidgetTester tester) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb'));
+      await tester.runAsync(() async {
+        await services.pictures.choose('spk-aaaaaa', bird);
+        await services.pictures.choose('spk-bbbbbb', fish);
+      });
+    }
+
+    Finder badge(String label) =>
+        find.descendant(of: find.byType(SpeakerBadge), matching: find.bySemanticsLabel(label));
+
+    testWidgets('a badge reads as its picture and colour', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await tester.pumpWidget(app(const SpeakersScreen()));
+
+      final badges = find.byWidgetPredicate((widget) => widget is SpeakerBadge && widget.speakerId == 'spk-aaaaaa');
+      expect(tester.getSemantics(badges), matchesSemantics(label: 'Bird, Dark blue', isImage: true));
+      semantics.dispose();
+    });
+
+    testWidgets('the speaker picker shows each speaker\'s picture beside their number', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await tester.pumpWidget(app(const RecordStartScreen()));
+
+      expect(badge('Bird, Dark blue'), findsOneWidget);
+      expect(badge('Fish, Orange'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('the record screens show the speaker\'s picture beside their number', (tester) async {
+      useTallView(tester);
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await tester.pumpWidget(app(const RecordStartScreen()));
+      await tester.tap(find.text('spk-aaaaaa'));
+      await tester.pumpAndSettle();
+      expect(badge('Bird, Dark blue'), findsOneWidget);
+      expect(badge('Fish, Orange'), findsNothing);
+
+      await tester.tap(find.text('Free speech'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RecordClipScreen), findsOneWidget);
+      expect(find.descendant(of: find.byType(AppBar).last, matching: badge('Bird, Dark blue')), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('checking shows the checker\'s picture beside their number', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await addRecording(tester, recording('r1', 'spk-aaaaaa', text: 'ꤊꤢ'));
+      await tester.pumpWidget(app(const ValidateStartScreen()));
+      await tester.tap(find.text('spk-bbbbbb'));
+      await tester.pumpAndSettle();
+
+      expect(find.descendant(of: find.byType(AppBar), matching: badge('Fish, Orange')), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('the speakers screen shows each current speaker\'s picture, and none for a withdrawn one', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await register(tester, speaker('spk-cccccc'));
+      await tester.runAsync(() => services.withdraw('spk-bbbbbb'));
+      await tester.pumpWidget(app(const SpeakersScreen()));
+
+      expect(badge('Bird, Dark blue'), findsOneWidget);
+      expect(badge('Fish, Orange'), findsNothing);
+      final derived = derivedChoice('spk-cccccc');
+      final label = '${derived.picture.name[0].toUpperCase()}${derived.picture.name.substring(1)}';
+      expect(find.bySemanticsLabel(RegExp('^$label, ')), findsOneWidget, reason: 'a speaker without a choice');
+      expect(find.byType(SpeakerBadge), findsNWidgets(2));
+      semantics.dispose();
+    });
+
+    testWidgets('uploads show each recording\'s speaker picture beside their number', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await addRecording(tester, recording('r1', 'spk-aaaaaa'));
+      await addRecording(tester, recording('r2', 'spk-bbbbbb'));
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      expect(badge('Bird, Dark blue'), findsOneWidget);
+      expect(badge('Fish, Orange'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('registration offers only pictures no other speaker on this phone holds, and keeps the choice', (
+      tester,
+    ) async {
+      useTallView(tester);
+      await twoSpeakers(tester);
+      await openOverBlank(tester, const RegisterSpeakerScreen());
+      final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+      await tester.tap(find.text('Used to train speech and translation tools'));
+      await tester.pump();
+      await recordConfirmation(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Dark blue'));
+      await settleFiles(tester);
+      expect(find.byTooltip('Bird'), findsNothing);
+      expect(find.byTooltip('Rabbit'), findsOneWidget);
+      await tester.tap(find.byTooltip('Orange'));
+      await settleFiles(tester);
+      expect(find.byTooltip('Fish'), findsNothing);
+      await tester.tap(find.byTooltip('Rabbit'));
+      await settleFiles(tester);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+      await settleFiles(tester);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
+      expect(services.pictures.chosen[id], (picture: SpeakerPicture.rabbit, colour: SpeakerColour.orange));
+    });
+
+    testWidgets('registration keeps the picture shown when none is chosen', (tester) async {
+      useTallView(tester);
+      await openOverBlank(tester, const RegisterSpeakerScreen());
+      final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
+      await tester.tap(find.text('Used to train speech and translation tools'));
+      await tester.pump();
+      await recordConfirmation(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await settleUntil(tester, () => find.text('Keep this number').evaluate().isNotEmpty);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+      await settleFiles(tester);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
+      expect(services.pictures.chosen[id], derivedChoice(id));
+    });
+
+    testWidgets('tapping a speaker\'s picture changes it, offering only free pictures, and the change is kept', (
+      tester,
+    ) async {
+      useTallView(tester);
+      final semantics = tester.ensureSemantics();
+      await twoSpeakers(tester);
+      await tester.pumpWidget(app(const SpeakersScreen()));
+
+      await tester.tap(find.ancestor(of: badge('Bird, Dark blue'), matching: find.byTooltip('Change picture')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Orange'));
+      await settleFiles(tester);
+      expect(find.byTooltip('Fish'), findsNothing);
+      await tester.tap(find.byTooltip('Rooster'));
+      await settleFiles(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+      await tester.pumpAndSettle();
+
+      const rooster = (picture: SpeakerPicture.rooster, colour: SpeakerColour.orange);
+      const changed = 'spk-aaaaaa';
+      expect(services.pictures.chosen[changed], rooster);
+      expect(badge('Rooster, Orange'), findsOneWidget);
+      final reopened = await tester.runAsync(
+        () => SpeakerPictureStore.open(File('${root.path}/collection/pictures.json'), speakers: {changed}),
+      );
+      expect(reopened!.chosen[changed], rooster);
+      semantics.dispose();
     });
   });
 }

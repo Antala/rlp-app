@@ -8,6 +8,7 @@ import '../domain/recording_progress.dart';
 import '../domain/recording.dart';
 import '../domain/speaker.dart';
 import 'common.dart';
+import 'speaker_badge.dart';
 import 'milestone_celebration.dart';
 import 'record_clip_screen.dart';
 import 'speaker_picker.dart';
@@ -60,7 +61,7 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
         title: Text(strings.chooseMode),
         actions: [
           ActionChip(
-            avatar: const Icon(Icons.badge),
+            avatar: SpeakerBadge(speakerId: speaker.id, radius: 12),
             label: Text(speaker.id),
             onPressed: () => setState(() => _speaker = null),
           ),

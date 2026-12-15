@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../domain/speaker.dart';
 import 'common.dart';
+import 'speaker_badge.dart';
 import 'register_speaker_screen.dart';
 
 /// Lists consented speakers to pick from, with a way to register a new one,
@@ -39,7 +40,7 @@ class SpeakerPicker extends StatelessWidget {
         for (final speaker in speakers)
           Card(
             child: ListTile(
-              leading: const Icon(Icons.badge, size: 36),
+              leading: SpeakerBadge(speakerId: speaker.id, radius: 24),
               title: Text(speaker.id, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontFamily: 'monospace')),
               subtitle: Text(varietyLabel(context, speaker.variety)),
               onTap: () => onPicked(speaker),
