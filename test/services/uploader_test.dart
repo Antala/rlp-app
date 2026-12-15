@@ -487,6 +487,16 @@ void main() {
     expect(backend.requests, hasLength(asked));
   });
 
+  test('stopping during a pass sends nothing more', () async {
+    await store.registerSpeaker(speaker(alice));
+    ledger.revision.addListener(() {
+      if (ledger.sentSpeakers.contains(alice)) uploader.stop();
+    });
+
+    await uploader.upload();
+    expect(sent(), isEmpty);
+  });
+
   test('a phone killed mid-upload sends only what the server has not acknowledged', () async {
     await store.registerSpeaker(speaker(alice));
     await store.addRecording(recording(clip, alice), await wav('clip'));
