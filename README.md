@@ -4,6 +4,13 @@ An offline phrasebook and speech collection app for refugee languages with no ex
 
 Every recording does double duty: a volunteer can play it in a doctor's visit today, and it becomes training data for speech recognition and translation later. The export feeds the sibling `rlp-asr` pipeline.
 
+## Documentation
+
+- [Installing the app and joining a server](docs/install.md): for organisers setting up phones for a community.
+- [User guide](docs/user-guide.md): for organisers, volunteers and speakers using the app, task by task with screenshots.
+
+The rest of this README is for developers.
+
 ## Features
 
 - **Language packs as data.** Each language is one JSON file in `assets/languages/`; the Dart code knows nothing about Karenni. Adding a language means adding a pack.
