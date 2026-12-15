@@ -497,8 +497,15 @@ void main() {
     );
     backend.requests.clear();
 
+    // Wait for the saved ledger a restarted phone would read, not the one in memory.
+    final saved = File('${root.path}/collection/sync.json');
+    var reopenedLedger = await SyncLedger.open(saved);
+    for (var i = 0; i < 200 && reopenedLedger.stateOf(SpeakerUpload(speaker(alice))) != UploadState.uploaded; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      reopenedLedger = await SyncLedger.open(saved);
+    }
+    expect(reopenedLedger.stateOf(SpeakerUpload(speaker(alice))), UploadState.uploaded);
     final reopened = await CollectionStore.open(Directory('${root.path}/collection'));
-    final reopenedLedger = await SyncLedger.open(File('${root.path}/collection/sync.json'));
     await uploaderFor(reopened, reopenedLedger).upload();
 
     expect(sent(), ['recordings/$clip', 'recordings/$clip/audio']);
