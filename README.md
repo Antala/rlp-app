@@ -45,6 +45,8 @@ flutter run -d <ios-device>
 
 `make test-sync DEVICE=<simulator-id> JOIN='<join text>'` runs the app on a booted iOS simulator against a running `rlp-backend` at `http://localhost`. It pastes the join text, registers two made-up speakers, uploads their silent clips, withdraws one, and prints both speaker numbers so the server's snapshot can be checked. Get the join text from the backend's `enrol --label sim`; each text joins once. The test keeps its collection and token in a temporary folder and memory, never the Keychain.
 
+`make test-acceptance DEVICE=<simulator-id> JOIN='<join text>' HANDSHAKE=<directory>` is the end-to-end acceptance: a privacy officer's withdrawal met by a 410, a withdrawal on the phone, and rejoining as the same device. It waits at each step for whoever runs the backend to answer through files in `HANDSHAKE`, as the test's doc comment sets out.
+
 ## Speech model
 
 The app uses [Meta Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) 300M CTC, int8, as converted by [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/index.html). It is trained on **Western Kayah (`kyu_Kali`) only** and writes Kayah Li script; output for Eastern Kayah or Kayan speech is a rough draft at best. It is not bundled: it is about 350 MB.

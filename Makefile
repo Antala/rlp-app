@@ -1,4 +1,4 @@
-.PHONY: test coverage test-model test-sync
+.PHONY: test coverage test-model test-sync test-acceptance
 
 # Unpacked sherpa-onnx Omnilingual model, kept outside the repository.
 RLP_ASR_MODEL_DIR ?= $(HOME)/.cache/rlp-app-dev/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
@@ -20,3 +20,7 @@ test-model:
 # JOIN is the text the backend's `enrol` command prints.
 test-sync:
 	flutter test integration_test/sync_test.dart -d $(DEVICE) --dart-define=RLP_JOIN='$(JOIN)'
+
+# The end-to-end acceptance against a running backend; the test waits on files in HANDSHAKE, as its doc comment says.
+test-acceptance:
+	flutter test integration_test/sync_test.dart -d $(DEVICE) --dart-define=RLP_JOIN='$(JOIN)' --dart-define=RLP_HANDSHAKE=$(HANDSHAKE)
