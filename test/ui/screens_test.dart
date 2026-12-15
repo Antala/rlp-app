@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -1099,6 +1100,53 @@ void main() {
     expect(find.text('Placeholder explanation: not for real use'), findsOneWidget);
     expect(find.byTooltip('Play'), findsNothing);
     expect(find.textContaining('paper'), findsNothing);
+  });
+
+  group('a placeholder explanation', () {
+    const registrationOff = 'Registration is off until the community agrees the explanation.';
+
+    Future<FilledButton> completeForm(WidgetTester tester, {required bool debug}) async {
+      useTallView(tester);
+      await tester.pumpWidget(app(RegisterSpeakerScreen(debug: debug)));
+      await tester.tap(find.text('Used to train speech and translation tools'));
+      await tester.pump();
+      await recordConfirmation(tester);
+      return tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save'));
+    }
+
+    test('is a debug build only when Flutter says so', () {
+      expect(const RegisterSpeakerScreen().debug, kDebugMode);
+    });
+
+    testWidgets('keeps Save disabled outside a debug build, saying why', (tester) async {
+      expect((await completeForm(tester, debug: false)).onPressed, isNull);
+      expect(find.text('Placeholder explanation: not for real use'), findsOneWidget);
+      expect(find.text(registrationOff), findsOneWidget);
+    });
+
+    testWidgets('still allows Save in a debug build', (tester) async {
+      expect((await completeForm(tester, debug: true)).onPressed, isNotNull);
+      expect(find.text('Placeholder explanation: not for real use'), findsOneWidget);
+      expect(find.text(registrationOff), findsNothing);
+    });
+
+    testWidgets('once agreed, allows Save outside a debug build', (tester) async {
+      useEditedPack((json) {
+        json['consent_explanation'] = {
+          'version': 'agreed-1',
+          'english': 'A made-up explanation in English.',
+          'languages': {
+            for (final language in ['kyu', 'eky', 'pdu'])
+              language: {
+                'text': 'Made-up explanation for $language',
+                'audio': {'file': 'assets/consent/$language.wav', 'bytes': 64, 'sha256': '0' * 64},
+              },
+          },
+        };
+      });
+      expect((await completeForm(tester, debug: false)).onPressed, isNotNull);
+      expect(find.text(registrationOff), findsNothing);
+    });
   });
 
   testWidgets('registration shows the explanation in the speaker\'s language and offers to play it', (tester) async {
