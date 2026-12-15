@@ -15,7 +15,7 @@ Verify with `make test`, `flutter analyze`, and `make coverage`; build with `flu
 - The export zip is a contract with `rlp-asr`. A change to it lands in both repos on one branch, app first.
 - The export rows are also the upload API, a contract with `rlp-backend` (`docs/api.md` there).
 - Every voice on the phone lives in the collection store or in scratch space, and both delete what a withdrawal or an abandoned recording leaves. A new place that holds audio, an export or a transcript joins that cleanup.
-- `lib/domain/consent_policy.dart` decides who may be registered, recorded and played. Loosening it is a community decision, not a fix.
+- `lib/domain/consent_policy.dart` decides who may be registered, recorded, played and checked. Loosening it is a community decision, not a fix.
 - A language is a pack, not code. Model files in a pack carry their byte size and sha256, checked before install.
 - Tests use generated audio and made-up text. Never commit a recording, a transcript or an export.
 
