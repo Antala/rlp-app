@@ -18,6 +18,7 @@ import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
 import 'package:rlp_app/services/uploader.dart';
 
+import 'support/colliding_ids.dart';
 import 'support/fakes.dart';
 import 'support/wav_fixture.dart';
 
@@ -150,16 +151,23 @@ void main() {
     expect(connected, hasLength(1));
   });
 
-  test('a Keychain that cannot be read leaves the phone not joined', () async {
+  /// Puts the app's directories under [root], for [AppServices.load], with a Keychain that answers [keychain].
+  void fakePlatform({Future<Object?> Function()? keychain}) {
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     const paths = MethodChannel('plugins.flutter.io/path_provider');
-    const keychain = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+    const secrets = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
     messenger.setMockMethodCallHandler(paths, (call) async => '${root.path}/${call.method}');
-    messenger.setMockMethodCallHandler(keychain, (call) async => throw PlatformException(code: 'locked'));
+    messenger.setMockMethodCallHandler(secrets, (call) async => keychain?.call());
     addTearDown(() {
       messenger.setMockMethodCallHandler(paths, null);
-      messenger.setMockMethodCallHandler(keychain, null);
+      messenger.setMockMethodCallHandler(secrets, null);
     });
+  }
+
+  Directory loadedCollection() => Directory('${root.path}/getApplicationDocumentsDirectory/collections/karenni');
+
+  test('a Keychain that cannot be read leaves the phone not joined', () async {
+    fakePlatform(keychain: () async => throw PlatformException(code: 'locked'));
 
     final services = await AppServices.load();
     addTearDown(services.dispose);
@@ -170,16 +178,8 @@ void main() {
   });
 
   test('starting deletes the pictures of speakers who are not current, as after an interrupted withdrawal', () async {
-    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    const paths = MethodChannel('plugins.flutter.io/path_provider');
-    const keychain = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
-    messenger.setMockMethodCallHandler(paths, (call) async => '${root.path}/${call.method}');
-    messenger.setMockMethodCallHandler(keychain, (call) async => null);
-    addTearDown(() {
-      messenger.setMockMethodCallHandler(paths, null);
-      messenger.setMockMethodCallHandler(keychain, null);
-    });
-    final collection = Directory('${root.path}/getApplicationDocumentsDirectory/collections/karenni');
+    fakePlatform();
+    final collection = loadedCollection();
     final store = await CollectionStore.open(collection);
     await store.registerSpeaker(madeUp('spk-0a1b2c'));
     await store.registerSpeaker(madeUp('spk-3d4e5f'));
@@ -196,5 +196,71 @@ void main() {
     addTearDown(services.dispose);
 
     expect(services.pictures.chosen.keys, ['spk-0a1b2c']);
+  });
+
+  test('starting keeps the picture shown to every current speaker who has not chosen one, in one write', () async {
+    fakePlatform();
+    final store = await CollectionStore.open(loadedCollection());
+    for (final id in ['spk-0a1b2c', 'spk-3d4e5f', 'spk-6a7b8c', 'spk-9c8d7e']) {
+      await store.registerSpeaker(madeUp(id));
+    }
+    await store.withdraw('spk-6a7b8c');
+    const chosen = (picture: SpeakerPicture.fish, colour: SpeakerColour.red);
+    final pictures = await SpeakerPictureStore.open(
+      File('${loadedCollection().path}/pictures.json'),
+      speakers: {'spk-9c8d7e'},
+    );
+    await pictures.choose('spk-9c8d7e', chosen);
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(services.pictures.chosen, services.speakerPictures);
+    expect(services.pictures.chosen.keys, unorderedEquals(['spk-0a1b2c', 'spk-3d4e5f', 'spk-9c8d7e']));
+    expect(services.pictures.chosen['spk-9c8d7e'], chosen);
+    expect(services.pictures.revision.value, 1);
+    final reopened = await SpeakerPictureStore.open(
+      File('${loadedCollection().path}/pictures.json'),
+      speakers: {'spk-0a1b2c', 'spk-3d4e5f', 'spk-9c8d7e'},
+    );
+    expect(reopened.chosen, services.speakerPictures);
+  });
+
+  test('a speaker whose derived picture another held keeps the one shown when that speaker withdraws', () async {
+    fakePlatform();
+    final (earlier, later) = collidingIds();
+    final store = await CollectionStore.open(loadedCollection());
+    await store.registerSpeaker(madeUp(earlier));
+    await store.registerSpeaker(madeUp(later));
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+    final shown = services.speakerPictures[later];
+    expect(shown, isNot(derivedChoice(later)));
+
+    await services.withdraw(earlier);
+
+    expect(services.speakerPictures[later], shown);
+  });
+
+  test('registering succeeds when the picture cannot be written', () async {
+    final services = await open();
+    Directory('${services.store.root.path}/pictures.json').createSync();
+
+    await services.registerSpeaker(madeUp('spk-0a1b2c'));
+
+    expect(services.store.speaker('spk-0a1b2c'), isNotNull);
+  });
+
+  test('starting opens when the pictures cannot be written', () async {
+    fakePlatform();
+    final store = await CollectionStore.open(loadedCollection());
+    await store.registerSpeaker(madeUp('spk-0a1b2c'));
+    Directory('${loadedCollection().path}/pictures.json').createSync();
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(services.speakerPictures.keys, ['spk-0a1b2c']);
   });
 }
