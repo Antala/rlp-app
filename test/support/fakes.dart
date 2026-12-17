@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/domain/join_code.dart';
@@ -80,6 +80,17 @@ class MemorySecretStore implements SecretStore {
 
   @override
   Future<void> delete(String key) async => values.remove(key);
+}
+
+/// A [MemorySecretStore] whose deletes fail as a locked keychain does, until [failDeletes] is cleared.
+class FailingDeleteSecretStore extends MemorySecretStore {
+  var failDeletes = true;
+
+  @override
+  Future<void> delete(String key) async {
+    if (failDeletes) throw PlatformException(code: 'locked');
+    return super.delete(key);
+  }
 }
 
 /// A link that joins any code it is given, or fails with [joinError], without

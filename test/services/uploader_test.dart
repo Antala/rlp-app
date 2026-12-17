@@ -168,7 +168,7 @@ void main() {
     backend.codes.add(code);
     store = await CollectionStore.open(Directory('${root.path}/collection'));
     ledger = await SyncLedger.open(File('${root.path}/collection/sync.json'));
-    link = await BackendLink.open(MemorySecretStore());
+    link = await BackendLink.open(MemorySecretStore(), packId: 'karenni');
     await link.join(JoinCode(server: backend.url, code: code));
     backend.requests.clear();
     timers = [];

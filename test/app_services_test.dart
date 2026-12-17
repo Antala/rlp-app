@@ -151,13 +151,17 @@ void main() {
     expect(connected, hasLength(1));
   });
 
-  /// Puts the app's directories under [root], for [AppServices.load], with a Keychain that answers [keychain].
-  void fakePlatform({Future<Object?> Function()? keychain}) {
+  /// Puts the app's directories under [root], for [AppServices.load], with a Keychain that answers [keychain] and tells [keychainKeys] each key asked for.
+  void fakePlatform({Future<Object?> Function()? keychain, void Function(String key)? keychainKeys}) {
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     const paths = MethodChannel('plugins.flutter.io/path_provider');
     const secrets = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
     messenger.setMockMethodCallHandler(paths, (call) async => '${root.path}/${call.method}');
-    messenger.setMockMethodCallHandler(secrets, (call) async => keychain?.call());
+    messenger.setMockMethodCallHandler(secrets, (call) async {
+      final key = (call.arguments as Map?)?['key'];
+      if (key is String) keychainKeys?.call(key);
+      return keychain?.call();
+    });
     addTearDown(() {
       messenger.setMockMethodCallHandler(paths, null);
       messenger.setMockMethodCallHandler(secrets, null);
@@ -175,6 +179,16 @@ void main() {
     expect(services.link.status.value, LinkStatus.notJoined);
     expect(services.link.credentials, isNull);
     expect(services.ledger.server, isNull);
+  });
+
+  test('the join is kept under the language pack that is open', () async {
+    final keys = <String>{};
+    fakePlatform(keychain: () async => null, keychainKeys: keys.add);
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(keys, containsAll(['backend_server.karenni', 'backend_token.karenni']));
   });
 
   test('starting deletes the pictures of speakers who are not current, as after an interrupted withdrawal', () async {

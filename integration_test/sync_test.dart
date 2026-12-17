@@ -157,7 +157,7 @@ Future<AppServices> startApp(WidgetTester tester) async {
     scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
     settingsFile: File('${root.path}/settings.json'),
     settings: const AppSettings(),
-    link: await BackendLink.open(MemorySecretStore()),
+    link: await BackendLink.open(MemorySecretStore(), packId: pack.id),
     recorder: SilentRecorder(),
   );
   addTearDown(services.dispose);

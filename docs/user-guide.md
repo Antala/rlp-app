@@ -197,6 +197,8 @@ A phone that has not joined a server uploads nothing. Everything stays on the ph
 2. The phone asks "Join *server*?" and shows the server's name. **Join only if it is the server of the data holder the consent explanation names.** Otherwise tap Cancel.
 3. Tap **Join**. Settings now says "Joined" and the server's name.
 
+A join is for the language chosen in Settings. On a phone with more than one language, each language joins a server separately, and leaving or being revoked under one leaves the others as they were.
+
 These pictures come from a test server running on the same computer, which is why the name is "localhost". A real server has its own name.
 
 If the phone says the code was refused, the code has been used or is more than an hour old. Ask for a new one.
@@ -208,7 +210,7 @@ If the phone says the code was refused, the code has been used or is more than a
 1. In **Settings**, tap **Leave**.
 2. Tap **Leave** again to confirm.
 
-The phone stops uploading. Recordings stay on the phone. To join again as the same phone, ask the operator for a **rejoin code**. A new join code would make it a new phone, and the server would then refuse the speakers it already uploaded.
+The phone stops uploading this language's recordings. Recordings stay on the phone. To join again as the same phone, ask the operator for a **rejoin code**. A new join code would make it a new phone, and the server would then refuse the speakers it already uploaded.
 
 If Settings says the server revoked this phone's access, the operator has stopped it uploading. Ask them for a rejoin code.
 

@@ -71,7 +71,7 @@ class AppServices {
       scratch: await ScratchSpace.open(temporary),
       settingsFile: settingsFile,
       settings: settings.copyWith(packId: pack.id),
-      link: await BackendLink.open(const KeychainSecretStore()),
+      link: await BackendLink.open(const KeychainSecretStore(), packId: pack.id),
     );
     try {
       await services.keepShownPictures();
