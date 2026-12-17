@@ -430,6 +430,18 @@ void main() {
     expect(timers, isEmpty);
   });
 
+  test('a token revoked during a pass stops uploading and says the phone is revoked', () async {
+    await store.registerSpeaker(speaker(alice));
+    await store.registerSpeaker(speaker(bryn));
+    backend.reply(401, method: 'PUT', body: {'error': 'unauthorised', 'message': 'Refused.'});
+
+    await uploader.upload();
+
+    expect(sent(), ['speakers/$alice']);
+    expect(link.status.value, LinkStatus.revoked);
+    expect(timers, isEmpty);
+  });
+
   test('a pass that leaves nothing to send ends the failures in a row', () async {
     backend.reply(503, method: 'GET');
     await uploader.upload();
