@@ -30,14 +30,4 @@ Future<void> main() async {
   runApp(RlpApp(services: services));
 }
 
-/// Opens [packId] in place of a pack that cannot be read, and opens it again at the next start.
-Future<void> _openInstead(String packId) async {
-  final services = await AppServices.load(packId: packId);
-  try {
-    await services.rememberPack(packId);
-  } catch (_) {
-    await services.dispose();
-    rethrow;
-  }
-  runApp(RlpApp(services: services));
-}
+Future<void> _openInstead(String packId) async => runApp(RlpApp(services: await AppServices.loadInstead(packId)));

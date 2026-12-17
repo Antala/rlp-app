@@ -221,6 +221,31 @@ void main() {
     expect(unlisted.existsSync(), isTrue);
   });
 
+  test('a pack that cannot be read still has the last run\'s clips cleared away', () async {
+    fakePlatform();
+    final speakers = File('${loadedCollection().path}/speakers.jsonl');
+    await speakers.create(recursive: true);
+    await speakers.writeAsString('[]\n');
+    final clip = File('${root.path}/getTemporaryDirectory/clips/left-behind.wav');
+    await clip.create(recursive: true);
+    await clip.writeAsBytes(silentWav());
+
+    await expectLater(AppServices.load(), throwsA(isA<UnreadablePackException>()));
+
+    expect(clip.existsSync(), isFalse);
+  });
+
+  test('a pack opened in place of an unreadable one is opened again at the next start', () async {
+    fakePlatform();
+    await Directory('${root.path}/getApplicationSupportDirectory').create();
+
+    final services = await AppServices.loadInstead('karenni');
+    addTearDown(services.dispose);
+
+    final settings = File('${root.path}/getApplicationSupportDirectory/settings.json');
+    expect(await settings.readAsString(), contains('karenni'));
+  });
+
   test('an unreadable pack does not repeat what its files hold', () {
     const cause = FormatException('Unexpected character', '{"id":"spk-0a1b2c"');
     final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());

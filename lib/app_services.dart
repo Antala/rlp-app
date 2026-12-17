@@ -74,6 +74,7 @@ class AppServices {
     final chosen = packId ?? settings.packId;
     final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
 
+    final scratch = await ScratchSpace.open(temporary);
     final collection = Directory('${documents.path}/collections/${pack.id}');
     final SyncLedger ledger;
     final CollectionStore store;
@@ -94,7 +95,7 @@ class AppServices {
         speakers: _currentSpeakerIds(store).toSet(),
       ),
       models: ModelStore(Directory('${support.path}/models')),
-      scratch: await ScratchSpace.open(temporary),
+      scratch: scratch,
       settingsFile: settingsFile,
       settings: settings.copyWith(packId: pack.id),
       link: await BackendLink.open(const KeychainSecretStore(), packId: pack.id),
@@ -103,6 +104,18 @@ class AppServices {
       await services.keepShownPictures();
     } on FileSystemException {
       // The next start-up keeps the pictures.
+    }
+    return services;
+  }
+
+  /// Opens [packId] in place of a pack that cannot be read, and opens it again at the next start.
+  static Future<AppServices> loadInstead(String packId) async {
+    final services = await load(packId: packId);
+    try {
+      await services.rememberPack(packId);
+    } catch (_) {
+      await services.dispose();
+      rethrow;
     }
     return services;
   }
