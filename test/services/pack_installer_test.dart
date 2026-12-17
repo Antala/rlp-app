@@ -304,4 +304,13 @@ void main() {
       await expectLater(installer(allowLocalServer: false).published(server.url), throwsFormatException);
     });
   });
+
+  test("leaves another download's staging alone", () async {
+    final other = File('${packs.path}/.staging-0a1b2c3d/pack.json')..createSync(recursive: true);
+
+    await installer().install(server.url);
+
+    expect(other.existsSync(), isTrue);
+    expect(held()..sort(), ['.staging-0a1b2c3d', 'karenni']);
+  });
 }
