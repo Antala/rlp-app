@@ -23,3 +23,9 @@ magick store/screenshots/iphone-6.9/01-home.png -crop 1320x2640+0+200 +repage -a
 ```
 
 Both stores reject a screenshot with an alpha channel: write them with `-alpha off PNG24:`.
+
+## App Review notes
+
+The app opens with no language and asks for one, so each submission's review notes give a language link for the reviewer to paste on Add a language. TODO(community): the Karenni pack's lasting address, once chosen (see `packs/karenni/README.md`).
+
+Language packs are data only: JSON, pictures, audio and TrueType fonts, each checked against the size and SHA-256 the pack lists. They carry no code.

@@ -50,7 +50,7 @@ phrasebook,refugee,language,translate,interpreter,record,voice,community,Karenni
 
 ## App privacy
 
-- App Store privacy label: Data Not Collected. Nothing leaves the phone except through the share sheet, at the user's choice, and the only download is a speech model from the address in the language pack.
+- App Store privacy label: Data Not Collected. Nothing leaves the phone except through the share sheet, at the user's choice, or an upload to a server the user joins under a language. The app downloads a language pack from the address the user scans or pastes, and a speech model from the address in that pack; neither request carries anything about the user. TODO(Toby): confirm the label still fits uploads to a community's own server.
 - Play data safety: no data collected, no data shared. Recordings are stored on the device and the user can delete them.
 - Privacy policy URL: TODO, rlp-app#18.
 
