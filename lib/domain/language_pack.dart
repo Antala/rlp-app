@@ -653,10 +653,11 @@ void _requireFilesListed(LanguagePack pack) {
   var total = 0;
   for (final file in pack.files) {
     if (!listed.add(file.path)) throw LanguagePackException('File ${file.path} is listed twice');
+    // Check each size before adding it, so that the total cannot wrap around.
+    if (file.bytes > packFilesLimit - total) {
+      throw LanguagePackException('The files hold more than ${packFilesLimit ~/ (1024 * 1024)} MiB');
+    }
     total += file.bytes;
-  }
-  if (total > packFilesLimit) {
-    throw LanguagePackException('The files hold more than ${packFilesLimit ~/ (1024 * 1024)} MiB');
   }
   final named = [
     for (final script in pack.scripts)

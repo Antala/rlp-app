@@ -278,6 +278,14 @@ void main() {
       expect(() => parse(json), refusedSaying('MiB'));
     });
 
+    test('refuses files whose sizes would wrap around when added up', () {
+      final json = validPack();
+      for (final file in (json['files'] as List).take(4)) {
+        file['bytes'] = 1 << 62;
+      }
+      expect(() => parse(json), refusedSaying('MiB'));
+    });
+
     test('refuses a font, font licence, consent recording or picture that is not listed', () {
       Map<String, dynamic> script(Map<String, dynamic> json) => (json['scripts'] as List).first as Map<String, dynamic>;
       final unlisted = {
