@@ -95,6 +95,8 @@ class _RlpAppState extends State<RlpApp> {
     next.uploader.start();
     try {
       await previous.dispose();
+    } on Exception {
+      // The new pack is open, so leftovers of the old one do not fail the switch.
     } finally {
       if (mounted) _others = _uploadOthers(next);
     }

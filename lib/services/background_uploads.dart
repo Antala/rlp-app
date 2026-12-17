@@ -48,6 +48,7 @@ class BackgroundUploads {
         );
       } on Exception {
         // Leave out a pack that cannot be read, so that the others still upload.
+        // TODO: tell the user a joined pack cannot be read, as its withdrawals wait until it can.
         continue;
       }
     }

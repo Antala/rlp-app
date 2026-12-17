@@ -257,7 +257,7 @@ void main() {
     expect(connected, isEmpty);
   });
 
-  testWidgets('a pack that fails to close still leaves the others uploading', (tester) async {
+  testWidgets('a pack that fails to close is still switched away from, and uploads in the background', (tester) async {
     join('karenni');
     final services = (await tester.runAsync(() => openPack('karenni', recorder: StuckRecorder())))!;
     opened.remove(services);
@@ -265,13 +265,14 @@ void main() {
     await settleUntil(tester, () => connected.isNotEmpty);
     connected.clear();
 
-    Object? failure;
+    var switched = false;
     unawaited(
-      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('second')
-          .catchError((Object error) => failure = error),
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('second').then((_) => switched = true),
     );
-    await settleUntil(tester, () => failure != null);
+    await settleUntil(tester, () => switched);
+    await tester.pump();
 
+    expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'second');
     await settleUntil(tester, () => packsConnected().contains('karenni'));
     await closeApp(tester);
   });
