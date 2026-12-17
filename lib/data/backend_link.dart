@@ -51,8 +51,8 @@ typedef DeviceCredentials = ({Uri server, String token});
 /// own, so that one community's recordings never go to another's server.
 class BackendLink {
   BackendLink._(this._secrets, String packId, this._server, this._token)
-    : _serverKey = 'backend_server.$packId',
-      _tokenKey = 'backend_token.$packId',
+    : _serverKey = _serverKeyOf(packId),
+      _tokenKey = _tokenKeyOf(packId),
       status = ValueNotifier(_statusOf(_server, _token));
 
   /// Opens the link [packId] keeps in [secrets], or one that is not joined
@@ -60,8 +60,8 @@ class BackendLink {
   static Future<BackendLink> open(SecretStore secrets, {required String packId}) async {
     try {
       await _adoptUnkeyedJoin(secrets, packId);
-      final server = await secrets.read('backend_server.$packId');
-      final token = await secrets.read('backend_token.$packId');
+      final server = await secrets.read(_serverKeyOf(packId));
+      final token = await secrets.read(_tokenKeyOf(packId));
       return BackendLink._(secrets, packId, server == null ? null : Uri.parse(server), token);
     } on PlatformException {
       return BackendLink._(secrets, packId, null, null);
@@ -74,8 +74,8 @@ class BackendLink {
     final server = await secrets.read(_unkeyedServerKey);
     if (server == null) return;
     final token = await secrets.read(_unkeyedTokenKey);
-    await secrets.write('backend_server.$packId', server);
-    if (token != null) await secrets.write('backend_token.$packId', token);
+    await secrets.write(_serverKeyOf(packId), server);
+    if (token != null) await secrets.write(_tokenKeyOf(packId), token);
     await secrets.delete(_unkeyedTokenKey);
     await secrets.delete(_unkeyedServerKey);
   }
@@ -189,6 +189,9 @@ const connectTimeout = Duration(seconds: 20);
 
 const _unkeyedServerKey = 'backend_server';
 const _unkeyedTokenKey = 'backend_token';
+
+String _serverKeyOf(String packId) => '$_unkeyedServerKey.$packId';
+String _tokenKeyOf(String packId) => '$_unkeyedTokenKey.$packId';
 
 /// 256 random bits in unpadded base64url.
 final _tokenPattern = RegExp(r'^rlpd_[A-Za-z0-9_-]{43}$');
