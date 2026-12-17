@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/installed_packs.dart';
+import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/services/clip_player.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
@@ -172,6 +173,20 @@ class FakePackInstaller implements PackInstaller {
     final error = publishedError;
     if (error != null) throw error;
     return publishedPack;
+  }
+
+  /// How many times every installed pack was checked for an update.
+  var updateChecks = 0;
+
+  /// Thrown in place of checking for updates.
+  Object? updateError;
+
+  @override
+  Future<List<LanguagePack>> updateInstalled() async {
+    updateChecks++;
+    final error = updateError;
+    if (error != null) throw error;
+    return const [];
   }
 
   @override

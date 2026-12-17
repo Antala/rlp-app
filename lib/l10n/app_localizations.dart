@@ -1200,6 +1200,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {address}'**
   String consentExplanationFrom(String address);
+
+  /// No description provided for @packUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was updated to version {version}'**
+  String packUpdated(String name, String version);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

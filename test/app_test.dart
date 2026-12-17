@@ -36,12 +36,14 @@ void main() {
   late List<String> connected;
   late MemorySecretStore secrets;
   late List<LanguagePack> packs;
+  late FakePackInstaller installer;
   final opened = <AppServices>[];
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('app');
     connected = [];
     secrets = MemorySecretStore();
+    installer = FakePackInstaller();
     final json = jsonDecode(karenniJson()) as Map<String, dynamic>;
     packs = [
       LanguagePack.parse(jsonEncode(json)),
@@ -71,7 +73,7 @@ void main() {
     final services = AppServices(
       packs: List.of(packs),
       installed: InstalledPack(pack: pack, source: karenniSource, directory: karenniDirectory),
-      installer: FakePackInstaller(),
+      installer: installer,
       store: store,
       ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
       pictures: await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: const {}),
@@ -117,6 +119,50 @@ void main() {
     await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
 
     await settleUntil(tester, () => packsConnected().containsAll({'karenni', 'second'}));
+    await closeApp(tester);
+  });
+
+  testWidgets('checks every installed pack for an update once, after the first frame', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    expect(installer.updateChecks, 1);
+
+    var switched = false;
+    unawaited(
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('second').then((_) => switched = true),
+    );
+    await settleUntil(tester, () => switched);
+    expect(installer.updateChecks, 1);
+    await closeApp(tester);
+  });
+
+  testWidgets('a check for updates that fails leaves the app as it was', (tester) async {
+    installer.updateError = const SocketException('offline');
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    await tester.pump();
+
+    expect(installer.updateChecks, 1);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('a start that updated a pack names it with its new version', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+
+    await tester.pumpWidget(
+      RlpApp(
+        services: services,
+        secrets: secrets,
+        load: load,
+        updated: const [(name: 'Karenni', version: '2026-12-20')],
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Karenni was updated to version 2026-12-20'), findsOneWidget);
     await closeApp(tester);
   });
 

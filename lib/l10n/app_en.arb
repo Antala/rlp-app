@@ -520,5 +520,16 @@
         "type": "String"
       }
     }
+  },
+  "packUpdated": "{name} was updated to version {version}",
+  "@packUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
   }
 }
