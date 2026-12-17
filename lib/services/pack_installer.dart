@@ -50,6 +50,18 @@ class PackAlreadyInstalledException implements Exception {
   String toString() => '${installed.pack.name} is already installed, from ${installed.source.host}';
 }
 
+/// A pack whose id is installed but does not open, from another address or from one that cannot be read,
+/// so that only its own address may replace it.
+class PackInstalledElsewhereException implements Exception {
+  PackInstalledElsewhereException(this.pack);
+
+  /// The pack offered in its place.
+  final LanguagePack pack;
+
+  @override
+  String toString() => '${pack.name} is already installed, from another address';
+}
+
 /// Reads the address of a `pack.json` from text, failing with a [FormatException] unless it uses https.
 ///
 /// [allowLocalServer] also accepts plain http to `localhost` and `127.0.0.1`, for development builds.
@@ -104,6 +116,7 @@ class PackInstaller {
       final pack = LanguagePack.parse(_decodeManifest(manifest));
       final existing = await _installed(pack.id);
       if (existing != null) throw PackAlreadyInstalledException(existing);
+      await _requireReplaceable(pack, address);
       pack.requireLibrary(library);
       await File('${staging.path}/pack.json').writeAsBytes(manifest, flush: true);
       for (final file in pack.files) {
@@ -168,6 +181,20 @@ class PackInstaller {
     } on IOException {
       return null;
     }
+  }
+
+  /// Throws [PackInstalledElsewhereException] unless [pack]'s id is not installed,
+  /// or is installed from [address], which may replace it.
+  Future<void> _requireReplaceable(LanguagePack pack, Uri address) async {
+    final directory = Directory('${packs.path}/${pack.id}');
+    if (!await directory.exists()) return;
+    final Uri source;
+    try {
+      source = await readPackSource(directory);
+    } on LanguagePackException {
+      throw PackInstalledElsewhereException(pack);
+    }
+    if (source != address) throw PackInstalledElsewhereException(pack);
   }
 
   /// Deletes what an interrupted install left, as only one install runs at a time.

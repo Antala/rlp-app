@@ -140,6 +140,10 @@ void main() {
     'no answer': (const SocketException('Connection refused'), 'Could not reach'),
     'no pack there': (PackUnavailableException(404), 'Could not reach'),
     'an invalid pack': (LanguagePackException('Prompt x names missing library picture y.jpg'), 'y.jpg'),
+    'a pack installed from another address that no longer opens': (
+      PackInstalledElsewhereException(karenniPack()),
+      'Karenni is already installed, from another address.',
+    ),
   };
   for (final MapEntry(key: what, value: (error, message)) in failures.entries) {
     testWidgets('$what is explained and opens nothing', (tester) async {

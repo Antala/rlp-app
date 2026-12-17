@@ -100,6 +100,9 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       final installed = already.installed;
       if (joining && installed.source == address) return installed.pack.id;
       _say(strings.addLanguageAlreadyInstalled(installed.pack.name, installed.source.host));
+    } on PackInstalledElsewhereException catch (elsewhere) {
+      // TODO: offer to remove the installed pack, once the app can remove one.
+      _say(strings.addLanguageInstalledElsewhere(elsewhere.pack.name));
     } on PackFormatTooNewException {
       _say(strings.addLanguageTooNew);
     } on LanguagePackException catch (invalid) {

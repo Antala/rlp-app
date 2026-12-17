@@ -1177,6 +1177,12 @@ abstract class AppLocalizations {
   /// **'{language} is already installed, from {server}.'**
   String addLanguageAlreadyInstalled(String language, String server);
 
+  /// No description provided for @addLanguageInstalledElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} is already installed, from another address.'**
+  String addLanguageInstalledElsewhere(String language);
+
   /// No description provided for @consentExplanationFrom.
   ///
   /// In en, this message translates to:

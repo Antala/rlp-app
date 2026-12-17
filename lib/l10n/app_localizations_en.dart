@@ -645,6 +645,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String addLanguageInstalledElsewhere(String language) {
+    return '$language is already installed, from another address.';
+  }
+
+  @override
   String consentExplanationFrom(String server) {
     return 'From $server';
   }

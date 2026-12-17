@@ -53,7 +53,7 @@ Future<InstalledPack> openInstalledPack(Directory directory, {required Set<Strin
   if (pack.id != name) throw LanguagePackException('Pack ${pack.id} is installed as $name');
   pack.requireLibrary(library);
   await requireFilesMatch(directory, pack);
-  return InstalledPack(pack: pack, source: await _readSource(directory), directory: directory);
+  return InstalledPack(pack: pack, source: await readPackSource(directory), directory: directory);
 }
 
 /// Throws [LanguagePackException] unless every file [pack] lists is in [directory] with its size and checksum.
@@ -71,7 +71,8 @@ Future<void> requireFilesMatch(Directory directory, LanguagePack pack) async {
 
 String _nameOf(Directory directory) => directory.uri.pathSegments.lastWhere((part) => part.isNotEmpty);
 
-Future<Uri> _readSource(Directory directory) async {
+/// The address the pack in [directory] was installed from, failing with [LanguagePackException] when it cannot be read.
+Future<Uri> readPackSource(Directory directory) async {
   final file = File('${directory.path}/$sourceFileName');
   try {
     final json = jsonDecode(await file.readAsString());

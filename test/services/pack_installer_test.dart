@@ -220,13 +220,42 @@ void main() {
     expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
   });
 
-  test('replaces an installed pack that no longer opens', () async {
-    final broken = installKarenni(packs);
+  test('replaces an installed pack that no longer opens, from the address it came from', () async {
+    final broken = installKarenni(packs, source: server.url);
     File('${broken.path}/fonts/noto-sans-kayah-li-ofl.txt').writeAsStringSync('changed');
 
     await installer().install(server.url);
 
     expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
+  });
+
+  group('refuses to replace an installed pack that no longer opens, and leaves it as it was,', () {
+    const licence = 'fonts/noto-sans-kayah-li-ofl.txt';
+
+    Future<void> expectRefused(Directory broken) async {
+      await expectLater(
+        installer().install(server.url),
+        throwsA(isA<PackInstalledElsewhereException>().having((error) => error.pack.id, 'id', 'karenni')),
+      );
+      expect(File('${broken.path}/$licence').readAsStringSync(), 'changed');
+      expect(held(), ['karenni']);
+    }
+
+    test('when it came from another address', () async {
+      final broken = installKarenni(packs, source: Uri.parse('https://elsewhere.example/pack.json'));
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      await expectRefused(broken);
+    });
+
+    test('when the address it came from cannot be read', () async {
+      final broken = installKarenni(packs, source: server.url);
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      File('${broken.path}/$sourceFileName').writeAsStringSync('not json');
+      await expectRefused(broken);
+
+      File('${broken.path}/$sourceFileName').deleteSync();
+      await expectRefused(broken);
+    });
   });
 
   test('finds the pack a server publishes at the address a join code gives', () {
