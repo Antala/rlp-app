@@ -64,10 +64,10 @@ Consent is taken on the phone. The app shows the consent explanation, and plays 
 
 If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation, and Save stays grey: registration is off until they do. A debug build still lets you save, for testing only; do not register real speakers on it.
 
-<img src="images/register-speaker.png" alt="Registering a speaker: the consent explanation, the three choices and the spoken confirmation" width="300"> <img src="images/speaker-number.png" alt="The new speaker number, with a picture and colour to choose" width="300">
+<img src="images/register-speaker.png" alt="Registering a speaker: the placeholder warning, the speaker number, the language and the consent explanation" width="300"> <img src="images/speaker-number.png" alt="The new speaker number, with a picture and colour to choose" width="300">
 
 1. Open **Speakers** and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking. A speaker registered from Check who agrees only to the phrasebook is saved, but cannot check, so Check asks again who is checking.
-2. The app makes a new speaker number, such as `spk-75cda1`. It is random and says nothing about the person.
+2. The app makes a new speaker number, such as `spk-960509`. It is random and says nothing about the person.
 3. Under "Which language do they speak?", tap the speaker's language. Choose Other or Not sure if none fits.
 4. Under "Play or read this to the speaker", tap play to play the explanation, or read it to them. Answer their questions.
 5. Under "Their recordings may be:", ask about each use in turn, and tick only what the speaker agrees to. Tick at least one.
