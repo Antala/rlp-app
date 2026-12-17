@@ -101,6 +101,7 @@ class Uploader {
     final client = _client = _connect(credentials);
     sending.value = true;
     try {
+      if (!await _checkDevice(client)) return;
       await _sendPending(client, credentials);
     } finally {
       client.close();
@@ -109,12 +110,31 @@ class Uploader {
     }
   }
 
+  /// Makes pending again whatever the server may have lost to a restore since
+  /// the last pass, and returns whether to go on sending.
+  Future<bool> _checkDevice(SyncClient client) async {
+    final (:outcome, :restoreNumber) = await client.checkDevice();
+    if (outcome case RetryLater(:final after)) {
+      _retryLater(after);
+      return false;
+    }
+    if (outcome is Unauthorised) {
+      await link.markRevoked();
+      return false;
+    }
+    if (outcome is Done && restoreNumber != null) await ledger.observeRestoreNumber(restoreNumber);
+    return !_stopped;
+  }
+
   Future<void> _sendPending(SyncClient client, DeviceCredentials credentials) async {
     final parentsSent = <String>{};
     final withdrawnAs = <({String key, String digest})>{};
     while (!_stopped && link.credentials == credentials) {
       final item = pendingUploads(store, ledger).firstOrNull;
-      if (item == null) return;
+      if (item == null) {
+        _failures = 0;
+        return;
+      }
       // A withdrawal on the phone that left the item as it was would only meet 410 again.
       if (withdrawnAs.contains((key: item.key, digest: item.digest))) return _retryLater(null);
       if (item is SpeakerUpload) await ledger.willSend(item.speakerId);

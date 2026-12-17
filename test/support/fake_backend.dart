@@ -1,13 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
 /// One request as the fake backend saw it.
 typedef SeenRequest = ({String method, String path, String? authorisation, Object? body, Map<String, String?> headers});
 
-/// A canned reply that replaces the fake's own handling of the next request.
-typedef CannedReply = ({int status, Object? body, Map<String, String> headers});
+/// A canned reply that replaces the fake's own handling of the next request with its method, or of any.
+typedef CannedReply = ({String? method, int status, Object? body, Map<String, String> headers});
 
 /// An in-process backend that follows the device API in rlp-backend's
 /// `docs/api.md`, served under `/rlp` so callers must keep the server's path.
@@ -64,9 +65,27 @@ class FakeBackend {
   /// Whether requests are left unanswered.
   var silent = false;
 
-  /// Answers the next request with [status] and [body], whatever it asks.
-  void reply(int status, {Object? body, Map<String, String> headers = const {}}) =>
-      _canned.add((status: status, body: body, headers: headers));
+  /// Sent on every answer to a valid device token, as the server's
+  /// `RLP-Restore-Number`; none when null.
+  String? restoreNumber = _randomRestoreNumber();
+
+  /// Answers the next request with [method], or the next request whatever it
+  /// asks when [method] is null, with [status] and [body].
+  void reply(int status, {String? method, Object? body, Map<String, String> headers = const {}}) =>
+      _canned.add((method: method, status: status, body: body, headers: headers));
+
+  /// Loses every row, every withdrawal and all audio, as restoring a backup
+  /// older than all of them does, and draws a new restore number.
+  void restore() {
+    for (final rows in [speakers, recordings, validations]) {
+      rows.clear();
+    }
+    tombstones.clear();
+    recordingAudio.clear();
+    consentAudio.clear();
+    owners.clear();
+    restoreNumber = _randomRestoreNumber();
+  }
 
   /// Issues a token as if another phone had joined.
   String issueToken() {
@@ -92,9 +111,10 @@ class FakeBackend {
       },
     ));
     if (silent) return;
-    if (_canned.isNotEmpty) {
-      final canned = _canned.removeAt(0);
-      return _send(request, canned.status, canned.body, canned.headers);
+    final canned = _canned.indexWhere((canned) => (canned.method ?? request.method) == request.method);
+    if (canned >= 0) {
+      final (method: _, :status, :body, :headers) = _canned.removeAt(canned);
+      return _send(request, status, body, headers);
     }
     final token = _bearer(request);
     if (revokedTokens.contains(token)) {
@@ -105,7 +125,9 @@ class FakeBackend {
       return _refuseAuthentication(request);
     }
     final (status, body) = _route(request.method, path, token, requests.last.body, bytes);
-    return _send(request, status, body);
+    final number = restoreNumber;
+    if (!tokens.contains(token) || number == null) return _send(request, status, body);
+    return _send(request, status, body, {'rlp-restore-number': number});
   }
 
   /// Revokes every device token issued so far.
@@ -326,6 +348,11 @@ const _recordingFields = {
   'app_version',
 };
 final _sha256Hex = RegExp(r'^[0-9a-f]{64}$');
+
+String _randomRestoreNumber() {
+  final random = Random();
+  return List.generate(32, (_) => random.nextInt(16).toRadixString(16)).join();
+}
 
 const _validationFields = {'recording', 'validator', 'verdict', 'corrected_text'};
 
