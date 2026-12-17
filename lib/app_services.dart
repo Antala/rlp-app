@@ -38,6 +38,7 @@ class AppServices {
     required AppSettings settings,
     required this.link,
     this._recorder,
+    this._player,
     this.sharer = const FileSharer(),
     this.connect = SyncClient.new,
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
@@ -199,10 +200,17 @@ class AppServices {
     }
   }
 
+  /// Releases everything, each part even when another fails to release.
   Future<void> dispose() async {
-    await uploader.close();
-    await _recorder?.dispose();
-    await _player?.dispose();
+    try {
+      await uploader.close();
+    } finally {
+      try {
+        await _recorder?.dispose();
+      } finally {
+        await _player?.dispose();
+      }
+    }
   }
 }
 

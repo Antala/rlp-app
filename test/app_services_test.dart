@@ -13,6 +13,8 @@ import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/language_pack.dart';
+import 'package:rlp_app/services/clip_player.dart';
+import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
@@ -31,7 +33,12 @@ void main() {
 
   tearDown(() => root.delete(recursive: true));
 
-  Future<AppServices> open({BackendLink? link, Connect connect = SyncClient.new}) async {
+  Future<AppServices> open({
+    BackendLink? link,
+    Connect connect = SyncClient.new,
+    ClipRecorder? recorder,
+    ClipPlayer? player,
+  }) async {
     final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
     final store = await CollectionStore.open(Directory('${root.path}/collection'));
     return AppServices(
@@ -49,8 +56,19 @@ void main() {
       settings: const AppSettings(),
       link: link ?? FakeBackendLink(),
       connect: connect,
+      recorder: recorder,
+      player: player,
     );
   }
+
+  test('closing releases the player even when the recorder fails to close', () async {
+    final player = ReleasedPlayer();
+    final services = await open(recorder: StuckRecorder(), player: player);
+
+    await expectLater(services.dispose(), throwsA(isA<FileSystemException>()));
+
+    expect(player.released, isTrue);
+  });
 
   test('disposing creates no recorder or player that was never used', () async {
     final services = await open();

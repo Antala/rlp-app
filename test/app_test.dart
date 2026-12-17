@@ -19,12 +19,6 @@ import 'package:rlp_app/ui/home_screen.dart';
 
 import 'support/fakes.dart';
 
-/// A recorder that cannot be released.
-class StuckRecorder extends SilentRecorder {
-  @override
-  Future<void> dispose() async => throw const FileSystemException('busy');
-}
-
 /// A client whose server answers its device check at once, so that a pass with nothing to send touches no network.
 class QuietClient extends SyncClient {
   QuietClient(super.credentials);
