@@ -1186,8 +1186,8 @@ abstract class AppLocalizations {
   /// No description provided for @consentExplanationFrom.
   ///
   /// In en, this message translates to:
-  /// **'From {server}'**
-  String consentExplanationFrom(String server);
+  /// **'From {address}'**
+  String consentExplanationFrom(String address);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

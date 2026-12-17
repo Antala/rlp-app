@@ -1154,10 +1154,10 @@ void main() {
     expect(find.text(id), findsNothing);
   });
 
-  testWidgets('registration says where the explanation came from', (tester) async {
+  testWidgets('registration gives the full address the explanation came from', (tester) async {
     useTallView(tester);
     await tester.pumpWidget(app(const RegisterSpeakerScreen()));
-    expect(find.text('From packs.example'), findsOneWidget);
+    expect(find.text('From https://packs.example/karenni/pack.json'), findsOneWidget);
   });
 
   testWidgets('the spoken explanation plays from the pack\'s own file', (tester) async {

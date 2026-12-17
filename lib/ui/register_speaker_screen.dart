@@ -135,7 +135,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
           ),
           const SizedBox(height: 16),
           Text(strings.consentExplanationHeading, style: theme.textTheme.titleMedium),
-          Text(strings.consentExplanationFrom(context.services.source.host), style: theme.textTheme.bodySmall),
+          Text(strings.consentExplanationFrom('${context.services.source}'), style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

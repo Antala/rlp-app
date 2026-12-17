@@ -504,10 +504,10 @@
       }
     }
   },
-  "consentExplanationFrom": "From {server}",
+  "consentExplanationFrom": "From {address}",
   "@consentExplanationFrom": {
     "placeholders": {
-      "server": {
+      "address": {
         "type": "String"
       }
     }

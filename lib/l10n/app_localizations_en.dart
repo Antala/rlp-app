@@ -650,7 +650,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String consentExplanationFrom(String server) {
-    return 'From $server';
+  String consentExplanationFrom(String address) {
+    return 'From $address';
   }
 }
