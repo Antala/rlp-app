@@ -265,6 +265,7 @@ void main() {
     addTearDown(services.dispose);
 
     expect(keys, containsAll(['backend_server.karenni', 'backend_token.karenni']));
+    expect(keys, isNot(anyOf(contains('backend_server'), contains('backend_token'))));
   });
 
   test('starting deletes the pictures of speakers who are not current, as after an interrupted withdrawal', () async {

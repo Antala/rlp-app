@@ -181,56 +181,5 @@ void main() {
       expect((await BackendLink.open(secrets, packId: 'karenni')).status.value, LinkStatus.joined);
       expect((await BackendLink.open(secrets, packId: 'second')).status.value, LinkStatus.revoked);
     });
-
-    test('a join kept before joins were per pack moves to the first pack opened', () async {
-      final token = 'rlpd_${'a' * 43}';
-      secrets.values.addAll({'backend_server': backend.url.toString(), 'backend_token': token});
-
-      final karenni = await BackendLink.open(secrets, packId: 'karenni');
-
-      expect(karenni.status.value, LinkStatus.joined);
-      expect(karenni.credentials, (server: backend.url, token: token));
-      expect(secrets.values.keys, isNot(contains('backend_server')));
-      expect(secrets.values.keys, isNot(contains('backend_token')));
-      expect((await BackendLink.open(secrets, packId: 'second')).status.value, LinkStatus.notJoined);
-      expect((await BackendLink.open(secrets, packId: 'karenni')).credentials!.token, token);
-    });
-
-    test('a join kept before joins were per pack never replaces the pack\'s own', () async {
-      final karenni = await BackendLink.open(secrets, packId: 'karenni');
-      await karenni.join(joinCode());
-      secrets.values['backend_server'] = 'https://elsewhere.example';
-
-      final reopened = await BackendLink.open(secrets, packId: 'karenni');
-
-      expect(reopened.credentials, karenni.credentials);
-      expect(secrets.values.keys, isNot(contains('backend_server')));
-    });
-
-    test('a move interrupted by the keychain finishes the next time the pack opens', () async {
-      final token = 'rlpd_${'a' * 43}';
-      final failing = FailingDeleteSecretStore()
-        ..values.addAll({'backend_server': backend.url.toString(), 'backend_token': token});
-
-      expect((await BackendLink.open(failing, packId: 'karenni')).status.value, LinkStatus.notJoined);
-      expect(failing.values['backend_server'], backend.url.toString());
-
-      failing.failDeletes = false;
-      final reopened = await BackendLink.open(failing, packId: 'karenni');
-
-      expect(reopened.credentials, (server: backend.url, token: token));
-      expect(failing.values.keys, isNot(contains('backend_server')));
-      expect(failing.values.keys, isNot(contains('backend_token')));
-    });
-
-    test('a revocation kept before joins were per pack moves too', () async {
-      secrets.values['backend_server'] = backend.url.toString();
-
-      final karenni = await BackendLink.open(secrets, packId: 'karenni');
-
-      expect(karenni.status.value, LinkStatus.revoked);
-      expect(karenni.server, backend.url);
-      expect(secrets.values.keys, isNot(contains('backend_server')));
-    });
   });
 }

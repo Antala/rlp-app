@@ -103,17 +103,6 @@ class ReleasedPlayer implements ClipPlayer {
   Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// A [MemorySecretStore] whose deletes fail as a locked keychain does, until [failDeletes] is cleared.
-class FailingDeleteSecretStore extends MemorySecretStore {
-  var failDeletes = true;
-
-  @override
-  Future<void> delete(String key) async {
-    if (failDeletes) throw PlatformException(code: 'locked');
-    return super.delete(key);
-  }
-}
-
 /// A link that joins any code it is given, or fails with [joinError], without
 /// a server.
 class FakeBackendLink implements BackendLink {
