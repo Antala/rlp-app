@@ -19,6 +19,12 @@ import 'package:rlp_app/ui/home_screen.dart';
 
 import 'support/fakes.dart';
 
+/// A recorder that cannot be released.
+class StuckRecorder extends SilentRecorder {
+  @override
+  Future<void> dispose() async => throw const FileSystemException('busy');
+}
+
 /// A client whose server answers its device check at once, so that a pass with nothing to send touches no network.
 class QuietClient extends SyncClient {
   QuietClient(super.credentials);
@@ -59,7 +65,7 @@ void main() {
   /// The pack whose token each connection used.
   Set<String> packsConnected() => {for (final token in connected) token.substring(5).replaceAll(RegExp(r'a+$'), '')};
 
-  Future<AppServices> openPack(String? packId, {File? settingsFile}) async {
+  Future<AppServices> openPack(String? packId, {File? settingsFile, SilentRecorder? recorder}) async {
     final pack = packs.firstWhere((pack) => pack.id == packId, orElse: () => packs.first);
     final store = await CollectionStore.open(Directory('${collections().path}/${pack.id}'));
     final services = AppServices(
@@ -73,7 +79,7 @@ void main() {
       settingsFile: settingsFile ?? File('${root.path}/settings.json'),
       settings: const AppSettings(),
       link: await BackendLink.open(secrets, packId: pack.id),
-      recorder: SilentRecorder(),
+      recorder: recorder ?? SilentRecorder(),
       connect: (credentials) {
         connected.add(credentials.token);
         return QuietClient(credentials);
@@ -217,7 +223,7 @@ void main() {
 
     await settleUntil(tester, () => packsConnected().contains('karenni'));
     expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'second');
-    expect(unwritable.single.uploader.sending.value, isFalse);
+    expect((unwritable.single.recorder as SilentRecorder).disposed, isTrue);
     await closeApp(tester);
   });
 
@@ -249,5 +255,46 @@ void main() {
     }
 
     expect(connected, isEmpty);
+  });
+
+  testWidgets('a pack that fails to close still leaves the others uploading', (tester) async {
+    join('karenni');
+    final services = (await tester.runAsync(() => openPack('karenni', recorder: StuckRecorder())))!;
+    opened.remove(services);
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    await settleUntil(tester, () => connected.isNotEmpty);
+    connected.clear();
+
+    Object? failure;
+    unawaited(
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('second')
+          .catchError((Object error) => failure = error),
+    );
+    await settleUntil(tester, () => failure != null);
+
+    await settleUntil(tester, () => packsConnected().contains('karenni'));
+    await closeApp(tester);
+  });
+
+  testWidgets('a switch to a pack that does not exist is refused', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+    final loads = <String?>[];
+    Future<AppServices> countedLoad({String? packId}) {
+      loads.add(packId);
+      return load(packId: packId);
+    }
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: countedLoad));
+
+    Object? failure;
+    unawaited(
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('nowhere')
+          .catchError((Object error) => failure = error),
+    );
+    await settleUntil(tester, () => failure != null);
+
+    expect(failure, isA<ArgumentError>());
+    expect(loads, isEmpty);
+    await closeApp(tester);
   });
 }

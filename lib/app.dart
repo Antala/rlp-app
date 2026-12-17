@@ -71,6 +71,7 @@ class _RlpAppState extends State<RlpApp> {
   /// Opens [packId] once any switch under way has finished, so that no collection is ever open twice.
   Future<void> _switchPack(String packId) => _switches.run(() async {
     if (packId == _services.pack.id) return;
+    if (!_services.packs.any((pack) => pack.id == packId)) throw ArgumentError.value(packId, 'packId', 'No such pack');
     // The pack about to open is among the others.
     await (await _others).close();
     AppServices? next;
@@ -92,8 +93,11 @@ class _RlpAppState extends State<RlpApp> {
     final previous = _services;
     setState(() => _services = next!);
     next.uploader.start();
-    await previous.dispose();
-    if (mounted) _others = _uploadOthers(next);
+    try {
+      await previous.dispose();
+    } finally {
+      if (mounted) _others = _uploadOthers(next);
+    }
   });
 
   @override

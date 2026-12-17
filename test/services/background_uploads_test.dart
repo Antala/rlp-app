@@ -90,10 +90,18 @@ void main() {
     )).join(JoinCode(server: backend.url, code: shapelessCode));
     await (await collection('shapeless')).registerSpeaker(speaker(bryn));
     await File('${collections.path}/shapeless/sync.json').writeAsString('{"server": 1}');
+    const misshapenCode = 'EFGHIJKLMNOPQRSTUVWXYZABCD';
+    backend.codes.add(misshapenCode);
+    await (await BackendLink.open(
+      secrets,
+      packId: 'misshapen',
+    )).join(JoinCode(server: backend.url, code: misshapenCode));
+    await (await collection('misshapen')).registerSpeaker(speaker(bryn));
+    await File('${collections.path}/misshapen/speakers.jsonl').writeAsString('[]\n');
     await (await collection('karenni')).registerSpeaker(speaker(alice));
 
     uploads = await BackgroundUploads.open(
-      ['broken', 'garbled', 'shapeless', 'karenni'],
+      ['broken', 'garbled', 'shapeless', 'misshapen', 'karenni'],
       collections: collections,
       secrets: secrets,
       scratch: scratch,
