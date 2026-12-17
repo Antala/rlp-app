@@ -15,12 +15,12 @@ import 'common.dart';
 ///
 /// A join code installs the server's own pack, then joins that server under it.
 class AddLanguageScreen extends StatefulWidget {
-  const AddLanguageScreen({super.key, required this.installer, required this.openLink, required this.open});
+  const AddLanguageScreen({super.key, required this.installer, required this.join, required this.open});
 
   final PackInstaller installer;
 
-  /// The server link kept for a pack id.
-  final Future<BackendLink> Function(String packId) openLink;
+  /// Joins the server [code] names under [packId], failing as [BackendLink.join] does.
+  final Future<void> Function(String packId, JoinCode code) join;
 
   /// Opens the pack installed or joined.
   final Future<void> Function(String packId) open;
@@ -60,9 +60,7 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     final code = _joinCodeIn(text);
     final Uri address;
     try {
-      address = code == null
-          ? parsePackAddress(text, allowLocalServer: kDebugMode)
-          : packAddressOf(code);
+      address = code == null ? parsePackAddress(text, allowLocalServer: kDebugMode) : packAddressOf(code);
     } on FormatException {
       context.showMessage(strings.addLanguageNotUnderstood);
       return;
@@ -138,14 +136,7 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     );
     if (confirmed != true) return false;
     try {
-      await _whileFetching(() async {
-        final link = await widget.openLink(packId);
-        try {
-          await link.join(code);
-        } finally {
-          link.dispose();
-        }
-      });
+      await _whileFetching(() => widget.join(packId, code));
       return true;
     } on JoinRefusedException {
       _say(strings.serverRefused);

@@ -105,9 +105,16 @@ void _addLanguage(BuildContext context) {
     MaterialPageRoute<void>(
       builder: (_) => AddLanguageScreen(
         installer: services.installer,
-        // The open pack's link is the one its screens watch.
-        openLink: (packId) async =>
-            packId == services.pack.id ? services.link : BackendLink.open(secrets, packId: packId),
+        join: (packId, code) async {
+          // The open pack's link is the one its screens watch, so it is joined in place and kept.
+          if (packId == services.pack.id) return services.link.join(code);
+          final link = await BackendLink.open(secrets, packId: packId);
+          try {
+            await link.join(code);
+          } finally {
+            link.dispose();
+          }
+        },
         open: (packId) async {
           await switchPack(packId);
           navigator.popUntil((route) => route.isFirst);

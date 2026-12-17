@@ -169,7 +169,14 @@ class _AddLanguageAppState extends State<AddLanguageApp> {
     return _materialApp(
       AddLanguageScreen(
         installer: widget.installer,
-        openLink: (packId) => BackendLink.open(widget.secrets, packId: packId),
+        join: (packId, code) async {
+          final link = await BackendLink.open(widget.secrets, packId: packId);
+          try {
+            await link.join(code);
+          } finally {
+            link.dispose();
+          }
+        },
         open: _open,
       ),
     );

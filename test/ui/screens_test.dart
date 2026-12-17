@@ -1321,6 +1321,29 @@ void main() {
     expect(find.byType(SettingsScreen), findsNothing);
   });
 
+  testWidgets('a join code from settings for the open language joins its own link and leaves it working', (
+    tester,
+  ) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const HomeScreen(), switchPack: (id) async {}));
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add a language'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byType(TextField),
+      '{"rlp":1,"url":"https://rlp.example","code":"ABCDEFGHIJKLMNOPQRSTUVWXYZ"}',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Join'));
+    await tester.pumpAndSettle();
+
+    expect(link.joined.single.server, Uri.parse('https://rlp.example'));
+    expect(link.disposed, isFalse);
+  });
+
   testWidgets('a language that fails to open is reported and settings stay open', (tester) async {
     final other = LanguagePack.parse(
       karenniJson().replaceFirst('"karenni"', '"other"').replaceFirst('"Karenni"', '"Second pack"'),
