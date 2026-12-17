@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -139,6 +140,7 @@ void main() {
     'a moved address': (PackMovedException(), 'has moved'),
     'no answer': (const SocketException('Connection refused'), 'Could not reach'),
     'no pack there': (PackUnavailableException(404), 'Could not reach'),
+    'a silent server': (TimeoutException('No data'), 'Could not reach'),
     'an invalid pack': (LanguagePackException('Prompt x names missing library picture y.jpg'), 'y.jpg'),
     'a pack installed from another address that no longer opens': (
       PackInstalledElsewhereException(karenniPack()),

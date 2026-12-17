@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -114,6 +115,8 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     } on PackUnavailableException {
       _say(strings.addLanguageUnreachable);
     } on IOException {
+      _say(strings.addLanguageUnreachable);
+    } on TimeoutException {
       _say(strings.addLanguageUnreachable);
     }
     return null;
