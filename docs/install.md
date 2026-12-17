@@ -45,7 +45,7 @@ The app comes with no language. The first time it opens, it shows **Add a langua
 
 The phone downloads the pack and checks every file against the size and checksum the pack lists. If any file differs, it keeps nothing and says so; try again, or tell whoever gave you the link. "Update the app" means the pack is newer than this version of the app reads.
 
-Once installed, the language works with no connection. The server or website the pack comes from sees the phone's internet address when it downloads it; the phone sends nothing else.
+Once installed, the language works with no connection. The server or website the pack comes from sees the phone's internet address when it downloads it, and again each time the app starts, when the phone asks it for a newer version; the phone sends nothing else.
 
 To add another language later: Settings, Language, Add a language.
 
