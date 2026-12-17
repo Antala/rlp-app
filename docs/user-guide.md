@@ -173,7 +173,7 @@ A speaker can withdraw at any time, without giving a reason.
 2. Tap the person icon with a minus at the end of the speaker's row, check the number is right, and tap **Withdraw**.
 3. Or, if the speaker gives you their number, tap the same icon at the top right, type the six characters after `spk-`, and tap **Next**. Check the number is right, and tap **Withdraw**.
 
-This cannot be undone. On this phone it deletes their recordings, their spoken consent, their picture, and every check they made or that was made of their recordings. If the phone has joined a server, the withdrawal is sent the next time the phone is online, and the server deletes them too.
+This cannot be undone. On this phone it deletes their recordings, their spoken consent, their picture, and every check they made or that was made of their recordings. If this language has joined a server, the withdrawal is sent the next time the phone is online, and that server deletes them too.
 
 The withdrawn speaker stays in the list as "Withdrawn", so their number is never used again.
 
