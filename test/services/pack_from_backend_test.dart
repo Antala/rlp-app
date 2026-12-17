@@ -2,9 +2,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/installed_packs.dart';
+import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/services/pack_installer.dart';
 
+import '../support/fakes.dart';
 import '../support/pack_server.dart';
 import '../support/packs.dart';
 
@@ -13,6 +16,9 @@ const packUrl = String.fromEnvironment('RLP_PACK_URL');
 
 /// The address of the rlp-docs starter pack's `pack.json`, served by `make test-app` when given rlp-docs.
 const starterPackUrl = String.fromEnvironment('RLP_STARTER_PACK_URL');
+
+/// A join code issued by a running rlp-backend that serves Karenni, which `make test-app` there passes.
+const joinCodeText = String.fromEnvironment('RLP_JOIN_CODE');
 
 void main() {
   late Directory packs;
@@ -54,5 +60,21 @@ void main() {
     skip: starterPackUrl.isEmpty
         ? 'needs --dart-define=RLP_STARTER_PACK_URL, as make test-app in rlp-backend passes with rlp-docs'
         : false,
+  );
+  test(
+    'joins a backend from its join code under the pack it serves',
+    () async {
+      final code = JoinCode.parse(joinCodeText, allowLocalServer: true);
+      final installed = await installAndOpen('${packAddressOf(code)}');
+      final link = await BackendLink.open(MemorySecretStore(), packId: installed.pack.id);
+      addTearDown(link.dispose);
+
+      await withRealHttp(() => link.join(code));
+
+      expect(installed.pack.id, karenniPack().id);
+      expect(link.status.value, LinkStatus.joined);
+      expect(link.server, code.server);
+    },
+    skip: joinCodeText.isEmpty ? 'needs --dart-define=RLP_JOIN_CODE, as make test-app in rlp-backend passes' : false,
   );
 }
