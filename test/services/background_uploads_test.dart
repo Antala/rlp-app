@@ -62,14 +62,23 @@ void main() {
     expect(backend.speakers.keys, [alice]);
   });
 
-  test('a joined pack whose collection cannot be opened leaves the others uploading', () async {
+  test('a joined pack whose collection cannot be opened or read leaves the others uploading', () async {
     const brokenCode = 'BCDEFGHIJKLMNOPQRSTUVWXYZA';
     backend.codes.add(brokenCode);
     await (await BackendLink.open(secrets, packId: 'broken')).join(JoinCode(server: backend.url, code: brokenCode));
     await File('${collections.path}/broken').writeAsString('not a folder');
+    const garbledCode = 'CDEFGHIJKLMNOPQRSTUVWXYZAB';
+    backend.codes.add(garbledCode);
+    await (await BackendLink.open(secrets, packId: 'garbled')).join(JoinCode(server: backend.url, code: garbledCode));
+    await (await collection('garbled')).registerSpeaker(speaker(bryn));
+    await File('${collections.path}/garbled/sync.json').writeAsString('{');
     await (await collection('karenni')).registerSpeaker(speaker(alice));
 
-    uploads = await BackgroundUploads.open(['broken', 'karenni'], collections: collections, secrets: secrets);
+    uploads = await BackgroundUploads.open(
+      ['broken', 'garbled', 'karenni'],
+      collections: collections,
+      secrets: secrets,
+    );
 
     await until(() => backend.speakers.containsKey(alice));
   });

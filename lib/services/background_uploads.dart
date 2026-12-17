@@ -41,7 +41,7 @@ class BackgroundUploads {
               if (!speaker.withdrawn) speaker.id,
           },
         );
-      } on FileSystemException {
+      } on Exception {
         // Leave this pack until the next start, so that the others still upload.
         continue;
       }
