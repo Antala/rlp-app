@@ -155,7 +155,7 @@ class PackInstaller {
 
   /// Checks every installed pack for an update in turn, as [update] does, and returns those downloaded.
   ///
-  /// Never fails: a pack whose check fails is left as it is.
+  /// A pack whose check fails is left as it is, and the rest are still checked.
   Future<List<LanguagePack>> updateInstalled() async {
     final downloaded = <LanguagePack>[];
     for (final installed in await loadInstalledPacks(packs, library: library)) {

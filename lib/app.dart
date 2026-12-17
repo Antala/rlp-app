@@ -5,11 +5,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app_services.dart';
 import 'data/backend_link.dart';
+import 'data/installed_packs.dart';
 import 'data/serial_queue.dart';
 import 'l10n/app_localizations.dart';
 import 'services/background_uploads.dart';
 import 'services/pack_installer.dart';
 import 'ui/add_language_screen.dart';
+import 'ui/common.dart';
 import 'ui/home_screen.dart';
 import 'ui/unreadable_pack_screen.dart';
 
@@ -19,9 +21,13 @@ class RlpApp extends StatefulWidget {
     required this.services,
     this.secrets = const KeychainSecretStore(),
     this.load = AppServices.load,
+    this.updated = const [],
   });
 
   final AppServices services;
+
+  /// The packs updated as the app started, to tell the volunteer.
+  final List<PackUpdate> updated;
 
   /// Where every pack's server join is kept.
   final SecretStore secrets;
@@ -51,6 +57,16 @@ class _RlpAppState extends State<RlpApp> {
     );
     _services.uploader.start();
     _others = _uploadOthers(_services);
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_checkForUpdates()));
+  }
+
+  /// Downloads any update to an installed pack, to take its place at the next start.
+  Future<void> _checkForUpdates() async {
+    try {
+      await _services.installer.updateInstalled();
+    } on Exception {
+      // The next start checks again.
+    }
   }
 
   @override
@@ -117,9 +133,37 @@ class _RlpAppState extends State<RlpApp> {
       secrets: widget.secrets,
       switchPack: _switchPack,
       unreadablePacks: _unreadable,
-      child: _materialApp(const HomeScreen()),
+      child: _materialApp(_UpdateNotice(updated: widget.updated, child: const HomeScreen())),
     );
   }
+}
+
+/// Shows [child], telling the volunteer once of each pack in [updated].
+class _UpdateNotice extends StatefulWidget {
+  const _UpdateNotice({required this.updated, required this.child});
+
+  final List<PackUpdate> updated;
+  final Widget child;
+
+  @override
+  State<_UpdateNotice> createState() => _UpdateNoticeState();
+}
+
+class _UpdateNoticeState extends State<_UpdateNotice> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.updated.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      for (final update in widget.updated) {
+        context.showMessage(context.strings.packUpdated(update.name, update.version));
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Shown at start-up when no language is installed: adds one, then runs [RlpApp] with it open.

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -17,6 +19,7 @@ Future<void> main() async {
     ], 'Speaker pictures from Noto Emoji, https://github.com/googlefonts/noto-emoji, by Google Inc.\n\n$licence');
   });
   LicenseRegistry.addLicense(() => appLicences(library: loadPictureLibrary, installed: _installedPacks));
+  final updated = await _applyPackUpdates();
   final AppServices services;
   try {
     services = await AppServices.load();
@@ -32,7 +35,16 @@ Future<void> main() async {
     runApp(UnreadablePackApp(unreadable: unreadable, open: _openInstead));
     return;
   }
-  runApp(RlpApp(services: services));
+  runApp(RlpApp(services: services, updated: updated));
+}
+
+Future<List<PackUpdate>> _applyPackUpdates() async {
+  try {
+    return await applyPackUpdates(await packsDirectory(), library: (await loadPictureLibrary()).names);
+  } on IOException {
+    // An update left part-way is finished or undone at the next start.
+    return const [];
+  }
 }
 
 Future<List<InstalledPack>> _installedPacks() async =>

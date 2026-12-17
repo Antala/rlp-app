@@ -662,4 +662,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String consentExplanationFrom(String address) {
     return 'From $address';
   }
+
+  @override
+  String packUpdated(String name, String version) {
+    return '$name was updated to version $version';
+  }
 }
