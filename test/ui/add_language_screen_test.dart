@@ -104,6 +104,29 @@ void main() {
     expect(opened, ['karenni']);
   });
 
+  testWidgets(
+    'a join code for a language already joined to a server is not joined again, says to leave it first, and opens',
+    (tester) async {
+      link.joinError = AlreadyJoinedException(Uri.parse('https://first.example'));
+      await showScreen(tester);
+      await paste(tester, joinText);
+      await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Join')));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('already joined first.example'), findsOneWidget);
+      expect(opened, ['karenni']);
+    },
+  );
+
+  testWidgets('a join code for a server that publishes no language says so', (tester) async {
+    installer.error = PackUnavailableException(404);
+    await showScreen(tester);
+    await paste(tester, joinText);
+
+    expect(find.textContaining('publishes no language yet'), findsOneWidget);
+    expect(opened, isEmpty);
+  });
+
   testWidgets('a join that is cancelled joins nothing and opens nothing', (tester) async {
     await showScreen(tester);
     await paste(tester, joinText);

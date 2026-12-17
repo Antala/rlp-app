@@ -110,8 +110,12 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       _say(strings.addLanguageRefused);
     } on PackMovedException {
       _say(strings.addLanguageMoved);
-    } on PackUnavailableException {
-      _say(strings.addLanguageUnreachable);
+    } on PackUnavailableException catch (unavailable) {
+      _say(
+        joining && unavailable.status == HttpStatus.notFound
+            ? strings.addLanguageNoPack
+            : strings.addLanguageUnreachable,
+      );
     } on IOException {
       _say(strings.addLanguageUnreachable);
     } on TimeoutException {
@@ -120,7 +124,8 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     return null;
   }
 
-  /// Joins the server [code] names under [packId] once confirmed, returning whether it joined.
+  /// Joins the server [code] names under [packId] once confirmed, returning whether to open the pack: when it joined,
+  /// or when it had already joined a server, which is left from Settings, Server.
   Future<bool> _join(String packId, JoinCode code) async {
     final strings = context.strings;
     final confirmed = await showDialog<bool>(
@@ -140,6 +145,9 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       return true;
     } on JoinRefusedException {
       _say(strings.serverRefused);
+    } on AlreadyJoinedException catch (joined) {
+      _say(strings.addLanguageAlreadyJoined(joined.server.host));
+      return true;
     } on IOException {
       _say(strings.serverUnreachable);
     } on FormatException {

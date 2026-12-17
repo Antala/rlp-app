@@ -131,6 +131,7 @@ class FakeBackendLink implements BackendLink {
   Future<void> join(JoinCode code, {HttpClient? client, Duration timeout = const Duration(seconds: 60)}) async {
     final error = joinError;
     if (error != null) throw error;
+    if (status.value == LinkStatus.joined) throw AlreadyJoinedException(server!);
     joined.add(code);
     server = code.server;
     status.value = LinkStatus.joined;

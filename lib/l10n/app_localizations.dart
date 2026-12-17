@@ -1159,6 +1159,18 @@ abstract class AppLocalizations {
   /// **'Could not reach the language\'s address. Check the connection and try again.'**
   String get addLanguageUnreachable;
 
+  /// No description provided for @addLanguageNoPack.
+  ///
+  /// In en, this message translates to:
+  /// **'This server publishes no language yet. Ask the data holder who runs it to publish one.'**
+  String get addLanguageNoPack;
+
+  /// No description provided for @addLanguageAlreadyJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'This language has already joined {server}, so it was not joined again. To join another server, leave that one first in Settings, Server.'**
+  String addLanguageAlreadyJoined(String server);
+
   /// No description provided for @addLanguageNotUnderstood.
   ///
   /// In en, this message translates to:

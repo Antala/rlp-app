@@ -476,6 +476,15 @@
   "addLanguageRefused": "A file of this language was not as it should be, so nothing was kept. Try again, or tell whoever gave you the link.",
   "addLanguageMoved": "That address has moved. Ask whoever gave you the link for the new one.",
   "addLanguageUnreachable": "Could not reach the language's address. Check the connection and try again.",
+  "addLanguageNoPack": "This server publishes no language yet. Ask the data holder who runs it to publish one.",
+  "addLanguageAlreadyJoined": "This language has already joined {server}, so it was not joined again. To join another server, leave that one first in Settings, Server.",
+  "@addLanguageAlreadyJoined": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
   "addLanguageNotUnderstood": "That is not a language link or join code.",
   "addLanguageInvalid": "This language cannot be used: {reason}",
   "@addLanguageInvalid": {

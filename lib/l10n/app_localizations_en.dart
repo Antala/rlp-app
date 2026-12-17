@@ -632,6 +632,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addLanguageUnreachable => 'Could not reach the language\'s address. Check the connection and try again.';
 
   @override
+  String get addLanguageNoPack =>
+      'This server publishes no language yet. Ask the data holder who runs it to publish one.';
+
+  @override
+  String addLanguageAlreadyJoined(String server) {
+    return 'This language has already joined $server, so it was not joined again. To join another server, leave that one first in Settings, Server.';
+  }
+
+  @override
   String get addLanguageNotUnderstood => 'That is not a language link or join code.';
 
   @override
