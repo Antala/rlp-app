@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 
 import '../data/installed_packs.dart';
+import '../domain/join_code.dart';
 import '../domain/language_pack.dart';
 
 /// The most a `pack.json` may hold.
@@ -63,6 +64,12 @@ Uri parsePackAddress(String text, {bool allowLocalServer = false}) {
   }
   return uri;
 }
+
+/// The address of the pack published by the server [code] joins.
+Uri packAddressOf(JoinCode code) => code.server.replace(path: '${code.server.path}/v1/pack/pack.json');
+
+/// The id and name of a pack a server publishes.
+typedef PublishedPack = ({String id, String name});
 
 /// Downloads language packs into [packs], one directory per pack id.
 class PackInstaller {
@@ -122,6 +129,31 @@ class PackInstaller {
     } finally {
       client.close(force: true);
       if (await staging.exists()) await staging.delete(recursive: true);
+    }
+  }
+
+  /// The id and name of the pack whose `pack.json` is at [packUrl], fetched as [install] fetches it,
+  /// or null when the server answers 404.
+  ///
+  /// Reads only the id and name, so that a pack of a newer format still names itself.
+  Future<PublishedPack?> published(Uri packUrl) async {
+    final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
+    try {
+      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
+      final Object? json;
+      try {
+        json = jsonDecode(_decodeManifest(manifest));
+      } on FormatException {
+        throw LanguagePackException('pack.json is not JSON');
+      }
+      if (json case {'id': final String id, 'name': final String name}) return (id: id, name: name);
+      throw LanguagePackException('pack.json names no id and name');
+    } on PackUnavailableException catch (unavailable) {
+      if (unavailable.status == HttpStatus.notFound) return null;
+      rethrow;
+    } finally {
+      client.close(force: true);
     }
   }
 

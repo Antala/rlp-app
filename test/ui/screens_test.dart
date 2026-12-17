@@ -24,6 +24,7 @@ import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/upload_item.dart';
 import 'package:rlp_app/l10n/app_localizations.dart';
 import 'package:rlp_app/services/model_store.dart';
+import 'package:rlp_app/services/pack_installer.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
 import 'package:rlp_app/ui/add_language_screen.dart';
@@ -1449,6 +1450,45 @@ void main() {
       await pasteAndConfirm(tester, joinText);
 
       expect(find.textContaining('Could not reach the server'), findsOneWidget);
+    });
+
+    testWidgets('a server publishing another language is not joined, naming both languages', (tester) async {
+      installer.publishedPack = (id: 'other', name: 'Other Language');
+      await openSettings(tester);
+      await pasteAndConfirm(tester, joinText);
+
+      expect(installer.asked, [Uri.parse('https://rlp.example/v1/pack/pack.json')]);
+      expect(link.joined, isEmpty);
+      final message = find.descendant(of: find.byType(SnackBar), matching: find.byType(Text));
+      expect(tester.widget<Text>(message).data, allOf(contains('Other Language'), contains('Karenni')));
+      expect(find.text('Not joined: nothing is uploaded.'), findsOneWidget);
+    });
+
+    testWidgets('a server publishing this language is joined', (tester) async {
+      installer.publishedPack = (id: 'karenni', name: 'Karenni');
+      await openSettings(tester);
+      await pasteAndConfirm(tester, joinText);
+
+      expect(link.joined, hasLength(1));
+    });
+
+    testWidgets('a server that cannot be asked its language is not joined, and says it cannot be reached', (
+      tester,
+    ) async {
+      for (final error in [
+        const SocketException('Connection refused'),
+        TimeoutException('silent'),
+        PackUnavailableException(500),
+      ]) {
+        installer.publishedError = error;
+        await openSettings(tester);
+        await pasteAndConfirm(tester, joinText);
+
+        expect(find.textContaining('Could not reach the server'), findsOneWidget, reason: '$error');
+        expect(link.joined, isEmpty);
+        ScaffoldMessenger.of(tester.element(find.byType(SettingsScreen))).removeCurrentSnackBar();
+        await tester.pumpAndSettle();
+      }
     });
 
     testWidgets('a server answer that is not understood says so', (tester) async {

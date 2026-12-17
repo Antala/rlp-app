@@ -152,6 +152,23 @@ class FakePackInstaller implements PackInstaller {
   final requested = <Uri>[];
   Object? error;
 
+  /// The pack every server publishes, or null for none, as when a server answers 404.
+  PublishedPack? publishedPack;
+
+  /// Thrown in place of answering which pack a server publishes.
+  Object? publishedError;
+
+  /// Every address asked which pack it publishes.
+  final asked = <Uri>[];
+
+  @override
+  Future<PublishedPack?> published(Uri packUrl) async {
+    asked.add(packUrl);
+    final error = publishedError;
+    if (error != null) throw error;
+    return publishedPack;
+  }
+
   @override
   Future<InstalledPack> install(Uri packUrl) async {
     requested.add(packUrl);

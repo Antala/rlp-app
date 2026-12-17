@@ -425,6 +425,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverNotUnderstood => 'The server\'s answer was not understood. Check the code is for this app.';
 
   @override
+  String serverOtherLanguage(String published, String open) {
+    return 'This server collects $published, not $open, so this phone has not joined it. To record $published, add it from Add a language with this code.';
+  }
+
+  @override
   String get serverLeave => 'Leave';
 
   @override

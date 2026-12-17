@@ -61,7 +61,7 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     try {
       address = code == null
           ? parsePackAddress(text, allowLocalServer: kDebugMode)
-          : code.server.replace(path: '${code.server.path}/v1/pack/pack.json');
+          : packAddressOf(code);
     } on FormatException {
       context.showMessage(strings.addLanguageNotUnderstood);
       return;

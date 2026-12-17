@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -6,6 +7,8 @@ import 'package:flutter_zxing/scanner.dart';
 
 import '../data/backend_link.dart';
 import '../domain/join_code.dart';
+import '../domain/language_pack.dart';
+import '../services/pack_installer.dart';
 import 'common.dart';
 
 /// Joins, shows and leaves the backend this phone uploads to.
@@ -61,16 +64,38 @@ class _ServerSectionState extends State<ServerSection> {
     if (confirmed != true || !mounted) return;
     setState(() => _joining = true);
     try {
+      if (!await _publishesOpenPack(code)) return;
       await _link.join(code);
     } on JoinRefusedException {
       if (mounted) context.showMessage(strings.serverRefused);
     } on IOException {
       if (mounted) context.showMessage(strings.serverUnreachable);
+    } on TimeoutException {
+      if (mounted) context.showMessage(strings.serverUnreachable);
+    } on PackUnavailableException {
+      if (mounted) context.showMessage(strings.serverUnreachable);
     } on FormatException {
+      if (mounted) context.showMessage(strings.serverNotUnderstood);
+    } on LanguagePackException {
+      if (mounted) context.showMessage(strings.serverNotUnderstood);
+    } on PackMovedException {
+      if (mounted) context.showMessage(strings.serverNotUnderstood);
+    } on PackFileRefusedException {
       if (mounted) context.showMessage(strings.serverNotUnderstood);
     } finally {
       if (mounted) setState(() => _joining = false);
     }
+  }
+
+  /// Whether the server [code] names publishes the open pack, or no pack, saying why not when it publishes another,
+  /// so that recordings never upload to another language's server.
+  Future<bool> _publishesOpenPack(JoinCode code) async {
+    final services = context.services;
+    final strings = context.strings;
+    final published = await services.installer.published(packAddressOf(code));
+    if (published == null || published.id == services.pack.id) return true;
+    if (mounted) context.showMessage(strings.serverOtherLanguage(published.name, services.pack.name));
+    return false;
   }
 
   Future<void> _leave(Uri server) async {

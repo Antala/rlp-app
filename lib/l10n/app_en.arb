@@ -335,6 +335,17 @@
   "serverRefused": "The server refused this code. It may have been used or have expired, so ask for a new one.",
   "serverUnreachable": "Could not reach the server. Check the connection and try again.",
   "serverNotUnderstood": "The server's answer was not understood. Check the code is for this app.",
+  "serverOtherLanguage": "This server collects {published}, not {open}, so this phone has not joined it. To record {published}, add it from Add a language with this code.",
+  "@serverOtherLanguage": {
+    "placeholders": {
+      "published": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
   "serverLeave": "Leave",
   "serverLeaveTitle": "Leave {server}?",
   "@serverLeaveTitle": {

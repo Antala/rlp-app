@@ -793,6 +793,12 @@ abstract class AppLocalizations {
   /// **'The server\'s answer was not understood. Check the code is for this app.'**
   String get serverNotUnderstood;
 
+  /// No description provided for @serverOtherLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'This server collects {published}, not {open}, so this phone has not joined it. To record {published}, add it from Add a language with this code.'**
+  String serverOtherLanguage(String published, String open);
+
   /// No description provided for @serverLeave.
   ///
   /// In en, this message translates to:

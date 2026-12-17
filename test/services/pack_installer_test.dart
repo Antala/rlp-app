@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/data/installed_packs.dart';
+import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/services/pack_installer.dart';
 
@@ -226,6 +227,53 @@ void main() {
     await installer().install(server.url);
 
     expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
+  });
+
+  test('finds the pack a server publishes at the address a join code gives', () {
+    final code = JoinCode(server: Uri.parse('https://rlp.example/base'), code: 'A' * 26);
+    expect(packAddressOf(code), Uri.parse('https://rlp.example/base/v1/pack/pack.json'));
+  });
+
+  group('the pack a server publishes', () {
+    test('is read without installing anything', () async {
+      final published = await installer().published(server.url);
+
+      expect(published, (id: 'karenni', name: 'Karenni'));
+      expect(server.requested, ['pack.json']);
+      expect(held(), isEmpty);
+    });
+
+    test('is read from a newer format too, as only its id and name are needed', () async {
+      server.replies['pack.json'] = replyBytes(utf8.encode(jsonEncode({'format': 2, 'id': 'other', 'name': 'Other'})));
+      expect(await installer().published(server.url), (id: 'other', name: 'Other'));
+    });
+
+    test('is none when the server answers 404', () async {
+      server.replies['pack.json'] = replyStatus(HttpStatus.notFound);
+      expect(await installer().published(server.url), isNull);
+    });
+
+    test('is refused on another answer, a redirect, an oversized, malformed or silent reply, or plain http', () async {
+      final refusals = <PackReply, Matcher>{
+        replyStatus(HttpStatus.internalServerError): isA<PackUnavailableException>(),
+        redirectTo(Uri.parse('https://elsewhere.example/pack.json')): isA<PackMovedException>(),
+        replyBytes(List.filled(packManifestLimit + 1, 0x20)): isA<PackFileRefusedException>(),
+        replyBytes(utf8.encode('{"id": "karenni"}')): isA<LanguagePackException>(),
+        replyBytes([0x7b, 0xff, 0x7d]): isA<LanguagePackException>(),
+        stallAfterHalf(utf8.encode('{"id": "karenni", "name": "Karenni"}')): isA<TimeoutException>(),
+      };
+      final quick = PackInstaller(
+        packs,
+        library: library,
+        allowLocalServer: true,
+        silenceLimit: const Duration(milliseconds: 200),
+      );
+      for (final MapEntry(key: reply, value: error) in refusals.entries) {
+        server.replies['pack.json'] = reply;
+        await expectLater(quick.published(server.url), throwsA(error));
+      }
+      await expectLater(installer(allowLocalServer: false).published(server.url), throwsFormatException);
+    });
   });
 
   test('deletes what an interrupted install left behind', () async {
