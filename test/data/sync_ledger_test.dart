@@ -35,6 +35,8 @@ const alice = 'spk-0a1b2c';
 const bryn = 'spk-3d4e5f';
 const cara = 'spk-6a7b8c';
 const clip = '4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60';
+const firstNumber = '0123456789abcdef0123456789abcdef';
+const restoredNumber = 'fedcba9876543210fedcba9876543210';
 
 void main() {
   late Directory root;
@@ -176,6 +178,67 @@ void main() {
     expect(pending(), hasLength(6));
     expect(pending(), isNot(contains('speakers/$cara')));
     expect((await SyncLedger.open(ledgerFile())).server, Uri.parse('https://other.example'));
+  });
+
+  test('a first restore number is kept and forgets nothing, also after reopening', () async {
+    await collect();
+    await acknowledgeAll();
+    await ledger.observeRestoreNumber(firstNumber);
+
+    expect(pending(), isEmpty);
+    expect(ledger.restoreNumber, firstNumber);
+    expect((await SyncLedger.open(ledgerFile())).restoreNumber, firstNumber);
+  });
+
+  test('the same restore number changes nothing', () async {
+    await collect();
+    await ledger.observeRestoreNumber(firstNumber);
+    await acknowledgeAll();
+    final before = ledger.revision.value;
+    await ledger.observeRestoreNumber(firstNumber);
+
+    expect(pending(), isEmpty);
+    expect(ledger.revision.value, before);
+  });
+
+  test('another restore number forgets acknowledgements and refusals, keeping sent speakers and the server', () async {
+    await collect();
+    await ledger.observeRestoreNumber(firstNumber);
+    final [withdrawal, refused, ...rest] = pendingUploads(store, ledger);
+    await ledger.acknowledge(withdrawal);
+    await ledger.refuse(refused, 'owned_elsewhere');
+    for (final item in rest) {
+      await ledger.acknowledge(item);
+    }
+    await ledger.observeRestoreNumber(restoredNumber);
+
+    expect(pending(), hasLength(7));
+    expect(pending().first, 'speakers/$cara');
+    expect(ledger.refusalOf(refused), isNull);
+    expect(ledger.restoreNumber, restoredNumber);
+    final reopened = await SyncLedger.open(ledgerFile());
+    expect(reopened.restoreNumber, restoredNumber);
+    expect(reopened.server, server);
+    expect(reopened.sentSpeakers, containsAll([alice, bryn, cara]));
+    expect(pendingUploads(store, reopened), hasLength(7));
+  });
+
+  test('a ledger saved without a restore number opens with none', () async {
+    await ledgerFile().writeAsString(
+      '{"server":"https://rlp.example","sent_speakers":[],"acknowledged":{},"refused":{}}',
+    );
+    final opened = await SyncLedger.open(ledgerFile());
+
+    expect(opened.restoreNumber, isNull);
+    expect(opened.server, server);
+  });
+
+  test('another server forgets the restore number', () async {
+    await ledger.observeRestoreNumber(firstNumber);
+    await ledger.startOver(Uri.parse('https://other.example'));
+
+    expect(ledger.restoreNumber, isNull);
+    expect((await SyncLedger.open(ledgerFile())).restoreNumber, isNull);
   });
 
   test('a recording is uploaded once its row and audio are, and refused when either is', () async {

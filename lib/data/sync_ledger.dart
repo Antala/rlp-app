@@ -23,16 +23,17 @@ enum UploadState {
 /// What the server has acknowledged or refused, by item key and digest, so
 /// only what changed is sent again. Holds no audio and no text.
 class SyncLedger {
-  SyncLedger._(this._file, this._server, this._sentSpeakers, this._acknowledged, this._refused);
+  SyncLedger._(this._file, this._server, this._restoreNumber, this._sentSpeakers, this._acknowledged, this._refused);
 
   /// Opens the ledger kept in [file], empty when there is none yet.
   static Future<SyncLedger> open(File file) async {
-    if (!await file.exists()) return SyncLedger._(file, null, {}, {}, {});
+    if (!await file.exists()) return SyncLedger._(file, null, null, {}, {}, {});
     final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
     final server = json['server'] as String?;
     return SyncLedger._(
       file,
       server == null ? null : Uri.parse(server),
+      json['restore_number'] as String?,
       {...(json['sent_speakers'] as List? ?? const []).cast<String>()},
       (json['acknowledged'] as Map<String, dynamic>).cast<String, String>(),
       {
@@ -44,6 +45,7 @@ class SyncLedger {
 
   final File _file;
   Uri? _server;
+  String? _restoreNumber;
   final Set<String> _sentSpeakers;
   final Map<String, String> _acknowledged;
   final Map<String, ({String digest, String code})> _refused;
@@ -54,6 +56,9 @@ class SyncLedger {
 
   /// The server the acknowledgements came from.
   Uri? get server => _server;
+
+  /// The server's restore number last seen, or null.
+  String? get restoreNumber => _restoreNumber;
 
   /// The speakers the server may hold, as their row was sent to it, answered or not.
   Set<String> get sentSpeakers => Set.unmodifiable(_sentSpeakers);
@@ -124,9 +129,22 @@ class SyncLedger {
     return _save();
   }
 
+  /// Forgets everything acknowledged or refused when [number] differs from
+  /// the one kept, as the server may since have been restored from a backup.
+  Future<void> observeRestoreNumber(String number) {
+    if (number == _restoreNumber) return Future.value();
+    if (_restoreNumber != null) {
+      _acknowledged.clear();
+      _refused.clear();
+    }
+    _restoreNumber = number;
+    return _save();
+  }
+
   /// Forgets everything acknowledged or refused, as [server] holds none of it.
   Future<void> startOver(Uri server) {
     _server = server;
+    _restoreNumber = null;
     _sentSpeakers.clear();
     _acknowledged.clear();
     _refused.clear();
@@ -138,6 +156,7 @@ class SyncLedger {
     revision.value++;
     final contents = jsonEncode({
       'server': _server?.toString(),
+      'restore_number': _restoreNumber,
       'sent_speakers': [..._sentSpeakers],
       'acknowledged': _acknowledged,
       'refused': {
