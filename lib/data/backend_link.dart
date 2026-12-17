@@ -68,14 +68,17 @@ class BackendLink {
     }
   }
 
-  /// Gives [packId] the join kept under no pack, which only a phone with a
-  /// single pack can hold, so the first pack it opens is the one it joined under.
+  /// Gives [packId] the join kept under no pack, unless it has a join of its
+  /// own. Only a phone with a single pack holds such a join, so the first pack
+  /// it opens is the one it joined under.
   static Future<void> _adoptUnkeyedJoin(SecretStore secrets, String packId) async {
     final server = await secrets.read(_unkeyedServerKey);
     if (server == null) return;
-    final token = await secrets.read(_unkeyedTokenKey);
-    await secrets.write(_serverKeyOf(packId), server);
-    if (token != null) await secrets.write(_tokenKeyOf(packId), token);
+    if (await secrets.read(_serverKeyOf(packId)) == null) {
+      final token = await secrets.read(_unkeyedTokenKey);
+      await secrets.write(_serverKeyOf(packId), server);
+      if (token != null) await secrets.write(_tokenKeyOf(packId), token);
+    }
     await secrets.delete(_unkeyedTokenKey);
     await secrets.delete(_unkeyedServerKey);
   }
@@ -190,8 +193,8 @@ const connectTimeout = Duration(seconds: 20);
 const _unkeyedServerKey = 'backend_server';
 const _unkeyedTokenKey = 'backend_token';
 
-String _serverKeyOf(String packId) => '$_unkeyedServerKey.$packId';
-String _tokenKeyOf(String packId) => '$_unkeyedTokenKey.$packId';
+String _serverKeyOf(String packId) => 'backend_server.$packId';
+String _tokenKeyOf(String packId) => 'backend_token.$packId';
 
 /// 256 random bits in unpadded base64url.
 final _tokenPattern = RegExp(r'^rlpd_[A-Za-z0-9_-]{43}$');

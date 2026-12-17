@@ -784,7 +784,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverLeaveBody.
   ///
   /// In en, this message translates to:
-  /// **'This phone stops uploading. To join again as this phone, ask the operator for a rejoin code.'**
+  /// **'This phone stops uploading this language\'s recordings. To join again as this phone, ask the operator for a rejoin code.'**
   String get serverLeaveBody;
 
   /// No description provided for @serverLeftUnconfirmed.

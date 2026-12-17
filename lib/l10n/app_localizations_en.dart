@@ -415,7 +415,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serverLeaveBody =>
-      'This phone stops uploading. To join again as this phone, ask the operator for a rejoin code.';
+      'This phone stops uploading this language\'s recordings. To join again as this phone, ask the operator for a rejoin code.';
 
   @override
   String get serverLeftUnconfirmed =>
