@@ -248,7 +248,7 @@ The phone checks every file it downloads, and keeps nothing of a language that d
 
 A language already on the phone is not replaced from a different address, even when its copy is damaged; the phone says it is already installed from another address.
 
-When the community changes a language, the phone gets the new version by itself, only from the address the language came from. It downloads it while the app is open and the phone is online, and puts it in place the next time the app starts, saying, for example, "Karenni was updated to version 2026-12-20". Recordings are kept, even of a phrase the new version leaves out, and each speaker keeps the consent explanation they heard.
+When the community changes a language, the phone gets the new version by itself, only from the address the language came from. It downloads it when the app starts with the phone online, and puts it in place the next time the app starts, saying, for example, "Karenni was updated to version 2026-12-20". Recordings are kept, even of a phrase the new version leaves out, and each speaker keeps the consent explanation they heard.
 
 ## Uploads
 
