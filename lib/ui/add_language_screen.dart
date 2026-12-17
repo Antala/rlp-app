@@ -1,0 +1,189 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_zxing/scanner.dart';
+
+import '../data/backend_link.dart';
+import '../domain/join_code.dart';
+import '../domain/language_pack.dart';
+import '../services/pack_installer.dart';
+import 'common.dart';
+
+/// Installs a language from a pack link or a server's join code, scanned or pasted.
+///
+/// A join code installs the server's own pack, then joins that server under it.
+class AddLanguageScreen extends StatefulWidget {
+  const AddLanguageScreen({super.key, required this.installer, required this.openLink, required this.open});
+
+  final PackInstaller installer;
+
+  /// The server link kept for a pack id.
+  final Future<BackendLink> Function(String packId) openLink;
+
+  /// Opens the pack installed or joined.
+  final Future<void> Function(String packId) open;
+
+  @override
+  State<AddLanguageScreen> createState() => _AddLanguageScreenState();
+}
+
+class _AddLanguageScreenState extends State<AddLanguageScreen> {
+  final _text = TextEditingController();
+
+  /// Whether an install, join or open is under way, so nothing else may start.
+  var _busy = false;
+
+  /// Whether the network is in use, as opposed to waiting on the person.
+  var _fetching = false;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  Future<void> _scan() async {
+    final barcode = await scanBarcode(
+      context,
+      formats: {BarcodeFormat.qrCode},
+      template: const ScannerTemplate.minimal(photoButton: false, switchCameraButton: false),
+    );
+    if (barcode == null || !mounted) return;
+    await _add(barcode.text);
+  }
+
+  /// Installs what [text] points to, joining its server when it is a join code, then opens it.
+  Future<void> _add(String text) async {
+    final strings = context.strings;
+    final code = _joinCodeIn(text);
+    final Uri address;
+    try {
+      address = code == null
+          ? parsePackAddress(text, allowLocalServer: kDebugMode)
+          : code.server.replace(path: '${code.server.path}/v1/pack/pack.json');
+    } on FormatException {
+      context.showMessage(strings.addLanguageNotUnderstood);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final packId = await _whileFetching(() => _install(address, joining: code != null));
+      if (packId == null || !mounted) return;
+      if (code != null && !await _join(packId, code)) return;
+      await _whileFetching(() => widget.open(packId));
+    } on Object catch (error) {
+      if (mounted) context.showMessage(strings.packSwitchFailed('$error'));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Runs [work] with the progress bar showing.
+  Future<T> _whileFetching<T>(Future<T> Function() work) async {
+    setState(() => _fetching = true);
+    try {
+      return await work();
+    } finally {
+      if (mounted) setState(() => _fetching = false);
+    }
+  }
+
+  /// Installs the pack at [address] and returns its id, or says why not and returns null.
+  ///
+  /// When [joining], a pack already installed from [address] is used as it is.
+  Future<String?> _install(Uri address, {required bool joining}) async {
+    final strings = context.strings;
+    try {
+      return (await widget.installer.install(address)).pack.id;
+    } on PackAlreadyInstalledException catch (already) {
+      final installed = already.installed;
+      if (joining && installed.source == address) return installed.pack.id;
+      _say(strings.addLanguageAlreadyInstalled(installed.pack.name, installed.source.host));
+    } on PackFormatTooNewException {
+      _say(strings.addLanguageTooNew);
+    } on LanguagePackException catch (invalid) {
+      _say(strings.addLanguageInvalid(invalid.message));
+    } on PackFileRefusedException {
+      _say(strings.addLanguageRefused);
+    } on PackMovedException {
+      _say(strings.addLanguageMoved);
+    } on PackUnavailableException {
+      _say(strings.addLanguageUnreachable);
+    } on IOException {
+      _say(strings.addLanguageUnreachable);
+    }
+    return null;
+  }
+
+  /// Joins the server [code] names under [packId] once confirmed, returning whether it joined.
+  Future<bool> _join(String packId, JoinCode code) async {
+    final strings = context.strings;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(strings.serverJoinTitle(code.server.host)),
+        content: Text(strings.serverJoinBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(strings.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(strings.serverJoin)),
+        ],
+      ),
+    );
+    if (confirmed != true) return false;
+    try {
+      await _whileFetching(() async => (await widget.openLink(packId)).join(code));
+      return true;
+    } on JoinRefusedException {
+      _say(strings.serverRefused);
+    } on IOException {
+      _say(strings.serverUnreachable);
+    } on FormatException {
+      _say(strings.serverNotUnderstood);
+    }
+    return false;
+  }
+
+  void _say(String message) {
+    if (mounted) context.showMessage(message);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return Scaffold(
+      appBar: AppBar(title: Text(strings.addLanguageTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          Text(strings.addLanguageBody, style: Theme.of(context).textTheme.bodyLarge),
+          const SizedBox(height: 24),
+          if (_fetching) const LinearProgressIndicator(),
+          FilledButton.icon(
+            icon: const Icon(Icons.qr_code_scanner),
+            label: Text(strings.serverScan),
+            onPressed: _busy ? null : _scan,
+          ),
+          const SizedBox(height: 24),
+          TextField(
+            controller: _text,
+            maxLines: 4,
+            minLines: 2,
+            decoration: InputDecoration(hintText: strings.addLanguagePasteHint, border: const OutlineInputBorder()),
+          ),
+          const SizedBox(height: 8),
+          FilledButton(onPressed: _busy ? null : () => _add(_text.text), child: Text(strings.addLanguageAdd)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The join code [text] holds, or null when it holds none.
+JoinCode? _joinCodeIn(String text) {
+  try {
+    return JoinCode.parse(text, allowLocalServer: kDebugMode);
+  } on FormatException {
+    return null;
+  }
+}

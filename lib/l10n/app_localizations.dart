@@ -1104,6 +1104,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a picture and a colour. They show beside the number, to find it by.'**
   String get choosePicture;
+
+  /// No description provided for @addLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a language'**
+  String get addLanguageTitle;
+
+  /// No description provided for @addLanguageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the code an organiser shows you, or paste the link or join code they sent you.'**
+  String get addLanguageBody;
+
+  /// No description provided for @addLanguagePasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link or join code'**
+  String get addLanguagePasteHint;
+
+  /// No description provided for @addLanguageAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addLanguageAdd;
+
+  /// No description provided for @addLanguageTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app to use this language.'**
+  String get addLanguageTooNew;
+
+  /// No description provided for @addLanguageRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'A file of this language was not as it should be, so nothing was kept. Try again, or tell whoever gave you the link.'**
+  String get addLanguageRefused;
+
+  /// No description provided for @addLanguageMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'That address has moved. Ask whoever gave you the link for the new one.'**
+  String get addLanguageMoved;
+
+  /// No description provided for @addLanguageUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the language\'s address. Check the connection and try again.'**
+  String get addLanguageUnreachable;
+
+  /// No description provided for @addLanguageNotUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a language link or join code.'**
+  String get addLanguageNotUnderstood;
+
+  /// No description provided for @addLanguageInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This language cannot be used: {reason}'**
+  String addLanguageInvalid(String reason);
+
+  /// No description provided for @addLanguageAlreadyInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} is already installed, from {server}.'**
+  String addLanguageAlreadyInstalled(String language, String server);
+
+  /// No description provided for @consentExplanationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {server}'**
+  String consentExplanationFrom(String server);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

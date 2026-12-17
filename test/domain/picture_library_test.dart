@@ -28,7 +28,7 @@ void main() {
     expect(library.names, {'clock.jpg', 'rice.jpg'});
     expect(library.credits.keys, ['clock.jpg', 'rice.jpg']);
     expect(library.credits['rice.jpg'], '"Rice.jpg" by B. Grower, CC BY 4.0');
-    expect(library.assetOf('clock.jpg'), 'assets/pictures/photos/clock.jpg');
+    expect(PictureLibrary.assetOf('clock.jpg'), 'assets/pictures/photos/clock.jpg');
   });
 
   test('refuses a picture credited twice or without a credit', () {

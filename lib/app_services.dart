@@ -9,16 +9,19 @@ import 'data/app_settings.dart';
 import 'data/backend_link.dart';
 import 'data/collection_store.dart';
 import 'data/export.dart';
+import 'data/installed_packs.dart';
 import 'data/speaker_picture_store.dart';
 import 'data/sync_ledger.dart';
 import 'domain/calendar_date.dart';
 import 'domain/language_pack.dart';
+import 'domain/picture_library.dart';
 import 'domain/speaker.dart';
 import 'domain/speaker_picture.dart';
 import 'services/clip_player.dart';
 import 'services/clip_recorder.dart';
 import 'services/file_sharer.dart';
 import 'services/model_store.dart';
+import 'services/pack_installer.dart';
 import 'services/scratch_space.dart';
 import 'services/sync_client.dart';
 import 'services/transcriber.dart';
@@ -31,18 +34,32 @@ class UnreadablePackException implements Exception {
 
   final LanguagePack pack;
 
-  /// Every bundled pack, [pack] included.
+  /// Every installed pack, [pack] included.
   final List<LanguagePack> packs;
 
   @override
   String toString() => 'The recordings of ${pack.name} cannot be read';
 }
 
+/// Thrown when no language pack is installed, so there is nothing to open.
+class NoPackInstalled implements Exception {
+  @override
+  String toString() => 'No language is installed';
+}
+
+/// Where language packs are installed.
+Future<Directory> packsDirectory() async => Directory('${(await getApplicationSupportDirectory()).path}/packs');
+
+/// The photos bundled with the app for packs to name.
+Future<PictureLibrary> loadPictureLibrary() async =>
+    PictureLibrary.parse(await rootBundle.loadString(PictureLibrary.creditsAsset));
+
 /// Everything the screens share, for the language pack in use.
 class AppServices {
   AppServices({
     required this.packs,
-    required this.pack,
+    required this.installed,
+    required this.installer,
     required this.store,
     required this.ledger,
     required this.pictures,
@@ -55,13 +72,15 @@ class AppServices {
     this._player,
     this.sharer = const FileSharer(),
     this.connect = SyncClient.new,
-  }) : script = ValueNotifier(_validScript(pack, settings.script)),
-       region = ValueNotifier(_validRegion(pack, settings.region)),
+  }) : script = ValueNotifier(_validScript(installed.pack, settings.script)),
+       region = ValueNotifier(_validRegion(installed.pack, settings.region)),
        _settings = settings {
     uploader = Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect);
   }
 
-  /// Loads every bundled pack and opens the collection for the chosen one.
+  /// Loads every installed pack and opens the collection for [packId], or else for the one last chosen.
+  ///
+  /// Fails with [NoPackInstalled] when there is none, and with an [ArgumentError] when [packId] is not installed.
   static Future<AppServices> load({String? packId}) async {
     final documents = await getApplicationDocumentsDirectory();
     final support = await getApplicationSupportDirectory();
@@ -69,9 +88,21 @@ class AppServices {
     final settingsFile = File('${support.path}/settings.json');
     final settings = await AppSettings.load(settingsFile);
 
-    final packs = await _loadPacks();
-    final chosen = packId ?? settings.packId;
-    final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
+    final library = await loadPictureLibrary();
+    final installed = await loadInstalledPacks(Directory('${support.path}/packs'), library: library.names);
+    if (installed.isEmpty) throw NoPackInstalled();
+    final packs = [for (final each in installed) each.pack];
+    final InstalledPack chosen;
+    if (packId != null) {
+      chosen = installed.firstWhere(
+        (each) => each.pack.id == packId,
+        orElse: () => throw ArgumentError.value(packId, 'packId', 'Not installed'),
+      );
+    } else {
+      chosen = installed.firstWhere((each) => each.pack.id == settings.packId, orElse: () => installed.first);
+    }
+    final pack = chosen.pack;
+    await PackFonts.app.load(chosen);
 
     final scratch = await ScratchSpace.open(temporary);
     final collection = Directory('${documents.path}/collections/${pack.id}');
@@ -86,7 +117,12 @@ class AppServices {
     }
     final services = AppServices(
       packs: packs,
-      pack: pack,
+      installed: chosen,
+      installer: PackInstaller(
+        Directory('${support.path}/packs'),
+        library: library.names,
+        allowLocalServer: kDebugMode,
+      ),
       store: store,
       ledger: ledger,
       pictures: await SpeakerPictureStore.open(
@@ -119,8 +155,14 @@ class AppServices {
     return services;
   }
 
+  /// Every installed pack, [pack] included.
   final List<LanguagePack> packs;
-  final LanguagePack pack;
+
+  /// The pack open, with its files.
+  final InstalledPack installed;
+
+  /// Installs more packs beside [installed].
+  final PackInstaller installer;
   final CollectionStore store;
 
   /// What the server holds of [store].
@@ -151,6 +193,14 @@ class AppServices {
   // Created on first use, as each binds a platform plugin.
   ClipRecorder? _recorder;
   ClipPlayer? _player;
+
+  LanguagePack get pack => installed.pack;
+
+  /// The address the open pack was installed from.
+  Uri get source => installed.source;
+
+  /// One of the files the open pack lists.
+  File fileOf(String path) => installed.fileOf(path);
 
   ClipRecorder get recorder => _recorder ??= ClipRecorder();
 
@@ -262,30 +312,21 @@ String _validScript(LanguagePack pack, String? code) =>
 String? _validRegion(LanguagePack pack, String? code) =>
     pack.regions.any((region) => region.code == code) ? code : pack.regions.firstOrNull?.code;
 
-Future<List<LanguagePack>> _loadPacks() async {
-  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-  final paths = manifest.listAssets().where((path) => path.startsWith('assets/languages/') && path.endsWith('.json'));
-  final assets = manifest.listAssets().toSet();
-  final packs = [
-    for (final path in paths) LanguagePack.parse(await rootBundle.loadString(path))..requirePicturesIn(assets),
-  ];
-  for (final pack in packs) {
-    await pack.requireConsentAudioIn(assets, (file) async => (await rootBundle.load(file)).buffer.asUint8List());
-  }
-  return packs;
-}
-
 /// Makes [AppServices] available to every screen below it.
 class ServicesScope extends InheritedWidget {
   const ServicesScope({
     super.key,
     required this.services,
+    required this.secrets,
     required this.switchPack,
     required this.unreadablePacks,
     required super.child,
   });
 
   final AppServices services;
+
+  /// Where every pack's server join is kept.
+  final SecretStore secrets;
 
   /// Reopens the app's services for another language pack.
   final Future<void> Function(String packId) switchPack;
@@ -294,6 +335,8 @@ class ServicesScope extends InheritedWidget {
   final ValueListenable<List<String>> unreadablePacks;
 
   static AppServices of(BuildContext context) => _scope(context).services;
+
+  static SecretStore secretsOf(BuildContext context) => _scope(context).secrets;
 
   static Future<void> Function(String packId) switchPackOf(BuildContext context) => _scope(context).switchPack;
 

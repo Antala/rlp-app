@@ -8,12 +8,14 @@ import 'package:rlp_app/app.dart';
 import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 
+import '../support/packs.dart';
+
 void main() {
   late List<LanguagePack> packs;
   late List<String> opened;
 
   setUp(() {
-    final json = jsonDecode(File('assets/languages/karenni.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(karenniJson()) as Map<String, dynamic>;
     packs = [
       LanguagePack.parse(jsonEncode(json)),
       LanguagePack.parse(jsonEncode({...json, 'id': 'second', 'name': 'Second'})),

@@ -13,9 +13,6 @@ class ClipPlayer {
   /// Plays [path] from the start; completes when it finishes or is stopped.
   Future<void> play(String path) => _playFrom(path, () => _player.setFilePath(path));
 
-  /// Plays the bundled [asset] from the start; completes when it finishes or is stopped.
-  Future<void> playAsset(String asset) => _playFrom(asset, () => _player.setAsset(asset));
-
   Future<void> _playFrom(String path, Future<void> Function() load) async {
     await _player.stop();
     _path = path;

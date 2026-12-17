@@ -125,7 +125,7 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
             TextField(
               controller: _text,
               maxLines: 3,
-              style: theme.textTheme.headlineSmall?.copyWith(fontFamily: services.pack.script(script).font),
+              style: theme.textTheme.headlineSmall?.copyWith(fontFamily: services.pack.fontFamily(script)),
               decoration: InputDecoration(
                 labelText: strings.textLabel(services.pack.script(script).name),
                 border: const OutlineInputBorder(),

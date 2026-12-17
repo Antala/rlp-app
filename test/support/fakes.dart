@@ -5,11 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/services/clip_player.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/file_sharer.dart';
+import 'package:rlp_app/services/pack_installer.dart';
 
+import 'packs.dart';
 import 'wav_fixture.dart';
 
 /// Records a second and a half of silence instead of using the microphone,
@@ -142,4 +145,38 @@ class FakeBackendLink implements BackendLink {
     status.value = LinkStatus.notJoined;
     return reachable;
   }
+}
+
+/// Installs the Karenni pack from its source directory for any address, or fails with [error], without a server.
+class FakePackInstaller implements PackInstaller {
+  final requested = <Uri>[];
+  Object? error;
+
+  @override
+  Future<InstalledPack> install(Uri packUrl) async {
+    requested.add(packUrl);
+    final error = this.error;
+    if (error != null) throw error;
+    return InstalledPack(pack: karenniPack(), source: packUrl, directory: karenniDirectory);
+  }
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// A player that only records the paths it is asked to play.
+class PathPlayer implements ClipPlayer {
+  final played = <String>[];
+
+  @override
+  Future<void> play(String path) async => played.add(path);
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

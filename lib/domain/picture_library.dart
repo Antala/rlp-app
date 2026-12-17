@@ -48,7 +48,7 @@ class PictureLibrary {
 
   Set<String> get names => credits.keys.toSet();
 
-  String assetOf(String name) => '$directory/$name';
+  static String assetOf(String name) => '$directory/$name';
 }
 
 String _text(Map<String, dynamic> json, String key) {

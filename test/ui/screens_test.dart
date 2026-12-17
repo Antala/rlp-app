@@ -11,6 +11,7 @@ import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
@@ -25,6 +26,7 @@ import 'package:rlp_app/l10n/app_localizations.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
+import 'package:rlp_app/ui/add_language_screen.dart';
 import 'package:rlp_app/ui/export_screen.dart';
 import 'package:rlp_app/ui/home_screen.dart';
 import 'package:rlp_app/ui/phrasebook_screen.dart';
@@ -40,6 +42,7 @@ import 'package:rlp_app/ui/common.dart';
 import 'package:rlp_app/ui/validate_screen.dart';
 
 import '../support/fakes.dart';
+import '../support/packs.dart';
 import '../support/wav_fixture.dart';
 
 Speaker speaker(String id, {Set<ConsentScope> scopes = const {ConsentScope.phrasebook, ConsentScope.training}}) =>
@@ -66,16 +69,20 @@ void main() {
   late CopyingSharer sharer;
   late SilentRecorder recorder;
   late LanguagePack pack;
+  late InstalledPack installed;
+  late FakePackInstaller installer;
   late FakeBackendLink link;
   late int connections;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('ui');
     connections = 0;
-    pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+    installed = karenniInstalled();
+    pack = installed.pack;
     services = AppServices(
       packs: [pack],
-      pack: pack,
+      installed: installed,
+      installer: installer = FakePackInstaller(),
       store: await CollectionStore.open(Directory('${root.path}/collection')),
       ledger: await SyncLedger.open(File('${root.path}/collection/sync.json')),
       pictures: await SpeakerPictureStore.open(File('${root.path}/collection/pictures.json'), speakers: const {}),
@@ -103,6 +110,7 @@ void main() {
     List<String> unreadablePacks = const [],
   }) => ServicesScope(
     services: services,
+    secrets: MemorySecretStore(),
     switchPack: switchPack ?? (_) async {},
     unreadablePacks: ValueNotifier(unreadablePacks),
     child: MaterialApp(
@@ -130,13 +138,18 @@ void main() {
     expect(labels, ['All', for (final topic in pack.topics) topic.english]);
   });
 
-  void useEditedPack(void Function(Map<String, dynamic> json) edit, {AppSettings settings = const AppSettings()}) {
-    final json = jsonDecode(File('assets/languages/karenni.json').readAsStringSync()) as Map<String, dynamic>;
+  void useEditedPack(
+    void Function(Map<String, dynamic> json) edit, {
+    AppSettings settings = const AppSettings(),
+    Directory? directory,
+  }) {
+    final json = jsonDecode(karenniJson()) as Map<String, dynamic>;
     edit(json);
     final edited = LanguagePack.parse(jsonEncode(json));
     services = AppServices(
       packs: [edited],
-      pack: edited,
+      installed: InstalledPack(pack: edited, source: karenniSource, directory: directory ?? karenniDirectory),
+      installer: installer,
       store: services.store,
       ledger: services.ledger,
       pictures: services.pictures,
@@ -148,6 +161,22 @@ void main() {
       recorder: recorder,
       sharer: sharer,
     );
+  }
+
+  /// Gives the pack an agreed explanation in each variety, with a made-up recording listed for each.
+  void useAgreedExplanation(Map<String, dynamic> json) {
+    const languages = ['kyu', 'eky', 'pdu'];
+    (json['files'] as List).addAll([
+      for (final language in languages) {'path': 'consent/$language.wav', 'bytes': 64, 'sha256': '0' * 64},
+    ]);
+    json['consent_explanation'] = {
+      'version': 'agreed-1',
+      'english': 'A made-up explanation in English.',
+      'languages': {
+        for (final language in languages)
+          language: {'text': 'Made-up explanation for $language', 'audio': 'consent/$language.wav'},
+      },
+    };
   }
 
   void addCountryPrompts(Map<String, dynamic> json) {
@@ -183,6 +212,28 @@ void main() {
     });
     await tester.pumpWidget(app(const HomeScreen()));
     expect(find.text('Point'), findsNothing);
+  });
+
+  testWidgets('point draws a library picture from the app and a pack picture from the pack\'s files', (tester) async {
+    final directory = Directory('${root.path}/pack')..createSync();
+    final png = File('assets/pictures/speakers/bird.png');
+    File('${directory.path}/pictures/own.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(png.readAsBytesSync());
+    useEditedPack(directory: directory, (json) {
+      (json['files'] as List).add({'path': 'pictures/own.png', 'bytes': png.lengthSync(), 'sha256': '0' * 64});
+      (json['sources'] as List).add({'id': 'own', 'name': 'Made-up photos', 'licence': 'CC0-1.0'});
+      final clock = (json['prompts'] as List).firstWhere((prompt) => prompt['id'] == 'clock') as Map;
+      clock['picture'] = {'file': 'pictures/own.png', 'source': 'own', 'credit': 'A made-up photo'};
+    });
+    await tester.pumpWidget(app(const PointScreen()));
+
+    Image imageIn(String id) =>
+        tester.widget<Image>(find.descendant(of: find.byKey(ValueKey(id)), matching: find.byType(Image)));
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('clock')), 300, scrollable: pointGrid);
+    expect((imageIn('clock').image as FileImage).file.path, '${directory.path}/pictures/own.png');
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('ambulance')), -300, scrollable: pointGrid);
+    expect((imageIn('ambulance').image as AssetImage).assetName, 'assets/pictures/photos/ambulance.jpg');
   });
 
   testWidgets('point draws a picture as an image filling its tile', (tester) async {
@@ -384,7 +435,7 @@ void main() {
     await addRecording(tester, recording('r1', 'spk-aaaaaa', text: 'ꤊꤢ'));
     useEditedPack((json) {
       final doctor = (json['prompts'] as List).firstWhere((prompt) => (prompt as Map)['id'] == 'need-doctor') as Map;
-      doctor['picture'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+      doctor['picture'] = {'library': 'thermometer.jpg'};
     });
     await tester.pumpWidget(app(const PointScreen()));
 
@@ -402,7 +453,7 @@ void main() {
     await addRecording(tester, recording('r2', 'spk-bbbbbb', text: 'ꤊꤢ'));
     useEditedPack((json) {
       final doctor = (json['prompts'] as List).firstWhere((prompt) => (prompt as Map)['id'] == 'need-doctor') as Map;
-      doctor['picture'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+      doctor['picture'] = {'library': 'thermometer.jpg'};
     });
     await tester.pumpWidget(app(const PointScreen()));
 
@@ -504,9 +555,9 @@ void main() {
       json['topics'] = [first];
       (json['prompts'] as List).removeWhere((prompt) => (prompt as Map)['topic'] != first['id']);
       json['badges'] = [
-        {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
+        {'library': 'clock.jpg'},
       ];
-      json['completion_badge'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+      json['completion_badge'] = {'library': 'thermometer.jpg'};
     });
     final prompts = services.pack.prompts;
     await register(tester, speaker('spk-aaaaaa'));
@@ -625,6 +676,7 @@ void main() {
   });
 
   testWidgets('settings switch the script and label the model\'s training language', (tester) async {
+    useTallView(tester);
     await tester.pumpWidget(app(const SettingsScreen()));
     expect(find.text('Trained on Western Kayah only.'), findsOneWidget);
     expect(find.text('Download'), findsOneWidget);
@@ -731,8 +783,8 @@ void main() {
   });
 
   void addBadges(Map<String, dynamic> json) => json['badges'] = [
-    {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
-    {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'},
+    {'library': 'clock.jpg'},
+    {'library': 'thermometer.jpg'},
   ];
 
   Finder imageOf(String file) => find.byWidgetPredicate(
@@ -779,9 +831,9 @@ void main() {
       ];
       (json['prompts'] as List).removeWhere((prompt) => (prompt as Map)['topic'] != 'health');
       json['badges'] = [
-        {'file': 'assets/pictures/photos/clock.jpg', 'source': 'wikimedia-commons'},
+        {'library': 'clock.jpg'},
       ];
-      json['completion_badge'] = {'file': 'assets/pictures/photos/thermometer.jpg', 'source': 'wikimedia-commons'};
+      json['completion_badge'] = {'library': 'thermometer.jpg'};
     });
     final prompts = services.pack.prompts;
     await register(tester, speaker('spk-aaaaaa'));
@@ -1101,6 +1153,40 @@ void main() {
     expect(find.text(id), findsNothing);
   });
 
+  testWidgets('registration says where the explanation came from', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    expect(find.text('From packs.example'), findsOneWidget);
+  });
+
+  testWidgets('the spoken explanation plays from the pack\'s own file', (tester) async {
+    useTallView(tester);
+    useEditedPack(useAgreedExplanation);
+    final player = PathPlayer();
+    services = AppServices(
+      packs: services.packs,
+      installed: services.installed,
+      installer: installer,
+      store: services.store,
+      ledger: services.ledger,
+      pictures: services.pictures,
+      models: services.models,
+      scratch: services.scratch,
+      settingsFile: services.settingsFile,
+      settings: const AppSettings(),
+      link: link,
+      recorder: recorder,
+      player: player,
+    );
+    await tester.pumpWidget(app(const RegisterSpeakerScreen()));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Eastern Kayah'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Play'));
+    await tester.pump();
+
+    expect(player.played, ['${karenniDirectory.path}/consent/eky.wav']);
+  });
+
   testWidgets('registration shows the explanation, with a banner while it is a placeholder', (tester) async {
     useTallView(tester);
     await tester.pumpWidget(app(const RegisterSpeakerScreen()));
@@ -1140,17 +1226,7 @@ void main() {
 
     testWidgets('once agreed, allows Save outside a debug build', (tester) async {
       useEditedPack((json) {
-        json['consent_explanation'] = {
-          'version': 'agreed-1',
-          'english': 'A made-up explanation in English.',
-          'languages': {
-            for (final language in ['kyu', 'eky', 'pdu'])
-              language: {
-                'text': 'Made-up explanation for $language',
-                'audio': {'file': 'assets/consent/$language.wav', 'bytes': 64, 'sha256': '0' * 64},
-              },
-          },
-        };
+        useAgreedExplanation(json);
       });
       expect((await completeForm(tester, debug: false)).onPressed, isNotNull);
       expect(find.text(registrationOff), findsNothing);
@@ -1159,19 +1235,7 @@ void main() {
 
   testWidgets('registration shows the explanation in the speaker\'s language and offers to play it', (tester) async {
     useTallView(tester);
-    useEditedPack((json) {
-      Map<String, dynamic> translation(String language) => {
-        'text': 'Made-up explanation for $language',
-        'audio': {'file': 'assets/consent/$language.wav', 'bytes': 64, 'sha256': '0' * 64},
-      };
-      json['consent_explanation'] = {
-        'version': 'agreed-1',
-        'english': 'A made-up explanation in English.',
-        'languages': {
-          for (final language in ['kyu', 'eky', 'pdu']) language: translation(language),
-        },
-      };
-    });
+    useEditedPack(useAgreedExplanation);
     await tester.pumpWidget(app(const RegisterSpeakerScreen()));
     expect(find.text('Placeholder explanation: not for real use'), findsNothing);
     expect(find.text('A made-up explanation in English.'), findsOneWidget);
@@ -1225,16 +1289,45 @@ void main() {
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNotNull);
   });
 
+  testWidgets('settings with one language offer to add another', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const SettingsScreen()));
+
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('Karenni'), findsOneWidget);
+    await tester.tap(find.text('Add a language'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AddLanguageScreen), findsOneWidget);
+  });
+
+  testWidgets('a language added from settings is switched to, and settings close', (tester) async {
+    useTallView(tester);
+    final requested = <String>[];
+    await tester.pumpWidget(app(const HomeScreen(), switchPack: (id) async => requested.add(id)));
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add a language'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'https://packs.example/second/pack.json');
+    await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+    await tester.pumpAndSettle();
+
+    expect(installer.requested, [Uri.parse('https://packs.example/second/pack.json')]);
+    expect(requested, ['karenni']);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsNothing);
+  });
+
   testWidgets('a language that fails to open is reported and settings stay open', (tester) async {
     final other = LanguagePack.parse(
-      File('assets/languages/karenni.json')
-          .readAsStringSync()
-          .replaceFirst('"karenni"', '"other"')
-          .replaceFirst('"Karenni"', '"Second pack"'),
+      karenniJson().replaceFirst('"karenni"', '"other"').replaceFirst('"Karenni"', '"Second pack"'),
     );
     services = AppServices(
       packs: [pack, other],
-      pack: pack,
+      installed: installed,
+      installer: installer,
       store: services.store,
       ledger: services.ledger,
       pictures: services.pictures,

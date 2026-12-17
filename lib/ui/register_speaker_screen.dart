@@ -135,6 +135,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
           ),
           const SizedBox(height: 16),
           Text(strings.consentExplanationHeading, style: theme.textTheme.titleMedium),
+          Text(strings.consentExplanationFrom(context.services.source.host), style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +143,7 @@ class _RegisterSpeakerScreenState extends State<RegisterSpeakerScreen> {
               Expanded(child: Text(translation?.text ?? explanation.english, style: theme.textTheme.bodyLarge)),
               if (translation?.audio case final audio?) ...[
                 const SizedBox(width: 8),
-                PlayButton.asset(asset: audio.file, size: 48),
+                PlayButton(path: context.services.fileOf(audio).path, size: 48),
               ],
             ],
           ),

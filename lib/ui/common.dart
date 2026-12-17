@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app_services.dart';
+import '../data/installed_packs.dart';
 import '../domain/language_pack.dart';
+import '../domain/picture_library.dart';
 import '../l10n/app_localizations.dart';
 import '../services/clip_player.dart';
 
@@ -14,20 +16,29 @@ extension LocalizationsOf on BuildContext {
   void showMessage(String message) => ScaffoldMessenger.of(this).showSnackBar(SnackBar(content: Text(message)));
 }
 
-/// A licence entry for each source the packs' pictures come from, crediting it as its licence asks.
-Iterable<LicenseEntry> pictureLicences(List<LanguagePack> packs) sync* {
-  final seen = <String>{};
+/// A licence entry for the photo library, then for each source [packs]' own pictures come from,
+/// crediting each picture as its licence asks.
+Iterable<LicenseEntry> pictureLicences(PictureLibrary library, List<LanguagePack> packs) sync* {
+  final photos = library.source;
+  yield LicenseEntryWithLineBreaks(
+    [photos.name],
+    [
+      ?photos.attribution,
+      'Licence: ${photos.licence}',
+      ?photos.url,
+      for (final MapEntry(key: name, value: credit) in library.credits.entries) '$name: $credit',
+    ].join('\n\n'),
+  );
   for (final pack in packs) {
     for (final source in pack.pictureSources) {
-      if (!seen.add(source.id)) continue;
+      bool fromSource(PackPicture? picture) => picture is FilePicture && picture.source == source.id;
       final credits = [
         for (final prompt in pack.prompts)
-          if (prompt.picture?.source == source.id && prompt.picture?.credit != null)
-            '${prompt.english}: ${prompt.picture!.credit}',
+          if (prompt.picture case final FilePicture picture when fromSource(picture))
+            '${prompt.english}: ${picture.credit}',
         for (final (index, badge) in pack.badges.indexed)
-          if (badge.source == source.id && badge.credit != null) 'Badge ${index + 1}: ${badge.credit}',
-        if (pack.completionBadge case final completion?
-            when completion.source == source.id && completion.credit != null)
+          if (badge case final FilePicture picture when fromSource(picture)) 'Badge ${index + 1}: ${picture.credit}',
+        if (pack.completionBadge case final FilePicture completion when fromSource(completion))
           'Completion badge: ${completion.credit}',
       ];
       yield LicenseEntryWithLineBreaks([
@@ -35,6 +46,28 @@ Iterable<LicenseEntry> pictureLicences(List<LanguagePack> packs) sync* {
       ], [?source.attribution, 'Licence: ${source.licence}', ?source.url, ...credits].join('\n\n'));
     }
   }
+}
+
+/// A licence entry for each font [installed] packs carry, with the licence text the pack gives it.
+Stream<LicenseEntry> fontLicences(List<InstalledPack> installed) async* {
+  final seen = <String>{};
+  for (final each in installed) {
+    for (final script in each.pack.scripts) {
+      final font = script.font;
+      if (font == null || !seen.add(font.name)) continue;
+      yield LicenseEntryWithLineBreaks([font.name], await each.fileOf(font.licence).readAsString());
+    }
+  }
+}
+
+/// Every licence entry of the photo library and of the packs [installed] gives at the time of asking.
+Stream<LicenseEntry> appLicences({
+  required Future<PictureLibrary> Function() library,
+  required Future<List<InstalledPack>> Function() installed,
+}) async* {
+  final packs = await installed();
+  yield* Stream.fromIterable(pictureLicences(await library(), [for (final each in packs) each.pack]));
+  yield* fontLicences(packs);
 }
 
 /// The icon a topic names, or a speech bubble for a name the app does not know.
@@ -86,7 +119,7 @@ class ScriptText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final font = context.services.pack.script(script).font;
+    final font = context.services.pack.fontFamily(script);
     return Text(text, style: (style ?? const TextStyle()).copyWith(fontFamily: font));
   }
 }
@@ -130,8 +163,6 @@ class BigTile extends StatelessWidget {
 /// Plays one file through the shared player, showing stop while it plays.
 class PlayButton extends StatefulWidget {
   PlayButton({super.key, required String path, this.size = 48}) : _play = ((player) => player.play(path));
-
-  PlayButton.asset({super.key, required String asset, this.size = 48}) : _play = ((player) => player.playAsset(asset));
 
   final Future<void> Function(ClipPlayer player) _play;
   final double size;
@@ -264,7 +295,36 @@ class EarnedBadge extends StatelessWidget {
       );
     }
     return ClipOval(
-      child: Image.asset(symbol.file, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
+      child: PackPictureImage(symbol, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
     );
   }
+}
+
+/// A pack's picture: a photo from the app's library, or a file of the open pack.
+class PackPictureImage extends StatelessWidget {
+  const PackPictureImage(this.picture, {super.key, this.fit, this.width, this.height, this.semanticLabel});
+
+  final PackPicture picture;
+  final BoxFit? fit;
+  final double? width;
+  final double? height;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) => switch (picture) {
+    LibraryPicture(:final name) => Image.asset(
+      PictureLibrary.assetOf(name),
+      fit: fit,
+      width: width,
+      height: height,
+      semanticLabel: semanticLabel,
+    ),
+    FilePicture(:final path) => Image.file(
+      context.services.fileOf(path),
+      fit: fit,
+      width: width,
+      height: height,
+      semanticLabel: semanticLabel,
+    ),
+  };
 }

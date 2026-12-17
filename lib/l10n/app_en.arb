@@ -456,5 +456,41 @@
     }
   },
   "changePicture": "Change picture",
-  "choosePicture": "Choose a picture and a colour. They show beside the number, to find it by."
+  "choosePicture": "Choose a picture and a colour. They show beside the number, to find it by.",
+  "addLanguageTitle": "Add a language",
+  "addLanguageBody": "Scan the code an organiser shows you, or paste the link or join code they sent you.",
+  "addLanguagePasteHint": "Link or join code",
+  "addLanguageAdd": "Add",
+  "addLanguageTooNew": "Update the app to use this language.",
+  "addLanguageRefused": "A file of this language was not as it should be, so nothing was kept. Try again, or tell whoever gave you the link.",
+  "addLanguageMoved": "That address has moved. Ask whoever gave you the link for the new one.",
+  "addLanguageUnreachable": "Could not reach the language's address. Check the connection and try again.",
+  "addLanguageNotUnderstood": "That is not a language link or join code.",
+  "addLanguageInvalid": "This language cannot be used: {reason}",
+  "@addLanguageInvalid": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageAlreadyInstalled": "{language} is already installed, from {server}.",
+  "@addLanguageAlreadyInstalled": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "consentExplanationFrom": "From {server}",
+  "@consentExplanationFrom": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  }
 }

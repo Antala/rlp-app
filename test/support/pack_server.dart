@@ -79,3 +79,8 @@ PackReply dropAfterHalf(List<int> bytes) => (request) async {
   await socket.flush();
   socket.destroy();
 };
+
+/// Runs [body] with real HTTP clients, which a Flutter test binding otherwise replaces with ones answering 400.
+Future<T> withRealHttp<T>(Future<T> Function() body) => HttpOverrides.runWithHttpOverrides(body, _RealHttp());
+
+class _RealHttp extends HttpOverrides {}
