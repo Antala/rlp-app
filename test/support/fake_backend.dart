@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
@@ -64,6 +65,10 @@ class FakeBackend {
   /// Whether requests are left unanswered.
   var silent = false;
 
+  /// Sent on every answer to a valid device token, as the server's
+  /// `RLP-Restore-Number`; none when null.
+  String? restoreNumber = _randomRestoreNumber();
+
   /// Answers the next request with [status] and [body], whatever it asks.
   void reply(int status, {Object? body, Map<String, String> headers = const {}}) =>
       _canned.add((status: status, body: body, headers: headers));
@@ -105,7 +110,9 @@ class FakeBackend {
       return _refuseAuthentication(request);
     }
     final (status, body) = _route(request.method, path, token, requests.last.body, bytes);
-    return _send(request, status, body);
+    final number = restoreNumber;
+    if (!tokens.contains(token) || number == null) return _send(request, status, body);
+    return _send(request, status, body, {'rlp-restore-number': number});
   }
 
   /// Revokes every device token issued so far.
@@ -326,6 +333,11 @@ const _recordingFields = {
   'app_version',
 };
 final _sha256Hex = RegExp(r'^[0-9a-f]{64}$');
+
+String _randomRestoreNumber() {
+  final random = Random();
+  return List.generate(32, (_) => random.nextInt(16).toRadixString(16)).join();
+}
 
 const _validationFields = {'recording', 'validator', 'verdict', 'corrected_text'};
 

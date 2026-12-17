@@ -134,6 +134,15 @@ class SyncClient {
   Future<SyncOutcome> putConsentAudio(String speakerId, File audio) =>
       _putAudio(['speakers', speakerId, 'consent-audio'], audio);
 
+  /// Asks whether the server still accepts this phone, and for the server's
+  /// restore number: null when the answer carries none in the device API's format.
+  Future<({SyncOutcome outcome, String? restoreNumber})> checkDevice() async {
+    final answer = await _exchange('GET', ['device']);
+    if (answer == null) return (outcome: const RetryLater(null), restoreNumber: null);
+    final outcome = answer.status == 204 ? const Done() : _outcomeOf(answer);
+    return (outcome: outcome, restoreNumber: _restoreNumberOf(answer.headers));
+  }
+
   /// Sends nothing more: a request not yet started is dropped.
   void close() {
     _closed = true;
@@ -158,20 +167,33 @@ class SyncClient {
   }
 
   Future<SyncOutcome> _put(List<String> path, List<int> body, ContentType type, Map<String, String> headers) async {
+    final answer = await _exchange('PUT', path, body: body, type: type, headers: headers);
+    return answer == null ? const RetryLater(null) : _outcomeOf(answer);
+  }
+
+  /// Sends one request and reads the whole answer, or returns null when
+  /// closed or when the server cannot be reached in time.
+  Future<_Answer?> _exchange(
+    String method,
+    List<String> path, {
+    List<int> body = const [],
+    ContentType? type,
+    Map<String, String> headers = const {},
+  }) async {
     final server = credentials.server;
     final url = server.replace(pathSegments: [...server.pathSegments, 'v1', ...path]);
-    if (_closed) return const RetryLater(null);
+    if (_closed) return null;
     try {
-      return await _send(url, body, type, headers).timeout(timeout);
+      return await _send(method, url, body, type, headers).timeout(timeout);
     } on IOException {
-      return const RetryLater(null);
+      return null;
     } on TimeoutException {
-      return const RetryLater(null);
+      return null;
     }
   }
 
-  Future<SyncOutcome> _send(Uri url, List<int> body, ContentType type, Map<String, String> headers) async {
-    final request = await _http.putUrl(url);
+  Future<_Answer> _send(String method, Uri url, List<int> body, ContentType? type, Map<String, String> headers) async {
+    final request = await _http.openUrl(method, url);
     request.followRedirects = false;
     request.headers
       ..contentType = type
@@ -180,16 +202,18 @@ class SyncClient {
     headers.forEach(request.headers.set);
     request.add(body);
     final response = await request.close();
-    final text = await utf8.decodeStream(response);
-    return _outcomeOf(response.statusCode, text, retryAfter: response.headers.value(HttpHeaders.retryAfterHeader));
+    return (status: response.statusCode, body: await utf8.decodeStream(response), headers: response.headers);
   }
 }
+
+typedef _Answer = ({int status, String body, HttpHeaders headers});
 
 /// The largest audio file the server accepts.
 const _maxAudioBytes = 1048576;
 
 /// Maps the server's answer to what to do next, as the device API's status table says.
-SyncOutcome _outcomeOf(int status, String body, {String? retryAfter}) {
+SyncOutcome _outcomeOf(_Answer answer) {
+  final _Answer(:status, :body) = answer;
   final code = _errorCode(body);
   return switch (status) {
     200 || 201 => _isResult(body) ? const Done() : const RetryLater(null),
@@ -197,7 +221,7 @@ SyncOutcome _outcomeOf(int status, String body, {String? retryAfter}) {
     409 when code == 'audio_exists' => const Done(),
     409 when code == 'speaker_unknown' || code == 'recording_unknown' => NeedsParent(code!),
     410 => const Withdrawn(),
-    429 => RetryLater(_seconds(retryAfter)),
+    429 => RetryLater(_seconds(answer.headers.value(HttpHeaders.retryAfterHeader))),
     >= 500 || < 400 => const RetryLater(null),
     _ => Failed(code ?? 'http_$status'),
   };
@@ -222,3 +246,10 @@ Duration? _seconds(String? header) {
   final seconds = int.tryParse(header ?? '');
   return seconds == null || seconds < 0 ? null : Duration(seconds: seconds);
 }
+
+final _restoreNumber = RegExp(r'^[0-9a-f]{32}$');
+
+String? _restoreNumberOf(HttpHeaders headers) => switch (headers['rlp-restore-number']) {
+  [final number] when _restoreNumber.hasMatch(number) => number,
+  _ => null,
+};

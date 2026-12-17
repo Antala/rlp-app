@@ -260,6 +260,61 @@ void main() {
     });
   });
 
+  group('device check', () {
+    const number = '0123456789abcdef0123456789abcdef';
+
+    test('a phone the server accepts is done, with the server\'s restore number', () async {
+      backend.restoreNumber = number;
+      expect(await client.checkDevice(), (outcome: const Done(), restoreNumber: number));
+
+      final request = backend.requests.single;
+      expect((request.method, request.path), ('GET', '/v1/device'));
+      expect(request.authorisation, 'Bearer ${client.credentials.token}');
+    });
+
+    test('a restore number not in the device API\'s format is none', () async {
+      for (final malformed in ['0123456789ABCDEF0123456789ABCDEF', '0123456789abcdef', '${number}0', 'not a number']) {
+        backend.restoreNumber = malformed;
+        expect(await client.checkDevice(), (outcome: const Done(), restoreNumber: null), reason: malformed);
+      }
+    });
+
+    test('an answer without a restore number has none', () async {
+      backend.restoreNumber = null;
+      expect(await client.checkDevice(), (outcome: const Done(), restoreNumber: null));
+    });
+
+    test('a restore number sent twice is none', () async {
+      backend.reply(204, headers: {'rlp-restore-number': '$number, $number'});
+      expect(await client.checkDevice(), (outcome: const Done(), restoreNumber: null));
+    });
+
+    test('a revoked token is unauthorised', () async {
+      backend.revokeAll();
+      expect((await client.checkDevice()).outcome, const Unauthorised());
+    });
+
+    test('429 is retried after the time the server asks for', () async {
+      backend.reply(429, body: {'error': 'rate_limited', 'message': 'Refused.'}, headers: {'retry-after': '30'});
+      expect((await client.checkDevice()).outcome, const RetryLater(Duration(seconds: 30)));
+    });
+
+    test('a server error is retried later', () async {
+      backend.reply(503, body: 'Unavailable');
+      expect((await client.checkDevice()).outcome, const RetryLater(null));
+    });
+
+    test('a success that is not the server\'s answer is retried later, as a captive portal sends one', () async {
+      backend.reply(200, body: '<html>Sign in to the Wi-Fi</html>');
+      expect((await client.checkDevice()).outcome, const RetryLater(null));
+    });
+
+    test('an unreachable server is retried later', () async {
+      await backend.stop();
+      expect(await client.checkDevice(), (outcome: const RetryLater(null), restoreNumber: null));
+    });
+  });
+
   group('every answer in the contract', () {
     Future<SyncOutcome> answer(int status, {Object? body, Map<String, String> headers = const {}}) {
       backend.reply(status, body: body, headers: headers);
