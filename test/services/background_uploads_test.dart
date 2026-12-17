@@ -6,7 +6,9 @@ import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
+import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/services/background_uploads.dart';
+import 'package:rlp_app/services/scratch_space.dart';
 
 import '../support/fake_backend.dart';
 import '../support/fakes.dart';
@@ -16,6 +18,7 @@ void main() {
   late Directory collections;
   late FakeBackend backend;
   late MemorySecretStore secrets;
+  late ScratchSpace scratch;
   BackgroundUploads? uploads;
 
   setUp(() async {
@@ -23,6 +26,7 @@ void main() {
     backend = await FakeBackend.start();
     backend.codes.add(code);
     secrets = MemorySecretStore();
+    scratch = await ScratchSpace.open(await Directory.systemTemp.createTemp('scratch'));
     await (await BackendLink.open(secrets, packId: 'karenni')).join(JoinCode(server: backend.url, code: code));
     backend.requests.clear();
   });
@@ -32,6 +36,7 @@ void main() {
     uploads = null;
     await backend.stop();
     await collections.delete(recursive: true);
+    await scratch.temporary.delete(recursive: true);
   });
 
   Future<CollectionStore> collection(String packId) => CollectionStore.open(Directory('${collections.path}/$packId'));
@@ -46,7 +51,7 @@ void main() {
   test('a joined pack that is not open uploads its collection', () async {
     await (await collection('karenni')).registerSpeaker(speaker(alice));
 
-    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets);
+    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets, scratch: scratch);
 
     await until(() => backend.speakers.containsKey(alice));
   });
@@ -55,7 +60,12 @@ void main() {
     await (await collection('karenni')).registerSpeaker(speaker(alice));
     await (await collection('other')).registerSpeaker(speaker(bryn));
 
-    uploads = await BackgroundUploads.open(['karenni', 'other'], collections: collections, secrets: secrets);
+    uploads = await BackgroundUploads.open(
+      ['karenni', 'other'],
+      collections: collections,
+      secrets: secrets,
+      scratch: scratch,
+    );
 
     await until(() => backend.speakers.containsKey(alice));
     await uploads!.close();
@@ -72,25 +82,35 @@ void main() {
     await (await BackendLink.open(secrets, packId: 'garbled')).join(JoinCode(server: backend.url, code: garbledCode));
     await (await collection('garbled')).registerSpeaker(speaker(bryn));
     await File('${collections.path}/garbled/sync.json').writeAsString('{');
+    const shapelessCode = 'DEFGHIJKLMNOPQRSTUVWXYZABC';
+    backend.codes.add(shapelessCode);
+    await (await BackendLink.open(
+      secrets,
+      packId: 'shapeless',
+    )).join(JoinCode(server: backend.url, code: shapelessCode));
+    await (await collection('shapeless')).registerSpeaker(speaker(bryn));
+    await File('${collections.path}/shapeless/sync.json').writeAsString('{"server": 1}');
     await (await collection('karenni')).registerSpeaker(speaker(alice));
 
     uploads = await BackgroundUploads.open(
-      ['broken', 'garbled', 'karenni'],
+      ['broken', 'garbled', 'shapeless', 'karenni'],
       collections: collections,
       secrets: secrets,
+      scratch: scratch,
     );
 
     await until(() => backend.speakers.containsKey(alice));
   });
 
-  test('a speaker withdrawn on the server is withdrawn in their pack, picture and all', () async {
+  test('a speaker withdrawn on the server is withdrawn in their pack, picture, exports and all', () async {
     final store = await collection('karenni');
     await store.registerSpeaker(speaker(alice));
     final pictures = await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: {alice});
     await pictures.chooseAll({alice: derivedChoice(alice)});
+    final export = await scratch.exportFile('open', CalendarDate(2026, 12, 14)).writeAsString('made-up zip');
     backend.tombstones.add(alice);
 
-    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets);
+    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets, scratch: scratch);
 
     await until(() => backend.requests.where((request) => request.path == '/v1/speakers/$alice').length == 2);
     await uploads!.close();
@@ -99,12 +119,13 @@ void main() {
       (await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: {alice})).chosen,
       isEmpty,
     );
+    expect(export.existsSync(), isFalse);
   });
 
   test('uploading soon tries again at once after a failure', () async {
     await (await collection('karenni')).registerSpeaker(speaker(alice));
     backend.reply(503);
-    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets);
+    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets, scratch: scratch);
     await until(() => backend.answers.isNotEmpty);
     // Let the failed pass set its wait, which uploading soon cuts short.
     await Future<void>.delayed(const Duration(milliseconds: 100));

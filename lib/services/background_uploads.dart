@@ -4,8 +4,10 @@ import '../data/backend_link.dart';
 import '../data/collection_store.dart';
 import '../data/speaker_picture_store.dart';
 import '../data/sync_ledger.dart';
+import 'scratch_space.dart';
 import 'sync_client.dart';
 import 'uploader.dart';
+import 'withdrawal.dart';
 
 /// Uploads the collections of joined language packs that are not open, so
 /// that their recordings and withdrawals reach their servers whichever pack
@@ -21,38 +23,33 @@ class BackgroundUploads {
     Iterable<String> packIds, {
     required Directory collections,
     required SecretStore secrets,
+    required ScratchSpace scratch,
     Connect connect = SyncClient.new,
   }) async {
     final uploaders = <Uploader>[];
     for (final packId in packIds) {
-      final link = await BackendLink.open(secrets, packId: packId);
-      if (link.status.value != LinkStatus.joined) continue;
-
-      final CollectionStore store;
-      final SyncLedger ledger;
-      final SpeakerPictureStore pictures;
       try {
-        store = await CollectionStore.open(Directory('${collections.path}/$packId'));
-        ledger = await SyncLedger.open(File('${store.root.path}/sync.json'));
-        pictures = await SpeakerPictureStore.open(
+        final link = await BackendLink.open(secrets, packId: packId);
+        if (link.status.value != LinkStatus.joined) continue;
+
+        final store = await CollectionStore.open(Directory('${collections.path}/$packId'));
+        final ledger = await SyncLedger.open(File('${store.root.path}/sync.json'));
+        final pictures = await SpeakerPictureStore.open(
           File('${store.root.path}/pictures.json'),
           speakers: {
             for (final speaker in store.speakers)
               if (!speaker.withdrawn) speaker.id,
           },
         );
-      } on Exception {
-        // Leave this pack until the next start, so that the others still upload.
+        Future<void> withdraw(String speakerId) =>
+            withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
+        uploaders.add(
+          Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect)..start(),
+        );
+      } catch (_) {
+        // Leave out a pack that cannot be read, so that the others still upload.
         continue;
       }
-      // No export of a pack that is not open exists to delete.
-      Future<void> withdraw(String speakerId) async {
-        await store.withdraw(speakerId);
-        await pictures.forget(speakerId);
-        await ledger.prune(store);
-      }
-
-      uploaders.add(Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect)..start());
     }
     return BackgroundUploads._(uploaders);
   }

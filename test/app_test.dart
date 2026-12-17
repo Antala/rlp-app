@@ -1,0 +1,157 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rlp_app/app.dart';
+import 'package:rlp_app/app_services.dart';
+import 'package:rlp_app/data/app_settings.dart';
+import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/speaker_picture_store.dart';
+import 'package:rlp_app/data/sync_ledger.dart';
+import 'package:rlp_app/domain/language_pack.dart';
+import 'package:rlp_app/services/model_store.dart';
+import 'package:rlp_app/services/scratch_space.dart';
+import 'package:rlp_app/services/sync_client.dart';
+import 'package:rlp_app/ui/home_screen.dart';
+
+import 'support/fakes.dart';
+
+/// A client whose server answers its device check at once, so that a pass with nothing to send touches no network.
+class QuietClient extends SyncClient {
+  QuietClient(super.credentials);
+
+  @override
+  Future<({SyncOutcome outcome, String? restoreNumber})> checkDevice() async =>
+      (outcome: const Done(), restoreNumber: null);
+}
+
+void main() {
+  late Directory root;
+  late List<String> connected;
+  late MemorySecretStore secrets;
+  late List<LanguagePack> packs;
+  final opened = <AppServices>[];
+
+  setUp(() async {
+    root = await Directory.systemTemp.createTemp('app');
+    connected = [];
+    secrets = MemorySecretStore();
+    final json = jsonDecode(File('assets/languages/karenni.json').readAsStringSync()) as Map<String, dynamic>;
+    packs = [
+      LanguagePack.parse(jsonEncode(json)),
+      LanguagePack.parse(jsonEncode({...json, 'id': 'second'})),
+    ];
+  });
+
+  tearDown(() => root.delete(recursive: true));
+
+  Directory collections() => Directory('${root.path}/collections');
+
+  /// Keeps a join for [packId] whose token names the pack.
+  void join(String packId) {
+    secrets.values['backend_server.$packId'] = 'https://$packId.example';
+    secrets.values['backend_token.$packId'] = 'rlpd_${packId.padRight(43, 'a')}';
+  }
+
+  /// The pack whose token each connection used.
+  Set<String> packsConnected() => {for (final token in connected) token.substring(5).replaceAll(RegExp(r'a+$'), '')};
+
+  Future<AppServices> load({String? packId}) async {
+    final pack = packs.firstWhere((pack) => pack.id == packId, orElse: () => packs.first);
+    final store = await CollectionStore.open(Directory('${collections().path}/${pack.id}'));
+    final services = AppServices(
+      packs: packs,
+      pack: pack,
+      store: store,
+      ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
+      pictures: await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: const {}),
+      models: ModelStore(Directory('${root.path}/models')),
+      scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
+      settingsFile: File('${root.path}/settings.json'),
+      settings: const AppSettings(),
+      link: await BackendLink.open(secrets, packId: pack.id),
+      recorder: SilentRecorder(),
+      connect: (credentials) {
+        connected.add(credentials.token);
+        return QuietClient(credentials);
+      },
+    );
+    opened.add(services);
+    return services;
+  }
+
+  Future<void> settleUntil(WidgetTester tester, bool Function() done) async {
+    for (var round = 0; round < 200 && !done(); round++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+    expect(done(), isTrue);
+  }
+
+  /// Unmounts the app and disposes every services it opened, pumping until they have finished.
+  Future<void> closeApp(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    var closed = false;
+    unawaited(Future.wait([for (final services in opened) services.dispose()]).then((_) => closed = true));
+    await settleUntil(tester, () => closed);
+    opened.clear();
+  }
+
+  testWidgets('every joined pack uploads, open or not', (tester) async {
+    join('karenni');
+    join('second');
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+
+    await settleUntil(tester, () => packsConnected().containsAll({'karenni', 'second'}));
+    await closeApp(tester);
+  });
+
+  testWidgets('switching packs uploads the one left behind', (tester) async {
+    join('second');
+    final services = (await tester.runAsync(() => load(packId: 'second')))!;
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    await settleUntil(tester, () => connected.isNotEmpty);
+    connected.clear();
+
+    final switchPack = ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)));
+    var switched = false;
+    unawaited(switchPack('karenni').then((_) => switched = true));
+    await settleUntil(tester, () => switched);
+
+    await settleUntil(tester, () => packsConnected().contains('second'));
+    expect(packsConnected(), {'second'});
+    await closeApp(tester);
+  });
+
+  testWidgets('a second switch waits for the first to finish', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+    final gate = Completer<void>();
+    final started = <String?>[];
+    Future<AppServices> heldLoad({String? packId}) async {
+      started.add(packId);
+      if (started.length == 1) await gate.future;
+      return load(packId: packId);
+    }
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: heldLoad));
+    final switchPack = ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)));
+
+    final first = switchPack('second');
+    final second = switchPack('karenni');
+    await settleUntil(tester, () => started.isNotEmpty);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    expect(started, ['second']);
+
+    var done = false;
+    unawaited(Future.wait([first, second]).then((_) => done = true));
+    gate.complete();
+    await settleUntil(tester, () => done);
+    expect(started, ['second', 'karenni']);
+    await closeApp(tester);
+  });
+}
