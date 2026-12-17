@@ -55,6 +55,7 @@ class _RlpAppState extends State<RlpApp> {
   void dispose() {
     _lifecycle.dispose();
     unawaited(_others.then((others) => others.close()));
+    _unreadable.dispose();
     super.dispose();
   }
 
@@ -70,7 +71,7 @@ class _RlpAppState extends State<RlpApp> {
       scratch: services.scratch,
       connect: services.connect,
     );
-    _unreadable.value = others.unreadable;
+    if (mounted) _unreadable.value = others.unreadable;
     return others;
   }
 

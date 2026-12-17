@@ -13,6 +13,7 @@ import 'package:rlp_app/services/scratch_space.dart';
 
 import '../support/fake_backend.dart';
 import '../support/fakes.dart';
+import '../support/wav_fixture.dart';
 import 'uploader_test.dart' show alice, bryn, code, speaker;
 
 /// [secrets], except that reading anything of [packId] fails as a missing Keychain does.
@@ -143,6 +144,18 @@ void main() {
 
     await until(() => backend.speakers.containsKey(alice));
     expect(uploads!.unreadable, isEmpty);
+  });
+
+  test('a joined pack whose upload ledger cannot be read keeps its files', () async {
+    final unlisted = File('${collections.path}/karenni/audio/4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60.wav');
+    await unlisted.create(recursive: true);
+    await unlisted.writeAsBytes(silentWav());
+    await File('${collections.path}/karenni/sync.json').writeAsString('{');
+
+    uploads = await BackgroundUploads.open(['karenni'], collections: collections, secrets: secrets, scratch: scratch);
+
+    expect(uploads!.unreadable, ['karenni']);
+    expect(unlisted.existsSync(), isTrue);
   });
 
   test('a pack that has not joined is not counted as unreadable', () async {

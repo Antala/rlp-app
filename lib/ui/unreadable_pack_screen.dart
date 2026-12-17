@@ -4,7 +4,7 @@ import '../app_services.dart';
 import 'common.dart';
 
 /// Says the chosen pack's recordings cannot be read, and offers the other packs.
-class UnreadablePackScreen extends StatelessWidget {
+class UnreadablePackScreen extends StatefulWidget {
   const UnreadablePackScreen({super.key, required this.unreadable, required this.open});
 
   final UnreadablePackException unreadable;
@@ -13,8 +13,16 @@ class UnreadablePackScreen extends StatelessWidget {
   final Future<void> Function(String packId) open;
 
   @override
+  State<UnreadablePackScreen> createState() => _UnreadablePackScreenState();
+}
+
+class _UnreadablePackScreenState extends State<UnreadablePackScreen> {
+  var _opening = false;
+
+  @override
   Widget build(BuildContext context) {
     final strings = context.strings;
+    final unreadable = widget.unreadable;
     return Scaffold(
       appBar: AppBar(title: Text(strings.unreadablePackTitle(unreadable.pack.name))),
       body: ListView(
@@ -26,7 +34,7 @@ class UnreadablePackScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: OutlinedButton(
-                  onPressed: () => _open(context, pack.id),
+                  onPressed: _opening ? null : () => _open(pack.id),
                   child: Text(strings.unreadablePackOpen(pack.name)),
                 ),
               ),
@@ -35,12 +43,16 @@ class UnreadablePackScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _open(BuildContext context, String packId) async {
+  /// Opens one pack at a time, so that no collection is ever open twice.
+  Future<void> _open(String packId) async {
     final strings = context.strings;
+    setState(() => _opening = true);
     try {
-      await open(packId);
+      await widget.open(packId);
     } on Object catch (error) {
-      if (context.mounted) context.showMessage(strings.packSwitchFailed('$error'));
+      if (mounted) context.showMessage(strings.packSwitchFailed('$error'));
+    } finally {
+      if (mounted) setState(() => _opening = false);
     }
   }
 }

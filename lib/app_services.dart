@@ -36,7 +36,7 @@ class UnreadablePackException implements Exception {
   final Exception cause;
 
   @override
-  String toString() => 'The recordings of ${pack.name} cannot be read: $cause';
+  String toString() => 'The recordings of ${pack.name} cannot be read';
 }
 
 /// Everything the screens share, for the language pack in use.
@@ -74,11 +74,13 @@ class AppServices {
     final chosen = packId ?? settings.packId;
     final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
 
-    final CollectionStore store;
+    final collection = Directory('${documents.path}/collections/${pack.id}');
     final SyncLedger ledger;
+    final CollectionStore store;
     try {
-      store = await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}'));
-      ledger = await SyncLedger.open(File('${store.root.path}/sync.json'));
+      // Read the ledger first, as opening the store tidies its files.
+      ledger = await SyncLedger.open(File('${collection.path}/sync.json'));
+      store = await CollectionStore.open(collection);
     } on Exception catch (cause) {
       throw UnreadablePackException(pack: pack, packs: packs, cause: cause);
     }

@@ -39,12 +39,14 @@ class BackgroundUploads {
       }
       if (link.status.value != LinkStatus.joined) continue;
 
-      final CollectionStore store;
+      final collection = Directory('${collections.path}/$packId');
       final SyncLedger ledger;
+      final CollectionStore store;
       final SpeakerPictureStore pictures;
       try {
-        store = await CollectionStore.open(Directory('${collections.path}/$packId'));
-        ledger = await SyncLedger.open(File('${store.root.path}/sync.json'));
+        // Read the ledger first, as opening the store tidies its files.
+        ledger = await SyncLedger.open(File('${collection.path}/sync.json'));
+        store = await CollectionStore.open(collection);
         pictures = await SpeakerPictureStore.open(
           File('${store.root.path}/pictures.json'),
           speakers: {

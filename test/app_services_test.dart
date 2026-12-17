@@ -207,6 +207,29 @@ void main() {
     expect(audio.existsSync(), isTrue);
   });
 
+  test('a pack whose upload ledger cannot be read is named, and its files are left alone', () async {
+    fakePlatform();
+    final ledger = File('${loadedCollection().path}/sync.json');
+    await ledger.create(recursive: true);
+    await ledger.writeAsString('{');
+    final unlisted = File('${loadedCollection().path}/audio/4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60.wav');
+    await unlisted.create(recursive: true);
+    await unlisted.writeAsBytes(silentWav());
+
+    await expectLater(AppServices.load(), throwsA(isA<UnreadablePackException>()));
+
+    expect(unlisted.existsSync(), isTrue);
+  });
+
+  test('an unreadable pack does not repeat what its files hold', () {
+    const cause = FormatException('Unexpected character', '{"id":"spk-0a1b2c"');
+    final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+
+    final unreadable = UnreadablePackException(pack: pack, packs: [pack], cause: cause);
+
+    expect('$unreadable', isNot(contains('spk-0a1b2c')));
+  });
+
   test('a Keychain that cannot be read leaves the phone not joined', () async {
     fakePlatform(keychain: () async => throw PlatformException(code: 'locked'));
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -39,6 +40,47 @@ void main() {
     await tester.pump();
 
     expect(opened, ['second']);
+  });
+
+  testWidgets('opens another language once however often it is tapped', (tester) async {
+    final opening = Completer<void>();
+    await tester.pumpWidget(
+      UnreadablePackApp(
+        unreadable: unreadable(packs),
+        open: (id) {
+          opened.add(id);
+          return opening.future;
+        },
+      ),
+    );
+
+    await tester.tap(find.text('Open Second'));
+    await tester.pump();
+    await tester.tap(find.text('Open Second'));
+    await tester.pump();
+    opening.complete();
+    await tester.pump();
+
+    expect(opened, ['second']);
+  });
+
+  testWidgets('can be tried again after an open fails', (tester) async {
+    await tester.pumpWidget(
+      UnreadablePackApp(
+        unreadable: unreadable(packs),
+        open: (id) async {
+          opened.add(id);
+          throw const FileSystemException('unreadable');
+        },
+      ),
+    );
+
+    await tester.tap(find.text('Open Second'));
+    await tester.pump();
+    await tester.tap(find.text('Open Second'));
+    await tester.pump();
+
+    expect(opened, ['second', 'second']);
   });
 
   testWidgets('says so when the other language cannot be opened either', (tester) async {
