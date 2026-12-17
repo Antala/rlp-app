@@ -61,20 +61,26 @@ void main() {
         ? 'needs --dart-define=RLP_STARTER_PACK_URL, as make test-app in rlp-backend passes with rlp-docs'
         : false,
   );
-  test(
-    'joins a backend from its join code under the pack it serves',
-    () async {
-      final code = JoinCode.parse(joinCodeText, allowLocalServer: true);
-      final installed = await installAndOpen('${packAddressOf(code)}');
-      final link = await BackendLink.open(MemorySecretStore(), packId: installed.pack.id);
-      addTearDown(link.dispose);
 
-      await withRealHttp(() => link.join(code));
+  test('joins a backend from its join code under the pack it serves', () async {
+    final code = JoinCode.parse(joinCodeText, allowLocalServer: true);
+    final installed = await installAndOpen('${packAddressOf(code)}');
+    final link = await BackendLink.open(MemorySecretStore(), packId: installed.pack.id);
+    addTearDown(link.dispose);
 
-      expect(installed.pack.id, karenniPack().id);
-      expect(link.status.value, LinkStatus.joined);
-      expect(link.server, code.server);
-    },
-    skip: joinCodeText.isEmpty ? 'needs --dart-define=RLP_JOIN_CODE, as make test-app in rlp-backend passes' : false,
-  );
+    await withRealHttp(() => link.join(code));
+
+    expect(installed.pack.id, karenniPack().id);
+    expect(link.status.value, LinkStatus.joined);
+    expect(link.server, code.server);
+  }, skip: joinCodeText.isEmpty ? 'needs --dart-define=RLP_JOIN_CODE, as make test-app in rlp-backend passes' : false);
+
+  test('reads which pack a backend publishes from its join code, as the Server section does before joining', () async {
+    final code = JoinCode.parse(joinCodeText, allowLocalServer: true);
+    final installer = PackInstaller(packs, library: pictureLibrary().names, allowLocalServer: true);
+
+    final published = await withRealHttp(() => installer.published(packAddressOf(code)));
+
+    expect(published, (id: karenniPack().id, name: karenniPack().name));
+  }, skip: joinCodeText.isEmpty ? 'needs --dart-define=RLP_JOIN_CODE, as make test-app in rlp-backend passes' : false);
 }
