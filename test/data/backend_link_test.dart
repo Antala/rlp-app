@@ -28,6 +28,12 @@ void main() {
     expect(link.credentials, isNull);
   });
 
+  test('disposing releases its status', () async {
+    final link = await BackendLink.open(secrets, packId: 'karenni');
+    link.dispose();
+    expect(() => link.status.addListener(() {}), throwsFlutterError);
+  });
+
   test('redeeming a code stores the server and the device token', () async {
     final link = await BackendLink.open(secrets, packId: 'karenni');
     await link.join(joinCode());
@@ -154,6 +160,22 @@ void main() {
 
       final reopened = await BackendLink.open(secrets, packId: 'karenni');
       expect(reopened.credentials!.token, karenni.credentials!.token);
+    });
+
+    test('a joined pack refuses another join, asking nothing of the server and keeping its own', () async {
+      final karenni = await BackendLink.open(secrets, packId: 'karenni');
+      await karenni.join(joinCode());
+      final token = karenni.credentials!.token;
+      final asked = backend.requests.length;
+
+      await expectLater(
+        karenni.join(JoinCode(server: backend.url, code: other)),
+        throwsA(isA<AlreadyJoinedException>().having((error) => error.server, 'server', backend.url)),
+      );
+
+      expect(backend.requests, hasLength(asked));
+      expect(karenni.credentials!.token, token);
+      expect((await BackendLink.open(secrets, packId: 'karenni')).credentials!.token, token);
     });
 
     test('leaving one pack leaves another pack\'s join alone', () async {

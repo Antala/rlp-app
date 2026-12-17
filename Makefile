@@ -1,4 +1,4 @@
-.PHONY: test coverage test-model test-sync test-acceptance no-workspace-refs
+.PHONY: test coverage pack test-model test-sync test-acceptance no-workspace-refs
 
 # Unpacked sherpa-onnx Omnilingual model, kept outside the repository.
 RLP_ASR_MODEL_DIR ?= $(HOME)/.cache/rlp-app-dev/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
@@ -10,6 +10,10 @@ test: no-workspace-refs
 coverage:
 	flutter test --coverage
 	@awk -F'[:,]' '/^SF:/ { skip = ($$2 ~ /lib\/l10n\//) } /^LF:/ && !skip { found += $$2 } /^LH:/ && !skip { hit += $$2 } END { if (found == 0) exit 1; printf "Line coverage: %.1f%% (%d of %d lines)\n", 100 * hit / found, hit, found }' coverage/lcov.info
+
+# Zips packs/$(PACK) into build/packs/$(PACK).zip, with pack.json and the files it lists only.
+pack:
+	dart run tool/pack.dart $(PACK)
 
 # Transcribes a clip with the real model on the host, then inside the app on a booted iOS simulator.
 test-model:

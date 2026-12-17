@@ -114,7 +114,7 @@ class _ValidateQueueState extends State<_ValidateQueue> {
                   controller: _correction,
                   maxLines: 3,
                   style: theme.textTheme.headlineSmall?.copyWith(
-                    fontFamily: services.pack.script(recording.script).font,
+                    fontFamily: services.pack.fontFamily(recording.script),
                   ),
                   decoration: InputDecoration(labelText: strings.correctText, border: const OutlineInputBorder()),
                 ),

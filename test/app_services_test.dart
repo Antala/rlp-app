@@ -12,16 +12,18 @@ import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
-import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/services/clip_player.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/model_store.dart';
+import 'package:rlp_app/services/pack_installer.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
 import 'package:rlp_app/services/uploader.dart';
 
 import 'support/colliding_ids.dart';
 import 'support/fakes.dart';
+import 'support/pack_server.dart';
+import 'support/packs.dart';
 import 'support/wav_fixture.dart';
 
 void main() {
@@ -39,11 +41,12 @@ void main() {
     ClipRecorder? recorder,
     ClipPlayer? player,
   }) async {
-    final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+    final installed = karenniInstalled();
     final store = await CollectionStore.open(Directory('${root.path}/collection'));
     return AppServices(
-      packs: [pack],
-      pack: pack,
+      packs: [installed.pack],
+      installed: installed,
+      installer: FakePackInstaller(),
       store: store,
       ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
       pictures: await SpeakerPictureStore.open(
@@ -186,10 +189,16 @@ void main() {
     });
   }
 
+  Directory supportDirectory() => Directory('${root.path}/getApplicationSupportDirectory');
+
+  /// Installs Karenni where [AppServices.load] looks for packs.
+  void installForLoad() => installKarenni(Directory('${supportDirectory().path}/packs'));
+
   Directory loadedCollection() => Directory('${root.path}/getApplicationDocumentsDirectory/collections/karenni');
 
   test('a pack whose collection cannot be read is named, with every pack, and its files are left alone', () async {
     fakePlatform();
+    installForLoad();
     final speakers = File('${loadedCollection().path}/speakers.jsonl');
     await speakers.create(recursive: true);
     await speakers.writeAsString('[]\n');
@@ -209,6 +218,7 @@ void main() {
 
   test('a pack whose upload ledger cannot be read is named, and its files are left alone', () async {
     fakePlatform();
+    installForLoad();
     final ledger = File('${loadedCollection().path}/sync.json');
     await ledger.create(recursive: true);
     await ledger.writeAsString('{');
@@ -223,6 +233,7 @@ void main() {
 
   test('a pack that cannot be read still has the last run\'s clips cleared away', () async {
     fakePlatform();
+    installForLoad();
     final speakers = File('${loadedCollection().path}/speakers.jsonl');
     await speakers.create(recursive: true);
     await speakers.writeAsString('[]\n');
@@ -237,6 +248,7 @@ void main() {
 
   test('a pack opened in place of an unreadable one is opened again at the next start', () async {
     fakePlatform();
+    installForLoad();
     await Directory('${root.path}/getApplicationSupportDirectory').create();
 
     final services = await AppServices.loadInstead('karenni');
@@ -248,6 +260,7 @@ void main() {
 
   test('a Keychain that cannot be read leaves the phone not joined', () async {
     fakePlatform(keychain: () async => throw PlatformException(code: 'locked'));
+    installForLoad();
 
     final services = await AppServices.load();
     addTearDown(services.dispose);
@@ -260,6 +273,7 @@ void main() {
   test('the join is kept under the language pack that is open', () async {
     final keys = <String>{};
     fakePlatform(keychain: () async => null, keychainKeys: keys.add);
+    installForLoad();
 
     final services = await AppServices.load();
     addTearDown(services.dispose);
@@ -270,6 +284,7 @@ void main() {
 
   test('starting deletes the pictures of speakers who are not current, as after an interrupted withdrawal', () async {
     fakePlatform();
+    installForLoad();
     final collection = loadedCollection();
     final store = await CollectionStore.open(collection);
     await store.registerSpeaker(madeUp('spk-0a1b2c'));
@@ -291,6 +306,7 @@ void main() {
 
   test('starting keeps the picture shown to every current speaker who has not chosen one, in one write', () async {
     fakePlatform();
+    installForLoad();
     final store = await CollectionStore.open(loadedCollection());
     for (final id in ['spk-0a1b2c', 'spk-3d4e5f', 'spk-6a7b8c', 'spk-9c8d7e']) {
       await store.registerSpeaker(madeUp(id));
@@ -319,6 +335,7 @@ void main() {
 
   test('a speaker whose derived picture another held keeps the one shown when that speaker withdraws', () async {
     fakePlatform();
+    installForLoad();
     final (earlier, later) = collidingIds();
     final store = await CollectionStore.open(loadedCollection());
     await store.registerSpeaker(madeUp(earlier));
@@ -345,6 +362,7 @@ void main() {
 
   test('starting opens when the pictures cannot be written', () async {
     fakePlatform();
+    installForLoad();
     final store = await CollectionStore.open(loadedCollection());
     await store.registerSpeaker(madeUp('spk-0a1b2c'));
     Directory('${loadedCollection().path}/pictures.json').createSync();
@@ -353,5 +371,101 @@ void main() {
     addTearDown(services.dispose);
 
     expect(services.speakerPictures.keys, ['spk-0a1b2c']);
+  });
+
+  test('with no pack installed, loading says so', () async {
+    fakePlatform();
+
+    await expectLater(AppServices.load(), throwsA(isA<NoPackInstalled>()));
+  });
+
+  test('opens the installed pack with the address it came from and its files', () async {
+    fakePlatform();
+    installForLoad();
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(services.pack.id, 'karenni');
+    expect(services.source, karenniSource);
+    expect(services.fileOf('fonts/noto-sans-kayah-li-ofl.txt').existsSync(), isTrue);
+    expect(services.packs.map((pack) => pack.id), ['karenni']);
+  });
+
+  test('a pack asked for by id that is not installed is refused, not swapped for another', () async {
+    fakePlatform();
+    installForLoad();
+
+    await expectLater(AppServices.load(packId: 'nowhere'), throwsArgumentError);
+  });
+
+  test('a pack installed after the app started is among the packs at the next load', () async {
+    fakePlatform();
+    installForLoad();
+    final first = await AppServices.load();
+    addTearDown(first.dispose);
+    final second = Directory('${supportDirectory().path}/packs/second')..createSync();
+    for (final entry in Directory('${supportDirectory().path}/packs/karenni').listSync(recursive: true)) {
+      if (entry is! File) continue;
+      final relative = entry.path.substring('${supportDirectory().path}/packs/karenni/'.length);
+      final text = relative == 'pack.json' ? entry.readAsStringSync().replaceFirst('"karenni"', '"second"') : null;
+      final copy = File('${second.path}/$relative')..createSync(recursive: true);
+      text == null ? copy.writeAsBytesSync(entry.readAsBytesSync()) : copy.writeAsStringSync(text);
+    }
+
+    final services = await AppServices.load(packId: 'second');
+    addTearDown(services.dispose);
+
+    expect(services.pack.id, 'second');
+    expect(services.packs.map((pack) => pack.id), ['karenni', 'second']);
+  });
+
+  test('an existing Karenni collection opens byte for byte unchanged once Karenni is installed', () async {
+    fakePlatform();
+    final collection = loadedCollection();
+    final store = await CollectionStore.open(collection);
+    await store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await store.addRecording(
+      Recording(
+        id: '4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60',
+        language: 'kyu',
+        script: 'Kali',
+        text: 'made-up words',
+        textStatus: TextStatus.transcribed,
+        english: null,
+        mode: RecordingMode.free,
+        promptId: null,
+        speaker: 'spk-0a1b2c',
+        durationSeconds: 1,
+        recordedOn: CalendarDate(2026, 12, 14),
+        appVersion: '1.0.0',
+      ),
+      File('${root.path}/clip.wav')..writeAsBytesSync(silentWav()),
+    );
+    await SpeakerPictureStore.open(
+      File('${collection.path}/pictures.json'),
+      speakers: {'spk-0a1b2c'},
+    ).then((pictures) => pictures.choose('spk-0a1b2c', derivedChoice('spk-0a1b2c')));
+    Map<String, List<int>> snapshot() => {
+      for (final file in collection.listSync(recursive: true).whereType<File>())
+        file.path.substring(collection.path.length): file.readAsBytesSync(),
+    };
+    final before = snapshot();
+
+    final server = await PackServer.start(karenniDirectory);
+    addTearDown(server.stop);
+    await withRealHttp(
+      () => PackInstaller(
+        Directory('${supportDirectory().path}/packs'),
+        library: pictureLibrary().names,
+        allowLocalServer: true,
+      ).install(server.url),
+    );
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    expect(services.store.speakers.single.id, 'spk-0a1b2c');
+    expect(services.store.recordings, hasLength(1));
+    expect(snapshot(), before);
   });
 }

@@ -2,22 +2,25 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/app.dart';
 import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
+import 'package:rlp_app/ui/add_language_screen.dart';
 import 'package:rlp_app/ui/home_screen.dart';
 
 import 'support/fakes.dart';
+import 'support/packs.dart';
 
 /// A client whose server answers its device check at once, so that a pass with nothing to send touches no network.
 class QuietClient extends SyncClient {
@@ -39,7 +42,7 @@ void main() {
     root = await Directory.systemTemp.createTemp('app');
     connected = [];
     secrets = MemorySecretStore();
-    final json = jsonDecode(File('assets/languages/karenni.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(karenniJson()) as Map<String, dynamic>;
     packs = [
       LanguagePack.parse(jsonEncode(json)),
       LanguagePack.parse(jsonEncode({...json, 'id': 'second'})),
@@ -60,11 +63,15 @@ void main() {
   Set<String> packsConnected() => {for (final token in connected) token.substring(5).replaceAll(RegExp(r'a+$'), '')};
 
   Future<AppServices> openPack(String? packId, {File? settingsFile, SilentRecorder? recorder}) async {
-    final pack = packs.firstWhere((pack) => pack.id == packId, orElse: () => packs.first);
+    final pack = packs.firstWhere(
+      (pack) => pack.id == (packId ?? packs.first.id),
+      orElse: () => throw ArgumentError.value(packId, 'packId', 'Not installed'),
+    );
     final store = await CollectionStore.open(Directory('${collections().path}/${pack.id}'));
     final services = AppServices(
-      packs: packs,
-      pack: pack,
+      packs: List.of(packs),
+      installed: InstalledPack(pack: pack, source: karenniSource, directory: karenniDirectory),
+      installer: FakePackInstaller(),
       store: store,
       ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
       pictures: await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: const {}),
@@ -271,15 +278,9 @@ void main() {
     await closeApp(tester);
   });
 
-  testWidgets('a switch to a pack that does not exist is refused', (tester) async {
+  testWidgets('a switch to a pack that is not installed is refused, and the open pack stays', (tester) async {
     final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
-    final loads = <String?>[];
-    Future<AppServices> countedLoad({String? packId}) {
-      loads.add(packId);
-      return load(packId: packId);
-    }
-
-    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: countedLoad));
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
 
     Object? failure;
     unawaited(
@@ -289,7 +290,56 @@ void main() {
     await settleUntil(tester, () => failure != null);
 
     expect(failure, isA<ArgumentError>());
-    expect(loads, isEmpty);
+    expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'karenni');
+    await closeApp(tester);
+  });
+
+  testWidgets('a pack installed while the app runs can be switched to', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    packs.add(LanguagePack.parse(karenniJson().replaceFirst('"karenni"', '"third"')));
+
+    var switched = false;
+    unawaited(
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('third').then((_) => switched = true),
+    );
+    await settleUntil(tester, () => switched);
+    await tester.pump();
+
+    final open = ServicesScope.of(tester.element(find.byType(HomeScreen)));
+    expect(open.pack.id, 'third');
+    expect(open.packs.map((pack) => pack.id), ['karenni', 'second', 'third']);
+    await closeApp(tester);
+  });
+
+  testWidgets('with no language installed the app opens to Add a language, then home once one is added', (
+    tester,
+  ) async {
+    final installer = FakePackInstaller();
+    await tester.pumpWidget(AddLanguageApp(installer: installer, secrets: secrets, load: load));
+    expect(find.byType(AddLanguageScreen), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'https://packs.example/karenni/pack.json');
+    await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+    await settleUntil(tester, () => find.byType(HomeScreen).evaluate().isNotEmpty);
+
+    expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'karenni');
+    expect(File('${root.path}/settings.json').readAsStringSync(), contains('karenni'));
+    await closeApp(tester);
+  });
+
+  testWidgets('a join code on Add a language joins the installed pack under its own id', (tester) async {
+    final installer = FakePackInstaller();
+    await tester.pumpWidget(AddLanguageApp(installer: installer, secrets: secrets, load: load));
+
+    await tester.enterText(
+      find.byType(TextField),
+      '{"rlp":1,"url":"https://rlp.example","code":"ABCDEFGHIJKLMNOPQRSTUVWXYZ"}',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+    await tester.pumpAndSettle();
+    expect(installer.requested, [Uri.parse('https://rlp.example/v1/pack/pack.json')]);
+    expect(find.text('Join rlp.example?'), findsOneWidget);
     await closeApp(tester);
   });
 

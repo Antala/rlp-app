@@ -164,7 +164,7 @@ class _Picture extends StatelessWidget {
   final BoxFit fit;
 
   @override
-  Widget build(BuildContext context) => Image.asset(prompt.picture!.file, fit: fit, semanticLabel: prompt.english);
+  Widget build(BuildContext context) => PackPictureImage(prompt.picture!, fit: fit, semanticLabel: prompt.english);
 }
 
 class _Playback extends StatelessWidget {

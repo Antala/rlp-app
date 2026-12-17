@@ -12,6 +12,7 @@ The pictures show the Karenni language. Every speaker number and recording in th
 - [Check other people's recordings](#check-other-peoples-recordings)
 - [Speakers and withdrawal](#speakers-and-withdrawal)
 - [Settings](#settings)
+- [Add a language](#add-a-language)
 - [Uploads](#uploads)
 - [Export](#export)
 
@@ -28,7 +29,7 @@ Home has a button for each task. The name at the top is the language.
 - **Speakers:** register speakers, and withdraw them.
 - **Export:** make a zip for the community's data keeper (the data steward on the server's dashboard).
 - **Uploads:** see what the server has.
-- **Settings:** script, country, server and speech model.
+- **Settings:** language, script, country, server and speech model.
 
 The back arrow at the top left of every screen returns you here.
 
@@ -185,7 +186,11 @@ The withdrawn speaker stays in the list as "Withdrawn", so their number is never
 
 - **Script:** the writing system for text in the language. For Karenni it is Kayah Li, Latin or Myanmar.
 - **Country:** where you are. Some phrases only make sense in one country, so they appear only when that country is chosen.
-- **Language:** appears only when the phone has more than one language installed.
+- **Language:** the language in use. With more than one installed, choose it here. **Add a language** installs another, as [Add a language](#add-a-language) explains.
+
+### Where the explanation came from
+
+Registering a speaker shows, under the consent explanation, the full address the language came from, such as "From https://rlp.example/v1/pack/pack.json". It should be the community's own server or the address its organiser gave you.
 
 ### Join a server
 
@@ -196,6 +201,8 @@ A phone that has not joined a server uploads nothing. Everything stays on the ph
 1. In **Settings**, under Server, tap **Scan code** and point the camera at the QR code on the dashboard. Or tap **Paste code**, paste the text under the QR code, and tap **Join**.
 2. The phone asks "Join *server*?" and shows the server's name. **Join only if it is the server of the data holder the consent explanation names.** Otherwise tap Cancel.
 3. Tap **Join**. Settings now says "Joined" and the server's name.
+
+A server that collects another language is not joined: the phone names that language and the one chosen in Settings. Add that server's language from Add a language with the same code instead.
 
 A join is for the language chosen in Settings. On a phone with more than one language, each language joins a server separately, and leaving or being revoked under one leaves the others as they were.
 
@@ -227,6 +234,19 @@ A speech model lets the app suggest the text of a recording. It is optional and 
 The app checks every file before installing it, and deletes one that does not match.
 
 **Licences** lists the licences for the app, its font and its photos.
+
+## Add a language
+
+TODO: a screenshot of Add a language, taken on the Simulator as the others are.
+
+The app opens to **Add a language** when it has none, and Settings, Language, **Add a language** adds another.
+
+- **Scan code:** point the camera at a server's join code. The phone installs that server's language and then asks to join the server.
+- **Paste:** paste a language link or the text under a join code, then tap **Add**.
+
+The phone checks every file it downloads, and keeps nothing of a language that does not arrive whole. Once added, the language opens.
+
+A language already on the phone is not replaced from a different address, even when its copy is damaged; the phone says it is already installed from another address.
 
 ## Uploads
 

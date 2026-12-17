@@ -5,11 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:rlp_app/data/backend_link.dart';
+import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/services/clip_player.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/file_sharer.dart';
+import 'package:rlp_app/services/pack_installer.dart';
 
+import 'packs.dart';
 import 'wav_fixture.dart';
 
 /// Records a second and a half of silence instead of using the microphone,
@@ -109,6 +112,7 @@ class FakeBackendLink implements BackendLink {
   final joined = <JoinCode>[];
   Object? joinError;
   var left = 0;
+  var disposed = false;
 
   /// Whether leaving reaches the server.
   var reachable = true;
@@ -127,6 +131,7 @@ class FakeBackendLink implements BackendLink {
   Future<void> join(JoinCode code, {HttpClient? client, Duration timeout = const Duration(seconds: 60)}) async {
     final error = joinError;
     if (error != null) throw error;
+    if (status.value == LinkStatus.joined) throw AlreadyJoinedException(server!);
     joined.add(code);
     server = code.server;
     status.value = LinkStatus.joined;
@@ -136,10 +141,64 @@ class FakeBackendLink implements BackendLink {
   Future<void> markRevoked() async => status.value = LinkStatus.revoked;
 
   @override
+  void dispose() => disposed = true;
+
+  @override
   Future<bool> leave({HttpClient? client}) async {
     left++;
     server = null;
     status.value = LinkStatus.notJoined;
     return reachable;
   }
+}
+
+/// Installs the Karenni pack from its source directory for any address, or fails with [error], without a server.
+class FakePackInstaller implements PackInstaller {
+  final requested = <Uri>[];
+  Object? error;
+
+  /// The pack every server publishes, or null for none, as when a server answers 404.
+  PublishedPack? publishedPack;
+
+  /// Thrown in place of answering which pack a server publishes.
+  Object? publishedError;
+
+  /// Every address asked which pack it publishes.
+  final asked = <Uri>[];
+
+  @override
+  Future<PublishedPack?> published(Uri packUrl) async {
+    asked.add(packUrl);
+    final error = publishedError;
+    if (error != null) throw error;
+    return publishedPack;
+  }
+
+  @override
+  Future<InstalledPack> install(Uri packUrl) async {
+    requested.add(packUrl);
+    final error = this.error;
+    if (error != null) throw error;
+    return InstalledPack(pack: karenniPack(), source: packUrl, directory: karenniDirectory);
+  }
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// A player that only records the paths it is asked to play.
+class PathPlayer implements ClipPlayer {
+  final played = <String>[];
+
+  @override
+  Future<void> play(String path) async => played.add(path);
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

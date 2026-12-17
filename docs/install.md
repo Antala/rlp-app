@@ -1,4 +1,4 @@
-# Installing the app and joining a server
+# Installing the app, adding the language and joining a server
 
 For organisers setting up phones for a community. It takes about ten minutes a phone once a test build exists.
 
@@ -36,18 +36,31 @@ A developer:
 
 Each tester installs TestFlight from the App Store and accepts the email invitation. The build expires after 90 days.
 
-## 2. Join the server
+## 2. Add the language
+
+The app comes with no language. The first time it opens, it shows **Add a language**. A language arrives as a language pack, a small download holding its phrases, pictures, font and consent explanation; nothing in it comes from a speaker.
+
+- **With a server:** scan the join code from the dashboard (step 3) on Add a language, or paste the text under it. The phone installs the server's language, then asks to join, so steps 2 and 3 are done together.
+- **Without a server yet:** paste the language's link, an `https://` address ending in `pack.json`, which the organiser publishing the language gives you.
+
+The phone downloads the pack and checks every file against the size and checksum the pack lists. If any file differs, it keeps nothing and says so; try again, or tell whoever gave you the link. "Update the app" means the pack is newer than this version of the app reads.
+
+Once installed, the language works with no connection. The server or website the pack comes from sees the phone's internet address when it downloads it; the phone sends nothing else.
+
+To add another language later: Settings, Language, Add a language.
+
+## 3. Join the server
 
 The phone must join the server run by the data holder the consent explanation names. A phone that has not joined uploads nothing; everything stays on it until it is exported by hand. A phone with more than one language joins a server separately for each; each join is a device on the dashboard.
 
 1. **The operator makes a code.** On the dashboard, Devices: enter a label such as "Phone 3" (never a person's name) and choose Make a join code. The page shows a QR code and the text under it. The code works once, within an hour.
-2. **On the phone:** Settings, Server, Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, choose Paste code and paste the text instead.
-3. **Check the server's name.** The phone asks "Join *server*?". Join only if the name is the server you expect.
+2. **On the phone:** on Add a language for a new phone, or Settings, Server, for a phone that already has the language: Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, paste the text instead: into the box on Add a language and choose Add, or on Settings, Server, choose Paste code.
+3. **Check the server's name.** The phone asks "Join *server*?". Join only if the name is the server you expect. The phone then checks the server collects the language chosen in Settings, and refuses to join one that collects another.
 4. Settings now says Joined, with the server's name.
 
 If the phone says the code was refused, it has been used or is more than an hour old: ask the operator for a new one. If it says it could not reach the server, try again; if the retry is refused, the first attempt may have reached the server after all, so ask the operator to revoke the extra device on the Devices page and make a new code.
 
-## 3. Check uploads
+## 4. Check uploads
 
 The phone uploads when the app opens, when it comes back to the front and after every recording, whenever it is online. Every language it joined uploads, not only the one chosen in Settings. Home, Uploads shows each recording of the chosen language:
 

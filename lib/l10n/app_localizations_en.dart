@@ -425,6 +425,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverNotUnderstood => 'The server\'s answer was not understood. Check the code is for this app.';
 
   @override
+  String serverOtherLanguage(String published, String open) {
+    return 'This server collects $published, not $open, so this phone has not joined it. To record $published, add it from Add a language with this code.';
+  }
+
+  @override
   String get serverLeave => 'Leave';
 
   @override
@@ -600,4 +605,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get choosePicture => 'Choose a picture and a colour. They show beside the number, to find it by.';
+
+  @override
+  String get addLanguageTitle => 'Add a language';
+
+  @override
+  String get addLanguageBody => 'Scan the code an organiser shows you, or paste the link or join code they sent you.';
+
+  @override
+  String get addLanguagePasteHint => 'Link or join code';
+
+  @override
+  String get addLanguageAdd => 'Add';
+
+  @override
+  String get addLanguageTooNew => 'Update the app to use this language.';
+
+  @override
+  String get addLanguageRefused =>
+      'A file of this language was not as it should be, so nothing was kept. Try again, or tell whoever gave you the link.';
+
+  @override
+  String get addLanguageMoved => 'That address has moved. Ask whoever gave you the link for the new one.';
+
+  @override
+  String get addLanguageUnreachable => 'Could not reach the language\'s address. Check the connection and try again.';
+
+  @override
+  String get addLanguageNoPack =>
+      'This server publishes no language yet. Ask the data holder who runs it to publish one.';
+
+  @override
+  String addLanguageAlreadyJoined(String server) {
+    return 'This language has already joined $server, so it was not joined again. To join another server, leave that one first in Settings, Server.';
+  }
+
+  @override
+  String get addLanguageNotUnderstood => 'That is not a language link or join code.';
+
+  @override
+  String addLanguageInvalid(String reason) {
+    return 'This language cannot be used: $reason';
+  }
+
+  @override
+  String addLanguageAlreadyInstalled(String language, String server) {
+    return '$language is already installed, from $server.';
+  }
+
+  @override
+  String addLanguageInstalledElsewhere(String language) {
+    return '$language is already installed, from another address.';
+  }
+
+  @override
+  String consentExplanationFrom(String address) {
+    return 'From $address';
+  }
 }

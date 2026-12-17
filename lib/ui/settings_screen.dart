@@ -5,8 +5,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../app_services.dart';
+import '../data/backend_link.dart';
 import '../domain/language_pack.dart';
 import '../services/model_store.dart';
+import 'add_language_screen.dart';
 import 'common.dart';
 import 'server_section.dart';
 
@@ -28,12 +30,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          if (services.packs.length > 1) ...[
-            Text(strings.languageHeading, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            _PackChooser(packs: services.packs, selected: services.pack.id),
-            const SizedBox(height: 24),
-          ],
+          Text(strings.languageHeading, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          if (services.packs.length > 1)
+            _PackChooser(packs: services.packs, selected: services.pack.id)
+          else
+            Text(services.pack.name, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.add),
+            label: Text(strings.addLanguageTitle),
+            onPressed: () => _addLanguage(context),
+          ),
+          const SizedBox(height: 24),
           Text(strings.scriptHeading, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           SegmentedButton<String>(
@@ -41,7 +50,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               for (final script in services.pack.scripts)
                 ButtonSegment(
                   value: script.code,
-                  label: Text(script.name, style: TextStyle(fontFamily: script.font)),
+                  label: Text(script.name, style: TextStyle(fontFamily: services.pack.fontFamily(script.code))),
                 ),
             ],
             selected: {services.script.value},
@@ -84,6 +93,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
+}
+
+/// Opens Add a language, which switches to the pack added and returns to the home screen.
+void _addLanguage(BuildContext context) {
+  final services = context.services;
+  final secrets = ServicesScope.secretsOf(context);
+  final switchPack = ServicesScope.switchPackOf(context);
+  final navigator = Navigator.of(context);
+  navigator.push(
+    MaterialPageRoute<void>(
+      builder: (_) => AddLanguageScreen(
+        installer: services.installer,
+        join: (packId, code) async {
+          // The open pack's link is the one its screens watch, so it is joined in place and kept.
+          if (packId == services.pack.id) return services.link.join(code);
+          final link = await BackendLink.open(secrets, packId: packId);
+          try {
+            await link.join(code);
+          } finally {
+            link.dispose();
+          }
+        },
+        open: (packId) async {
+          await switchPack(packId);
+          navigator.popUntil((route) => route.isFirst);
+        },
+      ),
+    ),
+  );
 }
 
 class _PackChooser extends StatelessWidget {

@@ -71,14 +71,5 @@ flutter:
   generate: true
 
   assets:
-    - assets/languages/
-    - assets/fonts/NotoSansKayahLi-OFL.txt
     - assets/pictures/photos/
     - assets/pictures/speakers/
-
-  fonts:
-    - family: NotoSansKayahLi
-      fonts:
-        - asset: assets/fonts/NotoSansKayahLi-Regular.ttf
-        - asset: assets/fonts/NotoSansKayahLi-Bold.ttf
-          weight: 700

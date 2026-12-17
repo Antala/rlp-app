@@ -1,0 +1,252 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+
+import '../data/installed_packs.dart';
+import '../domain/join_code.dart';
+import '../domain/language_pack.dart';
+
+/// The most a `pack.json` may hold.
+const packManifestLimit = 2 * 1024 * 1024;
+
+/// A file of a pack that is larger or smaller than listed, or does not match its checksum.
+class PackFileRefusedException implements Exception {
+  PackFileRefusedException(this.path);
+
+  /// The file's path in the pack.
+  final String path;
+
+  @override
+  String toString() => 'The pack file $path is not the file the pack lists';
+}
+
+/// An answer other than the file, such as 404.
+class PackUnavailableException implements Exception {
+  PackUnavailableException(this.status);
+
+  final int status;
+
+  @override
+  String toString() => 'The pack server answered $status';
+}
+
+/// A redirect, which is refused so that a pack comes only from the address given.
+class PackMovedException implements Exception {
+  @override
+  String toString() => 'The pack address has moved';
+}
+
+/// A pack whose id is already installed and opens.
+class PackAlreadyInstalledException implements Exception {
+  PackAlreadyInstalledException(this.installed);
+
+  final InstalledPack installed;
+
+  @override
+  String toString() => '${installed.pack.name} is already installed, from ${installed.source.host}';
+}
+
+/// A pack whose id is installed but does not open, from another address or from one that cannot be read,
+/// so that only its own address may replace it.
+class PackInstalledElsewhereException implements Exception {
+  PackInstalledElsewhereException(this.pack);
+
+  /// The pack offered in its place.
+  final LanguagePack pack;
+
+  @override
+  String toString() => '${pack.name} is already installed, from another address';
+}
+
+/// Reads the address of a `pack.json` from text, failing with a [FormatException] unless it uses https.
+///
+/// [allowLocalServer] also accepts plain http to `localhost` and `127.0.0.1`, for development builds.
+Uri parsePackAddress(String text, {bool allowLocalServer = false}) {
+  final uri = Uri.tryParse(text.trim());
+  if (uri == null || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
+    throw const FormatException('Not a pack address');
+  }
+  final local = uri.scheme == 'http' && (uri.host == 'localhost' || uri.host == '127.0.0.1');
+  if (uri.scheme != 'https' && !(allowLocalServer && local)) {
+    throw const FormatException('A pack address must use https');
+  }
+  return uri;
+}
+
+/// The address of the pack published by the server [code] joins.
+Uri packAddressOf(JoinCode code) => code.server.replace(path: '${code.server.path}/v1/pack/pack.json');
+
+/// The id and name of a pack a server publishes.
+typedef PublishedPack = ({String id, String name});
+
+/// Downloads language packs into [packs], one directory per pack id.
+class PackInstaller {
+  PackInstaller(
+    this.packs, {
+    required this.library,
+    this.allowLocalServer = false,
+    this.silenceLimit = const Duration(seconds: 60),
+  });
+
+  final Directory packs;
+
+  /// The names of the photos bundled with the app, which a pack may name.
+  final Set<String> library;
+
+  /// Whether plain http to this computer is allowed, for development builds.
+  final bool allowLocalServer;
+
+  /// How long a download may go without receiving anything before it is given up.
+  final Duration silenceLimit;
+
+  /// Installs the pack whose `pack.json` is at [packUrl], with every file it lists checked,
+  /// keeping nothing of it on any failure.
+  Future<InstalledPack> install(Uri packUrl) async {
+    final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
+    await _deleteStaging();
+    final staging = Directory('${packs.path}/.staging-${_randomHex()}');
+    await staging.create(recursive: true);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
+    try {
+      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
+      final pack = LanguagePack.parse(_decodeManifest(manifest));
+      final existing = await _installed(pack.id);
+      if (existing != null) throw PackAlreadyInstalledException(existing);
+      await _requireReplaceable(pack, address);
+      pack.requireLibrary(library);
+      await File('${staging.path}/pack.json').writeAsBytes(manifest, flush: true);
+      for (final file in pack.files) {
+        final bytes = await _fetch(
+          client,
+          address.resolve(file.path),
+          file.path,
+          limit: file.bytes,
+          silenceLimit: silenceLimit,
+        );
+        if (bytes.length != file.bytes || sha256.convert(bytes).toString() != file.sha256) {
+          throw PackFileRefusedException(file.path);
+        }
+        final target = File('${staging.path}/${file.path}');
+        await target.parent.create(recursive: true);
+        await target.writeAsBytes(bytes, flush: true);
+      }
+      await File('${staging.path}/$sourceFileName').writeAsString(jsonEncode({'url': '$address'}), flush: true);
+      final destination = Directory('${packs.path}/${pack.id}');
+      // TODO(#77): refuse to replace the open pack's directory while its screens read it, as updates swap at start.
+      if (await destination.exists()) await destination.delete(recursive: true);
+      await staging.rename(destination.path);
+      return InstalledPack(pack: pack, source: address, directory: destination);
+    } finally {
+      client.close(force: true);
+      if (await staging.exists()) await staging.delete(recursive: true);
+    }
+  }
+
+  /// The id and name of the pack whose `pack.json` is at [packUrl], fetched as [install] fetches it,
+  /// or null when the server answers 404.
+  ///
+  /// Reads only the id and name, so that a pack of a newer format still names itself.
+  Future<PublishedPack?> published(Uri packUrl) async {
+    final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
+    try {
+      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
+      final Object? json;
+      try {
+        json = jsonDecode(_decodeManifest(manifest));
+      } on FormatException {
+        throw LanguagePackException('pack.json is not JSON');
+      }
+      if (json case {'id': final String id, 'name': final String name}) return (id: id, name: name);
+      throw LanguagePackException('pack.json names no id and name');
+    } on PackUnavailableException catch (unavailable) {
+      if (unavailable.status == HttpStatus.notFound) return null;
+      rethrow;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// The pack installed as [id] that opens, or null.
+  Future<InstalledPack?> _installed(String id) async {
+    final directory = Directory('${packs.path}/$id');
+    if (!await directory.exists()) return null;
+    try {
+      return await openInstalledPack(directory, library: library);
+    } on LanguagePackException {
+      return null;
+    } on IOException {
+      return null;
+    }
+  }
+
+  /// Throws [PackInstalledElsewhereException] unless [pack]'s id is not installed,
+  /// or is installed from [address], which may replace it.
+  Future<void> _requireReplaceable(LanguagePack pack, Uri address) async {
+    final directory = Directory('${packs.path}/${pack.id}');
+    if (!await directory.exists()) return;
+    final Uri source;
+    try {
+      source = await readPackSource(directory);
+    } on LanguagePackException {
+      throw PackInstalledElsewhereException(pack);
+    }
+    if (source != address) throw PackInstalledElsewhereException(pack);
+  }
+
+  /// Deletes what an interrupted install left, as only one install runs at a time.
+  Future<void> _deleteStaging() async {
+    if (!await packs.exists()) return;
+    await for (final entry in packs.list()) {
+      if (entry is Directory && entry.uri.pathSegments.lastWhere((part) => part.isNotEmpty).startsWith('.staging-')) {
+        await entry.delete(recursive: true);
+      }
+    }
+  }
+}
+
+/// Fetches [url], refusing a redirect and anything over [limit] bytes, which is reported as [path], and giving up
+/// with a [TimeoutException] once nothing has arrived for [silenceLimit].
+Future<List<int>> _fetch(
+  HttpClient client,
+  Uri url,
+  String path, {
+  required int limit,
+  required Duration silenceLimit,
+}) async {
+  final request = await client.getUrl(url).timeout(silenceLimit);
+  request.followRedirects = false;
+  final response = await request.close().timeout(silenceLimit);
+  if (response.isRedirect || (response.statusCode >= 300 && response.statusCode < 400)) {
+    await response.drain<void>();
+    throw PackMovedException();
+  }
+  if (response.statusCode != HttpStatus.ok) {
+    await response.drain<void>();
+    throw PackUnavailableException(response.statusCode);
+  }
+  final bytes = BytesBuilder(copy: false);
+  await for (final chunk in response.timeout(silenceLimit)) {
+    bytes.add(chunk);
+    if (bytes.length > limit) throw PackFileRefusedException(path);
+  }
+  return bytes.takeBytes();
+}
+
+/// The text of a `pack.json`, which must be valid UTF-8 to open once installed.
+String _decodeManifest(List<int> manifest) {
+  try {
+    return utf8.decode(manifest);
+  } on FormatException {
+    throw LanguagePackException('pack.json is not valid UTF-8');
+  }
+}
+
+String _randomHex() {
+  final random = Random.secure();
+  return [for (var index = 0; index < 8; index++) random.nextInt(256).toRadixString(16).padLeft(2, '0')].join();
+}

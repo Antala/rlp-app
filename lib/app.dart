@@ -8,6 +8,8 @@ import 'data/backend_link.dart';
 import 'data/serial_queue.dart';
 import 'l10n/app_localizations.dart';
 import 'services/background_uploads.dart';
+import 'services/pack_installer.dart';
+import 'ui/add_language_screen.dart';
 import 'ui/home_screen.dart';
 import 'ui/unreadable_pack_screen.dart';
 
@@ -78,7 +80,6 @@ class _RlpAppState extends State<RlpApp> {
   /// Opens [packId] once any switch under way has finished, so that no collection is ever open twice.
   Future<void> _switchPack(String packId) => _switches.run(() async {
     if (packId == _services.pack.id) return;
-    if (!_services.packs.any((pack) => pack.id == packId)) throw ArgumentError.value(packId, 'packId', 'No such pack');
     // The pack about to open is among the others.
     await (await _others).close();
     AppServices? next;
@@ -113,9 +114,71 @@ class _RlpAppState extends State<RlpApp> {
   Widget build(BuildContext context) {
     return ServicesScope(
       services: _services,
+      secrets: widget.secrets,
       switchPack: _switchPack,
       unreadablePacks: _unreadable,
       child: _materialApp(const HomeScreen()),
+    );
+  }
+}
+
+/// Shown at start-up when no language is installed: adds one, then runs [RlpApp] with it open.
+class AddLanguageApp extends StatefulWidget {
+  const AddLanguageApp({
+    super.key,
+    required this.installer,
+    this.secrets = const KeychainSecretStore(),
+    this.load = AppServices.load,
+  });
+
+  final PackInstaller installer;
+
+  /// Where every pack's server join is kept.
+  final SecretStore secrets;
+
+  /// Opens the services for a pack, as [AppServices.load] does.
+  final Future<AppServices> Function({String? packId}) load;
+
+  @override
+  State<AddLanguageApp> createState() => _AddLanguageAppState();
+}
+
+class _AddLanguageAppState extends State<AddLanguageApp> {
+  AppServices? _services;
+
+  /// Opens [packId], and opens it again at the next start.
+  Future<void> _open(String packId) async {
+    final services = await widget.load(packId: packId);
+    try {
+      await services.rememberPack(packId);
+    } catch (_) {
+      await services.dispose();
+      rethrow;
+    }
+    if (!mounted) {
+      await services.dispose();
+      return;
+    }
+    setState(() => _services = services);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = _services;
+    if (services != null) return RlpApp(services: services, secrets: widget.secrets, load: widget.load);
+    return _materialApp(
+      AddLanguageScreen(
+        installer: widget.installer,
+        join: (packId, code) async {
+          final link = await BackendLink.open(widget.secrets, packId: packId);
+          try {
+            await link.join(code);
+          } finally {
+            link.dispose();
+          }
+        },
+        open: _open,
+      ),
     );
   }
 }

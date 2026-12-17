@@ -7,16 +7,17 @@ lib/domain    pure types and rules: speakers, consent policy, language packs
 lib/data      the collection store on disk, the export zip, settings, the server link and upload ledger
 lib/services  recorder, player, model downloads, transcription, scratch space, sync client, uploader
 lib/ui        screens
-assets/languages/<pack>.json   one language pack per language
+packs/<pack>/  one language pack per language, published to a server, never bundled
 ```
 
 Verify with `make test`, `flutter analyze`, and `make coverage`; build with `flutter build apk --debug` and `flutter build ios --simulator --debug`.
 
 - The export zip is a contract with `rlp-asr`. A change to it lands in both repos on one branch, app first.
 - The export rows are also the upload API, a contract with `rlp-backend` (`docs/api.md` there).
+- The language pack format is a contract with `rlp-backend`, whose validator mirrors `lib/domain/language_pack.dart`, and `rlp-docs`, which describes it. A change lands in all three on one branch, app first; check with `make test-app` in rlp-backend.
 - Every voice on the phone lives in the collection store or in scratch space, and both delete what a withdrawal or an abandoned recording leaves. A new place that holds audio, an export or a transcript joins that cleanup.
 - `lib/domain/consent_policy.dart` decides who may be registered, recorded, played and checked. Loosening it is a community decision, not a fix.
-- A language is a pack, not code. Model files in a pack carry their byte size and sha256, checked before install.
+- A language is a pack, not code, and a pack is data only. Every file a pack lists, and every model file, carries its byte size and sha256, checked before install.
 - Tests use generated audio and made-up text. Never commit a recording, a transcript or an export.
 
 ## Community data

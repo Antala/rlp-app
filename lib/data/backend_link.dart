@@ -44,6 +44,16 @@ class JoinRefusedException implements Exception {
   String toString() => 'JoinRefusedException: the server refused the enrolment code';
 }
 
+/// A join refused because the pack has already joined [server], which it must leave first.
+class AlreadyJoinedException implements Exception {
+  AlreadyJoinedException(this.server);
+
+  final Uri server;
+
+  @override
+  String toString() => 'AlreadyJoinedException: already joined $server';
+}
+
 typedef DeviceCredentials = ({Uri server, String token});
 
 /// One language pack's membership of a backend: the server it joined and the
@@ -75,6 +85,9 @@ class BackendLink {
 
   final ValueNotifier<LinkStatus> status;
 
+  /// Releases [status]; the link may not be used after.
+  void dispose() => status.dispose();
+
   /// The server joined or revoked from; null when not joined.
   Uri? get server => _server;
 
@@ -90,8 +103,11 @@ class BackendLink {
   ///
   /// Fails with [JoinRefusedException] when the server refuses the code, and
   /// with an [IOException] when it cannot be reached, answers otherwise or
-  /// has not answered within [timeout].
+  /// has not answered within [timeout], and with [AlreadyJoinedException],
+  /// asking nothing of the server, when the pack has already joined one.
   Future<void> join(JoinCode code, {HttpClient? client, Duration timeout = const Duration(seconds: 60)}) async {
+    // Joining again would make the phone a new device, whose withdrawals the server refuses for speakers sent before.
+    if (status.value == LinkStatus.joined) throw AlreadyJoinedException(_server!);
     final http = client ?? (HttpClient()..connectionTimeout = connectTimeout);
     try {
       final String body;

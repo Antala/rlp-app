@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:rlp_app/app.dart';
@@ -9,6 +8,7 @@ import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/language_pack.dart';
@@ -141,15 +141,37 @@ void main() {
 /// exchange files through, which a simulator can read and write.
 const handshakeDir = String.fromEnvironment('RLP_HANDSHAKE');
 
+/// A small made-up pack with one language, one script and one phrase, carrying no files.
+const _madeUpPack = '''
+{
+  "format": 1,
+  "id": "made-up",
+  "version": "1",
+  "name": "Made-up",
+  "files": [],
+  "consent_explanation": {"version": "made-up-1", "placeholder": true, "english": "A made-up explanation."},
+  "languages": [{"code": "qaa", "name": "Made-up language"}],
+  "scripts": [{"code": "Latn", "name": "Latin"}],
+  "asr_models": [],
+  "topics": [{"id": "everyday", "english": "Everyday"}],
+  "prompts": [{"id": "hello", "topic": "everyday", "english": "Hello", "text": {}}]
+}
+''';
+
 /// Starts the app on an empty collection, not joined, with a silent recorder.
 Future<AppServices> startApp(WidgetTester tester) async {
   final root = await Directory.systemTemp.createTemp('sync');
   addTearDown(() => root.delete(recursive: true));
-  final pack = LanguagePack.parse(await rootBundle.loadString('assets/languages/karenni.json'));
+  final pack = LanguagePack.parse(_madeUpPack);
   final store = await CollectionStore.open(Directory('${root.path}/collection'));
   final services = AppServices(
     packs: [pack],
-    pack: pack,
+    installed: InstalledPack(
+      pack: pack,
+      source: Uri.parse('https://packs.example/pack.json'),
+      directory: Directory('${root.path}/pack'),
+    ),
+    installer: FakePackInstaller(),
     store: store,
     ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
     pictures: await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: const {}),
