@@ -190,7 +190,7 @@ The withdrawn speaker stays in the list as "Withdrawn", so their number is never
 
 ### Where the explanation came from
 
-Registering a speaker shows, under the consent explanation, the address the language came from, such as "From rlp.example". It should be the community's own server or the address its organiser gave you.
+Registering a speaker shows, under the consent explanation, the full address the language came from, such as "From https://rlp.example/v1/pack/pack.json". It should be the community's own server or the address its organiser gave you.
 
 ### Join a server
 
@@ -201,6 +201,8 @@ A phone that has not joined a server uploads nothing. Everything stays on the ph
 1. In **Settings**, under Server, tap **Scan code** and point the camera at the QR code on the dashboard. Or tap **Paste code**, paste the text under the QR code, and tap **Join**.
 2. The phone asks "Join *server*?" and shows the server's name. **Join only if it is the server of the data holder the consent explanation names.** Otherwise tap Cancel.
 3. Tap **Join**. Settings now says "Joined" and the server's name.
+
+A server that collects another language is not joined: the phone names that language and the one chosen in Settings. Add that server's language from Add a language with the same code instead.
 
 A join is for the language chosen in Settings. On a phone with more than one language, each language joins a server separately, and leaving or being revoked under one leaves the others as they were.
 
@@ -243,6 +245,8 @@ The app opens to **Add a language** when it has none, and Settings, Language, **
 - **Paste:** paste a language link or the text under a join code, then tap **Add**.
 
 The phone checks every file it downloads, and keeps nothing of a language that does not arrive whole. Once added, the language opens.
+
+A language already on the phone is not replaced from a different address, even when its copy is damaged; the phone says it is already installed from another address.
 
 ## Uploads
 
