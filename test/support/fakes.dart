@@ -112,6 +112,7 @@ class FakeBackendLink implements BackendLink {
   final joined = <JoinCode>[];
   Object? joinError;
   var left = 0;
+  var disposed = false;
 
   /// Whether leaving reaches the server.
   var reachable = true;
@@ -137,6 +138,9 @@ class FakeBackendLink implements BackendLink {
 
   @override
   Future<void> markRevoked() async => status.value = LinkStatus.revoked;
+
+  @override
+  void dispose() => disposed = true;
 
   @override
   Future<bool> leave({HttpClient? client}) async {

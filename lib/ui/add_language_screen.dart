@@ -138,7 +138,14 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     );
     if (confirmed != true) return false;
     try {
-      await _whileFetching(() async => (await widget.openLink(packId)).join(code));
+      await _whileFetching(() async {
+        final link = await widget.openLink(packId);
+        try {
+          await link.join(code);
+        } finally {
+          link.dispose();
+        }
+      });
       return true;
     } on JoinRefusedException {
       _say(strings.serverRefused);

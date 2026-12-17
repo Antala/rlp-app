@@ -75,6 +75,9 @@ class BackendLink {
 
   final ValueNotifier<LinkStatus> status;
 
+  /// Releases [status]; the link may not be used after.
+  void dispose() => status.dispose();
+
   /// The server joined or revoked from; null when not joined.
   Uri? get server => _server;
 

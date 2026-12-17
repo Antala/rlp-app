@@ -28,6 +28,12 @@ void main() {
     expect(link.credentials, isNull);
   });
 
+  test('disposing releases its status', () async {
+    final link = await BackendLink.open(secrets, packId: 'karenni');
+    link.dispose();
+    expect(() => link.status.addListener(() {}), throwsFlutterError);
+  });
+
   test('redeeming a code stores the server and the device token', () async {
     final link = await BackendLink.open(secrets, packId: 'karenni');
     await link.join(joinCode());

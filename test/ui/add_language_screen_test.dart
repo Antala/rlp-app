@@ -86,6 +86,7 @@ void main() {
     expect(linksOpened, ['karenni']);
     expect(link.joined, [JoinCode(server: Uri.parse('https://rlp.example/base'), code: code)]);
     expect(opened, ['karenni']);
+    expect(link.disposed, isTrue);
   });
 
   testWidgets('a join code for a pack already installed from that server joins without installing again', (
@@ -123,6 +124,7 @@ void main() {
 
     expect(find.textContaining('ask for a new one'), findsOneWidget);
     expect(opened, isEmpty);
+    expect(link.disposed, isTrue);
   });
 
   testWidgets('a pack link for a language already installed from elsewhere says where from', (tester) async {
