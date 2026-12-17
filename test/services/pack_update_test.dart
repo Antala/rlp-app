@@ -254,6 +254,53 @@ void main() {
       expect(held(), ['karenni']);
     });
 
+    test('keeps a pack in use whose update cannot be moved into place, and updates the others', () async {
+      karenniAs('karenni', 'v1');
+      karenniAs('.next-karenni', 'v2');
+      final second = karenniAs('second', 'v1');
+      editPack(second, (json) => json['id'] = 'second');
+      editPack(karenniAs('.next-second', 'v2'), (json) => json['id'] = 'second');
+      Future<Directory> failingRename(Directory directory, String path) async {
+        if (directory.path.endsWith('.next-karenni')) throw const FileSystemException('Made-up fault');
+        return directory.rename(path);
+      }
+
+      final updated = await applyPackUpdates(packs, library: library, rename: failingRename);
+
+      expect(updated, [(name: 'Karenni', version: 'v2')]);
+      expect(held(), ['.next-karenni', 'karenni', 'second']);
+      expect(
+        {for (final pack in await loadInstalledPacks(packs, library: library)) pack.pack.id: pack.pack.version},
+        {'karenni': 'v1', 'second': 'v2'},
+      );
+    });
+
+    test(
+      'updates the other packs when a pack cannot be put back, leaving it to be put back at the next start',
+      () async {
+        karenniAs('karenni', 'v1');
+        karenniAs('.next-karenni', 'v2');
+        final second = karenniAs('second', 'v1');
+        editPack(second, (json) => json['id'] = 'second');
+        editPack(karenniAs('.next-second', 'v2'), (json) => json['id'] = 'second');
+        Future<Directory> failingRename(Directory directory, String path) async {
+          if (path.endsWith('/karenni')) throw const FileSystemException('Made-up fault');
+          return directory.rename(path);
+        }
+
+        expect(await applyPackUpdates(packs, library: library, rename: failingRename), [
+          (name: 'Karenni', version: 'v2'),
+        ]);
+        expect((await loadInstalledPacks(packs, library: library)).single.pack.id, 'second');
+
+        await applyPackUpdates(packs, library: library);
+        expect(
+          {for (final pack in await loadInstalledPacks(packs, library: library)) pack.pack.id: pack.pack.version},
+          {'karenni': 'v2', 'second': 'v2'},
+        );
+      },
+    );
+
     test('does nothing when no packs directory exists yet', () async {
       expect(await applyPackUpdates(Directory('${root.path}/missing'), library: library), isEmpty);
     });

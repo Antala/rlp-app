@@ -51,7 +51,11 @@ typedef PackUpdate = ({String name, String version});
 /// part-way, and deletes what an interrupted download left. Returns the packs updated.
 ///
 /// Must run before any pack is opened. An update that no longer matches its files is deleted, keeping the pack in use.
-Future<List<PackUpdate>> applyPackUpdates(Directory packs, {required Set<String> library}) async {
+Future<List<PackUpdate>> applyPackUpdates(
+  Directory packs, {
+  required Set<String> library,
+  DirectoryRename rename = _rename,
+}) async {
   if (!await packs.exists()) return const [];
   final names = [
     for (final entry in await packs.list().toList())
@@ -62,21 +66,40 @@ Future<List<PackUpdate>> applyPackUpdates(Directory packs, {required Set<String>
   }
   final updated = <PackUpdate>[];
   for (final name in names.where((name) => name.startsWith(_nextPrefix))) {
-    final update = await _swap(packs, name.substring(_nextPrefix.length), library: library);
-    if (update != null) updated.add(update);
+    try {
+      final update = await _swap(packs, name.substring(_nextPrefix.length), library: library, rename: rename);
+      if (update != null) updated.add(update);
+    } on IOException {
+      // The next start finishes or undoes this swap.
+      continue;
+    }
   }
   for (final name in names.where((name) => name.startsWith(_oldPrefix))) {
-    await _restore(packs, name.substring(_oldPrefix.length));
+    try {
+      await _restore(packs, name.substring(_oldPrefix.length), rename: rename);
+    } on IOException {
+      continue;
+    }
   }
   return updated;
 }
+
+/// Renames [directory] to [path].
+typedef DirectoryRename = Future<Directory> Function(Directory directory, String path);
+
+Future<Directory> _rename(Directory directory, String path) => directory.rename(path);
 
 const _nextPrefix = '.next-';
 const _oldPrefix = '.old-';
 
 /// Moves pack [id] aside to `.old-<id>`, renames `.next-<id>` to `<id>`, then deletes `.old-<id>`,
 /// so that a stop between any two steps leaves [_restore] or the next start a complete pack.
-Future<PackUpdate?> _swap(Directory packs, String id, {required Set<String> library}) async {
+Future<PackUpdate?> _swap(
+  Directory packs,
+  String id, {
+  required Set<String> library,
+  required DirectoryRename rename,
+}) async {
   final live = Directory('${packs.path}/$id');
   final next = Directory('${packs.path}/$_nextPrefix$id');
   final old = Directory('${packs.path}/$_oldPrefix$id');
@@ -90,11 +113,16 @@ Future<PackUpdate?> _swap(Directory packs, String id, {required Set<String> libr
     await next.delete(recursive: true);
     return null;
   }
-  if (await live.exists()) {
-    if (await old.exists()) await old.delete(recursive: true);
-    await live.rename(old.path);
+  try {
+    if (await live.exists()) {
+      if (await old.exists()) await old.delete(recursive: true);
+      await rename(live, old.path);
+    }
+    await rename(next, live.path);
+  } on IOException {
+    if (await old.exists() && !await live.exists()) await rename(old, live.path);
+    return null;
   }
-  await next.rename(live.path);
   if (await old.exists()) await old.delete(recursive: true);
   return (name: pack.name, version: pack.version);
 }
@@ -110,7 +138,7 @@ Future<LanguagePack> _openUpdate(Directory directory, String id, {required Set<S
 }
 
 /// Deletes `.old-<id>` once pack [id] is in place, or else puts it back.
-Future<void> _restore(Directory packs, String id) async {
+Future<void> _restore(Directory packs, String id, {required DirectoryRename rename}) async {
   final old = Directory('${packs.path}/$_oldPrefix$id');
   if (!await old.exists()) return;
   final live = Directory('${packs.path}/$id');
@@ -118,7 +146,7 @@ Future<void> _restore(Directory packs, String id) async {
     await old.delete(recursive: true);
     return;
   }
-  await old.rename(live.path);
+  await rename(old, live.path);
 }
 
 /// Opens the pack in [directory], checking each file it lists and each library picture it names.
