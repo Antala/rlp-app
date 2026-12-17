@@ -126,6 +126,7 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 - A speaker cannot be registered without at least one consent choice and a spoken confirmation.
 - An export zip is deleted as soon as the share sheet closes. Withdrawal, and every start of the app, also deletes any export zips and the copies the share sheet keeps in the app's temporary folder, along with unsaved clips.
 - Opening the collection finishes any withdrawal that was interrupted, and deletes any audio or spoken consent that the lists no longer account for.
+- A collection whose lists or `sync.json` cannot be read is left exactly as it is, since repairing it could lose a withdrawal. When it is the chosen language, the app opens to a screen that names it and offers the other languages. When it is another joined language, Uploads names it, and nothing of it uploads until it can be read.
 
 ## Language packs
 

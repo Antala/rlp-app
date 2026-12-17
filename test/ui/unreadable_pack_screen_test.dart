@@ -56,7 +56,9 @@ void main() {
   });
 
   testWidgets('with no other language, offers none', (tester) async {
-    await tester.pumpWidget(UnreadablePackApp(unreadable: unreadable([packs.first]), open: (id) async => opened.add(id)));
+    await tester.pumpWidget(
+      UnreadablePackApp(unreadable: unreadable([packs.first]), open: (id) async => opened.add(id)),
+    );
 
     expect(find.byType(OutlinedButton), findsNothing);
     expect(find.text('Karenni cannot be opened'), findsOneWidget);

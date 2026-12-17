@@ -36,6 +36,7 @@ class _RlpAppState extends State<RlpApp> {
   late final AppLifecycleListener _lifecycle;
   late Future<BackgroundUploads> _others;
   final _switches = SerialQueue();
+  final _unreadable = ValueNotifier<List<String>>(const []);
 
   @override
   void initState() {
@@ -58,16 +59,20 @@ class _RlpAppState extends State<RlpApp> {
   }
 
   /// Uploads every joined pack but the one [services] has open.
-  Future<BackgroundUploads> _uploadOthers(AppServices services) => BackgroundUploads.open(
-    [
-      for (final pack in services.packs)
-        if (pack.id != services.pack.id) pack.id,
-    ],
-    collections: services.store.root.parent,
-    secrets: widget.secrets,
-    scratch: services.scratch,
-    connect: services.connect,
-  );
+  Future<BackgroundUploads> _uploadOthers(AppServices services) async {
+    final others = await BackgroundUploads.open(
+      [
+        for (final pack in services.packs)
+          if (pack.id != services.pack.id) pack.id,
+      ],
+      collections: services.store.root.parent,
+      secrets: widget.secrets,
+      scratch: services.scratch,
+      connect: services.connect,
+    );
+    _unreadable.value = others.unreadable;
+    return others;
+  }
 
   /// Opens [packId] once any switch under way has finished, so that no collection is ever open twice.
   Future<void> _switchPack(String packId) => _switches.run(() async {
@@ -105,7 +110,12 @@ class _RlpAppState extends State<RlpApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ServicesScope(services: _services, switchPack: _switchPack, child: _materialApp(const HomeScreen()));
+    return ServicesScope(
+      services: _services,
+      switchPack: _switchPack,
+      unreadablePacks: _unreadable,
+      child: _materialApp(const HomeScreen()),
+    );
   }
 }
 

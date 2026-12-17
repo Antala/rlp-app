@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
@@ -13,6 +14,24 @@ import 'package:rlp_app/services/scratch_space.dart';
 import '../support/fake_backend.dart';
 import '../support/fakes.dart';
 import 'uploader_test.dart' show alice, bryn, code, speaker;
+
+/// [secrets], except that reading anything of [packId] fails as a missing Keychain does.
+class LockedPackSecretStore implements SecretStore {
+  LockedPackSecretStore(this._secrets, this.packId);
+
+  final SecretStore _secrets;
+  final String packId;
+
+  @override
+  Future<String?> read(String key) =>
+      key.endsWith('.$packId') ? throw MissingPluginException('no Keychain') : _secrets.read(key);
+
+  @override
+  Future<void> write(String key, String value) => _secrets.write(key, value);
+
+  @override
+  Future<void> delete(String key) => _secrets.delete(key);
+}
 
 void main() {
   late Directory collections;
@@ -108,6 +127,30 @@ void main() {
     );
 
     await until(() => backend.speakers.containsKey(alice));
+    expect(uploads!.unreadable, ['broken', 'garbled', 'shapeless', 'misshapen']);
+  });
+
+  test('a pack whose join cannot be read is left out, not counted as unreadable, and the others upload', () async {
+    await (await collection('karenni')).registerSpeaker(speaker(alice));
+    final locked = LockedPackSecretStore(secrets, 'locked');
+
+    uploads = await BackgroundUploads.open(
+      ['locked', 'karenni'],
+      collections: collections,
+      secrets: locked,
+      scratch: scratch,
+    );
+
+    await until(() => backend.speakers.containsKey(alice));
+    expect(uploads!.unreadable, isEmpty);
+  });
+
+  test('a pack that has not joined is not counted as unreadable', () async {
+    await File('${collections.path}/other').writeAsString('not a folder');
+
+    uploads = await BackgroundUploads.open(['other'], collections: collections, secrets: secrets, scratch: scratch);
+
+    expect(uploads!.unreadable, isEmpty);
   });
 
   test('a speaker withdrawn on the server is withdrawn in their pack, picture, exports and all', () async {

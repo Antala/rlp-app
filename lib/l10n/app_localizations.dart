@@ -619,6 +619,12 @@ abstract class AppLocalizations {
   /// **'This language\'s recordings on this phone cannot be read. Nothing has been changed or deleted. Keep the app installed, and ask the data holder the consent explanation names for help.'**
   String get unreadablePackBody;
 
+  /// No description provided for @uploadsUnreadablePack.
+  ///
+  /// In en, this message translates to:
+  /// **'{language}: its recordings on this phone cannot be read, so they are not uploading. Ask the data holder the consent explanation names for help.'**
+  String uploadsUnreadablePack(String language);
+
   /// No description provided for @unreadablePackOpen.
   ///
   /// In en, this message translates to:

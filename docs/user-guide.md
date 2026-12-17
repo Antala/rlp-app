@@ -241,6 +241,8 @@ The app checks every file before installing it, and deletes one that does not ma
 
 The phone uploads by itself when the app opens, when you come back to it, and after every recording. It does this for every language it has joined, not only the one chosen in Settings. This screen shows the chosen language, and **Upload now** tries it straight away.
 
+If Uploads says another language's recordings cannot be read, nothing of that language is uploading, withdrawals included. If the app opens saying a language cannot be opened, nothing has been changed or deleted, and you can open another language instead. In either case keep the app installed and ask the data holder the consent explanation names for help.
+
 ## Export
 
 <img src="images/export.png" alt="Export screen with the number of recordings and speakers" width="300">

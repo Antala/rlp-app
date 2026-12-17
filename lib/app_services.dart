@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
@@ -262,19 +263,31 @@ Future<List<LanguagePack>> _loadPacks() async {
 
 /// Makes [AppServices] available to every screen below it.
 class ServicesScope extends InheritedWidget {
-  const ServicesScope({super.key, required this.services, required this.switchPack, required super.child});
+  const ServicesScope({
+    super.key,
+    required this.services,
+    required this.switchPack,
+    required this.unreadablePacks,
+    required super.child,
+  });
 
   final AppServices services;
 
   /// Reopens the app's services for another language pack.
   final Future<void> Function(String packId) switchPack;
 
+  /// The joined packs other than the open one whose recordings cannot be read, so nothing of theirs uploads.
+  final ValueListenable<List<String>> unreadablePacks;
+
   static AppServices of(BuildContext context) => _scope(context).services;
 
   static Future<void> Function(String packId) switchPackOf(BuildContext context) => _scope(context).switchPack;
 
+  static ValueListenable<List<String>> unreadablePacksOf(BuildContext context) => _scope(context).unreadablePacks;
+
   static ServicesScope _scope(BuildContext context) => context.dependOnInheritedWidgetOfExactType<ServicesScope>()!;
 
   @override
-  bool updateShouldNotify(ServicesScope oldWidget) => services != oldWidget.services;
+  bool updateShouldNotify(ServicesScope oldWidget) =>
+      services != oldWidget.services || unreadablePacks != oldWidget.unreadablePacks;
 }
