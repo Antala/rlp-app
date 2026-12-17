@@ -53,6 +53,21 @@ void main() {
     await scratch.delete(recursive: true);
   });
 
+  test('a row of the wrong shape makes the collection unreadable', () async {
+    for (final (name, row) in [
+      (CollectionStore.speakersFileName, '[]'),
+      (CollectionStore.speakersFileName, '{"id": "spk-0a1b2c"}'),
+      (CollectionStore.manifestFileName, '{"id": 1}'),
+      (CollectionStore.validationsFileName, '"made-up"'),
+      (CollectionStore.validationsFileName, '{"recording": "r1", "validator": "spk-0a1b2c", "verdict": "maybe"}'),
+    ]) {
+      final collection = await Directory.systemTemp.createTemp('misshapen');
+      await File('${collection.path}/$name').writeAsString('$row\n');
+      await expectLater(CollectionStore.open(collection), throwsFormatException, reason: '$name: $row');
+      await collection.delete(recursive: true);
+    }
+  });
+
   group('consent', () {
     test('refuses a recording from an unregistered speaker', () async {
       final audio = await wav('a');

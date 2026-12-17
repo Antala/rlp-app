@@ -48,8 +48,11 @@ class SilentRecorder implements ClipRecorder {
     }
   }
 
+  /// Whether [dispose] has been called.
+  var disposed = false;
+
   @override
-  Future<void> dispose() async {}
+  Future<void> dispose() async => disposed = true;
 }
 
 /// Copies each shared file into `share_plus/` beside the scratch folders, as

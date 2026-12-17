@@ -63,6 +63,13 @@ class Uploader {
     _client?.close();
   }
 
+  /// Stops as [stop] does, and completes once a pass under way has finished
+  /// writing to the collection and the ledger.
+  Future<void> close() {
+    stop();
+    return _passes.run(() async {});
+  }
+
   /// Sends everything pending now, without waiting out a failure, and
   /// completes once the server holds it all or refuses to go on, or once a
   /// pass already under way fails and sets a wait.

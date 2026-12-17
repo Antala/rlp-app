@@ -1,14 +1,30 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app_services.dart';
+import 'data/backend_link.dart';
+import 'data/serial_queue.dart';
 import 'l10n/app_localizations.dart';
+import 'services/background_uploads.dart';
 import 'ui/home_screen.dart';
 
 class RlpApp extends StatefulWidget {
-  const RlpApp({super.key, required this.services});
+  const RlpApp({
+    super.key,
+    required this.services,
+    this.secrets = const KeychainSecretStore(),
+    this.load = AppServices.load,
+  });
 
   final AppServices services;
+
+  /// Where every pack's server join is kept.
+  final SecretStore secrets;
+
+  /// Opens the services for another pack, as [AppServices.load] does.
+  final Future<AppServices> Function({String? packId}) load;
 
   @override
   State<RlpApp> createState() => _RlpAppState();
@@ -17,32 +33,74 @@ class RlpApp extends StatefulWidget {
 class _RlpAppState extends State<RlpApp> {
   late AppServices _services = widget.services;
   late final AppLifecycleListener _lifecycle;
+  late Future<BackgroundUploads> _others;
+  final _switches = SerialQueue();
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: () => _services.uploader.uploadSoon());
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        _services.uploader.uploadSoon();
+        unawaited(_others.then((others) => others.uploadSoon()));
+      },
+    );
     _services.uploader.start();
+    _others = _uploadOthers(_services);
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    unawaited(_others.then((others) => others.close()));
     super.dispose();
   }
 
-  Future<void> _switchPack(String packId) async {
-    final next = await AppServices.load(packId: packId);
-    await next.rememberPack(packId);
+  /// Uploads every joined pack but the one [services] has open.
+  Future<BackgroundUploads> _uploadOthers(AppServices services) => BackgroundUploads.open(
+    [
+      for (final pack in services.packs)
+        if (pack.id != services.pack.id) pack.id,
+    ],
+    collections: services.store.root.parent,
+    secrets: widget.secrets,
+    scratch: services.scratch,
+    connect: services.connect,
+  );
+
+  /// Opens [packId] once any switch under way has finished, so that no collection is ever open twice.
+  Future<void> _switchPack(String packId) => _switches.run(() async {
+    if (packId == _services.pack.id) return;
+    if (!_services.packs.any((pack) => pack.id == packId)) throw ArgumentError.value(packId, 'packId', 'No such pack');
+    // The pack about to open is among the others.
+    await (await _others).close();
+    AppServices? next;
+    try {
+      next = await widget.load(packId: packId);
+      await next.rememberPack(packId);
+    } catch (_) {
+      try {
+        await next?.dispose();
+      } finally {
+        if (mounted) _others = _uploadOthers(_services);
+      }
+      rethrow;
+    }
     if (!mounted) {
       await next.dispose();
       return;
     }
     final previous = _services;
-    setState(() => _services = next);
+    setState(() => _services = next!);
     next.uploader.start();
-    await previous.dispose();
-  }
+    try {
+      await previous.dispose();
+    } on Exception {
+      // The new pack is open, so leftovers of the old one do not fail the switch.
+    } finally {
+      if (mounted) _others = _uploadOthers(next);
+    }
+  });
 
   @override
   Widget build(BuildContext context) {

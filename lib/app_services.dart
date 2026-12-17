@@ -22,6 +22,7 @@ import 'services/scratch_space.dart';
 import 'services/sync_client.dart';
 import 'services/transcriber.dart';
 import 'services/uploader.dart';
+import 'services/withdrawal.dart';
 
 /// Everything the screens share, for the language pack in use.
 class AppServices {
@@ -38,7 +39,7 @@ class AppServices {
     required this.link,
     this._recorder,
     this.sharer = const FileSharer(),
-    Connect connect = SyncClient.new,
+    this.connect = SyncClient.new,
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
        region = ValueNotifier(_validRegion(pack, settings.region)),
        _settings = settings {
@@ -98,6 +99,9 @@ class AppServices {
   final BackendLink link;
   late final Uploader uploader;
   final FileSharer sharer;
+
+  /// How to reach a server this phone has joined.
+  final Connect connect;
   final File settingsFile;
   AppSettings _settings;
 
@@ -175,18 +179,9 @@ class AppServices {
     }
   }
 
-  /// Withdraws [speakerId] from the collection and deletes every export,
-  /// as each holds a copy of their recordings, the ledger's record of them
-  /// and their picture.
-  Future<void> withdraw(String speakerId) async {
-    try {
-      await store.withdraw(speakerId);
-    } finally {
-      await scratch.deleteExports();
-    }
-    await pictures.forget(speakerId);
-    await ledger.prune(store);
-  }
+  /// Withdraws [speakerId] on the phone, as [withdrawOnPhone] does.
+  Future<void> withdraw(String speakerId) =>
+      withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
 
   /// Writes an export zip and hands it to the share sheet, deleting it once
   /// the sheet closes, whether or not it was shared.
@@ -205,7 +200,7 @@ class AppServices {
   }
 
   Future<void> dispose() async {
-    uploader.stop();
+    await uploader.close();
     await _recorder?.dispose();
     await _player?.dispose();
   }

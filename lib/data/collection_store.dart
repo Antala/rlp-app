@@ -251,8 +251,24 @@ Future<List<T>> _readLines<T>(File file, T Function(Map<String, dynamic> json) f
   final lines = await file.readAsLines();
   return [
     for (final line in lines)
-      if (line.trim().isNotEmpty) fromJson(jsonDecode(line) as Map<String, dynamic>),
+      if (line.trim().isNotEmpty) _parseRow(line, fromJson),
   ];
+}
+
+/// Parses one row, throwing a [FormatException] for a row of the wrong shape.
+T _parseRow<T>(String line, T Function(Map<String, dynamic> json) fromJson) {
+  if (jsonDecode(line) case final Map<String, dynamic> json) {
+    try {
+      return fromJson(json);
+    } on TypeError {
+      // A field missing or of the wrong type fails a cast in [fromJson].
+      throw const FormatException('Not a collection row');
+    } on ArgumentError {
+      // A field naming no value of its enum fails in [fromJson].
+      throw const FormatException('Not a collection row');
+    }
+  }
+  throw const FormatException('Not a collection row');
 }
 
 /// Replaces [file] whole, through a temporary file, so a crash never leaves half a list.
