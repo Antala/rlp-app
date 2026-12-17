@@ -109,7 +109,7 @@ String varietyLabel(BuildContext context, String variety) => switch (variety) {
   _ => context.services.pack.languageName(variety),
 };
 
-/// Text in a pack script, drawn with that script's bundled font.
+/// Text in a pack script, drawn with the font the pack gives that script.
 class ScriptText extends StatelessWidget {
   const ScriptText(this.text, {super.key, required this.script, this.style});
 
