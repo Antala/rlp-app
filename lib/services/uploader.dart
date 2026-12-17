@@ -131,7 +131,10 @@ class Uploader {
     final withdrawnAs = <({String key, String digest})>{};
     while (!_stopped && link.credentials == credentials) {
       final item = pendingUploads(store, ledger).firstOrNull;
-      if (item == null) return;
+      if (item == null) {
+        _failures = 0;
+        return;
+      }
       // A withdrawal on the phone that left the item as it was would only meet 410 again.
       if (withdrawnAs.contains((key: item.key, digest: item.digest))) return _retryLater(null);
       if (item is SpeakerUpload) await ledger.willSend(item.speakerId);

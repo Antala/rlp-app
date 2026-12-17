@@ -430,6 +430,20 @@ void main() {
     expect(timers, isEmpty);
   });
 
+  test('a pass that leaves nothing to send ends the failures in a row', () async {
+    backend.reply(503, method: 'GET');
+    await uploader.upload();
+    timers.single.fire();
+    await until(() => backend.requests.length == 2);
+    await uploader.upload();
+
+    await store.registerSpeaker(speaker(alice));
+    backend.reply(503, method: 'PUT');
+    await uploader.upload();
+
+    expect(timers.last.delay.inMilliseconds, inInclusiveRange(4000, 6000));
+  });
+
   test(
     'a phone whose token the server lost that first meets the limit on failed authentications waits, then stops at 401',
     () async {
