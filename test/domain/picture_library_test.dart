@@ -45,8 +45,7 @@ void main() {
 
     test('credits every photo in the library exactly once, and nothing else', () {
       final photos = {
-        for (final file in Directory(PictureLibrary.directory).listSync().whereType<File>())
-          file.uri.pathSegments.last,
+        for (final file in Directory(PictureLibrary.directory).listSync().whereType<File>()) file.uri.pathSegments.last,
       }..remove('credits.json');
       expect(library.names, photos);
       expect(library.credits.length, photos.length);

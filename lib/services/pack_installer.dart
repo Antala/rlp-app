@@ -1,0 +1,160 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+
+import '../data/installed_packs.dart';
+import '../domain/language_pack.dart';
+
+/// The most a `pack.json` may hold.
+const packManifestLimit = 2 * 1024 * 1024;
+
+/// A file of a pack that is larger or smaller than listed, or does not match its checksum.
+class PackFileRefusedException implements Exception {
+  PackFileRefusedException(this.path);
+
+  /// The file's path in the pack.
+  final String path;
+
+  @override
+  String toString() => 'The pack file $path is not the file the pack lists';
+}
+
+/// An answer other than the file, such as 404.
+class PackUnavailableException implements Exception {
+  PackUnavailableException(this.status);
+
+  final int status;
+
+  @override
+  String toString() => 'The pack server answered $status';
+}
+
+/// A redirect, which is refused so that a pack comes only from the address given.
+class PackMovedException implements Exception {
+  @override
+  String toString() => 'The pack address has moved';
+}
+
+/// A pack whose id is already installed and opens.
+class PackAlreadyInstalledException implements Exception {
+  PackAlreadyInstalledException(this.installed);
+
+  final InstalledPack installed;
+
+  @override
+  String toString() => '${installed.pack.name} is already installed, from ${installed.source.host}';
+}
+
+/// Reads the address of a `pack.json` from text, failing with a [FormatException] unless it uses https.
+///
+/// [allowLocalServer] also accepts plain http to `localhost` and `127.0.0.1`, for development builds.
+Uri parsePackAddress(String text, {bool allowLocalServer = false}) {
+  final uri = Uri.tryParse(text.trim());
+  if (uri == null || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
+    throw const FormatException('Not a pack address');
+  }
+  final local = uri.scheme == 'http' && (uri.host == 'localhost' || uri.host == '127.0.0.1');
+  if (uri.scheme != 'https' && !(allowLocalServer && local)) {
+    throw const FormatException('A pack address must use https');
+  }
+  return uri;
+}
+
+/// Downloads language packs into [packs], one directory per pack id.
+class PackInstaller {
+  PackInstaller(this.packs, {required this.library, this.allowLocalServer = false});
+
+  final Directory packs;
+
+  /// The names of the photos bundled with the app, which a pack may name.
+  final Set<String> library;
+
+  /// Whether plain http to this computer is allowed, for development builds.
+  final bool allowLocalServer;
+
+  /// Installs the pack whose `pack.json` is at [packUrl], with every file it lists checked,
+  /// keeping nothing of it on any failure.
+  Future<InstalledPack> install(Uri packUrl) async {
+    final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
+    await _deleteStaging();
+    final staging = Directory('${packs.path}/.staging-${_randomHex()}');
+    await staging.create(recursive: true);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
+    try {
+      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit);
+      final pack = LanguagePack.parse(utf8.decode(manifest, allowMalformed: true));
+      final existing = await _installed(pack.id);
+      if (existing != null) throw PackAlreadyInstalledException(existing);
+      pack.requireLibrary(library);
+      await File('${staging.path}/pack.json').writeAsBytes(manifest, flush: true);
+      for (final file in pack.files) {
+        final bytes = await _fetch(client, address.resolve(file.path), file.path, limit: file.bytes);
+        if (bytes.length != file.bytes || sha256.convert(bytes).toString() != file.sha256) {
+          throw PackFileRefusedException(file.path);
+        }
+        final target = File('${staging.path}/${file.path}');
+        await target.parent.create(recursive: true);
+        await target.writeAsBytes(bytes, flush: true);
+      }
+      await File('${staging.path}/$sourceFileName').writeAsString(jsonEncode({'url': '$address'}), flush: true);
+      final destination = Directory('${packs.path}/${pack.id}');
+      if (await destination.exists()) await destination.delete(recursive: true);
+      await staging.rename(destination.path);
+      return InstalledPack(pack: pack, source: address, directory: destination);
+    } finally {
+      client.close(force: true);
+      if (await staging.exists()) await staging.delete(recursive: true);
+    }
+  }
+
+  /// The pack installed as [id] that opens, or null.
+  Future<InstalledPack?> _installed(String id) async {
+    final directory = Directory('${packs.path}/$id');
+    if (!await directory.exists()) return null;
+    try {
+      return await openInstalledPack(directory, library: library);
+    } on LanguagePackException {
+      return null;
+    } on IOException {
+      return null;
+    }
+  }
+
+  /// Deletes what an interrupted install left, as only one install runs at a time.
+  Future<void> _deleteStaging() async {
+    if (!await packs.exists()) return;
+    await for (final entry in packs.list()) {
+      if (entry is Directory && entry.uri.pathSegments.lastWhere((part) => part.isNotEmpty).startsWith('.staging-')) {
+        await entry.delete(recursive: true);
+      }
+    }
+  }
+}
+
+/// Fetches [url], refusing a redirect and anything over [limit] bytes, which is reported as [path].
+Future<List<int>> _fetch(HttpClient client, Uri url, String path, {required int limit}) async {
+  final request = await client.getUrl(url);
+  request.followRedirects = false;
+  final response = await request.close();
+  if (response.isRedirect || (response.statusCode >= 300 && response.statusCode < 400)) {
+    await response.drain<void>();
+    throw PackMovedException();
+  }
+  if (response.statusCode != HttpStatus.ok) {
+    await response.drain<void>();
+    throw PackUnavailableException(response.statusCode);
+  }
+  final bytes = BytesBuilder(copy: false);
+  await for (final chunk in response) {
+    bytes.add(chunk);
+    if (bytes.length > limit) throw PackFileRefusedException(path);
+  }
+  return bytes.takeBytes();
+}
+
+String _randomHex() {
+  final random = Random.secure();
+  return [for (var index = 0; index < 8; index++) random.nextInt(256).toRadixString(16).padLeft(2, '0')].join();
+}

@@ -424,7 +424,10 @@ void main() {
     (json['completion_badge'] as Map)['source'] = 'rlp';
     expect(parse(json).pictureSources.map((source) => source.id), ['openmoji', 'rlp']);
     json['completion_badge'] = {'library': 'pole.jpg'};
-    expect(() => parse(json).requireLibrary({'school.jpg'}), refusedSaying('Completion badge names missing library picture pole.jpg'));
+    expect(
+      () => parse(json).requireLibrary({'school.jpg'}),
+      refusedSaying('Completion badge names missing library picture pole.jpg'),
+    );
   });
 
   test('credits the sources badges come from', () {
