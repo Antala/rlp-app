@@ -304,13 +304,4 @@ void main() {
       await expectLater(installer(allowLocalServer: false).published(server.url), throwsFormatException);
     });
   });
-
-  test('deletes what an interrupted install left behind', () async {
-    final leftover = Directory('${packs.path}/.staging-0a1b2c3d')..createSync(recursive: true);
-    File('${leftover.path}/pack.json').writeAsStringSync('{}');
-
-    await installer().install(server.url);
-
-    expect(held(), ['karenni']);
-  });
 }

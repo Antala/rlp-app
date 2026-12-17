@@ -107,9 +107,6 @@ class PackInstaller {
   /// keeping nothing of it on any failure.
   Future<InstalledPack> install(Uri packUrl) async {
     final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
-    await _deleteStaging();
-    final staging = Directory('${packs.path}/.staging-${_randomHex()}');
-    await staging.create(recursive: true);
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
     try {
       final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
@@ -117,7 +114,74 @@ class PackInstaller {
       final existing = await _installed(pack.id);
       if (existing != null) throw PackAlreadyInstalledException(existing);
       await _requireReplaceable(pack, address);
-      pack.requireLibrary(library);
+      final destination = Directory('${packs.path}/${pack.id}');
+      // Only a copy that does not open is replaced, and so none that a screen has open.
+      await _download(client, address, manifest, pack, into: destination);
+      return InstalledPack(pack: pack, source: address, directory: destination);
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Downloads a version of [installed] other than its own from the address it came from into
+  /// `.next-<id>`, beside it, for [applyPackUpdates] to put in its place at the next start.
+  ///
+  /// Returns the pack downloaded, or null when there is none to download: the server cannot be reached, answers
+  /// with anything but the pack, redirects, or serves the same version, another pack or one in a newer format.
+  /// Fails as [install] does when the pack served is refused.
+  Future<LanguagePack?> update(InstalledPack installed) async {
+    final address = parsePackAddress('${installed.source}', allowLocalServer: allowLocalServer);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
+    try {
+      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
+      final pack = LanguagePack.parse(_decodeManifest(manifest));
+      if (pack.id != installed.pack.id || pack.version == installed.pack.version) return null;
+      await _download(client, address, manifest, pack, into: Directory('${packs.path}/.next-${pack.id}'));
+      return pack;
+    } on PackFormatTooNewException {
+      return null;
+    } on PackMovedException {
+      return null;
+    } on PackUnavailableException {
+      return null;
+    } on TimeoutException {
+      return null;
+    } on IOException {
+      return null;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Checks every installed pack for an update in turn, as [update] does, and returns those downloaded.
+  ///
+  /// Never fails: a pack whose check fails is left as it is.
+  Future<List<LanguagePack>> updateInstalled() async {
+    final downloaded = <LanguagePack>[];
+    for (final installed in await loadInstalledPacks(packs, library: library)) {
+      try {
+        final pack = await update(installed);
+        if (pack != null) downloaded.add(pack);
+      } on Exception {
+        continue;
+      }
+    }
+    return downloaded;
+  }
+
+  /// Downloads [pack], whose `pack.json` is [manifest], from [address] into a staging directory, checking every
+  /// file, then renames it to [into], replacing what is there. Keeps nothing of it on any failure.
+  Future<void> _download(
+    HttpClient client,
+    Uri address,
+    List<int> manifest,
+    LanguagePack pack, {
+    required Directory into,
+  }) async {
+    pack.requireLibrary(library);
+    final staging = Directory('${packs.path}/.staging-${_randomHex()}');
+    await staging.create(recursive: true);
+    try {
       await File('${staging.path}/pack.json').writeAsBytes(manifest, flush: true);
       for (final file in pack.files) {
         final bytes = await _fetch(
@@ -135,13 +199,9 @@ class PackInstaller {
         await target.writeAsBytes(bytes, flush: true);
       }
       await File('${staging.path}/$sourceFileName').writeAsString(jsonEncode({'url': '$address'}), flush: true);
-      final destination = Directory('${packs.path}/${pack.id}');
-      // TODO(#77): refuse to replace the open pack's directory while its screens read it, as updates swap at start.
-      if (await destination.exists()) await destination.delete(recursive: true);
-      await staging.rename(destination.path);
-      return InstalledPack(pack: pack, source: address, directory: destination);
+      if (await into.exists()) await into.delete(recursive: true);
+      await staging.rename(into.path);
     } finally {
-      client.close(force: true);
       if (await staging.exists()) await staging.delete(recursive: true);
     }
   }
@@ -196,16 +256,6 @@ class PackInstaller {
       throw PackInstalledElsewhereException(pack);
     }
     if (source != address) throw PackInstalledElsewhereException(pack);
-  }
-
-  /// Deletes what an interrupted install left, as only one install runs at a time.
-  Future<void> _deleteStaging() async {
-    if (!await packs.exists()) return;
-    await for (final entry in packs.list()) {
-      if (entry is Directory && entry.uri.pathSegments.lastWhere((part) => part.isNotEmpty).startsWith('.staging-')) {
-        await entry.delete(recursive: true);
-      }
-    }
   }
 }
 
