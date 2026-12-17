@@ -1,0 +1,626 @@
+{
+  "source": {
+    "name": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/",
+    "licence": "CC0-1.0 OR CC-BY-2.0 OR CC-BY-2.5 OR CC-BY-3.0 OR CC-BY-4.0 OR LicenseRef-Public-Domain",
+    "attribution": "Photos from Wikimedia Commons, resized, each under the licence credited with it"
+  },
+  "credits": [
+    {
+      "file": "aeroplane.jpg",
+      "credit": "\"A newly painted NASA 737 aircraft sits on a ramp in Oklahoma on Thursday, Aug 13, 2026 (nasas-737-reveals-new-paint).jpg\" by NASA/Carla Escamilla, Public domain, https://commons.wikimedia.org/wiki/File:A_newly_painted_NASA_737_aircraft_sits_on_a_ramp_in_Oklahoma_on_Thursday,_Aug_13,_2026_(nasas-737-reveals-new-paint).jpg"
+    },
+    {
+      "file": "ambulance.jpg",
+      "credit": "\"Ambulance On Park Road Auckland.jpg\" by Ingolfson, Public domain, https://commons.wikimedia.org/wiki/File:Ambulance_On_Park_Road_Auckland.jpg"
+    },
+    {
+      "file": "apples.jpg",
+      "credit": "\"Apple-001.jpg\" by Amada44, Public domain, https://commons.wikimedia.org/wiki/File:Apple-001.jpg"
+    },
+    {
+      "file": "baby-bottle.jpg",
+      "credit": "\"Baby Bottle.jpg\" by brokinhrt2, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Baby_Bottle.jpg"
+    },
+    {
+      "file": "bananas.jpg",
+      "credit": "\"Banana bunch.jpeg\" by NW Indian Language Institute, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg"
+    },
+    {
+      "file": "bandage.jpg",
+      "credit": "\"Adaptive Kompressionsbandage mit Fußteil.jpg\" by Enter, CC0, https://commons.wikimedia.org/wiki/File:Adaptive_Kompressionsbandage_mit_Fu%C3%9Fteil.jpg"
+    },
+    {
+      "file": "bank-card.jpg",
+      "credit": "\"Bank card on laptop closeup.jpg\" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Bank_card_on_laptop_closeup.jpg"
+    },
+    {
+      "file": "bank.jpg",
+      "credit": "\"A Simmons Bank location in Sweetwater, Tennessee.jpg\" by Harrison Keely, CC BY 4.0, https://commons.wikimedia.org/wiki/File:A_Simmons_Bank_location_in_Sweetwater,_Tennessee.jpg"
+    },
+    {
+      "file": "banknotes.jpg",
+      "credit": "\"Zimbabwean banknote collage, fifth dollar.png\" by Reserve Bank of Zimbabwe (design), Public domain, https://commons.wikimedia.org/wiki/File:Zimbabwean_banknote_collage,_fifth_dollar.png"
+    },
+    {
+      "file": "batteries.jpg",
+      "credit": "\"AA Batteries (51825378856).jpg\" by ajay_suresh, CC BY 2.0, https://commons.wikimedia.org/wiki/File:AA_Batteries_(51825378856).jpg"
+    },
+    {
+      "file": "beans.jpg",
+      "credit": "\"Lima beans (1).jpg\" by Renee Comet (Photographer), Public domain, https://commons.wikimedia.org/wiki/File:Lima_beans_(1).jpg"
+    },
+    {
+      "file": "bed.jpg",
+      "credit": "\"Bedroom hotel interior with open door window. (51536308276).jpg\" by Nenad Stojkovic, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Bedroom_hotel_interior_with_open_door_window._(51536308276).jpg"
+    },
+    {
+      "file": "beef.jpg",
+      "credit": "\"Beef February2007.jpg\" by Pujanak, Public domain, https://commons.wikimedia.org/wiki/File:Beef_February2007.jpg"
+    },
+    {
+      "file": "bicycle.jpg",
+      "credit": "\"14-02-21-mainz-RalfR-61.jpg\" by Ralf Roletschek, CC BY 3.0, https://commons.wikimedia.org/wiki/File:14-02-21-mainz-RalfR-61.jpg"
+    },
+    {
+      "file": "blanket.jpg",
+      "credit": "\"Blue, pink, white, purple crochet blanket 1.jpg\" by 999real, CC0, https://commons.wikimedia.org/wiki/File:Blue,_pink,_white,_purple_crochet_blanket_1.jpg"
+    },
+    {
+      "file": "boots.jpg",
+      "credit": "\"78 chelsea boots.jpg\" by Free open sources aholaS, CC BY 4.0, https://commons.wikimedia.org/wiki/File:78_chelsea_boots.jpg"
+    },
+    {
+      "file": "bottled-water.jpg",
+      "credit": "\"A bottle of cold water with droplets.jpg\" by Philsacor, CC0, https://commons.wikimedia.org/wiki/File:A_bottle_of_cold_water_with_droplets.jpg"
+    },
+    {
+      "file": "bowl.jpg",
+      "credit": "\"1976 Multi-Bowl Masahiro-Mori.jpg\" by 森正洋デザイン研究所 (Mori Masahiro Design Studio, LLC.), CC BY 3.0, https://commons.wikimedia.org/wiki/File:1976_Multi-Bowl_Masahiro-Mori.jpg"
+    },
+    {
+      "file": "broom.jpg",
+      "credit": "\"20140418 broom.jpg\" by Yoshibay, Public domain, https://commons.wikimedia.org/wiki/File:20140418_broom.jpg"
+    },
+    {
+      "file": "bus-stop.jpg",
+      "credit": "\"Te Atatū Bus Interchange 20241116 121210.jpg\" by Prosperosity, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Te_Atat%C5%AB_Bus_Interchange_20241116_121210.jpg"
+    },
+    {
+      "file": "bus.jpg",
+      "credit": "\"20250626 094755 Bus Surco 7.jpg\" by Fabco09, CC0, https://commons.wikimedia.org/wiki/File:20250626_094755_Bus_Surco_7.jpg"
+    },
+    {
+      "file": "butter.jpg",
+      "credit": "\"NCI butter.jpg\" by Renee Comet (National Cancer Institute), Public domain, https://commons.wikimedia.org/wiki/File:NCI_butter.jpg"
+    },
+    {
+      "file": "car-seat.jpg",
+      "credit": "\"Car seats - Arlington, MA.jpg\" by Daderot, CC0, https://commons.wikimedia.org/wiki/File:Car_seats_-_Arlington,_MA.jpg"
+    },
+    {
+      "file": "car.jpg",
+      "credit": "\"Fiat 524 L Series2 Sedan 1933.jpg\" by Unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Fiat_524_L_Series2_Sedan_1933.jpg"
+    },
+    {
+      "file": "carrots.jpg",
+      "credit": "\"Vegetable-Carrot-Bundle-wStalks.jpg\" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg"
+    },
+    {
+      "file": "chair.jpg",
+      "credit": "\"Leap-Chair.png\" by Steelcase Inc, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Leap-Chair.png"
+    },
+    {
+      "file": "cheese.jpg",
+      "credit": "\"Cheese.jpg\" by Renee Comet (Photographer), Public domain, https://commons.wikimedia.org/wiki/File:Cheese.jpg"
+    },
+    {
+      "file": "chicken-meat.jpg",
+      "credit": "\"Raw chicken slices.jpg\" by kakyusei, CC0, https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg"
+    },
+    {
+      "file": "chillies.jpg",
+      "credit": "\"Charleston Hot peppers white background.jpg\" by Scott Bauer, Public domain, https://commons.wikimedia.org/wiki/File:Charleston_Hot_peppers_white_background.jpg"
+    },
+    {
+      "file": "chopsticks.jpg",
+      "credit": "\"Chinese Plate with Chopsticks (b).jpg\" by Michael Johnson - http://www.thebusybrain.com, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chinese_Plate_with_Chopsticks_(b).jpg"
+    },
+    {
+      "file": "church.jpg",
+      "credit": "\"Burnside Church, Wairarapa, New Zealand.jpg\" by Phillip Capper from Wellington, New Zealand, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Burnside_Church,_Wairarapa,_New_Zealand.jpg"
+    },
+    {
+      "file": "classroom.jpg",
+      "credit": "\"Aula de primaria.jpg\" by Phelyan Sanjoin, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Aula_de_primaria.jpg"
+    },
+    {
+      "file": "clock.jpg",
+      "credit": "\"Red Clock.jpg\" by Wilfredo Rodríguez (Wilfredor), CC0, https://commons.wikimedia.org/wiki/File:Red_Clock.jpg"
+    },
+    {
+      "file": "coffee.jpg",
+      "credit": "\"Cup of coffee with beans.jpg\" by Petr Kratochvil, CC0, https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_beans.jpg"
+    },
+    {
+      "file": "coins.jpg",
+      "credit": "\"25 cash, reverse image of the coin.png\" by Ashwin Immanuel, CC BY 4.0, https://commons.wikimedia.org/wiki/File:25_cash,_reverse_image_of_the_coin.png"
+    },
+    {
+      "file": "crutches.jpg",
+      "credit": "\"008 Highwood Hospital (5462834627).jpg\" by Skin - ubx from Glasgow, CC BY 2.0, https://commons.wikimedia.org/wiki/File:008_Highwood_Hospital_(5462834627).jpg"
+    },
+    {
+      "file": "cucumber.jpg",
+      "credit": "\"Cucumber from Denmark.jpg\" by WiseMan42, CC0, https://commons.wikimedia.org/wiki/File:Cucumber_from_Denmark.jpg"
+    },
+    {
+      "file": "cup.jpg",
+      "credit": "\"Mug and croissant (11122076926).jpg\" by kev-shine from Johannesburg, SouthAfrica, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mug_and_croissant_(11122076926).jpg"
+    },
+    {
+      "file": "door-key.jpg",
+      "credit": "\"A hand holds a set of keys.jpg\" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:A_hand_holds_a_set_of_keys.jpg"
+    },
+    {
+      "file": "dress.jpg",
+      "credit": "\"Back of feedsack dress.png\" by Smithsonian, Public domain, https://commons.wikimedia.org/wiki/File:Back_of_feedsack_dress.png"
+    },
+    {
+      "file": "eggplant.jpg",
+      "credit": "\"2 x Ratna eggplant 2017 A1.jpg\" by Fructibus, CC0, https://commons.wikimedia.org/wiki/File:2_x_Ratna_eggplant_2017_A1.jpg"
+    },
+    {
+      "file": "eggs.jpg",
+      "credit": "\"Brown chicken eggs (1).jpg\" by Justus Blümer from Deutschland, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Brown_chicken_eggs_(1).jpg"
+    },
+    {
+      "file": "envelope.jpg",
+      "credit": "\"Not recycle-friendly, envelope sealed with plastic tag fastener, in Japan.jpg\" by Syced, CC0, https://commons.wikimedia.org/wiki/File:Not_recycle-friendly,_envelope_sealed_with_plastic_tag_fastener,_in_Japan.jpg"
+    },
+    {
+      "file": "exercise-book.jpg",
+      "credit": "\"Binder Ball (3524333324).jpg\" by Yutaka Fujiki from Tokyo, Japan, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Binder_Ball_(3524333324).jpg"
+    },
+    {
+      "file": "face-mask.jpg",
+      "credit": "\"Corona surgical face mask (50576541318).jpg\" by dronepicr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Corona_surgical_face_mask_(50576541318).jpg"
+    },
+    {
+      "file": "fire-engine.jpg",
+      "credit": "\"Hope Valley Engine Company No. 6.jpg\" by Candeadly, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hope_Valley_Engine_Company_No._6.jpg"
+    },
+    {
+      "file": "flour.jpg",
+      "credit": "\"Flour 02.jpg\" by Shams948, CC0, https://commons.wikimedia.org/wiki/File:Flour_02.jpg"
+    },
+    {
+      "file": "fork.jpg",
+      "credit": "\"Petite fourchette aux initiales d'Adolf Hitler, 2002.1974F.jpg\" by Bruckmann, fabricant, CC0, https://commons.wikimedia.org/wiki/File:Petite_fourchette_aux_initiales_d%27Adolf_Hitler,_2002.1974F.jpg"
+    },
+    {
+      "file": "form.jpg",
+      "credit": "\"Visitor permit (United States Forest Service FSM 2323) · blank form 1991 — scanned by Mattes 2025.jpg\" by United States Forest Service, Public domain, https://commons.wikimedia.org/wiki/File:Visitor_permit_(United_States_Forest_Service_FSM_2323)_%C2%B7_blank_form_1991_%E2%80%94_scanned_by_Mattes_2025.jpg"
+    },
+    {
+      "file": "fridge.jpg",
+      "credit": "\"Hasthashilpa3.jpg\" by KR Sanjana Hebbar, CC0, https://commons.wikimedia.org/wiki/File:Hasthashilpa3.jpg"
+    },
+    {
+      "file": "frying-pan.jpg",
+      "credit": "\"Frying pan.JPG\" by Stangoldsmith, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Frying_pan.JPG"
+    },
+    {
+      "file": "garlic.jpg",
+      "credit": "\"Opened garlic bulb with garlic clove.jpg\" by Dubravko Sorić SoraZG on Flickr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg"
+    },
+    {
+      "file": "ginger.jpg",
+      "credit": "\"Ginger Root (Zingiber officinale).jpg\" by Rubel Das, CC0, https://commons.wikimedia.org/wiki/File:Ginger_Root_(Zingiber_officinale).jpg"
+    },
+    {
+      "file": "glasses.jpg",
+      "credit": "\"Reading-Glasses.jpg\" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Reading-Glasses.jpg"
+    },
+    {
+      "file": "gloves.jpg",
+      "credit": "\"100% Ridecamp Gloves.png\" by Tiia Monto, CC BY 4.0, https://commons.wikimedia.org/wiki/File:100%25_Ridecamp_Gloves.png"
+    },
+    {
+      "file": "hammer.jpg",
+      "credit": "\"Hammer (27344603008).jpg\" by DzyMsLizzy, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Hammer_(27344603008).jpg"
+    },
+    {
+      "file": "headphones.jpg",
+      "credit": "\"Action-Max-Stereo-Headphones.jpg\" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Action-Max-Stereo-Headphones.jpg"
+    },
+    {
+      "file": "hearing-aid.jpg",
+      "credit": "\"Digitale hoorapparaten.jpg\" by Theo, CC0, https://commons.wikimedia.org/wiki/File:Digitale_hoorapparaten.jpg"
+    },
+    {
+      "file": "heater.jpg",
+      "credit": "\"Chevening Flats fireplace.jpg\" by Siobhan Leachman, CC0, https://commons.wikimedia.org/wiki/File:Chevening_Flats_fireplace.jpg"
+    },
+    {
+      "file": "hospital-building.jpg",
+      "credit": "\"Elizabeth Rothwell Building Waikato Hospital.jpg\" by Nzwj, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Elizabeth_Rothwell_Building_Waikato_Hospital.jpg"
+    },
+    {
+      "file": "inhaler.jpg",
+      "credit": "\"Asthma Inhaler (29142961342).jpg\" by NIAID, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Asthma_Inhaler_(29142961342).jpg"
+    },
+    {
+      "file": "jacket.jpg",
+      "credit": "\"Leather Jacket (51011162080).jpg\" by ajay_suresh, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Leather_Jacket_(51011162080).jpg"
+    },
+    {
+      "file": "juice.jpg",
+      "credit": "\"Orange juice 2.jpg\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Orange_juice_2.jpg"
+    },
+    {
+      "file": "jumper.jpg",
+      "credit": "\"Dale of Norway sweater.jpg\" by Menswear Market, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dale_of_Norway_sweater.jpg"
+    },
+    {
+      "file": "kettle.jpg",
+      "credit": "\"Electric kettle.jpg\" by Petr.adamek, Public domain, https://commons.wikimedia.org/wiki/File:Electric_kettle.jpg"
+    },
+    {
+      "file": "knife.jpg",
+      "credit": "\"Kitchenknife.jpg\" by Andrea Girolami, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Kitchenknife.jpg"
+    },
+    {
+      "file": "laptop.jpg",
+      "credit": "\"HP Pavilion dv2000 laptop.jpg\" by Aaron Patterson from Redding CA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:HP_Pavilion_dv2000_laptop.jpg"
+    },
+    {
+      "file": "lemons.jpg",
+      "credit": "\"Lemon with white background.jpg\" by Bordercolliez, CC0, https://commons.wikimedia.org/wiki/File:Lemon_with_white_background.jpg"
+    },
+    {
+      "file": "lentils.jpg",
+      "credit": "\"Composition diverses variétés de lentilles-1-cliche Jean Weber (22413033580).jpg\" by INRA DIST from France, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Composition_diverses_vari%C3%A9t%C3%A9s_de_lentilles-1-cliche_Jean_Weber_(22413033580).jpg"
+    },
+    {
+      "file": "letterbox.jpg",
+      "credit": "\"NZ letter box 107.jpg\" by sarang, Public domain, https://commons.wikimedia.org/wiki/File:NZ_letter_box_107.jpg"
+    },
+    {
+      "file": "lettuce.jpg",
+      "credit": "\"Lettuce iceberg variety from Salinas valley California.jpeg\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Lettuce_iceberg_variety_from_Salinas_valley_California.jpeg"
+    },
+    {
+      "file": "library.jpg",
+      "credit": "\"Dunedin City Library hub 1.jpg\" by Mike Dickison (@adzebill), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Dunedin_City_Library_hub_1.jpg"
+    },
+    {
+      "file": "light-bulb.jpg",
+      "credit": "\"Led lamp Jazz Way 5w e27 230v 420lm Ra75 2700k.JPG\" by Racer009, CC0, https://commons.wikimedia.org/wiki/File:Led_lamp_Jazz_Way_5w_e27_230v_420lm_Ra75_2700k.JPG"
+    },
+    {
+      "file": "mangoes.jpg",
+      "credit": "\"Mango (4278820854).jpg\" by THOR, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mango_(4278820854).jpg"
+    },
+    {
+      "file": "market.jpg",
+      "credit": "\"083b Eski Juva Bozori, mercat de Chorsu (Taixkent), parada de verdures.jpg\" by Enric, CC BY 4.0, https://commons.wikimedia.org/wiki/File:083b_Eski_Juva_Bozori,_mercat_de_Chorsu_(Taixkent),_parada_de_verdures.jpg"
+    },
+    {
+      "file": "mattress.jpg",
+      "credit": "\"History of Mattresses.jpg\" by Masahiko OHKUBO, CC BY 2.0, https://commons.wikimedia.org/wiki/File:History_of_Mattresses.jpg"
+    },
+    {
+      "file": "microwave.jpg",
+      "credit": "\"Breville Microwave.png\" by Breville USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Breville_Microwave.png"
+    },
+    {
+      "file": "milk.jpg",
+      "credit": "\"Dairy Crest Semi Skimmed Milk Bottle.jpg\" by Unisouth, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Dairy_Crest_Semi_Skimmed_Milk_Bottle.jpg"
+    },
+    {
+      "file": "mobile-phone.jpg",
+      "credit": "\"IPhone 4 - noscreen.jpg\" by Yutaka Tsutano, screen removed by Kyro, CC BY 2.0, https://commons.wikimedia.org/wiki/File:IPhone_4_-_noscreen.jpg"
+    },
+    {
+      "file": "mop.jpg",
+      "credit": "\"Broom, dustpan and mop - (20251231 224621).jpg\" by Nagae Iku, CC0, https://commons.wikimedia.org/wiki/File:Broom,_dustpan_and_mop_-_(20251231_224621).jpg"
+    },
+    {
+      "file": "noodles.jpg",
+      "credit": "\"Instant noodles of Argentina.jpg\" by Horacio Cambeiro, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Instant_noodles_of_Argentina.jpg"
+    },
+    {
+      "file": "onions.jpg",
+      "credit": "\"Three onions on white background.jpg\" by Dubravko Sorić SoraZG on Flickr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Three_onions_on_white_background.jpg"
+    },
+    {
+      "file": "oranges.jpg",
+      "credit": "\"Orange-fruit-2.jpg\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Orange-fruit-2.jpg"
+    },
+    {
+      "file": "oven.jpg",
+      "credit": "\"Double oven.jpg\" by Brandon Carson from San Carlos, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Double_oven.jpg"
+    },
+    {
+      "file": "park.jpg",
+      "credit": "\"Richmond NZ War Memorial Park.JPG\" by Mattinbgn, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Richmond_NZ_War_Memorial_Park.JPG"
+    },
+    {
+      "file": "passport.jpg",
+      "credit": "\"Armenian Passport 2026 (Sample).jpg\" by Government of the Republic of Armenia, Public domain, https://commons.wikimedia.org/wiki/File:Armenian_Passport_2026_(Sample).jpg"
+    },
+    {
+      "file": "pedestrian-crossing.jpg",
+      "credit": "\"Crossing in Berlin on 2026-04-19.jpg\" by Shisma, CC0, https://commons.wikimedia.org/wiki/File:Crossing_in_Berlin_on_2026-04-19.jpg"
+    },
+    {
+      "file": "pen.jpg",
+      "credit": "\"A pen writing \"Example\".jpg\" by Jiafei Slay Queen, CC0, https://commons.wikimedia.org/wiki/File:A_pen_writing_%22Example%22.jpg"
+    },
+    {
+      "file": "pencil.jpg",
+      "credit": "\"Yellow Faber Castell 2B pencil side no logo.jpg\" by 999real, CC0, https://commons.wikimedia.org/wiki/File:Yellow_Faber_Castell_2B_pencil_side_no_logo.jpg"
+    },
+    {
+      "file": "petrol-pump.jpg",
+      "credit": "\"20250325 202804 NPC fuel dispenser close.jpg\" by Saimmx, CC0, https://commons.wikimedia.org/wiki/File:20250325_202804_NPC_fuel_dispenser_close.jpg"
+    },
+    {
+      "file": "phone-charger.jpg",
+      "credit": "\"ADTEC-USBcharger-APD-V140AC2-BK 001.jpg\" by RuinDig/Yuki Uchida, CC BY 4.0, https://commons.wikimedia.org/wiki/File:ADTEC-USBcharger-APD-V140AC2-BK_001.jpg"
+    },
+    {
+      "file": "pillow.jpg",
+      "credit": "\"Almofadas.jpg\" by Andrevruas, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Almofadas.jpg"
+    },
+    {
+      "file": "plasters.jpg",
+      "credit": "\"Plåster - Adhesive bandage - 2025.jpg\" by Foto: Jonn Leffmann, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg"
+    },
+    {
+      "file": "plate.jpg",
+      "credit": "\"Plate Poland 02.jpg\" by Abraham, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Plate_Poland_02.jpg"
+    },
+    {
+      "file": "playground.jpg",
+      "credit": "\"Playground, Wellington Botanic Garden.jpg\" by Wainuiomartian, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Playground,_Wellington_Botanic_Garden.jpg"
+    },
+    {
+      "file": "police-car.jpg",
+      "credit": "\"Reefton Police Car.JPG\" by Mattinbgn, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Reefton_Police_Car.JPG"
+    },
+    {
+      "file": "post-office.jpg",
+      "credit": "\"Houhora post office.jpg\" by Flickr user PhillipC / Phillip Capper, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Houhora_post_office.jpg"
+    },
+    {
+      "file": "pot.jpg",
+      "credit": "\"Black-pot.jpg\" by CrazyLegsKC at English Wikipedia, Public domain, https://commons.wikimedia.org/wiki/File:Black-pot.jpg"
+    },
+    {
+      "file": "potatoes.jpg",
+      "credit": "\"Gfp-red-potatoes.jpg\" by Yinan Chen, Public Domain, https://commons.wikimedia.org/wiki/File:Gfp-red-potatoes.jpg"
+    },
+    {
+      "file": "pumpkin.jpg",
+      "credit": "\"500px photo (233156695).jpeg\" by Matt Longmire, CC BY 3.0, https://commons.wikimedia.org/wiki/File:500px_photo_(233156695).jpeg"
+    },
+    {
+      "file": "rice-cooker.jpg",
+      "credit": "\"Rice-cooker.jpg\" by Taken by User:Aarchiba; detoured by Rama, Public domain, https://commons.wikimedia.org/wiki/File:Rice-cooker.jpg"
+    },
+    {
+      "file": "rubbish-bin.jpg",
+      "credit": "\"A barcode Rehrig...with a staircase lid - Flickr - TheInvertedFan.jpg\" by TheInvertedFan, Public domain, https://commons.wikimedia.org/wiki/File:A_barcode_Rehrig...with_a_staircase_lid_-_Flickr_-_TheInvertedFan.jpg"
+    },
+    {
+      "file": "safety-boots.jpg",
+      "credit": "\"Caterpillar Outline steel toe work boots.jpg\" by Best For My Feet, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Caterpillar_Outline_steel_toe_work_boots.jpg"
+    },
+    {
+      "file": "salt.jpg",
+      "credit": "\"Salt shaker on white background.jpg\" by Dubravko Sorić SoraZG on Flickr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Salt_shaker_on_white_background.jpg"
+    },
+    {
+      "file": "sandals.jpg",
+      "credit": "\"Blue and black sandal in home.jpg\" by Geoffreyrabbit, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Blue_and_black_sandal_in_home.jpg"
+    },
+    {
+      "file": "scarf.jpg",
+      "credit": "\"Dragon Scale Scarf... (3355089002).jpg\" by Catherine from Australia, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dragon_Scale_Scarf..._(3355089002).jpg"
+    },
+    {
+      "file": "school-bag.jpg",
+      "credit": "\"Quechua backpack - B.jpg\" by Fructibus, CC0, https://commons.wikimedia.org/wiki/File:Quechua_backpack_-_B.jpg"
+    },
+    {
+      "file": "screwdriver.jpg",
+      "credit": "\"Screwdriver Crosshead Screwdriver Edited 2020 (49913658911).jpg\" by Tool Dude8mm, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Screwdriver_Crosshead_Screwdriver_Edited_2020_(49913658911).jpg"
+    },
+    {
+      "file": "shampoo.jpg",
+      "credit": "\"A basic of shampoo.jpg\" by Knites, CC0, https://commons.wikimedia.org/wiki/File:A_basic_of_shampoo.jpg"
+    },
+    {
+      "file": "shirt.jpg",
+      "credit": "\"CAMISA.jpg\" by Diego Rovirosa, CC0, https://commons.wikimedia.org/wiki/File:CAMISA.jpg"
+    },
+    {
+      "file": "shoes.jpg",
+      "credit": "\"Klimschoenen.jpg\" by Guidobl at Dutch Wikipedia, Public domain, https://commons.wikimedia.org/wiki/File:Klimschoenen.jpg"
+    },
+    {
+      "file": "shopping-trolley.jpg",
+      "credit": "\"Empty shopping carts lined up in a grocery store waiting for customers to begin their shopping tasks.jpg\" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Empty_shopping_carts_lined_up_in_a_grocery_store_waiting_for_customers_to_begin_their_shopping_tasks.jpg"
+    },
+    {
+      "file": "shower.jpg",
+      "credit": "\"Antique shower - Casa Loma.jpg\" by Thomas Quine, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Antique_shower_-_Casa_Loma.jpg"
+    },
+    {
+      "file": "sim-card.jpg",
+      "credit": "\"30C3 Congress Sim card.jpg\" by Ubahnverleih, CC0, https://commons.wikimedia.org/wiki/File:30C3_Congress_Sim_card.jpg"
+    },
+    {
+      "file": "sink.jpg",
+      "credit": "\"High End Kitchen Sink 2a.jpg\" by Stilfehler, CC0, https://commons.wikimedia.org/wiki/File:High_End_Kitchen_Sink_2a.jpg"
+    },
+    {
+      "file": "skirt.jpg",
+      "credit": "\"056895 ERM A285 1 056895.jpg\" by Eesti Rahva Muuseum, CC0, https://commons.wikimedia.org/wiki/File:056895_ERM_A285_1_056895.jpg"
+    },
+    {
+      "file": "smoke-alarm.jpg",
+      "credit": "\"Ceiling-smoke-alarm.JPG\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Ceiling-smoke-alarm.JPG"
+    },
+    {
+      "file": "socks.jpg",
+      "credit": "\"Calzino invisibile-fantasmino.jpg\" by Teseo, CC0, https://commons.wikimedia.org/wiki/File:Calzino_invisibile-fantasmino.jpg"
+    },
+    {
+      "file": "sofa.jpg",
+      "credit": "\"Black-couch-furniture-living-room (24300316346).jpg\" by www.Pixel.la Free Stock Photos, CC0, https://commons.wikimedia.org/wiki/File:Black-couch-furniture-living-room_(24300316346).jpg"
+    },
+    {
+      "file": "spoon.jpg",
+      "credit": "\"Tablespoon (AM 1989.149-1).jpg\" by J R Gaunt & Sons, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Tablespoon_(AM_1989.149-1).jpg"
+    },
+    {
+      "file": "stamp.jpg",
+      "credit": "\"Fiume carmine 1920 10 cent forgery.jpg\" by Scanned by RokTheCroat, Public domain, https://commons.wikimedia.org/wiki/File:Fiume_carmine_1920_10_cent_forgery.jpg"
+    },
+    {
+      "file": "stove.jpg",
+      "credit": "\"3 burner gas stove.jpg\" by Madhumitha Tamil, CC0, https://commons.wikimedia.org/wiki/File:3_burner_gas_stove.jpg"
+    },
+    {
+      "file": "sugar.jpg",
+      "credit": "\"Bowl of white sugar without background.jpg\" by Douglas P Perkins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Bowl_of_white_sugar_without_background.jpg"
+    },
+    {
+      "file": "sun-hat.jpg",
+      "credit": "\"Chapeau congolais.jpg\" by Trisku, Public domain, https://commons.wikimedia.org/wiki/File:Chapeau_congolais.jpg"
+    },
+    {
+      "file": "sunglasses.jpg",
+      "credit": "\"Brown shaded sunglasses.jpg\" by Mibrahim74, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Brown_shaded_sunglasses.jpg"
+    },
+    {
+      "file": "supermarket.jpg",
+      "credit": "\"20250911 114326 領好美鮮超市 烏日店.jpg\" by Saimmx, CC0, https://commons.wikimedia.org/wiki/File:20250911_114326_%E9%A0%98%E5%A5%BD%E7%BE%8E%E9%AE%AE%E8%B6%85%E5%B8%82_%E7%83%8F%E6%97%A5%E5%BA%97.jpg"
+    },
+    {
+      "file": "swimming-pool.jpg",
+      "credit": "\"Hallenbad Embrach.jpg\" by Kurt Salzmann, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Hallenbad_Embrach.jpg"
+    },
+    {
+      "file": "syringe.jpg",
+      "credit": "\"BD 3ml syringe.jpg\" by Mx. Granger, CC0, https://commons.wikimedia.org/wiki/File:BD_3ml_syringe.jpg"
+    },
+    {
+      "file": "t-shirt.jpg",
+      "credit": "\"Acura NSX(10173172325).jpg\" by CANNIK, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Acura_NSX(10173172325).jpg"
+    },
+    {
+      "file": "table.jpg",
+      "credit": "\"American - Pier Table - Walters 65113.jpg\" by Anonymous (United States), Public domain, https://commons.wikimedia.org/wiki/File:American_-_Pier_Table_-_Walters_65113.jpg"
+    },
+    {
+      "file": "tablets.jpg",
+      "credit": "\"Pills - Flickr - Rod Senna.jpg\" by Rodrigo Senna from Brasília, DF, Brasil, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Pills_-_Flickr_-_Rod_Senna.jpg"
+    },
+    {
+      "file": "tap.jpg",
+      "credit": "\"Faucet and brick wall (51306829106).jpg\" by Chris Rycroft, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Faucet_and_brick_wall_(51306829106).jpg"
+    },
+    {
+      "file": "tea-leaves.jpg",
+      "credit": "\"Maofeng green tea.jpg\" by Marie-Lan Nguyen, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Maofeng_green_tea.jpg"
+    },
+    {
+      "file": "thermometer.jpg",
+      "credit": "\"Ohrthermometer.jpg\" by Hundehalter, CC0, https://commons.wikimedia.org/wiki/File:Ohrthermometer.jpg"
+    },
+    {
+      "file": "tofu.jpg",
+      "credit": "\"Curried Tofu (140491713).jpeg\" by J Doll, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Curried_Tofu_(140491713).jpeg"
+    },
+    {
+      "file": "toilet-paper.jpg",
+      "credit": "\"Pink Toilet Paper.jpg\" by Levi Szekeres, Public domain, https://commons.wikimedia.org/wiki/File:Pink_Toilet_Paper.jpg"
+    },
+    {
+      "file": "toilet.jpg",
+      "credit": "\"Argo Bromo Anggrek toilet shower and toilet paper.JPG\" by Sakurai Midori, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Argo_Bromo_Anggrek_toilet_shower_and_toilet_paper.JPG"
+    },
+    {
+      "file": "tomatoes.jpg",
+      "credit": "\"Strauchtomaten.jpg\" by Garitzko, Public domain, https://commons.wikimedia.org/wiki/File:Strauchtomaten.jpg"
+    },
+    {
+      "file": "toothbrush.jpg",
+      "credit": "\"A Toothbrush.JPG\" by Dwight Burdette, CC BY 3.0, https://commons.wikimedia.org/wiki/File:A_Toothbrush.JPG"
+    },
+    {
+      "file": "toothpaste.jpg",
+      "credit": "\"Toothpaste.jpg\" by Scott Ehardt, Public domain, https://commons.wikimedia.org/wiki/File:Toothpaste.jpg"
+    },
+    {
+      "file": "torch.jpg",
+      "credit": "\"Flashlight (4497211501).jpg\" by Cezary Borysiuk, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Flashlight_(4497211501).jpg"
+    },
+    {
+      "file": "towel.jpg",
+      "credit": "\"History of towels.jpg\" by John q toaster, CC0, https://commons.wikimedia.org/wiki/File:History_of_towels.jpg"
+    },
+    {
+      "file": "toys.jpg",
+      "credit": "\"2010-365-7 My Tech Toys Are Crucial (4255306429).jpg\" by cogdogblog, CC0, https://commons.wikimedia.org/wiki/File:2010-365-7_My_Tech_Toys_Are_Crucial_(4255306429).jpg"
+    },
+    {
+      "file": "tractor.jpg",
+      "credit": "\"A tractor ploughing a farm site.jpg\" by Bidemi Bernice, CC0, https://commons.wikimedia.org/wiki/File:A_tractor_ploughing_a_farm_site.jpg"
+    },
+    {
+      "file": "traffic-lights.jpg",
+      "credit": "\"Ampel Haan Handballer grün (2026).jpg\" by Pit Schraube, CC0, https://commons.wikimedia.org/wiki/File:Ampel_Haan_Handballer_gr%C3%BCn_(2026).jpg"
+    },
+    {
+      "file": "train.jpg",
+      "credit": "\"Onehunga Line train passing at Parnell Station.jpg\" by BayridgeG22, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Onehunga_Line_train_passing_at_Parnell_Station.jpg"
+    },
+    {
+      "file": "trousers.jpg",
+      "credit": "\"Jeans BW 2 (3213391837).jpg\" by THOR, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Jeans_BW_2_(3213391837).jpg"
+    },
+    {
+      "file": "umbrella.jpg",
+      "credit": "\"Umbrella 2.png\" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Umbrella_2.png"
+    },
+    {
+      "file": "underwear.jpg",
+      "credit": "\"1935 Unterhose anagoria.JPG\" by Anagoria, CC BY 3.0, https://commons.wikimedia.org/wiki/File:1935_Unterhose_anagoria.JPG"
+    },
+    {
+      "file": "wallet.jpg",
+      "credit": "\"Bifold Wallet - NARA - 7268451 (page 1).jpg\" by Unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Bifold_Wallet_-_NARA_-_7268451_(page_1).jpg"
+    },
+    {
+      "file": "washing-machine.jpg",
+      "credit": "\"Domus washing machine.jpg\" by Amakuha, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Domus_washing_machine.jpg"
+    },
+    {
+      "file": "woolly-hat.jpg",
+      "credit": "\"Entrelac-hat.jpg\" by CommonsHelper2 Bot, Public domain, https://commons.wikimedia.org/wiki/File:Entrelac-hat.jpg"
+    },
+    {
+      "file": "work-gloves.jpg",
+      "credit": "\"Cowhide leather gloves P1000228.jpg\" by el cajon yacht club, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Cowhide_leather_gloves_P1000228.jpg"
+    },
+    {
+      "file": "yoghurt.jpg",
+      "credit": "\"Exotic Yogurt (124838292).jpg\" by Dan Zen from Dundas, Canada, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Exotic_Yogurt_(124838292).jpg"
+    }
+  ]
+}

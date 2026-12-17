@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:crypto/crypto.dart';
-
 /// Language codes the app itself uses for speech of no listed variety.
 const reservedLanguageCodes = {'und', 'other', 'unknown'};
 
@@ -13,6 +11,28 @@ class LanguagePackException implements Exception {
   @override
   String toString() => 'LanguagePackException: $message';
 }
+
+/// A pack in a format newer than this app reads.
+class PackFormatTooNewException extends LanguagePackException {
+  PackFormatTooNewException(this.format) : super('Pack format $format needs a newer app');
+
+  final int format;
+}
+
+/// The one pack format this app reads.
+const packFormat = 1;
+
+/// The most the files a pack lists may hold together, on the phone and on the server.
+const packFilesLimit = 64 * 1024 * 1024;
+
+/// A pack id names directories and keys, so it is lower case and cannot leave a directory.
+final packIdPattern = RegExp(r'^[a-z0-9][a-z0-9-]{0,63}$');
+
+/// A path inside a pack: lower case, as iOS file systems ignore case, and never leaving the pack.
+final _pathPattern = RegExp(r'^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$');
+
+/// A library picture's name: one file name.
+final _libraryNamePattern = RegExp(r'^[a-z0-9][a-z0-9._-]*$');
 
 /// A group of prompts, such as health or shopping, in the order the pack lists them.
 class PromptTopic {
@@ -52,18 +72,56 @@ class PackSource {
   final String? attribution;
 }
 
-/// A picture bundled with the app, from one of the pack's sources.
-class PackPicture {
-  const PackPicture({required this.file, required this.source, this.credit});
+/// A picture a prompt or badge shows: one from the app's library, or one of the pack's own files.
+sealed class PackPicture {
+  const PackPicture();
+}
 
-  /// Asset path of a photo bundled with the app.
-  final String file;
+/// A photo from the library bundled with the app, which credits it.
+final class LibraryPicture extends PackPicture {
+  const LibraryPicture(this.name);
+
+  /// The file name in the library.
+  final String name;
+}
+
+/// A picture the pack carries, from one of the pack's sources.
+final class FilePicture extends PackPicture {
+  const FilePicture({required this.path, required this.source, required this.credit});
+
+  /// A path the pack lists.
+  final String path;
 
   /// The id of one of the pack's sources.
   final String source;
 
-  /// The credit this picture's own licence asks for, such as its title, author and licence.
-  final String? credit;
+  /// The credit this picture's licence asks for, such as its title, author and licence.
+  final String credit;
+}
+
+/// One file a pack carries, with the size and checksum it must match.
+class PackFile {
+  const PackFile({required this.path, required this.bytes, required this.sha256});
+
+  final String path;
+  final int bytes;
+
+  /// Lower-case hex SHA-256 of the whole file.
+  final String sha256;
+}
+
+/// A font a pack carries for one of its scripts.
+class PackFont {
+  const PackFont({required this.name, required this.files, required this.licence});
+
+  /// The font's own name, for its licence.
+  final String name;
+
+  /// The paths of its font files, such as a regular and a bold.
+  final List<String> files;
+
+  /// The path of its licence text.
+  final String licence;
 }
 
 /// A country a pack has country-specific prompts for.
@@ -82,8 +140,8 @@ class PackScript {
   final String code;
   final String name;
 
-  /// Font family bundled with the app, or null for the system font.
-  final String? font;
+  /// The font the pack carries for this script, or null for the system font.
+  final PackFont? font;
 }
 
 /// One file of a speech model, with the size and checksum it must match.
@@ -97,26 +155,14 @@ class ModelFile {
   final String sha256;
 }
 
-/// An audio file bundled with the app, with the size and checksum it must match.
-class PackAudio {
-  const PackAudio({required this.file, required this.bytes, required this.sha256});
-
-  /// Asset path of the bundled file.
-  final String file;
-  final int bytes;
-
-  /// Lower-case hex SHA-256 of the whole file.
-  final String sha256;
-}
-
 /// The consent explanation in one of the pack's languages.
 class ConsentTranslation {
   const ConsentTranslation({required this.text, this.audio});
 
   final String text;
 
-  /// The explanation spoken; null only in a placeholder.
-  final PackAudio? audio;
+  /// The path of the explanation spoken; null only in a placeholder.
+  final String? audio;
 }
 
 /// What a speaker is told before agreeing to anything: who holds their recordings and where they go.
@@ -140,7 +186,7 @@ class ConsentExplanation {
 
   ConsentTranslation? inLanguage(String code) => languages[code];
 
-  List<PackAudio> get audio => [for (final translation in languages.values) ?translation.audio];
+  List<String> get audio => [for (final translation in languages.values) ?translation.audio];
 }
 
 class AsrModelInfo {
@@ -209,7 +255,9 @@ class Prompt {
 class LanguagePack {
   const LanguagePack({
     required this.id,
+    this.version = '',
     required this.name,
+    this.files = const [],
     required this.consentExplanation,
     required this.languages,
     required this.scripts,
@@ -231,10 +279,13 @@ class LanguagePack {
       throw LanguagePackException('Not JSON: ${error.message}');
     }
     final reader = _Reader(json, 'pack');
+    _requireFormat(reader);
     return _validated(
       LanguagePack(
-        id: reader.string('id'),
+        id: _id(reader),
+        version: _version(reader),
         name: reader.string('name'),
+        files: reader.list('files').map(_packFile).toList(),
         consentExplanation: _consentExplanation(
           reader.optionalObject('consent_explanation') ??
               (throw LanguagePackException('A pack needs a consent explanation in consent_explanation')),
@@ -256,7 +307,13 @@ class LanguagePack {
   }
 
   final String id;
+
+  /// Changes whenever the pack does; compared only for equality.
+  final String version;
   final String name;
+
+  /// Every file the pack carries besides `pack.json`.
+  final List<PackFile> files;
   final ConsentExplanation consentExplanation;
   final List<PackLanguage> languages;
   final List<PackScript> scripts;
@@ -287,45 +344,37 @@ class LanguagePack {
         null,
   ];
 
-  Iterable<PackPicture> get _pictures => [for (final prompt in prompts) ?prompt.picture, ...badges, ?completionBadge];
+  /// Every picture a prompt or badge shows, with what shows it.
+  Iterable<(String, PackPicture)> get _pictures => [
+    for (final prompt in prompts)
+      if (prompt.picture case final picture?) ('Prompt ${prompt.id}', picture),
+    for (final (index, badge) in badges.indexed) ('Badge ${index + 1}', badge),
+    if (completionBadge case final completion?) ('Completion badge', completion),
+  ];
 
-  /// The sources at least one picture or badge comes from, in pack order.
+  /// The sources at least one of the pack's own pictures comes from, in pack order.
   List<PackSource> get pictureSources {
-    final used = {for (final picture in _pictures) picture.source};
+    final used = {
+      for (final (_, picture) in _pictures)
+        if (picture case FilePicture(:final source)) source,
+    };
     return [
       for (final source in sources)
         if (used.contains(source.id)) source,
     ];
   }
 
-  /// Throws [LanguagePackException] unless every picture and badge is one of [assets], the bundled file paths.
-  void requirePicturesIn(Set<String> assets) {
-    final missing = prompts.where((prompt) => prompt.picture != null && !assets.contains(prompt.picture!.file));
-    if (missing.isNotEmpty) {
-      throw LanguagePackException('Prompt ${missing.first.id} names missing picture ${missing.first.picture!.file}');
-    }
-    final missingBadge = badges.where((badge) => !assets.contains(badge.file)).firstOrNull;
-    if (missingBadge != null) {
-      throw LanguagePackException('Pack names missing badge ${missingBadge.file}');
-    }
-    if (completionBadge case final completion? when !assets.contains(completion.file)) {
-      throw LanguagePackException('Pack names missing completion badge ${completion.file}');
+  /// Throws [LanguagePackException], naming the picture, unless every library picture is one of [names].
+  void requireLibrary(Set<String> names) {
+    for (final (owner, picture) in _pictures) {
+      if (picture case LibraryPicture(:final name) when !names.contains(name)) {
+        throw LanguagePackException('$owner names missing library picture $name');
+      }
     }
   }
 
-  /// Throws [LanguagePackException] unless every consent audio file is one of [assets], the bundled file paths,
-  /// and the bytes [read] gives for it match its size and checksum.
-  Future<void> requireConsentAudioIn(Set<String> assets, Future<List<int>> Function(String file) read) async {
-    for (final audio in consentExplanation.audio) {
-      if (!assets.contains(audio.file)) {
-        throw LanguagePackException('Pack names missing consent audio ${audio.file}');
-      }
-      final bytes = await read(audio.file);
-      if (bytes.length != audio.bytes || sha256.convert(bytes).toString() != audio.sha256) {
-        throw LanguagePackException('Consent audio ${audio.file} does not match its size and checksum');
-      }
-    }
-  }
+  /// The font family the app registers [scriptCode]'s font under, or null when the script has none.
+  String? fontFamily(String scriptCode) => script(scriptCode).font == null ? null : '$id/$scriptCode';
 
   List<String> get languageCodes => [for (final language in languages) language.code];
 
@@ -344,11 +393,56 @@ class LanguagePack {
 
 PackLanguage _language(_Reader reader) => PackLanguage(code: reader.string('code'), name: reader.string('name'));
 
+/// Reads `format` before anything else, so that a newer pack is refused as such whatever else it holds.
+void _requireFormat(_Reader reader) {
+  final format = reader.integer('format');
+  if (format > packFormat) throw PackFormatTooNewException(format);
+  if (format != packFormat) throw LanguagePackException('${reader.path}.format: expected $packFormat');
+}
+
+String _id(_Reader reader) {
+  final id = reader.string('id');
+  if (!packIdPattern.hasMatch(id)) {
+    throw LanguagePackException('${reader.path}.id: expected lower-case letters, digits and hyphens, at most 64');
+  }
+  return id;
+}
+
+const _versionLimit = 64;
+
+String _version(_Reader reader) {
+  final version = reader.string('version');
+  if (version.runes.length > _versionLimit) {
+    throw LanguagePackException('${reader.path}.version: expected at most $_versionLimit characters');
+  }
+  return version;
+}
+
+String _path(_Reader reader, String key) {
+  final path = reader.string(key);
+  if (!_pathPattern.hasMatch(path) || path.split('/').contains('..') || path == 'pack.json') {
+    throw LanguagePackException('${reader.path}.$key: $path is not a lower-case path inside the pack');
+  }
+  return path;
+}
+
+PackFile _packFile(_Reader reader) =>
+    PackFile(path: _path(reader, 'path'), bytes: _fileSize(reader), sha256: _fileChecksum(reader));
+
 PackScript _script(_Reader reader) => PackScript(
   code: reader.string('code'),
   name: reader.optionalString('name') ?? reader.string('code'),
-  font: reader.optionalString('font'),
+  font: switch (reader.optionalObject('font')) {
+    final font? => _font(font),
+    null => null,
+  },
 );
+
+PackFont _font(_Reader reader) {
+  final files = reader.strings('files');
+  if (files.isEmpty) throw LanguagePackException('${reader.path}.files: expected at least one font file');
+  return PackFont(name: reader.string('name'), files: files, licence: reader.string('licence'));
+}
 
 AsrModelInfo _asrModel(_Reader reader) => AsrModelInfo(
   id: reader.string('id'),
@@ -363,9 +457,6 @@ final _sha256Pattern = RegExp(r'^[0-9a-f]{64}$');
 
 ModelFile _modelFile(_Reader reader) =>
     ModelFile(name: reader.string('name'), bytes: _fileSize(reader), sha256: _fileChecksum(reader));
-
-PackAudio _audio(_Reader reader) =>
-    PackAudio(file: reader.string('file'), bytes: _fileSize(reader), sha256: _fileChecksum(reader));
 
 int _fileSize(_Reader reader) {
   final bytes = reader.integer('bytes');
@@ -408,8 +499,8 @@ ConsentExplanation _consentExplanation(_Reader reader) {
       for (final MapEntry(key: code, value: translation) in languages.entries)
         code: ConsentTranslation(
           text: translation.string('text'),
-          audio: switch (translation.optionalObject('audio')) {
-            final audio? => _audio(audio),
+          audio: switch (translation.optionalString('audio')) {
+            final audio? => audio,
             null when placeholder => null,
             null => throw LanguagePackException('${translation.path}.audio: only a placeholder may leave out audio'),
           },
@@ -433,8 +524,20 @@ PackSource _source(_Reader reader) => PackSource(
   attribution: reader.optionalString('attribution'),
 );
 
-PackPicture _picture(_Reader reader) =>
-    PackPicture(file: reader.string('file'), source: reader.string('source'), credit: reader.optionalString('credit'));
+PackPicture _picture(_Reader reader) {
+  final library = reader.optionalString('library');
+  final file = reader.optionalString('file');
+  if ((library == null) == (file == null)) {
+    throw LanguagePackException('${reader.path}: expected exactly one of library and file');
+  }
+  if (library != null) {
+    if (!_libraryNamePattern.hasMatch(library)) {
+      throw LanguagePackException('${reader.path}.library: $library is not a library file name');
+    }
+    return LibraryPicture(library);
+  }
+  return FilePicture(path: _path(reader, 'file'), source: reader.string('source'), credit: reader.string('credit'));
+}
 
 PackRegion _region(_Reader reader) => PackRegion(code: reader.string('code'), name: reader.string('name'));
 
@@ -456,6 +559,7 @@ Prompt _prompt(_Reader reader) {
 }
 
 LanguagePack _validated(LanguagePack pack) {
+  _requireFilesListed(pack);
   if (pack.languages.isEmpty) {
     throw LanguagePackException('A pack needs at least one language');
   }
@@ -486,20 +590,10 @@ LanguagePack _validated(LanguagePack pack) {
       throw LanguagePackException('Duplicate source id: ${source.id}');
     }
   }
-  final unsourced = pack.prompts.where(
-    (prompt) => prompt.picture != null && !sourceIds.contains(prompt.picture!.source),
-  );
-  if (unsourced.isNotEmpty) {
-    throw LanguagePackException(
-      'Prompt ${unsourced.first.id} has a picture from unlisted source ${unsourced.first.picture!.source}',
-    );
-  }
-  final unsourcedBadge = pack.badges.where((badge) => !sourceIds.contains(badge.source)).firstOrNull;
-  if (unsourcedBadge != null) {
-    throw LanguagePackException('Badge ${unsourcedBadge.file} comes from unlisted source ${unsourcedBadge.source}');
-  }
-  if (pack.completionBadge case final completion? when !sourceIds.contains(completion.source)) {
-    throw LanguagePackException('Completion badge ${completion.file} comes from unlisted source ${completion.source}');
+  for (final (owner, picture) in pack._pictures) {
+    if (picture case FilePicture(:final source) when !sourceIds.contains(source)) {
+      throw LanguagePackException('$owner has a picture from unlisted source $source');
+    }
   }
   final regionCodes = <String>{};
   for (final region in pack.regions) {
@@ -551,6 +645,33 @@ LanguagePack _validated(LanguagePack pack) {
     }
   }
   return pack;
+}
+
+/// Throws unless each path is listed once, every path the pack names is listed, and the files fit the limit.
+void _requireFilesListed(LanguagePack pack) {
+  final listed = <String>{};
+  var total = 0;
+  for (final file in pack.files) {
+    if (!listed.add(file.path)) throw LanguagePackException('File ${file.path} is listed twice');
+    total += file.bytes;
+  }
+  if (total > packFilesLimit) {
+    throw LanguagePackException('The files hold more than ${packFilesLimit ~/ (1024 * 1024)} MiB');
+  }
+  final named = [
+    for (final script in pack.scripts)
+      if (script.font case final font?) ...[
+        for (final file in font.files) ('Font of script ${script.code}', file),
+        ('Font licence of script ${script.code}', font.licence),
+      ],
+    for (final MapEntry(key: code, value: translation) in pack.consentExplanation.languages.entries)
+      if (translation.audio case final audio?) ('Consent audio in $code', audio),
+    for (final (owner, picture) in pack._pictures)
+      if (picture case FilePicture(:final path)) ('$owner picture', path),
+  ];
+  for (final (owner, path) in named) {
+    if (!listed.contains(path)) throw LanguagePackException('$owner names unlisted file $path');
+  }
 }
 
 /// Reads typed fields from decoded JSON, naming the path of any fault.

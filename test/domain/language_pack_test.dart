@@ -1,28 +1,41 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/prompt_search.dart';
 
-final explanationAudio = List<int>.generate(64, (index) => index);
+import '../support/packs.dart';
 
-Map<String, dynamic> consentAudio(String language) => {
-  'file': 'assets/consent/$language.wav',
-  'bytes': explanationAudio.length,
-  'sha256': sha256.convert(explanationAudio).toString(),
+/// Made-up contents for a pack file at [path].
+List<int> contentsOf(String path) => utf8.encode('made-up contents of $path');
+
+/// The `files` entry for [path], matching [contentsOf].
+Map<String, dynamic> listed(String path) => {
+  'path': path,
+  'bytes': contentsOf(path).length,
+  'sha256': sha256.convert(contentsOf(path)).toString(),
 };
 
 Map<String, dynamic> validPack() => {
+  'format': 1,
   'id': 'demo',
+  'version': '2026-12-17',
   'name': 'Demo',
+  'files': [
+    listed('fonts/demo-regular.ttf'),
+    listed('fonts/demo-bold.ttf'),
+    listed('fonts/demo-ofl.txt'),
+    listed('consent/kyu.m4a'),
+    listed('consent/eky.m4a'),
+    listed('pictures/stethoscope.png'),
+  ],
   'consent_explanation': {
     'version': 'demo-1',
     'english': 'A made-up explanation of who keeps the recordings.',
-    'languages': {
-      'kyu': {'text': 'Made-up Western Kayah explanation', 'audio': consentAudio('kyu')},
-      'eky': {'text': 'Made-up Eastern Kayah explanation', 'audio': consentAudio('eky')},
+    'languages': <String, dynamic>{
+      'kyu': <String, dynamic>{'text': 'Made-up Western Kayah explanation', 'audio': 'consent/kyu.m4a'},
+      'eky': <String, dynamic>{'text': 'Made-up Eastern Kayah explanation', 'audio': 'consent/eky.m4a'},
     },
   },
   'languages': [
@@ -30,7 +43,15 @@ Map<String, dynamic> validPack() => {
     {'code': 'eky', 'name': 'Eastern Kayah'},
   ],
   'scripts': [
-    {'code': 'Kali', 'name': 'Kayah Li', 'font': 'NotoSansKayahLi'},
+    {
+      'code': 'Kali',
+      'name': 'Kayah Li',
+      'font': {
+        'name': 'Demo Sans',
+        'files': ['fonts/demo-regular.ttf', 'fonts/demo-bold.ttf'],
+        'licence': 'fonts/demo-ofl.txt',
+      },
+    },
     {'code': 'Latn', 'name': 'Latin'},
   ],
   'asr_models': [
@@ -84,13 +105,15 @@ Map<String, dynamic> validPack() => {
       'english': 'I need to see a doctor',
       'text': {'Kali': ''},
       'keywords': ['GP', 'clinic'],
-      'picture': {
-        'file': 'assets/pictures/openmoji/1FA7A.svg',
-        'source': 'openmoji',
-        'credit': 'Stethoscope by OpenMoji',
-      },
+      'picture': {'file': 'pictures/stethoscope.png', 'source': 'openmoji', 'credit': 'Stethoscope by OpenMoji'},
     },
-    {'id': 'where-school', 'topic': 'school', 'english': 'Where is the school?', 'text': {}},
+    {
+      'id': 'where-school',
+      'topic': 'school',
+      'english': 'Where is the school?',
+      'text': {},
+      'picture': {'library': 'school.jpg'},
+    },
     {
       'id': 'call-111',
       'topic': 'health',
@@ -103,13 +126,26 @@ Map<String, dynamic> validPack() => {
 
 LanguagePack parse(Map<String, dynamic> json) => LanguagePack.parse(jsonEncode(json));
 
+/// Names a picture for comparison: its library name, or its pack file's path.
+String? describe(PackPicture? picture) => switch (picture) {
+  LibraryPicture(:final name) => 'library:$name',
+  FilePicture(:final path) => 'file:$path',
+  null => null,
+};
+
+Matcher refusedSaying(String text) =>
+    throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains(text)));
+
 void main() {
   test('parses every section of a valid pack', () {
     final pack = parse(validPack());
 
     expect(pack.id, 'demo');
+    expect(pack.version, '2026-12-17');
     expect(pack.languages.map((language) => language.code), ['kyu', 'eky']);
-    expect(pack.scripts.first.font, 'NotoSansKayahLi');
+    expect(pack.scripts.first.font!.name, 'Demo Sans');
+    expect(pack.scripts.first.font!.files, ['fonts/demo-regular.ttf', 'fonts/demo-bold.ttf']);
+    expect(pack.scripts.first.font!.licence, 'fonts/demo-ofl.txt');
     expect(pack.scripts.last.font, isNull);
     expect(pack.asrModels.single.languages, ['kyu']);
     expect(pack.asrModels.single.fileUrls, [
@@ -128,6 +164,146 @@ void main() {
     expect(pack.prompts.first.topic, 'health');
     expect(pack.topic('school').english, 'School');
     expect(pack.prompts.last.textIn('Kali'), '');
+  });
+
+  test('lists every file of the pack with its size and checksum', () {
+    final pack = parse(validPack());
+    expect(pack.files.map((file) => file.path), [
+      'fonts/demo-regular.ttf',
+      'fonts/demo-bold.ttf',
+      'fonts/demo-ofl.txt',
+      'consent/kyu.m4a',
+      'consent/eky.m4a',
+      'pictures/stethoscope.png',
+    ]);
+    expect(pack.files.first.bytes, contentsOf('fonts/demo-regular.ttf').length);
+    expect(pack.files.first.sha256, sha256.convert(contentsOf('fonts/demo-regular.ttf')).toString());
+  });
+
+  test('a file nothing names is allowed', () {
+    final json = validPack();
+    (json['files'] as List).add(listed('notes/readme.txt'));
+    expect(parse(json).files, hasLength(7));
+  });
+
+  test('names a script\'s font family after the pack and the script, so packs never share one', () {
+    final pack = parse(validPack());
+    expect(pack.fontFamily('Kali'), 'demo/Kali');
+    expect(pack.fontFamily('Latn'), isNull);
+  });
+
+  group('format', () {
+    test('a newer format is refused as needing a newer app, even when the rest does not parse', () {
+      expect(
+        () => LanguagePack.parse(jsonEncode({'format': 2})),
+        throwsA(isA<PackFormatTooNewException>().having((error) => error.format, 'format', 2)),
+      );
+      expect(() => parse(validPack()..['format'] = 2), throwsA(isA<PackFormatTooNewException>()));
+    });
+
+    test('a missing or malformed format is refused as an invalid pack', () {
+      for (final format in [null, '1', 0, 1.5]) {
+        final json = validPack()..['format'] = format;
+        expect(
+          () => parse(json),
+          throwsA(allOf(isA<LanguagePackException>(), isNot(isA<PackFormatTooNewException>()))),
+          reason: '$format',
+        );
+      }
+    });
+  });
+
+  group('id', () {
+    test('accepts lower-case letters, digits and hyphens, starting with a letter or digit', () {
+      for (final id in ['karenni', 'my-language', '9a', 'a' * 64]) {
+        expect(parse(validPack()..['id'] = id).id, id);
+      }
+    });
+
+    test('refuses an id that could name another directory or differs only by case', () {
+      for (final id in ['../x', 'Karenni', '-a', 'a/b', 'a.b', '', 'a' * 65, 'a b']) {
+        expect(() => parse(validPack()..['id'] = id), throwsA(isA<LanguagePackException>()), reason: id);
+      }
+    });
+  });
+
+  group('version', () {
+    test('is required, and at most 64 characters', () {
+      expect(() => parse(validPack()..remove('version')), refusedSaying('version'));
+      expect(parse(validPack()..['version'] = 'v' * 64).version, 'v' * 64);
+      expect(() => parse(validPack()..['version'] = 'v' * 65), refusedSaying('version'));
+    });
+  });
+
+  group('files', () {
+    void expectPathRefused(String path) {
+      final json = validPack();
+      (json['files'] as List).add(listed(path));
+      expect(() => parse(json), refusedSaying(path), reason: path);
+    }
+
+    test('refuses a path that leaves the pack, is absolute, has upper case, or is the manifest', () {
+      for (final path in [
+        '../x.ttf',
+        'fonts/../x.ttf',
+        '/fonts/x.ttf',
+        'Fonts/x.ttf',
+        'fonts/X.ttf',
+        'pack.json',
+        'fonts//x.ttf',
+        '.hidden',
+        'fonts/',
+        'fonts\\x.ttf',
+        'fonts/x y.ttf',
+      ]) {
+        expectPathRefused(path);
+      }
+    });
+
+    test('refuses a path listed twice', () {
+      final json = validPack();
+      (json['files'] as List).add(listed('fonts/demo-ofl.txt'));
+      expect(() => parse(json), refusedSaying('fonts/demo-ofl.txt'));
+    });
+
+    test('refuses a file without a positive size or a well-formed checksum', () {
+      expectRejected((json) => (json['files'] as List).first['bytes'] = 0, 'empty file');
+      expectRejected((json) => (json['files'] as List).first['sha256'] = 'abc', 'malformed checksum');
+      expectRejected((json) => (json['files'] as List).first.remove('path'), 'no path');
+    });
+
+    test('refuses files that together exceed the size limit', () {
+      final json = validPack();
+      (json['files'] as List).first['bytes'] = packFilesLimit;
+      expect(() => parse(json), refusedSaying('MiB'));
+    });
+
+    test('refuses a font, font licence, consent recording or picture that is not listed', () {
+      Map<String, dynamic> script(Map<String, dynamic> json) => (json['scripts'] as List).first as Map<String, dynamic>;
+      final unlisted = {
+        'font file': (Map<String, dynamic> json) =>
+            (script(json)['font'] as Map)['files'] = ['fonts/demo-regular.ttf', 'fonts/other.ttf'],
+        'font licence': (Map<String, dynamic> json) => (script(json)['font'] as Map)['licence'] = 'fonts/other.txt',
+        'consent audio': (Map<String, dynamic> json) =>
+            (((json['consent_explanation'] as Map)['languages'] as Map)['kyu'] as Map)['audio'] = 'consent/other.m4a',
+        'picture': (Map<String, dynamic> json) =>
+            ((json['prompts'] as List).first['picture'] as Map)['file'] = 'pictures/other.png',
+      };
+      for (final MapEntry(key: what, value: spoil) in unlisted.entries) {
+        final json = validPack();
+        spoil(json);
+        expect(() => parse(json), refusedSaying('other'), reason: what);
+      }
+    });
+
+    test('a font needs at least one file and a licence', () {
+      Map<String, dynamic> font(Map<String, dynamic> json) =>
+          ((json['scripts'] as List).first as Map)['font'] as Map<String, dynamic>;
+      expectRejected((json) => font(json)['files'] = [], 'no font files');
+      expectRejected((json) => font(json).remove('licence'), 'no licence');
+      expectRejected((json) => font(json).remove('name'), 'no name');
+      expectRejected((json) => (json['scripts'] as List).first['font'] = 'NotoSansKayahLi', 'a family name');
+    });
   });
 
   test('reads the countries a pack declares and the countries a prompt is for', () {
@@ -152,75 +328,103 @@ void main() {
     expect(pack.promptsIn(null), hasLength(2));
   });
 
-  test('reads a prompt\'s picture and the sources pictures come from', () {
-    final pack = parse(validPack());
-    expect(pack.prompts.first.picture!.file, 'assets/pictures/openmoji/1FA7A.svg');
-    expect(pack.prompts.first.picture!.credit, 'Stethoscope by OpenMoji');
-    expect(pack.prompts.last.picture, isNull);
-    expect(pack.pictureSources.map((source) => source.name), ['OpenMoji']);
-    expect(pack.pictureSources.single.attribution, 'Emoji designed by OpenMoji. License: CC BY-SA 4.0');
-    expect(pack.pictureSources.single.licence, 'CC-BY-SA-4.0');
-  });
+  group('pictures', () {
+    test('reads a pack picture with its source and credit, and a library picture by name', () {
+      final pack = parse(validPack());
+      final own = pack.prompts.first.picture! as FilePicture;
+      expect(own.path, 'pictures/stethoscope.png');
+      expect(own.source, 'openmoji');
+      expect(own.credit, 'Stethoscope by OpenMoji');
+      expect(describe(pack.prompts[1].picture), 'library:school.jpg');
+      expect(pack.prompts.last.picture, isNull);
+    });
 
-  test('accepts pictures that are among the bundled files, and rejects a missing one', () {
-    final pack = parse(validPack());
-    pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg'});
-    expect(
-      () => pack.requirePicturesIn({'assets/pictures/openmoji/OTHER.svg'}),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('need-doctor'))),
-    );
+    test('lists only the sources the pack\'s own pictures come from', () {
+      final pack = parse(validPack());
+      expect(pack.pictureSources.map((source) => source.name), ['OpenMoji']);
+      expect(pack.pictureSources.single.attribution, 'Emoji designed by OpenMoji. License: CC BY-SA 4.0');
+      expect(pack.pictureSources.single.licence, 'CC-BY-SA-4.0');
+    });
+
+    test('a picture is either from the library or a pack file, never both or neither', () {
+      Map<String, dynamic> picture(Map<String, dynamic> json) =>
+          (json['prompts'] as List).first['picture'] as Map<String, dynamic>;
+      expectRejected((json) => picture(json)['library'] = 'school.jpg', 'both');
+      expectRejected((json) => picture(json).remove('file'), 'neither');
+    });
+
+    test('a pack picture needs a credit and a listed source', () {
+      Map<String, dynamic> picture(Map<String, dynamic> json) =>
+          (json['prompts'] as List).first['picture'] as Map<String, dynamic>;
+      final json = validPack();
+      picture(json).remove('credit');
+      expect(() => parse(json), refusedSaying('credit'));
+      expectRejected((json) => picture(json).remove('source'), 'no source');
+      expectRejected((json) => picture(json)['source'] = 'unlisted', 'unlisted source');
+    });
+
+    test('a library picture is a plain file name', () {
+      for (final name in ['../school.jpg', 'photos/school.jpg', 'School.jpg', '']) {
+        final json = validPack();
+        ((json['prompts'] as List)[1]['picture'] as Map)['library'] = name;
+        expect(() => parse(json), throwsA(isA<LanguagePackException>()), reason: name);
+      }
+    });
+
+    test('accepts library pictures the app has, and names a missing one with its prompt', () {
+      final pack = parse(validPack());
+      pack.requireLibrary({'school.jpg'});
+      expect(
+        () => pack.requireLibrary({'clock.jpg'}),
+        throwsA(
+          isA<LanguagePackException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('where-school'), contains('school.jpg')),
+          ),
+        ),
+      );
+    });
   });
 
   Map<String, dynamic> packWithBadges() => validPack()
     ..['badges'] = [
-      {'file': 'assets/badges/drum.png', 'source': 'rlp', 'credit': 'Drum by the community'},
-      {'file': 'assets/badges/rice.png', 'source': 'rlp'},
+      {'file': 'pictures/stethoscope.png', 'source': 'rlp', 'credit': 'Drum by the community'},
+      {'library': 'rice.jpg'},
     ];
 
   test('gives each milestone the pack\'s badges in turn, and none when it lists none', () {
     final pack = parse(packWithBadges());
-    expect(pack.badgeSymbols(3).map((badge) => badge!.file), [
-      'assets/badges/drum.png',
-      'assets/badges/rice.png',
-      'assets/badges/drum.png',
+    expect(pack.badgeSymbols(3).map(describe), [
+      'file:pictures/stethoscope.png',
+      'library:rice.jpg',
+      'file:pictures/stethoscope.png',
     ]);
-    expect(pack.badgeSymbols(1).single!.credit, 'Drum by the community');
+    expect((pack.badgeSymbols(1).single! as FilePicture).credit, 'Drum by the community');
     expect(parse(validPack()).badgeSymbols(2), [null, null]);
   });
 
   test('gives the last milestone the completion badge when the pack has one', () {
-    final json = packWithBadges()
-      ..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'rlp', 'credit': 'Pole by the community'};
+    final json = packWithBadges()..['completion_badge'] = {'library': 'pole.jpg'};
     final pack = parse(json);
-    expect(pack.badgeSymbols(3).map((badge) => badge!.file), [
-      'assets/badges/drum.png',
-      'assets/badges/rice.png',
-      'assets/badges/pole.png',
+    expect(pack.badgeSymbols(3).map(describe), [
+      'file:pictures/stethoscope.png',
+      'library:rice.jpg',
+      'library:pole.jpg',
     ]);
     expect(pack.badgeSymbols(0), isEmpty);
-    final onlyCompletion = validPack()..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'rlp'};
-    expect(parse(onlyCompletion).badgeSymbols(2).map((badge) => badge?.file), [null, 'assets/badges/pole.png']);
+    final onlyCompletion = validPack()..['completion_badge'] = {'library': 'pole.jpg'};
+    expect(parse(onlyCompletion).badgeSymbols(2).map(describe), [null, 'library:pole.jpg']);
   });
 
   test('checks the completion badge like the others', () {
-    final json = validPack()..['completion_badge'] = {'file': 'assets/badges/pole.png', 'source': 'nowhere'};
-    expect(
-      () => parse(json),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('Completion badge'))),
-    );
+    final json = validPack()
+      ..['completion_badge'] = {'file': 'pictures/stethoscope.png', 'source': 'nowhere', 'credit': 'Pole'};
+    expect(() => parse(json), refusedSaying('Completion badge'));
     (json['completion_badge'] as Map)['source'] = 'rlp';
-    final pack = parse(json);
-    expect(pack.pictureSources.map((source) => source.id), ['openmoji', 'rlp']);
-    expect(
-      () => pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg'}),
-      throwsA(
-        isA<LanguagePackException>().having(
-          (error) => error.message,
-          'message',
-          contains('missing completion badge assets/badges/pole.png'),
-        ),
-      ),
-    );
+    expect(parse(json).pictureSources.map((source) => source.id), ['openmoji', 'rlp']);
+    json['completion_badge'] = {'library': 'pole.jpg'};
+    expect(() => parse(json).requireLibrary({'school.jpg'}), refusedSaying('Completion badge names missing library picture pole.jpg'));
   });
 
   test('credits the sources badges come from', () {
@@ -229,20 +433,14 @@ void main() {
 
   test('rejects a badge from an unlisted source', () {
     final json = packWithBadges();
-    ((json['badges'] as List).last as Map)['source'] = 'nowhere';
-    expect(
-      () => parse(json),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('nowhere'))),
-    );
+    ((json['badges'] as List).first as Map)['source'] = 'nowhere';
+    expect(() => parse(json), refusedSaying('nowhere'));
   });
 
-  test('rejects a badge that is not among the bundled files', () {
+  test('rejects a badge that is not in the library', () {
     final pack = parse(packWithBadges());
-    pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg', 'assets/badges/drum.png', 'assets/badges/rice.png'});
-    expect(
-      () => pack.requirePicturesIn({'assets/pictures/openmoji/1FA7A.svg', 'assets/badges/drum.png'}),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('rice.png'))),
-    );
+    pack.requireLibrary({'school.jpg', 'rice.jpg'});
+    expect(() => pack.requireLibrary({'school.jpg'}), refusedSaying('rice.jpg'));
   });
 
   test('treats empty prompt text as missing', () {
@@ -260,29 +458,18 @@ void main() {
   test('names the prompt that uses an undeclared topic', () {
     final json = validPack();
     (json['prompts'] as List).first['topic'] = 'sport';
-    expect(
-      () => parse(json),
-      throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('need-doctor'))),
-    );
+    expect(() => parse(json), refusedSaying('need-doctor'));
   });
-
-  void expectRejected(void Function(Map<String, dynamic> json) spoil, String reason) {
-    final json = validPack();
-    spoil(json);
-    expect(() => parse(json), throwsA(isA<LanguagePackException>()), reason: reason);
-  }
 
   test('rejects malformed packs', () {
     expect(() => LanguagePack.parse('not json'), throwsA(isA<LanguagePackException>()));
+    expect(() => LanguagePack.parse('[]'), throwsA(isA<LanguagePackException>()));
     expectRejected((json) => json.remove('id'), 'missing id');
+    expectRejected((json) => json.remove('files'), 'missing files');
     expectRejected((json) => json['languages'] = [], 'no languages');
     expectRejected((json) => json['scripts'] = [], 'no scripts');
     expectRejected((json) => (json['prompts'] as List).first['topic'] = 'sport', 'unknown topic');
     expectRejected((json) => json['topics'] = [], 'no topics');
-    expectRejected(
-      (json) => ((json['prompts'] as List).first['picture'] as Map)['source'] = 'unlisted',
-      'picture from an unlisted source',
-    );
     expectRejected((json) => (json['sources'] as List).last['id'] = 'openmoji', 'duplicate source id');
     expectRejected((json) => (json['prompts'] as List).last['regions'] = ['FR'], 'prompt for an undeclared country');
     expectRejected((json) => (json['regions'] as List).first['code'] = 'nz', 'country code not two capitals');
@@ -330,25 +517,19 @@ void main() {
   });
 
   group('consent explanation', () {
-    test('reads its version, English and each language\'s text and audio', () {
+    test('reads its version, English and each language\'s text and recording', () {
       final explanation = parse(validPack()).consentExplanation;
       expect(explanation.version, 'demo-1');
       expect(explanation.placeholder, isFalse);
       expect(explanation.english, 'A made-up explanation of who keeps the recordings.');
       expect(explanation.languages.keys, ['kyu', 'eky']);
       expect(explanation.languages['eky']!.text, 'Made-up Eastern Kayah explanation');
-      expect(explanation.languages['kyu']!.audio!.file, 'assets/consent/kyu.wav');
-      expect(explanation.languages['kyu']!.audio!.bytes, 64);
-      expect(explanation.audio.map((audio) => audio.file), ['assets/consent/kyu.wav', 'assets/consent/eky.wav']);
+      expect(explanation.languages['kyu']!.audio, 'consent/kyu.m4a');
+      expect(explanation.audio, ['consent/kyu.m4a', 'consent/eky.m4a']);
     });
 
     test('a pack without one is rejected, saying so', () {
-      expect(
-        () => parse(validPack()..remove('consent_explanation')),
-        throwsA(
-          isA<LanguagePackException>().having((error) => error.message, 'message', contains('consent_explanation')),
-        ),
-      );
+      expect(() => parse(validPack()..remove('consent_explanation')), refusedSaying('consent_explanation'));
     });
 
     test('a placeholder may have English text only and no audio', () {
@@ -406,47 +587,36 @@ void main() {
       expectRejected((json) => language(json, 'kyu').remove('audio'), 'a real explanation without audio');
       expectRejected((json) => language(json, 'kyu')['text'] = '', 'empty text');
       expectRejected(
-        (json) => (explanation(json)['languages'] as Map)['abc'] = {'text': 'x', 'audio': consentAudio('abc')},
+        (json) => (explanation(json)['languages'] as Map)['abc'] = {'text': 'x', 'audio': 'consent/kyu.m4a'},
         'a language the pack does not declare',
       );
-      expectRejected((json) => (language(json, 'kyu')['audio'] as Map)['sha256'] = 'abc', 'malformed checksum');
-      expectRejected((json) => (language(json, 'kyu')['audio'] as Map)['bytes'] = 0, 'empty audio');
-      expectRejected((json) => (language(json, 'kyu')['audio'] as Map).remove('file'), 'audio without a file');
-    });
-
-    test('accepts bundled audio that matches its size and checksum, and rejects any other', () async {
-      final pack = parse(validPack());
-      final bundled = {'assets/consent/kyu.wav', 'assets/consent/eky.wav'};
-      Future<List<int>> read(String file) async => explanationAudio;
-
-      await pack.requireConsentAudioIn(bundled, read);
-      await expectLater(
-        pack.requireConsentAudioIn({'assets/consent/kyu.wav'}, read),
-        throwsA(isA<LanguagePackException>().having((error) => error.message, 'message', contains('eky.wav'))),
-      );
-      await expectLater(
-        pack.requireConsentAudioIn(bundled, (file) async => [...explanationAudio]..[0] = 99),
-        throwsA(isA<LanguagePackException>()),
-      );
-      await expectLater(
-        pack.requireConsentAudioIn(bundled, (file) async => explanationAudio.sublist(1)),
-        throwsA(isA<LanguagePackException>()),
+      expectRejected(
+        (json) => (explanation(json)['languages'] as Map)['kyu'] = {
+          'text': 'x',
+          'audio': {'file': 'consent/kyu.m4a', 'bytes': 1, 'sha256': '0' * 64},
+        },
+        'audio given as an object, not a listed path',
       );
     });
   });
 
-  group('bundled Karenni pack', () {
+  group('Karenni pack', () {
     late LanguagePack pack;
 
-    setUpAll(() {
-      pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
+    setUpAll(() => pack = karenniPack());
+
+    test('names only pictures in the app\'s library, and has no pictures of its own', () {
+      pack.requireLibrary(pictureLibrary().names);
+      expect(pack.prompts.where((prompt) => prompt.picture is LibraryPicture), hasLength(greaterThanOrEqualTo(150)));
+      expect(pack.pictureSources, isEmpty);
     });
 
-    test('has every picture it names, each from a listed source', () {
-      final files = {for (final file in Directory('assets').listSync(recursive: true).whereType<File>()) file.path};
-      pack.requirePicturesIn(files);
-      expect(pack.prompts.where((prompt) => prompt.picture != null), hasLength(greaterThanOrEqualTo(150)));
-      expect(pack.pictureSources.map((source) => source.id), ['wikimedia-commons']);
+    test('carries its Kayah Li font, regular and bold, with the font\'s licence', () {
+      final font = pack.script('Kali').font!;
+      expect(font.name, 'Noto Sans Kayah Li');
+      expect(font.files, ['fonts/noto-sans-kayah-li-regular.ttf', 'fonts/noto-sans-kayah-li-bold.ttf']);
+      expect(font.licence, 'fonts/noto-sans-kayah-li-ofl.txt');
+      expect(pack.fontFamily('Kali'), 'karenni/Kali');
     });
 
     test('finds the intended prompt for at least 27 of 30 searches a volunteer might type', () {
@@ -489,18 +659,6 @@ void main() {
       expect(missed, hasLength(lessThanOrEqualTo(3)), reason: 'missed: $missed');
     });
 
-    test('credits every CC BY picture with its title, a named author, its licence and its page', () {
-      final credit = RegExp(r'^"[^"]+" by (.+), CC BY \d\.\d, https://commons\.wikimedia\.org/wiki/File:\S+$');
-      final uncredited = [
-        for (final prompt in pack.prompts)
-          if (prompt.picture?.credit case final text? when text.contains('CC BY'))
-            if (credit.firstMatch(text)?.group(1) case final author
-                when author == null || author.contains('Unknown') || author.contains('(talk'))
-              prompt.id,
-      ];
-      expect(uncredited, isEmpty);
-    });
-
     test('ships a placeholder consent explanation, in English, naming Antala and the planned trust', () {
       final explanation = pack.consentExplanation;
       expect(explanation.placeholder, isTrue);
@@ -514,7 +672,6 @@ void main() {
     test('declares the three Karenni varieties and three scripts', () {
       expect(pack.languages.map((language) => language.code), ['kyu', 'eky', 'pdu']);
       expect(pack.scripts.map((script) => script.code), ['Kali', 'Latn', 'Mymr']);
-      expect(pack.scripts.first.font, 'NotoSansKayahLi');
     });
 
     test('covers the situations a newly arrived family meets, with New Zealand phrases marked', () {
@@ -543,4 +700,10 @@ void main() {
       expect(model.files.every((file) => file.bytes > 0 && file.sha256.length == 64), isTrue);
     });
   });
+}
+
+void expectRejected(void Function(Map<String, dynamic> json) spoil, String reason) {
+  final json = validPack();
+  spoil(json);
+  expect(() => parse(json), throwsA(isA<LanguagePackException>()), reason: reason);
 }
