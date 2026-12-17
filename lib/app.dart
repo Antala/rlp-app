@@ -9,6 +9,7 @@ import 'data/serial_queue.dart';
 import 'l10n/app_localizations.dart';
 import 'services/background_uploads.dart';
 import 'ui/home_screen.dart';
+import 'ui/unreadable_pack_screen.dart';
 
 class RlpApp extends StatefulWidget {
   const RlpApp({
@@ -35,6 +36,7 @@ class _RlpAppState extends State<RlpApp> {
   late final AppLifecycleListener _lifecycle;
   late Future<BackgroundUploads> _others;
   final _switches = SerialQueue();
+  final _unreadable = ValueNotifier<List<String>>(const []);
 
   @override
   void initState() {
@@ -53,20 +55,25 @@ class _RlpAppState extends State<RlpApp> {
   void dispose() {
     _lifecycle.dispose();
     unawaited(_others.then((others) => others.close()));
+    _unreadable.dispose();
     super.dispose();
   }
 
   /// Uploads every joined pack but the one [services] has open.
-  Future<BackgroundUploads> _uploadOthers(AppServices services) => BackgroundUploads.open(
-    [
-      for (final pack in services.packs)
-        if (pack.id != services.pack.id) pack.id,
-    ],
-    collections: services.store.root.parent,
-    secrets: widget.secrets,
-    scratch: services.scratch,
-    connect: services.connect,
-  );
+  Future<BackgroundUploads> _uploadOthers(AppServices services) async {
+    final others = await BackgroundUploads.open(
+      [
+        for (final pack in services.packs)
+          if (pack.id != services.pack.id) pack.id,
+      ],
+      collections: services.store.root.parent,
+      secrets: widget.secrets,
+      scratch: services.scratch,
+      connect: services.connect,
+    );
+    if (mounted) _unreadable.value = others.unreadable;
+    return others;
+  }
 
   /// Opens [packId] once any switch under way has finished, so that no collection is ever open twice.
   Future<void> _switchPack(String packId) => _switches.run(() async {
@@ -107,25 +114,41 @@ class _RlpAppState extends State<RlpApp> {
     return ServicesScope(
       services: _services,
       switchPack: _switchPack,
-      child: MaterialApp(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        debugShowCheckedModeBanner: false,
-        theme: appTheme(Brightness.light),
-        darkTheme: appTheme(Brightness.dark),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        // Larger text for users with limited literacy, still growing with the phone's own setting.
-        builder: (context, child) => MediaQuery.withClampedTextScaling(minScaleFactor: 1.15, child: child!),
-        home: const HomeScreen(),
-      ),
+      unreadablePacks: _unreadable,
+      child: _materialApp(const HomeScreen()),
     );
   }
 }
+
+/// Shown at start-up in place of the app when the chosen pack's recordings cannot be read.
+class UnreadablePackApp extends StatelessWidget {
+  const UnreadablePackApp({super.key, required this.unreadable, required this.open});
+
+  final UnreadablePackException unreadable;
+
+  /// Opens another pack in place of the unreadable one.
+  final Future<void> Function(String packId) open;
+
+  @override
+  Widget build(BuildContext context) => _materialApp(UnreadablePackScreen(unreadable: unreadable, open: open));
+}
+
+MaterialApp _materialApp(Widget home) => MaterialApp(
+  onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+  debugShowCheckedModeBanner: false,
+  theme: appTheme(Brightness.light),
+  darkTheme: appTheme(Brightness.dark),
+  localizationsDelegates: const [
+    AppLocalizations.delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
+  supportedLocales: AppLocalizations.supportedLocales,
+  // Larger text for users with limited literacy, still growing with the phone's own setting.
+  builder: (context, child) => MediaQuery.withClampedTextScaling(minScaleFactor: 1.15, child: child!),
+  home: home,
+);
 
 ThemeData appTheme(Brightness brightness) {
   final base = ThemeData(colorSchemeSeed: const Color(0xFF00696E), brightness: brightness, useMaterial3: true);

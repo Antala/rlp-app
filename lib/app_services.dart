@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
@@ -24,6 +25,19 @@ import 'services/transcriber.dart';
 import 'services/uploader.dart';
 import 'services/withdrawal.dart';
 
+/// Thrown when [pack]'s recordings on this phone cannot be read. Its files are left as they were.
+class UnreadablePackException implements Exception {
+  const UnreadablePackException({required this.pack, required this.packs});
+
+  final LanguagePack pack;
+
+  /// Every bundled pack, [pack] included.
+  final List<LanguagePack> packs;
+
+  @override
+  String toString() => 'The recordings of ${pack.name} cannot be read';
+}
+
 /// Everything the screens share, for the language pack in use.
 class AppServices {
   AppServices({
@@ -38,6 +52,7 @@ class AppServices {
     required AppSettings settings,
     required this.link,
     this._recorder,
+    this._player,
     this.sharer = const FileSharer(),
     this.connect = SyncClient.new,
   }) : script = ValueNotifier(_validScript(pack, settings.script)),
@@ -58,18 +73,28 @@ class AppServices {
     final chosen = packId ?? settings.packId;
     final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
 
-    final store = await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}'));
+    final scratch = await ScratchSpace.open(temporary);
+    final collection = Directory('${documents.path}/collections/${pack.id}');
+    final SyncLedger ledger;
+    final CollectionStore store;
+    try {
+      // Read the ledger first, as opening the store tidies its files.
+      ledger = await SyncLedger.open(File('${collection.path}/sync.json'));
+      store = await CollectionStore.open(collection);
+    } on Exception {
+      throw UnreadablePackException(pack: pack, packs: packs);
+    }
     final services = AppServices(
       packs: packs,
       pack: pack,
       store: store,
-      ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
+      ledger: ledger,
       pictures: await SpeakerPictureStore.open(
         File('${store.root.path}/pictures.json'),
         speakers: _currentSpeakerIds(store).toSet(),
       ),
       models: ModelStore(Directory('${support.path}/models')),
-      scratch: await ScratchSpace.open(temporary),
+      scratch: scratch,
       settingsFile: settingsFile,
       settings: settings.copyWith(packId: pack.id),
       link: await BackendLink.open(const KeychainSecretStore(), packId: pack.id),
@@ -78,6 +103,18 @@ class AppServices {
       await services.keepShownPictures();
     } on FileSystemException {
       // The next start-up keeps the pictures.
+    }
+    return services;
+  }
+
+  /// Opens [packId] in place of a pack that cannot be read, and opens it again at the next start.
+  static Future<AppServices> loadInstead(String packId) async {
+    final services = await load(packId: packId);
+    try {
+      await services.rememberPack(packId);
+    } catch (_) {
+      await services.dispose();
+      rethrow;
     }
     return services;
   }
@@ -199,10 +236,17 @@ class AppServices {
     }
   }
 
+  /// Releases everything, each part even when another fails to release.
   Future<void> dispose() async {
-    await uploader.close();
-    await _recorder?.dispose();
-    await _player?.dispose();
+    try {
+      await uploader.close();
+    } finally {
+      try {
+        await _recorder?.dispose();
+      } finally {
+        await _player?.dispose();
+      }
+    }
   }
 }
 
@@ -233,19 +277,31 @@ Future<List<LanguagePack>> _loadPacks() async {
 
 /// Makes [AppServices] available to every screen below it.
 class ServicesScope extends InheritedWidget {
-  const ServicesScope({super.key, required this.services, required this.switchPack, required super.child});
+  const ServicesScope({
+    super.key,
+    required this.services,
+    required this.switchPack,
+    required this.unreadablePacks,
+    required super.child,
+  });
 
   final AppServices services;
 
   /// Reopens the app's services for another language pack.
   final Future<void> Function(String packId) switchPack;
 
+  /// The joined packs other than the open one whose recordings cannot be read, so nothing of theirs uploads.
+  final ValueListenable<List<String>> unreadablePacks;
+
   static AppServices of(BuildContext context) => _scope(context).services;
 
   static Future<void> Function(String packId) switchPackOf(BuildContext context) => _scope(context).switchPack;
 
+  static ValueListenable<List<String>> unreadablePacksOf(BuildContext context) => _scope(context).unreadablePacks;
+
   static ServicesScope _scope(BuildContext context) => context.dependOnInheritedWidgetOfExactType<ServicesScope>()!;
 
   @override
-  bool updateShouldNotify(ServicesScope oldWidget) => services != oldWidget.services;
+  bool updateShouldNotify(ServicesScope oldWidget) =>
+      services != oldWidget.services || unreadablePacks != oldWidget.unreadablePacks;
 }

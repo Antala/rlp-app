@@ -97,9 +97,14 @@ void main() {
 
   final pointGrid = find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable));
 
-  Widget app(Widget home, {Future<void> Function(String packId)? switchPack}) => ServicesScope(
+  Widget app(
+    Widget home, {
+    Future<void> Function(String packId)? switchPack,
+    List<String> unreadablePacks = const [],
+  }) => ServicesScope(
     services: services,
     switchPack: switchPack ?? (_) async {},
+    unreadablePacks: ValueNotifier(unreadablePacks),
     child: MaterialApp(
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -1604,6 +1609,18 @@ void main() {
       expect(find.bySemanticsLabel(RegExp('^$label, ')), findsOneWidget, reason: 'a speaker without a choice');
       expect(find.byType(SpeakerBadge), findsNWidgets(2));
       semantics.dispose();
+    });
+
+    testWidgets('uploads name each joined language whose recordings cannot be read', (tester) async {
+      await tester.pumpWidget(app(const UploadsScreen(), unreadablePacks: ['karenni']));
+
+      expect(find.textContaining('Karenni: its recordings on this phone cannot be read'), findsOneWidget);
+    });
+
+    testWidgets('uploads name no language when every one can be read', (tester) async {
+      await tester.pumpWidget(app(const UploadsScreen()));
+
+      expect(find.textContaining('cannot be read'), findsNothing);
     });
 
     testWidgets('uploads show each recording\'s speaker picture beside their number', (tester) async {

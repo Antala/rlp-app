@@ -309,6 +309,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String unreadablePackTitle(String language) {
+    return '$language cannot be opened';
+  }
+
+  @override
+  String get unreadablePackBody =>
+      'This language\'s recordings on this phone cannot be read. Nothing has been changed or deleted. Keep the app installed, and ask the data holder the consent explanation names for help.';
+
+  @override
+  String uploadsUnreadablePack(String language) {
+    return '$language: its recordings on this phone cannot be read, so they are not uploading. Ask the data holder the consent explanation names for help.';
+  }
+
+  @override
+  String unreadablePackOpen(String language) {
+    return 'Open $language';
+  }
+
+  @override
   String get speechModelHeading => 'Speech recognition';
 
   @override

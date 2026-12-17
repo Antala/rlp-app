@@ -18,7 +18,16 @@ Future<void> main() async {
       'Noto Emoji',
     ], 'Speaker pictures from Noto Emoji, https://github.com/googlefonts/noto-emoji, by Google Inc.\n\n$licence');
   });
-  final services = await AppServices.load();
+  final AppServices services;
+  try {
+    services = await AppServices.load();
+  } on UnreadablePackException catch (unreadable) {
+    LicenseRegistry.addLicense(() => Stream.fromIterable(pictureLicences(unreadable.packs)));
+    runApp(UnreadablePackApp(unreadable: unreadable, open: _openInstead));
+    return;
+  }
   LicenseRegistry.addLicense(() => Stream.fromIterable(pictureLicences(services.packs)));
   runApp(RlpApp(services: services));
 }
+
+Future<void> _openInstead(String packId) async => runApp(RlpApp(services: await AppServices.loadInstead(packId)));

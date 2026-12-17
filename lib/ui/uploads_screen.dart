@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../app_services.dart';
 import '../data/backend_link.dart';
 import '../data/sync_ledger.dart';
+import '../domain/language_pack.dart';
 import '../domain/recording.dart';
 import 'common.dart';
 import 'speaker_badge.dart';
@@ -15,6 +17,7 @@ class UploadsScreen extends StatelessWidget {
     final services = context.services;
     final strings = context.strings;
     final link = services.link;
+    final unreadable = ServicesScope.unreadablePacksOf(context);
     return Scaffold(
       appBar: AppBar(title: Text(strings.homeUploads)),
       body: ListenableBuilder(
@@ -23,6 +26,7 @@ class UploadsScreen extends StatelessWidget {
           services.ledger.revision,
           link.status,
           services.uploader.sending,
+          unreadable,
         ]),
         builder: (context, _) {
           final recordings = services.store.recordings.reversed.toList();
@@ -47,6 +51,12 @@ class UploadsScreen extends StatelessWidget {
                       LinkStatus.joined => strings.serverJoined(link.server!.host),
                       LinkStatus.revoked => strings.serverRevoked(link.server!.host),
                     }),
+                    for (final packId in unreadable.value)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.error_outline),
+                        title: Text(strings.uploadsUnreadablePack(_packName(services.packs, packId))),
+                      ),
                     Wrap(
                       spacing: 8,
                       children: [
@@ -92,6 +102,9 @@ class UploadsScreen extends StatelessWidget {
     );
   }
 }
+
+String _packName(List<LanguagePack> packs, String packId) =>
+    packs.where((pack) => pack.id == packId).firstOrNull?.name ?? packId;
 
 const _icons = {
   UploadState.waiting: Icons.schedule,

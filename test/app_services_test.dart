@@ -13,6 +13,8 @@ import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/language_pack.dart';
+import 'package:rlp_app/services/clip_player.dart';
+import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/model_store.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
@@ -31,7 +33,12 @@ void main() {
 
   tearDown(() => root.delete(recursive: true));
 
-  Future<AppServices> open({BackendLink? link, Connect connect = SyncClient.new}) async {
+  Future<AppServices> open({
+    BackendLink? link,
+    Connect connect = SyncClient.new,
+    ClipRecorder? recorder,
+    ClipPlayer? player,
+  }) async {
     final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
     final store = await CollectionStore.open(Directory('${root.path}/collection'));
     return AppServices(
@@ -49,8 +56,19 @@ void main() {
       settings: const AppSettings(),
       link: link ?? FakeBackendLink(),
       connect: connect,
+      recorder: recorder,
+      player: player,
     );
   }
+
+  test('closing releases the player even when the recorder fails to close', () async {
+    final player = ReleasedPlayer();
+    final services = await open(recorder: StuckRecorder(), player: player);
+
+    await expectLater(services.dispose(), throwsA(isA<FileSystemException>()));
+
+    expect(player.released, isTrue);
+  });
 
   test('disposing creates no recorder or player that was never used', () async {
     final services = await open();
@@ -169,6 +187,64 @@ void main() {
   }
 
   Directory loadedCollection() => Directory('${root.path}/getApplicationDocumentsDirectory/collections/karenni');
+
+  test('a pack whose collection cannot be read is named, with every pack, and its files are left alone', () async {
+    fakePlatform();
+    final speakers = File('${loadedCollection().path}/speakers.jsonl');
+    await speakers.create(recursive: true);
+    await speakers.writeAsString('[]\n');
+    final audio = File('${loadedCollection().path}/audio/4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60.wav');
+    await audio.create(recursive: true);
+    await audio.writeAsBytes(silentWav());
+
+    final failure = await AppServices.load().then<Object?>((_) => null, onError: (Object error) => error);
+
+    expect(failure, isA<UnreadablePackException>());
+    final unreadable = failure! as UnreadablePackException;
+    expect(unreadable.pack.id, 'karenni');
+    expect([for (final pack in unreadable.packs) pack.id], ['karenni']);
+    expect(await speakers.readAsString(), '[]\n');
+    expect(audio.existsSync(), isTrue);
+  });
+
+  test('a pack whose upload ledger cannot be read is named, and its files are left alone', () async {
+    fakePlatform();
+    final ledger = File('${loadedCollection().path}/sync.json');
+    await ledger.create(recursive: true);
+    await ledger.writeAsString('{');
+    final unlisted = File('${loadedCollection().path}/audio/4f1c2b7e-0d3a-4c5e-9f6a-1b2c3d4e5f60.wav');
+    await unlisted.create(recursive: true);
+    await unlisted.writeAsBytes(silentWav());
+
+    await expectLater(AppServices.load(), throwsA(isA<UnreadablePackException>()));
+
+    expect(unlisted.existsSync(), isTrue);
+  });
+
+  test('a pack that cannot be read still has the last run\'s clips cleared away', () async {
+    fakePlatform();
+    final speakers = File('${loadedCollection().path}/speakers.jsonl');
+    await speakers.create(recursive: true);
+    await speakers.writeAsString('[]\n');
+    final clip = File('${root.path}/getTemporaryDirectory/clips/left-behind.wav');
+    await clip.create(recursive: true);
+    await clip.writeAsBytes(silentWav());
+
+    await expectLater(AppServices.load(), throwsA(isA<UnreadablePackException>()));
+
+    expect(clip.existsSync(), isFalse);
+  });
+
+  test('a pack opened in place of an unreadable one is opened again at the next start', () async {
+    fakePlatform();
+    await Directory('${root.path}/getApplicationSupportDirectory').create();
+
+    final services = await AppServices.loadInstead('karenni');
+    addTearDown(services.dispose);
+
+    final settings = File('${root.path}/getApplicationSupportDirectory/settings.json');
+    expect(await settings.readAsString(), contains('karenni'));
+  });
 
   test('a Keychain that cannot be read leaves the phone not joined', () async {
     fakePlatform(keychain: () async => throw PlatformException(code: 'locked'));

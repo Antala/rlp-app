@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/domain/join_code.dart';
+import 'package:rlp_app/services/clip_player.dart';
 import 'package:rlp_app/services/clip_recorder.dart';
 import 'package:rlp_app/services/file_sharer.dart';
 
@@ -83,6 +84,23 @@ class MemorySecretStore implements SecretStore {
 
   @override
   Future<void> delete(String key) async => values.remove(key);
+}
+
+/// A recorder that cannot be released.
+class StuckRecorder extends SilentRecorder {
+  @override
+  Future<void> dispose() async => throw const FileSystemException('busy');
+}
+
+/// A player that only records being released.
+class ReleasedPlayer implements ClipPlayer {
+  var released = false;
+
+  @override
+  Future<void> dispose() async => released = true;
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// A [MemorySecretStore] whose deletes fail as a locked keychain does, until [failDeletes] is cleared.

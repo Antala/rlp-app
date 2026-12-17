@@ -19,12 +19,6 @@ import 'package:rlp_app/ui/home_screen.dart';
 
 import 'support/fakes.dart';
 
-/// A recorder that cannot be released.
-class StuckRecorder extends SilentRecorder {
-  @override
-  Future<void> dispose() async => throw const FileSystemException('busy');
-}
-
 /// A client whose server answers its device check at once, so that a pass with nothing to send touches no network.
 class QuietClient extends SyncClient {
   QuietClient(super.credentials);
@@ -296,6 +290,23 @@ void main() {
 
     expect(failure, isA<ArgumentError>());
     expect(loads, isEmpty);
+    await closeApp(tester);
+  });
+
+  testWidgets('a joined pack whose recordings cannot be read is named to the screens', (tester) async {
+    join('second');
+    await tester.runAsync(() async {
+      final speakers = File('${collections().path}/second/speakers.jsonl');
+      await speakers.create(recursive: true);
+      await speakers.writeAsString('[]\n');
+    });
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    final unreadable = ServicesScope.unreadablePacksOf(tester.element(find.byType(HomeScreen)));
+
+    await settleUntil(tester, () => unreadable.value.isNotEmpty);
+    expect(unreadable.value, ['second']);
     await closeApp(tester);
   });
 }
