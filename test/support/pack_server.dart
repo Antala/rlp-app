@@ -80,6 +80,13 @@ PackReply dropAfterHalf(List<int> bytes) => (request) async {
   socket.destroy();
 };
 
+/// Promises [bytes], sends the first half, then sends nothing more until the server stops.
+PackReply stallAfterHalf(List<int> bytes) => (request) async {
+  request.response.contentLength = bytes.length;
+  request.response.add(bytes.sublist(0, bytes.length ~/ 2));
+  await request.response.flush();
+};
+
 /// Runs [body] with real HTTP clients, which a Flutter test binding otherwise replaces with ones answering 400.
 Future<T> withRealHttp<T>(Future<T> Function() body) => HttpOverrides.runWithHttpOverrides(body, _RealHttp());
 

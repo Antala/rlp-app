@@ -20,8 +20,9 @@ class InstalledPack {
   File fileOf(String path) => File('${directory.path}/$path');
 }
 
-/// The name of the file beside `pack.json` that keeps the address a pack came from.
-const sourceFileName = 'source.json';
+/// The name of the file beside `pack.json` that keeps the address a pack came from. No path a pack lists may
+/// start with a dot, so none can take its place.
+const sourceFileName = '.source.json';
 
 /// Every pack installed under [packs] that opens, in id order. One that does not is left out, with its files kept.
 Future<List<InstalledPack>> loadInstalledPacks(Directory packs, {required Set<String> library}) async {

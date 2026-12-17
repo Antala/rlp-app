@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/domain/language_pack.dart';
@@ -92,6 +94,20 @@ void main() {
       await expectRefused(isA<IOException>());
     });
 
+    test('a server that stops sending part-way through a file', () async {
+      server.replies[font] = stallAfterHalf(fontBytes);
+      await expectLater(
+        PackInstaller(
+          packs,
+          library: library,
+          allowLocalServer: true,
+          silenceLimit: const Duration(milliseconds: 200),
+        ).install(server.url),
+        throwsA(isA<TimeoutException>()),
+      );
+      expect(held(), isEmpty);
+    });
+
     test('a file the server does not have', () async {
       server.replies[font] = replyStatus(HttpStatus.notFound);
       await expectRefused(isA<PackUnavailableException>().having((error) => error.status, 'status', 404));
@@ -129,6 +145,24 @@ void main() {
       await expectRefused(isA<PackFormatTooNewException>());
       expect(server.requested, ['pack.json']);
     });
+  });
+
+  test('installs a pack that lists a file of the name the installer keeps its address in', () async {
+    final listed = File('${served.path}/source.json')..writeAsStringSync('{"note": "made up"}');
+    final bytes = listed.readAsBytesSync();
+    editServedPack(
+      (json) => (json['files'] as List).add({
+        'path': 'source.json',
+        'bytes': bytes.length,
+        'sha256': sha256.convert(bytes).toString(),
+      }),
+    );
+
+    await installer().install(server.url);
+    final loaded = await loadInstalledPacks(packs, library: library);
+
+    expect(loaded.single.source, server.url);
+    expect(File('${loaded.single.directory.path}/source.json').readAsStringSync(), '{"note": "made up"}');
   });
 
   test('refuses a redirect, for the pack and for a file', () async {

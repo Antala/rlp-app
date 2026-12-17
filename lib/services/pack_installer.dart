@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -65,7 +66,12 @@ Uri parsePackAddress(String text, {bool allowLocalServer = false}) {
 
 /// Downloads language packs into [packs], one directory per pack id.
 class PackInstaller {
-  PackInstaller(this.packs, {required this.library, this.allowLocalServer = false});
+  PackInstaller(
+    this.packs, {
+    required this.library,
+    this.allowLocalServer = false,
+    this.silenceLimit = const Duration(seconds: 60),
+  });
 
   final Directory packs;
 
@@ -74,6 +80,9 @@ class PackInstaller {
 
   /// Whether plain http to this computer is allowed, for development builds.
   final bool allowLocalServer;
+
+  /// How long a download may go without receiving anything before it is given up.
+  final Duration silenceLimit;
 
   /// Installs the pack whose `pack.json` is at [packUrl], with every file it lists checked,
   /// keeping nothing of it on any failure.
@@ -84,14 +93,20 @@ class PackInstaller {
     await staging.create(recursive: true);
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
     try {
-      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit);
+      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
       final pack = LanguagePack.parse(utf8.decode(manifest, allowMalformed: true));
       final existing = await _installed(pack.id);
       if (existing != null) throw PackAlreadyInstalledException(existing);
       pack.requireLibrary(library);
       await File('${staging.path}/pack.json').writeAsBytes(manifest, flush: true);
       for (final file in pack.files) {
-        final bytes = await _fetch(client, address.resolve(file.path), file.path, limit: file.bytes);
+        final bytes = await _fetch(
+          client,
+          address.resolve(file.path),
+          file.path,
+          limit: file.bytes,
+          silenceLimit: silenceLimit,
+        );
         if (bytes.length != file.bytes || sha256.convert(bytes).toString() != file.sha256) {
           throw PackFileRefusedException(file.path);
         }
@@ -134,11 +149,18 @@ class PackInstaller {
   }
 }
 
-/// Fetches [url], refusing a redirect and anything over [limit] bytes, which is reported as [path].
-Future<List<int>> _fetch(HttpClient client, Uri url, String path, {required int limit}) async {
-  final request = await client.getUrl(url);
+/// Fetches [url], refusing a redirect and anything over [limit] bytes, which is reported as [path], and giving up
+/// with a [TimeoutException] once nothing has arrived for [silenceLimit].
+Future<List<int>> _fetch(
+  HttpClient client,
+  Uri url,
+  String path, {
+  required int limit,
+  required Duration silenceLimit,
+}) async {
+  final request = await client.getUrl(url).timeout(silenceLimit);
   request.followRedirects = false;
-  final response = await request.close();
+  final response = await request.close().timeout(silenceLimit);
   if (response.isRedirect || (response.statusCode >= 300 && response.statusCode < 400)) {
     await response.drain<void>();
     throw PackMovedException();
@@ -148,7 +170,7 @@ Future<List<int>> _fetch(HttpClient client, Uri url, String path, {required int 
     throw PackUnavailableException(response.statusCode);
   }
   final bytes = BytesBuilder(copy: false);
-  await for (final chunk in response) {
+  await for (final chunk in response.timeout(silenceLimit)) {
     bytes.add(chunk);
     if (bytes.length > limit) throw PackFileRefusedException(path);
   }

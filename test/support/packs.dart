@@ -28,7 +28,7 @@ Directory installKarenni(Directory packs, {Uri? source}) {
       ..createSync(recursive: true)
       ..writeAsBytesSync(file.readAsBytesSync());
   }
-  File('${directory.path}/source.json').writeAsStringSync(jsonEncode({'url': '${source ?? karenniSource}'}));
+  File('${directory.path}/$sourceFileName').writeAsStringSync(jsonEncode({'url': '${source ?? karenniSource}'}));
   return directory;
 }
 

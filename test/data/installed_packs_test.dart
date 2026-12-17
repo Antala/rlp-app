@@ -81,7 +81,7 @@ void main() {
   });
 
   test('a pack without the address it came from is left out', () async {
-    File('${installKarenni(packs).path}/source.json').deleteSync();
+    File('${installKarenni(packs).path}/$sourceFileName').deleteSync();
 
     expect(await loadInstalledPacks(packs, library: library), isEmpty);
   });
@@ -125,6 +125,6 @@ void main() {
     final directory = installKarenni(packs, source: Uri.parse('https://other.example/v1/pack/pack.json'));
     final installed = await openInstalledPack(directory, library: library);
     expect(installed.source.host, 'other.example');
-    expect(jsonDecode(File('${directory.path}/source.json').readAsStringSync()), isA<Map>());
+    expect(jsonDecode(File('${directory.path}/$sourceFileName').readAsStringSync()), isA<Map>());
   });
 }
