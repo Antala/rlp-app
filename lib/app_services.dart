@@ -205,7 +205,7 @@ class AppServices {
   }
 
   Future<void> dispose() async {
-    uploader.stop();
+    await uploader.close();
     await _recorder?.dispose();
     await _player?.dispose();
   }

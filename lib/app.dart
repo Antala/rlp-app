@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app_services.dart';
+import 'data/backend_link.dart';
 import 'l10n/app_localizations.dart';
+import 'services/background_uploads.dart';
 import 'ui/home_screen.dart';
 
 class RlpApp extends StatefulWidget {
@@ -17,22 +21,48 @@ class RlpApp extends StatefulWidget {
 class _RlpAppState extends State<RlpApp> {
   late AppServices _services = widget.services;
   late final AppLifecycleListener _lifecycle;
+  late Future<BackgroundUploads> _others;
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: () => _services.uploader.uploadSoon());
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        _services.uploader.uploadSoon();
+        unawaited(_others.then((others) => others.uploadSoon()));
+      },
+    );
     _services.uploader.start();
+    _others = _uploadOthers(_services);
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    unawaited(_others.then((others) => others.close()));
     super.dispose();
   }
 
+  /// Uploads every joined pack but the one [services] has open.
+  static Future<BackgroundUploads> _uploadOthers(AppServices services) => BackgroundUploads.open(
+    [
+      for (final pack in services.packs)
+        if (pack.id != services.pack.id) pack.id,
+    ],
+    collections: services.store.root.parent,
+    secrets: const KeychainSecretStore(),
+  );
+
   Future<void> _switchPack(String packId) async {
-    final next = await AppServices.load(packId: packId);
+    // The pack about to open is among the others, and only one copy of a collection may write to it.
+    await (await _others).close();
+    final AppServices next;
+    try {
+      next = await AppServices.load(packId: packId);
+    } catch (_) {
+      _others = _uploadOthers(_services);
+      rethrow;
+    }
     await next.rememberPack(packId);
     if (!mounted) {
       await next.dispose();
@@ -42,6 +72,7 @@ class _RlpAppState extends State<RlpApp> {
     setState(() => _services = next);
     next.uploader.start();
     await previous.dispose();
+    _others = _uploadOthers(next);
   }
 
   @override

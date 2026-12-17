@@ -239,7 +239,7 @@ The app checks every file before installing it, and deletes one that does not ma
 - **Refused:** the server would not take it. The reason is shown under the recording. Tell the server's operator.
 - **Stays on this phone:** its speaker agreed to the phrasebook only, so it is never uploaded.
 
-The phone uploads by itself when the app opens, when you come back to it, and after every recording. **Upload now** tries straight away.
+The phone uploads by itself when the app opens, when you come back to it, and after every recording. It does this for every language it has joined, not only the one chosen in Settings. This screen shows the chosen language, and **Upload now** tries it straight away.
 
 ## Export
 

@@ -580,6 +580,31 @@ void main() {
     expect(backend.requests, hasLength(asked));
   });
 
+  test('closing completes once the pass under way has finished', () async {
+    final gate = Completer<void>();
+    final reached = Completer<void>();
+    uploader.stop();
+    uploader = uploaderFor(
+      store,
+      ledger,
+      connect: (credentials) => ChangingClient(credentials, () {
+        reached.complete();
+        return gate.future;
+      }),
+    );
+    await store.registerSpeaker(speaker(alice));
+    unawaited(uploader.upload());
+    await reached.future;
+
+    var closed = false;
+    unawaited(uploader.close().then((_) => closed = true));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(closed, isFalse);
+
+    gate.complete();
+    await until(() => closed);
+  });
+
   test('stopping during a pass sends nothing more', () async {
     await store.registerSpeaker(speaker(alice));
     ledger.revision.addListener(() {

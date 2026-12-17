@@ -49,7 +49,7 @@ If the phone says the code was refused, it has been used or is more than an hour
 
 ## 3. Check uploads
 
-The phone uploads when the app opens, when it comes back to the front and after every recording, whenever it is online. Home, Uploads shows each recording:
+The phone uploads when the app opens, when it comes back to the front and after every recording, whenever it is online. Every language it joined uploads, not only the one chosen in Settings. Home, Uploads shows each recording of the chosen language:
 
 - **uploaded:** the server holds it;
 - **waiting:** it will go next time the phone is online; Upload now tries straight away;
