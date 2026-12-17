@@ -24,6 +24,20 @@ import 'services/transcriber.dart';
 import 'services/uploader.dart';
 import 'services/withdrawal.dart';
 
+/// Thrown when [pack]'s recordings on this phone cannot be read. Its files are left as they were.
+class UnreadablePackException implements Exception {
+  const UnreadablePackException({required this.pack, required this.packs, required this.cause});
+
+  final LanguagePack pack;
+
+  /// Every bundled pack, [pack] included.
+  final List<LanguagePack> packs;
+  final Exception cause;
+
+  @override
+  String toString() => 'The recordings of ${pack.name} cannot be read: $cause';
+}
+
 /// Everything the screens share, for the language pack in use.
 class AppServices {
   AppServices({
@@ -59,12 +73,19 @@ class AppServices {
     final chosen = packId ?? settings.packId;
     final pack = packs.firstWhere((pack) => pack.id == chosen, orElse: () => packs.first);
 
-    final store = await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}'));
+    final CollectionStore store;
+    final SyncLedger ledger;
+    try {
+      store = await CollectionStore.open(Directory('${documents.path}/collections/${pack.id}'));
+      ledger = await SyncLedger.open(File('${store.root.path}/sync.json'));
+    } on Exception catch (cause) {
+      throw UnreadablePackException(pack: pack, packs: packs, cause: cause);
+    }
     final services = AppServices(
       packs: packs,
       pack: pack,
       store: store,
-      ledger: await SyncLedger.open(File('${store.root.path}/sync.json')),
+      ledger: ledger,
       pictures: await SpeakerPictureStore.open(
         File('${store.root.path}/pictures.json'),
         speakers: _currentSpeakerIds(store).toSet(),

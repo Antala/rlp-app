@@ -607,6 +607,24 @@ abstract class AppLocalizations {
   /// **'Could not open that language: {error}'**
   String packSwitchFailed(String error);
 
+  /// No description provided for @unreadablePackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} cannot be opened'**
+  String unreadablePackTitle(String language);
+
+  /// No description provided for @unreadablePackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This language\'s recordings on this phone cannot be read. Nothing has been changed or deleted. Keep the app installed, and ask the data holder the consent explanation names for help.'**
+  String get unreadablePackBody;
+
+  /// No description provided for @unreadablePackOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {language}'**
+  String unreadablePackOpen(String language);
+
   /// No description provided for @speechModelHeading.
   ///
   /// In en, this message translates to:
