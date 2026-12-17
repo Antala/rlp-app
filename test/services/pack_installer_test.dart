@@ -123,6 +123,14 @@ void main() {
       await expectRefused(isA<LanguagePackException>());
     });
 
+    test('a pack.json that is not valid UTF-8', () async {
+      final text = File('${served.path}/pack.json').readAsStringSync();
+      final at = text.indexOf('"Karenni"') + 1;
+      final bytes = [...utf8.encode(text.substring(0, at)), 0xff, ...utf8.encode(text.substring(at))];
+      server.replies['pack.json'] = replyBytes(bytes);
+      await expectRefused(isA<LanguagePackException>());
+    });
+
     test('a pack.json over the size limit', () async {
       server.replies['pack.json'] = replyBytes(List.filled(packManifestLimit + 1, 0x20));
       await expectRefused(isA<PackFileRefusedException>().having((error) => error.path, 'path', 'pack.json'));

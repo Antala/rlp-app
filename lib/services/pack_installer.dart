@@ -94,7 +94,7 @@ class PackInstaller {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
     try {
       final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
-      final pack = LanguagePack.parse(utf8.decode(manifest, allowMalformed: true));
+      final pack = LanguagePack.parse(_decodeManifest(manifest));
       final existing = await _installed(pack.id);
       if (existing != null) throw PackAlreadyInstalledException(existing);
       pack.requireLibrary(library);
@@ -175,6 +175,15 @@ Future<List<int>> _fetch(
     if (bytes.length > limit) throw PackFileRefusedException(path);
   }
   return bytes.takeBytes();
+}
+
+/// The text of a `pack.json`, which must be valid UTF-8 to open once installed.
+String _decodeManifest(List<int> manifest) {
+  try {
+    return utf8.decode(manifest);
+  } on FormatException {
+    throw LanguagePackException('pack.json is not valid UTF-8');
+  }
 }
 
 String _randomHex() {
