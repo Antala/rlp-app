@@ -64,7 +64,7 @@ Consent is taken on the phone. The app shows the consent explanation, and plays 
 
 If the screen says **Placeholder explanation: not for real use**, the community has not yet agreed the explanation, and Save stays grey: registration is off until they do. A debug build still lets you save, for testing only; do not register real speakers on it.
 
-TODO: take screenshots of the registration screen and the speaker-number screen, with its picture chooser, and show them here.
+<img src="images/register-speaker.png" alt="Registering a speaker: the consent explanation, the three choices and the spoken confirmation" width="300"> <img src="images/speaker-number.png" alt="The new speaker number, with a picture and colour to choose" width="300">
 
 1. Open **Speakers** and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking. A speaker registered from Check who agrees only to the phrasebook is saved, but cannot check, so Check asks again who is checking.
 2. The app makes a new speaker number, such as `spk-75cda1`. It is random and says nothing about the person.
@@ -98,8 +98,6 @@ A speaker who agreed only to the phrasebook stays on this phone. Their recording
 The top shows how many of the phrases and pictures this speaker has recorded. A badge lights up at 10, 25, 50, 100, 250 and 500, and when they have recorded everything. Reaching one while saying phrases shows a short celebration. The app never compares speakers.
 
 To change speaker, tap the speaker number at the top right.
-
-TODO: retake the screenshots `record-choose-speaker.png`, `record-modes.png`, `record-phrase-recording.png`, `record-phrase-recorded.png`, `record-translate-sentence.png` and `record-free-speech.png`, which now show the speaker's picture.
 
 Every recording works the same way:
 
@@ -148,8 +146,6 @@ The speaker talks about anything they like. Record, type what they said if you c
 
 ## Check other people's recordings
 
-TODO: retake the screenshot `check-recording.png`, which now shows the checker's picture.
-
 <img src="images/check-recording.png" alt="Checking a recording with Good and Bad buttons" width="300">
 
 A speaker who agreed to training or sharing listens to recordings made by other people, and says whether they are good. Speakers who agreed only to the phrasebook are not listed, because their checks would never leave the phone.
@@ -164,8 +160,6 @@ The number at the top right shows how many recordings are left. Nobody checks th
 ## Speakers and withdrawal
 
 <img src="images/speakers.png" alt="List of speakers with their choices shown as icons" width="300">
-
-TODO: retake the screenshots `speakers.png` and `speakers-withdrawn.png`, which now show each speaker's picture.
 
 **Speakers** lists every speaker by number and picture, with their language and the day they registered. To change a speaker's picture, tap it, then choose a colour and a picture and tap **Done**. A withdrawn speaker has no picture. The three icons are the three choices: phrasebook, training, and shared outside the project. A faint icon means they did not agree to it.
 
@@ -236,8 +230,6 @@ The app checks every file before installing it, and deletes one that does not ma
 
 <img src="images/uploads-not-joined.png" alt="Uploads before joining, with recordings waiting" width="300"> <img src="images/uploads.png" alt="Uploads after joining, with recordings uploaded" width="300">
 
-TODO: retake the screenshots `uploads-not-joined.png` and `uploads.png`, which now show each speaker's picture.
-
 **Uploads** shows what the server holds of each recording, with the speaker's number and picture. The first picture is before the phone joined a server. The second is after.
 
 - **Waiting:** it will be sent next time the phone is online and joined.
@@ -248,8 +240,6 @@ TODO: retake the screenshots `uploads-not-joined.png` and `uploads.png`, which n
 The phone uploads by itself when the app opens, when you come back to it, and after every recording. **Upload now** tries straight away.
 
 ## Export
-
-TODO: retake the screenshot `export.png`, which now shows the new note.
 
 <img src="images/export.png" alt="Export screen with the number of recordings and speakers" width="300">
 
