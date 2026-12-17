@@ -123,6 +123,17 @@ class ChangingClient extends SyncClient {
   }
 }
 
+/// A client to whose device check the server answers with a new restore number each time.
+class ShiftingClient extends SyncClient {
+  ShiftingClient(super.credentials);
+
+  static var _checks = 0;
+
+  @override
+  Future<({SyncOutcome outcome, String? restoreNumber})> checkDevice() async =>
+      (outcome: const Done(), restoreNumber: '${_checks++}'.padLeft(32, '0'));
+}
+
 void main() {
   late Directory root;
   late FakeBackend backend;
@@ -172,7 +183,11 @@ void main() {
 
   Future<File> wav(String name) => File('${root.path}/$name.wav').writeAsBytes(silentWav());
 
-  List<String> sent() => [for (final request in backend.requests) request.path.replaceFirst('/v1/', '')];
+  /// The uploads asked for, leaving out each pass's device check.
+  List<String> sent() => [
+    for (final request in backend.requests)
+      if (!(request.method == 'GET' && request.path == '/v1/device')) request.path.replaceFirst('/v1/', ''),
+  ];
 
   Future<void> until(bool Function() condition) async {
     for (var i = 0; i < 200 && !condition(); i++) {
@@ -410,7 +425,7 @@ void main() {
 
     await uploader.upload();
 
-    expect(sent(), ['speakers/$alice']);
+    expect(sent(), isEmpty);
     expect(link.status.value, LinkStatus.revoked);
     expect(timers, isEmpty);
   });
@@ -436,11 +451,11 @@ void main() {
     await store.registerSpeaker(speaker(alice));
     final waits = <Duration>[];
     for (var i = 0; i < 3; i++) {
-      backend.reply(503);
+      backend.reply(503, method: 'PUT');
       await uploader.upload();
       waits.add(timers.last.delay);
     }
-    backend.reply(429, headers: {'Retry-After': '3600'});
+    backend.reply(429, method: 'PUT', headers: {'Retry-After': '3600'});
     await uploader.upload();
     waits.add(timers.last.delay);
 
@@ -452,7 +467,7 @@ void main() {
     await uploader.upload();
     expect(pendingUploads(store, ledger), isEmpty);
     await store.registerSpeaker(speaker(bryn));
-    backend.reply(503);
+    backend.reply(503, method: 'PUT');
     await uploader.upload();
     expect(timers.last.delay.inMilliseconds, inInclusiveRange(4000, 6000));
   });
@@ -460,7 +475,7 @@ void main() {
   test('never waits more than 15 minutes, give or take a fifth', () async {
     await store.registerSpeaker(speaker(alice));
     for (var i = 0; i < 12; i++) {
-      backend.reply(503);
+      backend.reply(503, method: 'PUT');
       await uploader.upload();
     }
     expect(timers.last.delay.inMilliseconds, inInclusiveRange(720000, 1080000));
@@ -468,7 +483,7 @@ void main() {
 
   test('tries again when the wait is over', () async {
     await store.registerSpeaker(speaker(alice));
-    backend.reply(503);
+    backend.reply(503, method: 'PUT');
     await uploader.upload();
 
     timers.single.fire();
@@ -480,7 +495,7 @@ void main() {
     await store.registerSpeaker(speaker(alice));
     await until(() => backend.speakers.containsKey(alice));
 
-    backend.reply(503);
+    backend.reply(503, method: 'PUT');
     await store.registerSpeaker(speaker(bryn));
     await until(() => timers.length == 1);
     final asked = backend.requests.length;
@@ -502,13 +517,13 @@ void main() {
       }),
     );
     addTearDown(changing.stop);
-    backend.reply(503);
+    backend.reply(503, method: 'PUT');
 
     changing.start();
     await until(() => timers.isNotEmpty);
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(changed, isTrue);
-    expect(backend.requests, hasLength(1));
+    expect(sent(), ['speakers/$alice']);
     expect(timers.single.delay, lessThan(const Duration(seconds: 7)));
 
     timers.single.fire();
@@ -527,7 +542,7 @@ void main() {
 
   test('stopping cancels the wait and ignores changes', () async {
     uploader.start();
-    backend.reply(503);
+    backend.reply(503, method: 'PUT');
     await store.registerSpeaker(speaker(alice));
     await until(() => timers.length == 1);
 
@@ -604,5 +619,167 @@ void main() {
     await link.join(JoinCode(server: other.url, code: code));
     await uploader.upload();
     expect(other.speakers.keys, [alice]);
+  });
+  group('after the server is restored', () {
+    Future<void> collect() async {
+      await store.registerSpeaker(speaker(alice, consentAudio: true), consentAudio: await wav('consent'));
+      await store.registerSpeaker(speaker(bryn));
+      await store.addRecording(recording(clip, alice), await wav('clip'));
+      await store.addValidation(check(clip, bryn));
+    }
+
+    const everything = [
+      'speakers/$alice',
+      'speakers/$bryn',
+      'recordings/$clip',
+      'recordings/$clip/audio',
+      'speakers/$alice/consent-audio',
+      'validations/$clip/$bryn',
+    ];
+
+    test('each pass asks for the restore number before sending, even with nothing to send', () async {
+      await store.registerSpeaker(speaker(alice));
+      await uploader.upload();
+      await uploader.upload();
+
+      expect(
+        [for (final request in backend.requests) '${request.method} ${request.path}'],
+        ['GET /v1/device', 'PUT /v1/speakers/$alice', 'GET /v1/device'],
+      );
+    });
+
+    test('everything is sent again', () async {
+      await collect();
+      await uploader.upload();
+      backend.restore();
+      backend.requests.clear();
+
+      await uploader.upload();
+
+      expect(sent(), everything);
+      expect(backend.speakers.keys, [alice, bryn]);
+      expect(backend.recordingAudio.keys, [clip]);
+      expect(backend.consentAudio.keys, [alice]);
+      expect(backend.validations, hasLength(1));
+      expect(ledger.restoreNumber, backend.restoreNumber);
+    });
+
+    test('a first restore number is kept and sends nothing again', () async {
+      await collect();
+      final number = backend.restoreNumber;
+      backend.restoreNumber = null;
+      await uploader.upload();
+      backend.restoreNumber = number;
+      backend.requests.clear();
+
+      await uploader.upload();
+
+      expect(sent(), isEmpty);
+      expect(ledger.restoreNumber, number);
+    });
+
+    test('a server that gives no restore number sends nothing again', () async {
+      await collect();
+      await uploader.upload();
+      final number = ledger.restoreNumber;
+      backend.restore();
+      backend.restoreNumber = null;
+      backend.requests.clear();
+
+      await uploader.upload();
+
+      expect(sent(), isEmpty);
+      expect(ledger.restoreNumber, number);
+    });
+
+    test('a withdrawn speaker\'s withdrawal is sent again, and nothing else of theirs', () async {
+      await collect();
+      await uploader.upload();
+      await store.withdraw(alice);
+      await uploader.upload();
+      backend.restore();
+      backend.requests.clear();
+
+      await uploader.upload();
+
+      expect(sent(), ['speakers/$alice', 'speakers/$bryn']);
+      expect(backend.requests[1].body, containsPair('withdrawn', true));
+      expect(backend.tombstones, {alice});
+      expect(backend.speakers.keys, [bryn]);
+      expect(backend.recordings, isEmpty);
+    });
+
+    test('a speaker who allowed only the phrasebook still stays on the phone', () async {
+      await store.registerSpeaker(speaker(alice));
+      await store.registerSpeaker(
+        speaker(cara, consentAudio: true, scopes: {ConsentScope.phrasebook}),
+        consentAudio: await wav('consent'),
+      );
+      await store.addRecording(recording(second, cara), await wav('second'));
+      await uploader.upload();
+      backend.restore();
+      backend.requests.clear();
+
+      await uploader.upload();
+
+      expect(sent(), ['speakers/$alice']);
+    });
+
+    test('rejoining sends everything again', () async {
+      await collect();
+      await uploader.upload();
+      backend.restore();
+      backend.revokeAll();
+      await uploader.upload();
+      expect(link.status.value, LinkStatus.revoked);
+      backend.codes.add(code);
+      await link.join(JoinCode(server: backend.url, code: code));
+      backend.requests.clear();
+
+      await uploader.upload();
+
+      expect(sent(), everything);
+    });
+
+    test('a server whose restore number changes on every answer has each pass send each item once', () async {
+      await store.registerSpeaker(speaker(alice));
+      await store.addRecording(recording(clip, alice), await wav('clip'));
+      final shifting = uploaderFor(store, ledger, connect: ShiftingClient.new);
+      addTearDown(shifting.stop);
+
+      for (var pass = 0; pass < 3; pass++) {
+        backend.requests.clear();
+        await shifting.upload();
+        expect(sent(), ['speakers/$alice', 'recordings/$clip', 'recordings/$clip/audio'], reason: 'pass $pass');
+      }
+    });
+
+    test('a failed check waits out the backoff, or the server\'s wait, and sends nothing', () async {
+      await store.registerSpeaker(speaker(alice));
+      backend.reply(503);
+      await uploader.upload();
+      expect(timers.last.delay.inMilliseconds, inInclusiveRange(4000, 6000));
+
+      backend.reply(429, body: {'error': 'rate_limited', 'message': 'Refused.'}, headers: {'retry-after': '3600'});
+      await uploader.upload();
+      expect(timers.last.delay, const Duration(hours: 1));
+
+      expect(sent(), isEmpty);
+      expect(ledger.restoreNumber, isNull);
+    });
+
+    test('a check answered outside the device API sends anyway, keeping no restore number', () async {
+      await store.registerSpeaker(speaker(alice));
+      backend.reply(
+        404,
+        body: {'error': 'not_found', 'message': 'Refused.'},
+        headers: {'rlp-restore-number': '0' * 32},
+      );
+
+      await uploader.upload();
+
+      expect(sent(), ['speakers/$alice']);
+      expect(ledger.restoreNumber, isNull);
+    });
   });
 }

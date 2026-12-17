@@ -101,12 +101,29 @@ class Uploader {
     final client = _client = _connect(credentials);
     sending.value = true;
     try {
+      if (!await _checkDevice(client)) return;
       await _sendPending(client, credentials);
     } finally {
       client.close();
       _client = null;
       sending.value = false;
     }
+  }
+
+  /// Makes pending again whatever the server may have lost to a restore since
+  /// the last pass, and returns whether to go on sending.
+  Future<bool> _checkDevice(SyncClient client) async {
+    final (:outcome, :restoreNumber) = await client.checkDevice();
+    if (outcome case RetryLater(:final after)) {
+      _retryLater(after);
+      return false;
+    }
+    if (outcome is Unauthorised) {
+      await link.markRevoked();
+      return false;
+    }
+    if (outcome is Done && restoreNumber != null) await ledger.observeRestoreNumber(restoreNumber);
+    return !_stopped;
   }
 
   Future<void> _sendPending(SyncClient client, DeviceCredentials credentials) async {
