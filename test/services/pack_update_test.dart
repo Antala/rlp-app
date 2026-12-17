@@ -246,6 +246,26 @@ void main() {
       expect(await loadedVersion(), 'v1');
     });
 
+    test('puts back a pack moved aside when its update no longer matches its files', () async {
+      karenniAs('.old-karenni', 'v1');
+      final next = karenniAs('.next-karenni', 'v2');
+      File('${next.path}/fonts/noto-sans-kayah-li-ofl.txt').writeAsStringSync('changed');
+
+      expect(await applyPackUpdates(packs, library: library), isEmpty);
+      expect(held(), ['karenni']);
+      expect(await loadedVersion(), 'v1');
+    });
+
+    test('swaps in an update beside a pack in use and an old version left over', () async {
+      karenniAs('.old-karenni', 'v0');
+      karenniAs('karenni', 'v1');
+      karenniAs('.next-karenni', 'v2');
+
+      expect(await applyPackUpdates(packs, library: library), [(name: 'Karenni', version: 'v2')]);
+      expect(held(), ['karenni']);
+      expect(await loadedVersion(), 'v2');
+    });
+
     test('deletes what an interrupted download left behind', () async {
       karenniAs('karenni', 'v1');
       File('${packs.path}/.staging-0a1b2c3d/pack.json').createSync(recursive: true);
