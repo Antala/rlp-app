@@ -390,7 +390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serverJoinBody =>
-      'This phone will upload to this server. Join only the server of the data holder the consent explanation names.';
+      'This phone will upload this language\'s recordings to this server. Join only the server of the data holder the consent explanation names.';
 
   @override
   String get serverBadCode => 'This is not a join code.';

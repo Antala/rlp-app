@@ -46,23 +46,43 @@ class JoinRefusedException implements Exception {
 
 typedef DeviceCredentials = ({Uri server, String token});
 
-/// This phone's membership of a backend: the server it joined and the device
-/// token it holds there.
+/// One language pack's membership of a backend: the server it joined and the
+/// device token it holds there. Each pack joins, leaves and is revoked on its
+/// own, so that one community's recordings never go to another's server.
 class BackendLink {
-  BackendLink._(this._secrets, this._server, this._token) : status = ValueNotifier(_statusOf(_server, _token));
+  BackendLink._(this._secrets, String packId, this._server, this._token)
+    : _serverKey = 'backend_server.$packId',
+      _tokenKey = 'backend_token.$packId',
+      status = ValueNotifier(_statusOf(_server, _token));
 
-  /// Opens the link kept in [secrets], or one that is not joined when they
-  /// cannot be read, as before the phone's first unlock.
-  static Future<BackendLink> open(SecretStore secrets) async {
+  /// Opens the link [packId] keeps in [secrets], or one that is not joined
+  /// when they cannot be read, as before the phone's first unlock.
+  static Future<BackendLink> open(SecretStore secrets, {required String packId}) async {
     try {
-      final server = await secrets.read(_serverKey);
-      return BackendLink._(secrets, server == null ? null : Uri.parse(server), await secrets.read(_tokenKey));
+      await _adoptUnkeyedJoin(secrets, packId);
+      final server = await secrets.read('backend_server.$packId');
+      final token = await secrets.read('backend_token.$packId');
+      return BackendLink._(secrets, packId, server == null ? null : Uri.parse(server), token);
     } on PlatformException {
-      return BackendLink._(secrets, null, null);
+      return BackendLink._(secrets, packId, null, null);
     }
   }
 
+  /// Gives [packId] the join kept under no pack, which only a phone with a
+  /// single pack can hold, so the first pack it opens is the one it joined under.
+  static Future<void> _adoptUnkeyedJoin(SecretStore secrets, String packId) async {
+    final server = await secrets.read(_unkeyedServerKey);
+    if (server == null) return;
+    final token = await secrets.read(_unkeyedTokenKey);
+    await secrets.write('backend_server.$packId', server);
+    if (token != null) await secrets.write('backend_token.$packId', token);
+    await secrets.delete(_unkeyedTokenKey);
+    await secrets.delete(_unkeyedServerKey);
+  }
+
   final SecretStore _secrets;
+  final String _serverKey;
+  final String _tokenKey;
   Uri? _server;
   String? _token;
 
@@ -167,8 +187,8 @@ class BackendLink {
 /// How long to wait for a connection to the server.
 const connectTimeout = Duration(seconds: 20);
 
-const _serverKey = 'backend_server';
-const _tokenKey = 'backend_token';
+const _unkeyedServerKey = 'backend_server';
+const _unkeyedTokenKey = 'backend_token';
 
 /// 256 random bits in unpadded base64url.
 final _tokenPattern = RegExp(r'^rlpd_[A-Za-z0-9_-]{43}$');

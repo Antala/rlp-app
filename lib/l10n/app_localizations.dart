@@ -742,7 +742,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverJoinBody.
   ///
   /// In en, this message translates to:
-  /// **'This phone will upload to this server. Join only the server of the data holder the consent explanation names.'**
+  /// **'This phone will upload this language\'s recordings to this server. Join only the server of the data holder the consent explanation names.'**
   String get serverJoinBody;
 
   /// No description provided for @serverBadCode.

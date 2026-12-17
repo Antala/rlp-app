@@ -305,7 +305,7 @@
       }
     }
   },
-  "serverJoinBody": "This phone will upload to this server. Join only the server of the data holder the consent explanation names.",
+  "serverJoinBody": "This phone will upload this language's recordings to this server. Join only the server of the data holder the consent explanation names.",
   "serverBadCode": "This is not a join code.",
   "serverRefused": "The server refused this code. It may have been used or have expired, so ask for a new one.",
   "serverUnreachable": "Could not reach the server. Check the connection and try again.",
