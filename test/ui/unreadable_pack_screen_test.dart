@@ -22,7 +22,7 @@ void main() {
   });
 
   UnreadablePackException unreadable(List<LanguagePack> packs) =>
-      UnreadablePackException(pack: packs.first, packs: packs, cause: const FormatException('Not a collection row'));
+      UnreadablePackException(pack: packs.first, packs: packs);
 
   testWidgets('says the language cannot be opened, that nothing changed, and who can help', (tester) async {
     await tester.pumpWidget(UnreadablePackApp(unreadable: unreadable(packs), open: (id) async => opened.add(id)));

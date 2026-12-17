@@ -34,7 +34,7 @@ class BackgroundUploads {
       try {
         link = await BackendLink.open(secrets, packId: packId);
       } on Exception {
-        // A Keychain that cannot be read leaves the pack not joined, as it does the open pack.
+        // Treat a pack whose join cannot be read as not joined, rather than as unreadable recordings.
         continue;
       }
       if (link.status.value != LinkStatus.joined) continue;

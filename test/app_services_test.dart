@@ -246,15 +246,6 @@ void main() {
     expect(await settings.readAsString(), contains('karenni'));
   });
 
-  test('an unreadable pack does not repeat what its files hold', () {
-    const cause = FormatException('Unexpected character', '{"id":"spk-0a1b2c"');
-    final pack = LanguagePack.parse(File('assets/languages/karenni.json').readAsStringSync());
-
-    final unreadable = UnreadablePackException(pack: pack, packs: [pack], cause: cause);
-
-    expect('$unreadable', isNot(contains('spk-0a1b2c')));
-  });
-
   test('a Keychain that cannot be read leaves the phone not joined', () async {
     fakePlatform(keychain: () async => throw PlatformException(code: 'locked'));
 
