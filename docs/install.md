@@ -54,7 +54,7 @@ To add another language later: Settings, Language, Add a language.
 The phone must join the server run by the data holder the consent explanation names. A phone that has not joined uploads nothing; everything stays on it until it is exported by hand. A phone with more than one language joins a server separately for each; each join is a device on the dashboard.
 
 1. **The operator makes a code.** On the dashboard, Devices: enter a label such as "Phone 3" (never a person's name) and choose Make a join code. The page shows a QR code and the text under it. The code works once, within an hour.
-2. **On the phone:** on Add a language for a new phone, or Settings, Server, for a phone that already has the language: Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, choose Paste code and paste the text instead.
+2. **On the phone:** on Add a language for a new phone, or Settings, Server, for a phone that already has the language: Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, paste the text instead: into the box on Add a language and choose Add, or on Settings, Server, choose Paste code.
 3. **Check the server's name.** The phone asks "Join *server*?". Join only if the name is the server you expect. The phone then checks the server collects the language chosen in Settings, and refuses to join one that collects another.
 4. Settings now says Joined, with the server's name.
 

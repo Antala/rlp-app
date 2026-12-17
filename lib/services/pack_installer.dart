@@ -136,6 +136,7 @@ class PackInstaller {
       }
       await File('${staging.path}/$sourceFileName').writeAsString(jsonEncode({'url': '$address'}), flush: true);
       final destination = Directory('${packs.path}/${pack.id}');
+      // TODO(#77): refuse to replace the open pack's directory while its screens read it, as updates swap at start.
       if (await destination.exists()) await destination.delete(recursive: true);
       await staging.rename(destination.path);
       return InstalledPack(pack: pack, source: address, directory: destination);

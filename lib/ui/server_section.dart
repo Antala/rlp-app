@@ -88,7 +88,8 @@ class _ServerSectionState extends State<ServerSection> {
   }
 
   /// Whether the server [code] names publishes the open pack, or no pack, saying why not when it publishes another,
-  /// so that recordings never upload to another language's server.
+  /// so that recordings never upload to another language's server. A server whose pack fails its check publishes
+  /// none, so it can be joined then.
   Future<bool> _publishesOpenPack(JoinCode code) async {
     final services = context.services;
     final strings = context.strings;
