@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
+import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/join_code.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
-import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/services/background_uploads.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 

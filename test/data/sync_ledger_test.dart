@@ -76,6 +76,30 @@ void main() {
     }
   }
 
+  test('a file that does not hold a ledger is refused as unreadable', () async {
+    final file = File('${root.path}/not-a-ledger.json');
+    for (final text in [
+      '[]',
+      '{}',
+      '{"server": 1, "acknowledged": {}, "refused": {}}',
+      '{"restore_number": [], "acknowledged": {}, "refused": {}}',
+      '{"sent_speakers": [1], "acknowledged": {}, "refused": {}}',
+      '{"acknowledged": {"speakers/spk-0a1b2c": 1}, "refused": {}}',
+      '{"acknowledged": {}, "refused": {"speakers/spk-0a1b2c": {"digest": "d"}}}',
+    ]) {
+      await file.writeAsString(text);
+      await expectLater(SyncLedger.open(file), throwsFormatException, reason: text);
+    }
+  });
+
+  test('a ledger without a server, restore number or sent speakers opens', () async {
+    final file = File('${root.path}/older.json');
+    await file.writeAsString('{"acknowledged": {}, "refused": {}}');
+    final ledger = await SyncLedger.open(file);
+    expect(ledger.server, isNull);
+    expect(ledger.sentSpeakers, isEmpty);
+  });
+
   test('everything is pending at first, in the order the device API asks for', () async {
     await collect();
     expect(pending(), [

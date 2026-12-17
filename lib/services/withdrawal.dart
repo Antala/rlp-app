@@ -4,7 +4,7 @@ import '../data/sync_ledger.dart';
 import 'scratch_space.dart';
 
 /// Withdraws [speakerId] from [store] and deletes every export, as each holds
-/// a copy of their recordings, then [ledger]'s record of them and their picture.
+/// a copy of their recordings, then their picture and [ledger]'s record of them.
 Future<void> withdrawOnPhone(
   String speakerId, {
   required CollectionStore store,

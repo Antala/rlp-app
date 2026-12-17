@@ -59,7 +59,7 @@ void main() {
   /// The pack whose token each connection used.
   Set<String> packsConnected() => {for (final token in connected) token.substring(5).replaceAll(RegExp(r'a+$'), '')};
 
-  Future<AppServices> load({String? packId}) async {
+  Future<AppServices> openPack(String? packId, {File? settingsFile}) async {
     final pack = packs.firstWhere((pack) => pack.id == packId, orElse: () => packs.first);
     final store = await CollectionStore.open(Directory('${collections().path}/${pack.id}'));
     final services = AppServices(
@@ -70,7 +70,7 @@ void main() {
       pictures: await SpeakerPictureStore.open(File('${store.root.path}/pictures.json'), speakers: const {}),
       models: ModelStore(Directory('${root.path}/models')),
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
-      settingsFile: File('${root.path}/settings.json'),
+      settingsFile: settingsFile ?? File('${root.path}/settings.json'),
       settings: const AppSettings(),
       link: await BackendLink.open(secrets, packId: pack.id),
       recorder: SilentRecorder(),
@@ -82,6 +82,8 @@ void main() {
     opened.add(services);
     return services;
   }
+
+  Future<AppServices> load({String? packId}) => openPack(packId);
 
   Future<void> settleUntil(WidgetTester tester, bool Function() done) async {
     for (var round = 0; round < 200 && !done(); round++) {
@@ -153,5 +155,99 @@ void main() {
     await settleUntil(tester, () => done);
     expect(started, ['second', 'karenni']);
     await closeApp(tester);
+  });
+
+  testWidgets('picking the open pack while a switch to it is under way opens it once', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+    final loads = <String?>[];
+    Future<AppServices> countedLoad({String? packId}) {
+      loads.add(packId);
+      return load(packId: packId);
+    }
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: countedLoad));
+    final switchPack = ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)));
+
+    var done = false;
+    unawaited(Future.wait([switchPack('second'), switchPack('second')]).then((_) => done = true));
+    await settleUntil(tester, () => done);
+
+    expect(loads, ['second']);
+    await closeApp(tester);
+  });
+
+  testWidgets('a pack that fails to load leaves the open pack in use and the others uploading', (tester) async {
+    join('second');
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+    Future<AppServices> failingLoad({String? packId}) async => throw const FileSystemException('unreadable');
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: failingLoad));
+    await settleUntil(tester, () => connected.isNotEmpty);
+    connected.clear();
+    final context = tester.element(find.byType(HomeScreen));
+
+    Object? failure;
+    unawaited(ServicesScope.switchPackOf(context)('second').catchError((Object error) => failure = error));
+    await settleUntil(tester, () => failure != null);
+
+    await settleUntil(tester, () => packsConnected().contains('second'));
+    expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'karenni');
+    await closeApp(tester);
+  });
+
+  testWidgets('a pack that cannot be remembered is closed, and the others upload again', (tester) async {
+    join('karenni');
+    final services = (await tester.runAsync(() => load(packId: 'second')))!;
+    final unwritable = <AppServices>[];
+    Future<AppServices> unrememberedLoad({String? packId}) async {
+      final next = await openPack(packId, settingsFile: File(root.path));
+      unwritable.add(next);
+      return next;
+    }
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: unrememberedLoad));
+    await settleUntil(tester, () => connected.isNotEmpty);
+    connected.clear();
+
+    Object? failure;
+    unawaited(
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('karenni')
+          .catchError((Object error) => failure = error),
+    );
+    await settleUntil(tester, () => failure != null);
+
+    await settleUntil(tester, () => packsConnected().contains('karenni'));
+    expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'second');
+    expect(unwritable.single.uploader.sending.value, isFalse);
+    await closeApp(tester);
+  });
+
+  testWidgets('a switch that fails once the app is gone leaves nothing uploading', (tester) async {
+    join('second');
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+    final gate = Completer<void>();
+    Future<AppServices> heldFailingLoad({String? packId}) async {
+      await gate.future;
+      throw const FileSystemException('unreadable');
+    }
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: heldFailingLoad));
+    await settleUntil(tester, () => connected.isNotEmpty);
+    Object? failure;
+    unawaited(
+      ServicesScope.switchPackOf(tester.element(find.byType(HomeScreen)))('second')
+          .catchError((Object error) => failure = error),
+    );
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+
+    await closeApp(tester);
+    connected.clear();
+    gate.complete();
+    await settleUntil(tester, () => failure != null);
+    for (var round = 0; round < 25; round++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+
+    expect(connected, isEmpty);
   });
 }

@@ -46,7 +46,7 @@ class BackgroundUploads {
         uploaders.add(
           Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect)..start(),
         );
-      } catch (_) {
+      } on Exception {
         // Leave out a pack that cannot be read, so that the others still upload.
         continue;
       }

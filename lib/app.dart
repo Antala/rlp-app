@@ -70,6 +70,7 @@ class _RlpAppState extends State<RlpApp> {
 
   /// Opens [packId] once any switch under way has finished, so that no collection is ever open twice.
   Future<void> _switchPack(String packId) => _switches.run(() async {
+    if (packId == _services.pack.id) return;
     // The pack about to open is among the others.
     await (await _others).close();
     AppServices? next;
@@ -77,8 +78,11 @@ class _RlpAppState extends State<RlpApp> {
       next = await widget.load(packId: packId);
       await next.rememberPack(packId);
     } catch (_) {
-      await next?.dispose();
-      _others = _uploadOthers(_services);
+      try {
+        await next?.dispose();
+      } finally {
+        if (mounted) _others = _uploadOthers(_services);
+      }
       rethrow;
     }
     if (!mounted) {

@@ -20,27 +20,47 @@ enum UploadState {
   staysOnPhone,
 }
 
+bool _holdsLedger(Map<String, dynamic> json, Map<String, dynamic> acknowledged, Map<String, dynamic> refused) =>
+    json['server'] is String? &&
+    json['restore_number'] is String? &&
+    switch (json['sent_speakers']) {
+      null => true,
+      final List<dynamic> ids => ids.every((id) => id is String),
+      _ => false,
+    } &&
+    acknowledged.values.every((digest) => digest is String) &&
+    refused.values.every(
+      (refusal) => refusal is Map<String, dynamic> && refusal['digest'] is String && refusal['code'] is String,
+    );
+
 /// What the server has acknowledged or refused, by item key and digest, so
 /// only what changed is sent again. Holds no audio and no text.
 class SyncLedger {
   SyncLedger._(this._file, this._server, this._restoreNumber, this._sentSpeakers, this._acknowledged, this._refused);
 
   /// Opens the ledger kept in [file], empty when there is none yet.
+  ///
+  /// Throws a [FormatException] when [file] holds something else.
   static Future<SyncLedger> open(File file) async {
     if (!await file.exists()) return SyncLedger._(file, null, null, {}, {}, {});
-    final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-    final server = json['server'] as String?;
-    return SyncLedger._(
-      file,
-      server == null ? null : Uri.parse(server),
-      json['restore_number'] as String?,
-      {...(json['sent_speakers'] as List? ?? const []).cast<String>()},
-      (json['acknowledged'] as Map<String, dynamic>).cast<String, String>(),
-      {
-        for (final MapEntry(:key, :value) in (json['refused'] as Map<String, dynamic>).entries)
-          key: (digest: value['digest'] as String, code: value['code'] as String),
-      },
-    );
+    final json = jsonDecode(await file.readAsString());
+    if (json
+        case {'acknowledged': final Map<String, dynamic> acknowledged, 'refused': final Map<String, dynamic> refused}
+        when _holdsLedger(json as Map<String, dynamic>, acknowledged, refused)) {
+      final server = json['server'] as String?;
+      return SyncLedger._(
+        file,
+        server == null ? null : Uri.parse(server),
+        json['restore_number'] as String?,
+        {...(json['sent_speakers'] as List? ?? const []).cast<String>()},
+        acknowledged.cast<String, String>(),
+        {
+          for (final MapEntry(:key, :value) in refused.entries)
+            key: (digest: value['digest'] as String, code: value['code'] as String),
+        },
+      );
+    }
+    throw const FormatException('Not an upload ledger');
   }
 
   final File _file;
