@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/services/network_cost.dart';
@@ -17,6 +19,17 @@ void main() {
 
     answer((call) => call.method == 'isMetered' ? false : null);
     expect(await isNetworkMetered(), isFalse);
+  });
+
+  test('is the channel the Android and iOS code answer on', () {
+    final android = Directory('android/app/src/main/kotlin')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .firstWhere((file) => file.path.endsWith('MainActivity.kt'));
+    final ios = File('ios/Runner/AppDelegate.swift');
+
+    expect(android.readAsStringSync(), contains('"${networkCostChannel.name}"'));
+    expect(ios.readAsStringSync(), contains('"${networkCostChannel.name}"'));
   });
 
   test('counts a network as metered when the platform cannot say', () async {
