@@ -1216,7 +1216,7 @@ abstract class AppLocalizations {
   /// No description provided for @addLanguageReplaceOnlyFrom.
   ///
   /// In en, this message translates to:
-  /// **'{language} on this phone no longer opens, and this address cannot replace it. {server}, the server it has joined, can.'**
+  /// **'{language} on this phone no longer opens, and this address cannot replace it. Only {server}, the server it has joined, may.'**
   String addLanguageReplaceOnlyFrom(String language, String server);
 
   /// No description provided for @addLanguageReplaceNotJoined.

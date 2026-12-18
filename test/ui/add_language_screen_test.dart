@@ -213,6 +213,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Join'));
       await tester.pumpAndSettle();
 
+      expect(find.textContaining('already joined rlp.example'), findsOneWidget);
       expect(installer.replaced, [serverPack]);
       expect(link.joined, isEmpty);
       expect(opened, ['karenni']);
@@ -260,7 +261,10 @@ void main() {
 
       expect(find.text('Replace Karenni?'), findsNothing);
       expect(
-        find.textContaining('this address cannot replace it. other.example, the server it has joined, can.'),
+        find.text(
+          'Karenni on this phone no longer opens, and this address cannot replace it. '
+          'Only other.example, the server it has joined, may.',
+        ),
         findsOneWidget,
       );
       expect(installer.replaced, isEmpty);

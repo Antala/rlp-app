@@ -411,7 +411,15 @@ void main() {
       await closeApp(tester);
     });
 
-    testWidgets('is not offered to be replaced when its language has joined no server', (tester) async {
+    testWidgets('is not offered to be replaced from a server that revoked this phone', (tester) async {
+      secrets.values['backend_server.karenni'] = 'https://karenni.example';
+      final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(installer.replaced, isEmpty);
+      await closeApp(tester);
+    });
+
+    testWidgets('is not offered to be replaced when its language has joined none', (tester) async {
       final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
       expect(find.text('Replace Karenni?'), findsNothing);
       expect(installer.replaced, isEmpty);

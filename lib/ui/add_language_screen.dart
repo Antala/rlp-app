@@ -116,8 +116,8 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       _say(strings.addLanguageAlreadyInstalled(installed.pack.name, installed.source.host));
     } on PackInstalledElsewhereException catch (elsewhere) {
       final name = elsewhere.pack.name;
-      // TODO(#78): the community decides whether a language that has joined no server, or another address than
-      // its server's, may replace a copy whose speakers heard another consent explanation.
+      // TODO(#78): the community decides whether a copy that does not open may be replaced from another address than
+      // its joined server's, when its language has joined no server, or from a server that revoked this phone.
       final server = await widget.joinedServer(elsewhere.pack.id);
       if (server == null) {
         _say(strings.addLanguageReplaceNotJoined(name));
