@@ -4,6 +4,7 @@ Everything the App Store and Google Play ask for besides the build itself.
 
 ```
 icon/              the app icon: mark.svg is the drawing, icon.svg and foreground.svg frame it
+app-store/         the App Store header image: header.svg is the drawing, header.png its 3840×1646 render
 play/              Play's 512 px icon and 1024×500 feature graphic
 screenshots/
   iphone-6.9/      1320×2868, App Store iPhone 6.9"

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1646" viewBox="0 0 3840 1646">
+  <rect width="3840" height="1646" fill="#0F5E63"/>
+  <g transform="translate(-13.6 -91.6) scale(1.7)">
+    <path d="M512 236 L748 420 L748 724 Q748 752 720 752 L468 752 L352 840 L376 752 L304 752 Q276 752 276 724 L276 420 Z"
+          fill="#FFF8EE" stroke="#FFF8EE" stroke-width="40" stroke-linejoin="round"/>
+    <g stroke="#F2A541" stroke-width="44" stroke-linecap="round">
+      <line x1="376" y1="500" x2="648" y2="500"/>
+      <line x1="376" y1="584" x2="604" y2="584"/>
+      <line x1="376" y1="668" x2="520" y2="668"/>
+    </g>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="1440" y="800" font-size="230" font-weight="700" fill="#FFF8EE">Words from Home</text>
+    <text x="1440" y="1010" font-size="130" fill="#F2A541">Your language, in your voice</text>
+  </g>
+</svg>

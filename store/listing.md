@@ -48,7 +48,7 @@ No account, no ads and no tracking. The app is open source under the AGPL, built
 
 ## Keywords (App Store, 100, comma-separated)
 
-phrasebook,refugee,language,translate,interpreter,record,voice,community,speech,consent
+phrasebook,refugee,migrant,record,speech,consent,community,dialect,minority,heritage,picture,offline
 
 ## App privacy
 
