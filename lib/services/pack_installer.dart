@@ -126,7 +126,8 @@ class PackInstaller {
       final (:manifest, :pack) = await _fetchUninstalled(client, address);
       await _requireReplaceable(pack, address);
       final destination = Directory('${packs.path}/${pack.id}');
-      // Only a copy that does not open is replaced, and so none that a screen has open.
+      // Only a copy that does not open is replaced. A screen holds the open pack in memory, so one whose files
+      // broke after it opened keeps showing the old copy until the next start.
       await _download(client, address, manifest, pack, into: destination);
       return InstalledPack(pack: pack, source: address, directory: destination);
     } finally {

@@ -1216,13 +1216,13 @@ abstract class AppLocalizations {
   /// No description provided for @addLanguageReplaceOnlyFrom.
   ///
   /// In en, this message translates to:
-  /// **'{language} on this phone no longer opens. It can be replaced only from {server}, the server it has joined.'**
+  /// **'{language} on this phone no longer opens. It can be replaced only from the address it was added from, or from {server}, the server it has joined.'**
   String addLanguageReplaceOnlyFrom(String language, String server);
 
   /// No description provided for @addLanguageReplaceNotJoined.
   ///
   /// In en, this message translates to:
-  /// **'{language} on this phone no longer opens, and it has joined no server that could replace it.'**
+  /// **'{language} on this phone no longer opens. It can be replaced only from the address it was added from.'**
   String addLanguageReplaceNotJoined(String language);
 
   /// No description provided for @consentExplanationFrom.

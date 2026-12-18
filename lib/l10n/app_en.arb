@@ -536,7 +536,7 @@
       }
     }
   },
-  "addLanguageReplaceOnlyFrom": "{language} on this phone no longer opens. It can be replaced only from {server}, the server it has joined.",
+  "addLanguageReplaceOnlyFrom": "{language} on this phone no longer opens. It can be replaced only from the address it was added from, or from {server}, the server it has joined.",
   "@addLanguageReplaceOnlyFrom": {
     "placeholders": {
       "language": {
@@ -547,7 +547,7 @@
       }
     }
   },
-  "addLanguageReplaceNotJoined": "{language} on this phone no longer opens, and it has joined no server that could replace it.",
+  "addLanguageReplaceNotJoined": "{language} on this phone no longer opens. It can be replaced only from the address it was added from.",
   "@addLanguageReplaceNotJoined": {
     "placeholders": {
       "language": {

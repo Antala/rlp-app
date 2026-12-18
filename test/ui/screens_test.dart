@@ -1394,7 +1394,7 @@ void main() {
       await paste(tester, 'https://rlp.example/v1/pack/pack.json');
 
       expect(find.text('Replace Karenni?'), findsNothing);
-      expect(find.textContaining('has joined no server that could replace it'), findsOneWidget);
+      expect(find.textContaining('only from the address it was added from'), findsOneWidget);
     });
   });
 

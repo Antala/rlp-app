@@ -202,7 +202,7 @@ void main() {
       expect(opened, ['karenni']);
     });
 
-    testWidgets('is replaced from the join code of the server it has joined, which is not joined again', (
+    testWidgets('is replaced from the join code of the server it has joined, which is not asked to be joined again', (
       tester,
     ) async {
       link.status.value = LinkStatus.joined;
@@ -210,8 +210,8 @@ void main() {
       await offerReplacement(tester, text: joinText);
       await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Join'));
-      await tester.pumpAndSettle();
+
+      expect(find.text('Join rlp.example?'), findsNothing);
 
       expect(installer.replaced, [serverPack]);
       expect(link.joined, isEmpty);
@@ -259,7 +259,7 @@ void main() {
       await paste(tester, '$serverPack');
 
       expect(find.text('Replace Karenni?'), findsNothing);
-      expect(find.textContaining('only from other.example'), findsOneWidget);
+      expect(find.textContaining('the address it was added from, or from other.example'), findsOneWidget);
       expect(installer.replaced, isEmpty);
       expect(opened, isEmpty);
     });
@@ -270,7 +270,7 @@ void main() {
       await paste(tester, '$serverPack');
 
       expect(find.text('Replace Karenni?'), findsNothing);
-      expect(find.textContaining('has joined no server that could replace it'), findsOneWidget);
+      expect(find.textContaining('only from the address it was added from'), findsOneWidget);
       expect(installer.replaced, isEmpty);
       expect(opened, isEmpty);
     });
