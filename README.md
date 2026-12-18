@@ -135,7 +135,7 @@ On the phone the same JSONL files and WAV folders live in the app's documents fo
 
 ## Data safety
 
-- The app stores no names, phone numbers, locations or device ids. Dates are days only.
+- The app stores no names, phone numbers, locations, or hardware or advertising ids. Dates are days only.
 - Speaker numbers come from a secure random source and are never derived from anything about the person. The speaker keeps their own number, to withdraw with; the app holds nothing that links it to them.
 - Recording needs a registered, non-withdrawn speaker. Phrasebook playback needs the `phrasebook` scope. Checking someone's recordings needs their `training` scope, since checking exists to build training data, and a checker who allowed `training` or `share`, so that every check can leave the phone with the recording it judges.
 - Recordings are excluded from Android and iCloud backup and never leave the phone except through an export the user starts or an upload to the server the recording's language pack has joined.
