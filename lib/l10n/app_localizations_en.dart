@@ -673,7 +673,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String addLanguageReplaceOnlyFrom(String language, String server) {
-    return '$language on this phone no longer opens, and this address cannot replace it. Only $server, the server it has joined, may.';
+    return '$language on this phone no longer opens, and this address cannot replace it. $server, the server it has joined, may.';
   }
 
   @override

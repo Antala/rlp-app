@@ -263,7 +263,7 @@ void main() {
       expect(
         find.text(
           'Karenni on this phone no longer opens, and this address cannot replace it. '
-          'Only other.example, the server it has joined, may.',
+          'other.example, the server it has joined, may.',
         ),
         findsOneWidget,
       );
