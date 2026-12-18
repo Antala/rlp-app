@@ -258,6 +258,66 @@ void main() {
     });
   });
 
+  group('replace', () {
+    const licence = 'fonts/noto-sans-kayah-li-ofl.txt';
+
+    test('installs in place of a pack that no longer opens, from another address, dropping its update', () async {
+      final broken = installKarenni(packs, source: Uri.parse('https://elsewhere.example/pack.json'));
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      installKarenni(Directory('${root.path}/update')).renameSync('${packs.path}/.next-karenni');
+
+      final installed = await installer().replace(server.url, packId: 'karenni');
+
+      expect(installed.source, server.url);
+      expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
+      expect(held(), ['karenni']);
+    });
+
+    test('installs in place of a pack that no longer opens whose address cannot be read', () async {
+      final broken = installKarenni(packs, source: server.url);
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      File('${broken.path}/$sourceFileName').writeAsStringSync('not json');
+
+      await installer().replace(server.url, packId: 'karenni');
+
+      expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
+    });
+
+    test('refuses a pack other than the one it was asked to replace, and leaves both as they were', () async {
+      final broken = installKarenni(packs, source: Uri.parse('https://elsewhere.example/pack.json'));
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      installKarenni(Directory('${root.path}/update')).renameSync('${packs.path}/.next-karenni');
+
+      await expectLater(
+        installer().replace(server.url, packId: 'other'),
+        throwsA(isA<PackNotReplacedException>().having((error) => error.pack.id, 'id', 'karenni')),
+      );
+      expect(File('${broken.path}/$licence').readAsStringSync(), 'changed');
+      expect(held()..sort(), ['.next-karenni', 'karenni']);
+    });
+
+    test('refuses a pack whose installed copy opens, and leaves it as it was', () async {
+      final elsewhere = Uri.parse('https://elsewhere.example/pack.json');
+      installKarenni(packs, source: elsewhere);
+
+      await expectLater(
+        installer().replace(server.url, packId: 'karenni'),
+        throwsA(isA<PackAlreadyInstalledException>()),
+      );
+      expect((await loadInstalledPacks(packs, library: library)).single.source, elsewhere);
+    });
+
+    test('keeps the copy that no longer opens when the download fails', () async {
+      final broken = installKarenni(packs, source: Uri.parse('https://elsewhere.example/pack.json'));
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      File('${served.path}/$licence').writeAsStringSync('not as listed');
+
+      await expectLater(installer().replace(server.url, packId: 'karenni'), throwsA(isA<PackFileRefusedException>()));
+      expect(File('${broken.path}/$licence').readAsStringSync(), 'changed');
+      expect(held(), ['karenni']);
+    });
+  });
+
   test('finds the pack a server publishes at the address a join code gives', () {
     final code = JoinCode(server: Uri.parse('https://rlp.example/base'), code: 'A' * 26);
     expect(packAddressOf(code), Uri.parse('https://rlp.example/base/v1/pack/pack.json'));

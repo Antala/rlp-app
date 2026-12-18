@@ -505,8 +505,50 @@
       }
     }
   },
-  "addLanguageInstalledElsewhere": "{language} is already installed, from another address.",
-  "@addLanguageInstalledElsewhere": {
+  "addLanguageReplaceTitle": "Replace {language}?",
+  "@addLanguageReplaceTitle": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageReplaceBody": "{language} on this phone no longer opens. Replace it with the one from {server}? Its recordings stay on the phone.",
+  "@addLanguageReplaceBody": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageReplace": "Replace",
+  "addLanguageNotReplaced": "{server} now publishes {language}, a different language, so nothing was replaced.",
+  "@addLanguageNotReplaced": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageReplaceOnlyFrom": "{language} on this phone no longer opens, and this address cannot replace it. {server}, the server it has joined, may.",
+  "@addLanguageReplaceOnlyFrom": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageReplaceNotJoined": "{language} on this phone no longer opens, and this address cannot replace it.",
+  "@addLanguageReplaceNotJoined": {
     "placeholders": {
       "language": {
         "type": "String"

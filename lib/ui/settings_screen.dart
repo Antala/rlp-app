@@ -37,6 +37,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           else
             Text(services.pack.name, style: theme.textTheme.bodyLarge),
           const SizedBox(height: 8),
+          // TODO(#78): offer to remove a language once the community decides what happens to its recordings and join.
           OutlinedButton.icon(
             icon: const Icon(Icons.add),
             label: Text(strings.addLanguageTitle),
@@ -119,10 +120,21 @@ void _addLanguage(BuildContext context) {
           await switchPack(packId);
           navigator.popUntil((route) => route.isFirst);
         },
+        joinedServer: (packId) async {
+          if (packId == services.pack.id) return _joinedServerOf(services.link);
+          final link = await BackendLink.open(secrets, packId: packId);
+          try {
+            return _joinedServerOf(link);
+          } finally {
+            link.dispose();
+          }
+        },
       ),
     ),
   );
 }
+
+Uri? _joinedServerOf(BackendLink link) => link.status.value == LinkStatus.joined ? link.server : null;
 
 class _PackChooser extends StatelessWidget {
   const _PackChooser({required this.packs, required this.selected});

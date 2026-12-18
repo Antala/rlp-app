@@ -14,6 +14,7 @@ import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/services/model_store.dart';
+import 'package:rlp_app/services/pack_installer.dart';
 import 'package:rlp_app/services/scratch_space.dart';
 import 'package:rlp_app/services/sync_client.dart';
 import 'package:rlp_app/ui/add_language_screen.dart';
@@ -387,6 +388,43 @@ void main() {
     expect(installer.requested, [Uri.parse('https://rlp.example/v1/pack/pack.json')]);
     expect(find.text('Join rlp.example?'), findsOneWidget);
     await closeApp(tester);
+  });
+
+  group('with no language open, a copy that no longer opens', () {
+    Future<FakePackInstaller> paste(WidgetTester tester, String text) async {
+      final installer = FakePackInstaller()..error = PackInstalledElsewhereException(karenniPack());
+      await tester.pumpWidget(AddLanguageApp(installer: installer, secrets: secrets, load: load));
+      await tester.enterText(find.byType(TextField), text);
+      await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+      await tester.pumpAndSettle();
+      return installer;
+    }
+
+    testWidgets('is replaced from the server its language has joined, and opened', (tester) async {
+      join('karenni');
+      final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
+      await settleUntil(tester, () => find.byType(HomeScreen).evaluate().isNotEmpty);
+
+      expect(installer.replaced, [Uri.parse('https://karenni.example/v1/pack/pack.json')]);
+      expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'karenni');
+      await closeApp(tester);
+    });
+
+    testWidgets('is not offered to be replaced from a server that revoked this phone', (tester) async {
+      secrets.values['backend_server.karenni'] = 'https://karenni.example';
+      final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(installer.replaced, isEmpty);
+      await closeApp(tester);
+    });
+
+    testWidgets('is not offered to be replaced when its language has joined none', (tester) async {
+      final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(installer.replaced, isEmpty);
+      await closeApp(tester);
+    });
   });
 
   testWidgets('a joined pack whose recordings cannot be read is named to the screens', (tester) async {

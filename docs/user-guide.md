@@ -246,7 +246,7 @@ The app opens to **Add a language** when it has none, and Settings, Language, **
 
 The phone checks every file it downloads, and keeps nothing of a language that does not arrive whole. Once added, the language opens.
 
-A language already on the phone is not replaced from a different address, even when its copy is damaged; the phone says it is already installed from another address.
+A language on the phone that still opens is not replaced. If its copy is damaged, adding it again from the address it came from replaces it, as long as the phone can still read that address. A damaged copy can also be replaced from the server the language has joined, by its join code or its language link, after the phone asks first. Any other address is refused. Its recordings stay on the phone.
 
 When the community changes a language, the phone gets the new version by itself, only from the address the language came from. It downloads it when the app starts with the phone online, and puts it in place the next time the app starts, saying, for example, "Karenni was updated to version 2026-12-20". Recordings are kept, even of a phrase the new version leaves out, and each speaker keeps the consent explanation they heard.
 

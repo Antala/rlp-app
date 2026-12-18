@@ -654,8 +654,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String addLanguageInstalledElsewhere(String language) {
-    return '$language is already installed, from another address.';
+  String addLanguageReplaceTitle(String language) {
+    return 'Replace $language?';
+  }
+
+  @override
+  String addLanguageReplaceBody(String language, String server) {
+    return '$language on this phone no longer opens. Replace it with the one from $server? Its recordings stay on the phone.';
+  }
+
+  @override
+  String get addLanguageReplace => 'Replace';
+
+  @override
+  String addLanguageNotReplaced(String server, String language) {
+    return '$server now publishes $language, a different language, so nothing was replaced.';
+  }
+
+  @override
+  String addLanguageReplaceOnlyFrom(String language, String server) {
+    return '$language on this phone no longer opens, and this address cannot replace it. $server, the server it has joined, may.';
+  }
+
+  @override
+  String addLanguageReplaceNotJoined(String language) {
+    return '$language on this phone no longer opens, and this address cannot replace it.';
   }
 
   @override

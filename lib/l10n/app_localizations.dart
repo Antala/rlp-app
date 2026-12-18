@@ -1189,11 +1189,41 @@ abstract class AppLocalizations {
   /// **'{language} is already installed, from {server}.'**
   String addLanguageAlreadyInstalled(String language, String server);
 
-  /// No description provided for @addLanguageInstalledElsewhere.
+  /// No description provided for @addLanguageReplaceTitle.
   ///
   /// In en, this message translates to:
-  /// **'{language} is already installed, from another address.'**
-  String addLanguageInstalledElsewhere(String language);
+  /// **'Replace {language}?'**
+  String addLanguageReplaceTitle(String language);
+
+  /// No description provided for @addLanguageReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} on this phone no longer opens. Replace it with the one from {server}? Its recordings stay on the phone.'**
+  String addLanguageReplaceBody(String language, String server);
+
+  /// No description provided for @addLanguageReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get addLanguageReplace;
+
+  /// No description provided for @addLanguageNotReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{server} now publishes {language}, a different language, so nothing was replaced.'**
+  String addLanguageNotReplaced(String server, String language);
+
+  /// No description provided for @addLanguageReplaceOnlyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} on this phone no longer opens, and this address cannot replace it. {server}, the server it has joined, may.'**
+  String addLanguageReplaceOnlyFrom(String language, String server);
+
+  /// No description provided for @addLanguageReplaceNotJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} on this phone no longer opens, and this address cannot replace it.'**
+  String addLanguageReplaceNotJoined(String language);
 
   /// No description provided for @consentExplanationFrom.
   ///
