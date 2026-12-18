@@ -547,7 +547,7 @@
       }
     }
   },
-  "addLanguageReplaceNotJoined": "{language} on this phone no longer opens. It can be replaced only from the address it came from.",
+  "addLanguageReplaceNotJoined": "{language} on this phone no longer opens, and it has joined no server that could replace it.",
   "@addLanguageReplaceNotJoined": {
     "placeholders": {
       "language": {

@@ -270,7 +270,7 @@ void main() {
       await paste(tester, '$serverPack');
 
       expect(find.text('Replace Karenni?'), findsNothing);
-      expect(find.textContaining('only from the address it came from'), findsOneWidget);
+      expect(find.textContaining('has joined no server that could replace it'), findsOneWidget);
       expect(installer.replaced, isEmpty);
       expect(opened, isEmpty);
     });

@@ -1379,12 +1379,22 @@ void main() {
       expect(find.text('Replace Karenni?'), findsOneWidget);
     });
 
+    testWidgets('is refused from the server that revoked this phone', (tester) async {
+      link
+        ..server = Uri.parse('https://rlp.example')
+        ..status.value = LinkStatus.revoked;
+      installer.error = PackInstalledElsewhereException(karenniPack());
+      await paste(tester, 'https://rlp.example/v1/pack/pack.json');
+
+      expect(find.text('Replace Karenni?'), findsNothing);
+    });
+
     testWidgets('is refused from the server when its language has joined none', (tester) async {
       installer.error = PackInstalledElsewhereException(karenniPack());
       await paste(tester, 'https://rlp.example/v1/pack/pack.json');
 
       expect(find.text('Replace Karenni?'), findsNothing);
-      expect(find.textContaining('only from the address it came from'), findsOneWidget);
+      expect(find.textContaining('has joined no server that could replace it'), findsOneWidget);
     });
   });
 
