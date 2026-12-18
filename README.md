@@ -65,6 +65,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d packs/karenni   # then paste htt
 
 `make test-acceptance DEVICE=<simulator-id> JOIN='<join text>' HANDSHAKE=<directory>` is the end-to-end acceptance: a privacy officer's withdrawal met by a 410, a withdrawal on the phone, and rejoining as the same device. It waits at each step for whoever runs the backend to answer through files in `HANDSHAKE`, as the test's doc comment sets out.
 
+### Android release signing
+
+A release build is signed with the upload key named in `android/key.properties`, which git ignores. Keep the keystore itself outside the repository, and back it up: Play accepts each update only when it is signed with the same upload key.
+
+```properties
+storeFile=/absolute/path/to/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Make a keystore once with `mkdir -p ~/keys && keytool -genkeypair -keystore ~/keys/words-from-home-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`, then `flutter build appbundle --release`. Without `key.properties` the release build is unsigned, and Play refuses it.
+
 ## Speech model
 
 The app uses [Meta Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) 300M CTC, int8, as converted by [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/index.html). It is trained on **Western Kayah (`kyu_Kali`) only** and writes Kayah Li script; output for Eastern Kayah or Kayan speech is a rough draft at best. It is not bundled: it is about 350 MB.
