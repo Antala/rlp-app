@@ -47,7 +47,7 @@ import UIKit
       guard call.method == "isMetered" else { return result(FlutterMethodNotImplemented) }
       // Count the network as metered until the monitor has reported one.
       guard let self, let path = self.networkQueue.sync(execute: { self.latestPath }) else { return result(true) }
-      result(path.isExpensive || path.isConstrained)
+      result(path.status != .satisfied || path.isExpensive || path.isConstrained)
     }
   }
 }
