@@ -14,7 +14,7 @@ Verify with `make test`, `flutter analyze`, and `make coverage`; build with `flu
 
 - The export zip is a contract with `rlp-asr`. A change to it lands in both repos on one branch, app first.
 - The export rows are also the upload API, a contract with `rlp-backend` (`docs/api.md` there).
-- The language pack format is a contract with `rlp-backend`, whose validator mirrors `lib/domain/language_pack.dart`, and `rlp-docs`, which describes it. A change lands in all three on one branch, app first; check with `make test-app` in rlp-backend.
+- The language pack format is a contract with `rlp-backend`, whose validator mirrors `lib/domain/language_pack.dart`, `rlp-docs`, which describes it, and `rlp-asr`, which writes a pack's `asr_models` entry. A change lands in all four on one branch, app first; check with `make test-app` in rlp-backend.
 - Every voice on the phone lives in the collection store or in scratch space, and both delete what a withdrawal or an abandoned recording leaves. A new place that holds audio, an export or a transcript joins that cleanup.
 - `lib/domain/consent_policy.dart` decides who may be registered, recorded, played and checked. Loosening it is a community decision, not a fix.
 - A language is a pack, not code, and a pack is data only. Every file a pack lists, and every model file, carries its byte size and sha256, checked before install.
