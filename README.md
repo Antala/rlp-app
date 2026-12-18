@@ -1,6 +1,6 @@
 # rlp-app
 
-An offline phrasebook and speech collection app for refugee languages with no existing tools, from the Refugee Language Project, with templates for consent and stewardship in [rlp-docs](https://github.com/Antala/rlp-docs). The first language is Karenni (Kayah).
+Words from Home is an offline phrasebook and speech collection app for refugee languages with no existing tools, from the Refugee Language Project, with templates for consent and stewardship in [rlp-docs](https://github.com/Antala/rlp-docs). The first language is Karenni (Kayah).
 
 Every recording does double duty: a volunteer can play it in a doctor's visit today, and it becomes training data for speech recognition and translation later. The export feeds the sibling `rlp-asr` pipeline.
 

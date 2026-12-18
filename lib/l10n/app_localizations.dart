@@ -94,7 +94,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Refugee Language Project'**
+  /// **'Words from Home'**
   String get appTitle;
 
   /// No description provided for @homePhrasebook.
