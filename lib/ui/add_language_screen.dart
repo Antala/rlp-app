@@ -175,8 +175,6 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
   /// Joins the server [code] names under [packId] once confirmed, returning whether to open the pack: when it joined,
   /// or when it had already joined a server, which is left from Settings, Server.
   Future<bool> _join(String packId, JoinCode code) async {
-    if (await widget.joinedServer(packId) == code.server) return true;
-    if (!mounted) return false;
     final strings = context.strings;
     final confirmed = await showDialog<bool>(
       context: context,

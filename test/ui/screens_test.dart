@@ -1394,7 +1394,7 @@ void main() {
       await paste(tester, 'https://rlp.example/v1/pack/pack.json');
 
       expect(find.text('Replace Karenni?'), findsNothing);
-      expect(find.textContaining('only from the address it was added from'), findsOneWidget);
+      expect(find.text('Karenni on this phone no longer opens, and this address cannot replace it.'), findsOneWidget);
     });
   });
 
