@@ -4,14 +4,17 @@ import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private let networkQueue = DispatchQueue(label: "nz.co.antala.rlp_app.network")
   private let pathMonitor = NWPathMonitor()
+  private var latestPath: NWPath?
 
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     excludeAppDataFromBackup()
-    pathMonitor.start(queue: DispatchQueue(label: "nz.co.antala.rlp_app.network"))
+    pathMonitor.pathUpdateHandler = { [weak self] path in self?.latestPath = path }
+    pathMonitor.start(queue: networkQueue)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -40,9 +43,10 @@ import UIKit
   private func answerNetworkCost(on registry: FlutterPluginRegistry) {
     guard let registrar = registry.registrar(forPlugin: "NetworkCost") else { return }
     let channel = FlutterMethodChannel(name: "nz.co.antala.rlp_app/network", binaryMessenger: registrar.messenger())
-    channel.setMethodCallHandler { [pathMonitor] call, result in
+    channel.setMethodCallHandler { [weak self] call, result in
       guard call.method == "isMetered" else { return result(FlutterMethodNotImplemented) }
-      let path = pathMonitor.currentPath
+      // Count the network as metered until the monitor has reported one.
+      guard let self, let path = self.networkQueue.sync(execute: { self.latestPath }) else { return result(true) }
       result(path.isExpensive || path.isConstrained)
     }
   }

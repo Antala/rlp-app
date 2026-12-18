@@ -3,6 +3,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- For downloading the speech model and uploading to a joined server; everything else works offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only to hold language updates back on a metered network. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Only for scanning the code that joins a server. -->
     <uses-permission android:name="android.permission.CAMERA" />
