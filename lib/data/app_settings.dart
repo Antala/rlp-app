@@ -3,7 +3,7 @@ import 'dart:io';
 
 /// Choices that persist between launches.
 class AppSettings {
-  const AppSettings({this.packId, this.script, this.region});
+  const AppSettings({this.packId, this.script, this.region, this.updateOnMobileData = false});
 
   /// Reads [file], treating a missing or damaged file as no choices made.
   static Future<AppSettings> load(File file) async {
@@ -13,6 +13,7 @@ class AppSettings {
         packId: json['pack'] as String?,
         script: json['script'] as String?,
         region: json['region'] as String?,
+        updateOnMobileData: json['update_on_mobile_data'] as bool? ?? false,
       );
     } on IOException {
       return const AppSettings();
@@ -29,8 +30,17 @@ class AppSettings {
   /// Country whose country-specific prompts are shown.
   final String? region;
 
-  AppSettings copyWith({String? packId, String? script, String? region}) =>
-      AppSettings(packId: packId ?? this.packId, script: script ?? this.script, region: region ?? this.region);
+  /// Whether language updates may download on a metered network, such as mobile data.
+  final bool updateOnMobileData;
 
-  Future<void> save(File file) => file.writeAsString(jsonEncode({'pack': packId, 'script': script, 'region': region}));
+  AppSettings copyWith({String? packId, String? script, String? region, bool? updateOnMobileData}) => AppSettings(
+    packId: packId ?? this.packId,
+    script: script ?? this.script,
+    region: region ?? this.region,
+    updateOnMobileData: updateOnMobileData ?? this.updateOnMobileData,
+  );
+
+  Future<void> save(File file) => file.writeAsString(
+    jsonEncode({'pack': packId, 'script': script, 'region': region, 'update_on_mobile_data': updateOnMobileData}),
+  );
 }

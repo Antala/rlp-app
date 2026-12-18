@@ -1,13 +1,17 @@
 import Flutter
+import Network
 import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private let pathMonitor = NWPathMonitor()
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     excludeAppDataFromBackup()
+    pathMonitor.start(queue: DispatchQueue(label: "nz.co.antala.rlp_app.network"))
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -29,5 +33,17 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    answerNetworkCost(on: engineBridge.pluginRegistry)
+  }
+
+  /// Answers whether the network is expensive, such as mobile data or a hotspot, or constrained by Low Data Mode.
+  private func answerNetworkCost(on registry: FlutterPluginRegistry) {
+    guard let registrar = registry.registrar(forPlugin: "NetworkCost") else { return }
+    let channel = FlutterMethodChannel(name: "nz.co.antala.rlp_app/network", binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { [pathMonitor] call, result in
+      guard call.method == "isMetered" else { return result(FlutterMethodNotImplemented) }
+      let path = pathMonitor.currentPath
+      result(path.isExpensive || path.isConstrained)
+    }
   }
 }

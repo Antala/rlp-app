@@ -1291,6 +1291,23 @@ void main() {
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save')).onPressed, isNotNull);
   });
 
+  testWidgets('settings allow language updates on mobile data, and keep the choice', (tester) async {
+    useTallView(tester);
+    await tester.pumpWidget(app(const SettingsScreen()));
+    final toggle = find.widgetWithText(SwitchListTile, 'Download language updates on mobile data');
+    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+
+    await tester.runAsync(() async {
+      tester.widget<SwitchListTile>(toggle).onChanged!(true);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pump();
+
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    expect(services.updateOnMobileData, isTrue);
+    expect((await tester.runAsync(() => AppSettings.load(services.settingsFile)))!.updateOnMobileData, isTrue);
+  });
+
   testWidgets('settings with one language offer to add another', (tester) async {
     useTallView(tester);
     await tester.pumpWidget(app(const SettingsScreen()));

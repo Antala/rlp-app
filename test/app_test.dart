@@ -65,7 +65,12 @@ void main() {
   /// The pack whose token each connection used.
   Set<String> packsConnected() => {for (final token in connected) token.substring(5).replaceAll(RegExp(r'a+$'), '')};
 
-  Future<AppServices> openPack(String? packId, {File? settingsFile, SilentRecorder? recorder}) async {
+  Future<AppServices> openPack(
+    String? packId, {
+    File? settingsFile,
+    SilentRecorder? recorder,
+    AppSettings settings = const AppSettings(),
+  }) async {
     final pack = packs.firstWhere(
       (pack) => pack.id == (packId ?? packs.first.id),
       orElse: () => throw ArgumentError.value(packId, 'packId', 'Not installed'),
@@ -81,7 +86,7 @@ void main() {
       models: ModelStore(Directory('${root.path}/models')),
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: settingsFile ?? File('${root.path}/settings.json'),
-      settings: const AppSettings(),
+      settings: settings,
       link: await BackendLink.open(secrets, packId: pack.id),
       recorder: recorder ?? SilentRecorder(),
       connect: (credentials) {
@@ -126,7 +131,8 @@ void main() {
   testWidgets('checks every installed pack for an update once, after the first frame', (tester) async {
     final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
 
-    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load, metered: () async => false));
+    await tester.pump();
     expect(installer.updateChecks, 1);
 
     var switched = false;
@@ -138,11 +144,33 @@ void main() {
     await closeApp(tester);
   });
 
+  testWidgets('does not check for updates on a metered network', (tester) async {
+    final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load, metered: () async => true));
+    await tester.pump();
+
+    expect(installer.updateChecks, 0);
+    await closeApp(tester);
+  });
+
+  testWidgets('checks for updates on a metered network once the volunteer allows mobile data', (tester) async {
+    final services = (await tester.runAsync(
+      () => openPack('karenni', settings: const AppSettings(updateOnMobileData: true)),
+    ))!;
+
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load, metered: () async => true));
+    await tester.pump();
+
+    expect(installer.updateChecks, 1);
+    await closeApp(tester);
+  });
+
   testWidgets('a check for updates that fails leaves the app as it was', (tester) async {
     installer.updateError = const SocketException('offline');
     final services = (await tester.runAsync(() => load(packId: 'karenni')))!;
 
-    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load));
+    await tester.pumpWidget(RlpApp(services: services, secrets: secrets, load: load, metered: () async => false));
     await tester.pump();
 
     expect(installer.updateChecks, 1);
