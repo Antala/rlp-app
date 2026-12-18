@@ -48,7 +48,7 @@ flutter run -d <android-device>
 # iOS simulator
 flutter build ios --simulator --debug
 xcrun simctl install booted build/ios/iphonesimulator/Runner.app
-xcrun simctl launch booted nz.co.antala.rlpApp
+xcrun simctl launch booted app.wordsfromhome
 
 # iOS device (needs a signing team set in Xcode)
 flutter run -d <ios-device>

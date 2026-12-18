@@ -4,7 +4,7 @@ import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
-  private let networkQueue = DispatchQueue(label: "nz.co.antala.rlp_app.network")
+  private let networkQueue = DispatchQueue(label: "app.wordsfromhome.network")
   private let pathMonitor = NWPathMonitor()
   private var latestPath: NWPath?
 
@@ -42,7 +42,7 @@ import UIKit
   /// Answers whether the network is expensive, such as mobile data or a hotspot, or constrained by Low Data Mode.
   private func answerNetworkCost(on registry: FlutterPluginRegistry) {
     guard let registrar = registry.registrar(forPlugin: "NetworkCost") else { return }
-    let channel = FlutterMethodChannel(name: "nz.co.antala.rlp_app/network", binaryMessenger: registrar.messenger())
+    let channel = FlutterMethodChannel(name: "app.wordsfromhome/network", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { [weak self] call, result in
       guard call.method == "isMetered" else { return result(FlutterMethodNotImplemented) }
       // Count the network as metered until the monitor has reported one.
