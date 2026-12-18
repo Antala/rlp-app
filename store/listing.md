@@ -18,7 +18,7 @@ A phrasebook and recorder that helps a community put its language on a phone.
 
 ## Promotional text (App Store, 170)
 
-Point at a picture, play a phrase, or record a speaker who has agreed to take part. Works offline, with no account, and sends nothing unless you share it.
+Point at a picture, play a phrase, or record a speaker who agreed to take part. Works offline, no account. Recordings leave only if you export them or join a server.
 
 ## Description (both stores, 4000)
 
@@ -33,28 +33,31 @@ POINT
 Photos of everyday things (an ambulance, medicine, a bus) to point at when words fail, each with its name in the language.
 
 RECORD AND CHECK
-Register a speaker with a random number, never a name. They choose whether their voice may be played in the phrasebook, used to train speech tools, or shared outside the project, and they can withdraw at any time. Then record them reading or saying phrases, and listen back to check each recording.
+Register a speaker with a random number, never a name. They choose whether their voice may be played in the phrasebook, used to train speech tools, or shared outside the project, and they can withdraw at any time. Then record them reading or saying phrases, and another speaker who agreed to training or sharing can check the recordings meant for training.
 
 SHARE WITH YOUR COMMUNITY
-Recordings stay on the phone until you export them and hand them to your community's representative yourself.
+Recordings stay on the phone unless you export them yourself, or the phone joins your community's own server. Only the recordings of speakers who agreed to training or sharing ever leave the phone.
 
 ON-DEVICE TRANSCRIPTION
 Where a speech model exists for the language, download it once and the phone writes down what it hears, without a network connection.
 
 ONE APP, MANY LANGUAGES
-Each language is a pack of phrases, pictures and settings. Karenni comes first.
+Each language is a pack of phrases, pictures and settings, added from a link or code your community gives you.
 
 No account, no ads and no tracking. The app is open source under the AGPL, built with refugee communities in New Zealand and published by Antala.
 
 ## Keywords (App Store, 100, comma-separated)
 
-phrasebook,refugee,language,translate,interpreter,record,voice,community,Karenni,Kayah,speech
+phrasebook,refugee,language,translate,interpreter,record,voice,community,speech,consent
 
 ## App privacy
 
-- App Store privacy label: Data Not Collected. Nothing leaves the phone except through the share sheet, at the user's choice, or an upload to a server the user joins under a language. The app downloads a language pack from the address the user scans or pastes, and a speech model from the address in that pack; neither request carries anything about the user. TODO(Toby): confirm the label still fits uploads to a community's own server.
-- Play data safety: no data collected, no data shared. Recordings are stored on the device and the user can delete them.
-- Privacy policy URL: TODO, rlp-app#18.
+- Privacy policy URL: https://wordsfromhome.app/privacy
+- Support URL: https://wordsfromhome.app/support
+- Contact: support@wordsfromhome.app; privacy questions to privacy@wordsfromhome.app.
+- What leaves the phone, as the policy sets out: a zip the user exports through the share sheet; and, once a language joins a community's server, each speaker who agreed to training or sharing, with their spoken agreement, recordings and checks, plus withdrawals. Language packs, their updates and speech models download from addresses the user or the pack gives; those requests carry nothing about the user.
+- App Store privacy label: TODO(Toby): decide. Apple counts data as collected when it leaves the phone so that "you and/or your third-party partners" can access it beyond the request (https://developer.apple.com/app-store/app-privacy-details/, read 2026-12-18). A community's server holds uploads, so the label depends on who runs it.
+- Play data safety: TODO(Toby): decide. Play counts any transmission off the phone, "irrespective of whether data is transmitted to you or a third-party server" (https://support.google.com/googleplay/android-developer/answer/10787469, read 2026-12-18), so uploads to a joined server are collected data: at least audio, with the speaker number and consent details.
 
 ## Age rating
 
