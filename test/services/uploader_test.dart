@@ -308,7 +308,7 @@ void main() {
     expect(sent(), isEmpty);
   });
 
-  test('sends a corrected recording again, without its audio', () async {
+  test('sends a correction as a check only, leaving the recording on the server as it was', () async {
     await store.registerSpeaker(speaker(alice));
     await store.registerSpeaker(speaker(bryn));
     await store.addRecording(recording(clip, alice), await wav('clip'));
@@ -318,8 +318,8 @@ void main() {
     await store.addValidation(check(clip, bryn, correctedText: 'other made-up words'));
     await uploader.upload();
 
-    expect(sent(), ['recordings/$clip', 'validations/$clip/$bryn']);
-    expect(backend.recordings[clip]!['text'], 'other made-up words');
+    expect(sent(), ['validations/$clip/$bryn']);
+    expect(backend.recordings[clip]!['text'], recording(clip, alice).text);
   });
 
   test('sends nothing unless joined', () async {

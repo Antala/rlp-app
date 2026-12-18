@@ -168,13 +168,15 @@ void main() {
       await store.addRecording(recording('r1', 'spk-000001'), await wav('a'));
     });
 
-    test('records the verdict and applies a correction to the recording', () async {
+    test('records the verdict and shows a correction without changing the recording', () async {
       await store.addValidation(
         const Validation(recording: 'r1', validator: 'spk-000002', verdict: Verdict.ok, correctedText: 'ꤊꤢꤧ'),
       );
       expect(store.validations.single.verdict, Verdict.ok);
-      expect(store.recordings.single.text, 'ꤊꤢꤧ');
-      expect(store.recordings.single.textStatus, TextStatus.validated);
+      expect(store.recordings.single.text, 'ꤊꤢ');
+      expect(store.recordings.single.textStatus, TextStatus.transcribed);
+      expect(store.checkedRecordings.single.text, 'ꤊꤢꤧ');
+      expect(store.checkedRecordings.single.textStatus, TextStatus.validated);
     });
 
     test('refuses a speaker validating their own recording', () async {
@@ -278,6 +280,40 @@ void main() {
 
     test('of an unknown id fails', () async {
       await expectLater(store.withdraw('spk-abcdef'), throwsArgumentError);
+    });
+  });
+
+  group('a checker who withdraws', () {
+    setUp(() async {
+      await store.registerSpeaker(speaker('spk-00000a'));
+      await store.registerSpeaker(speaker('spk-00000b'));
+      await store.addRecording(recording('r1', 'spk-00000a', text: 'ꤊꤢ'), await wav('a'));
+    });
+
+    test('leaves no correction of theirs in the recording', () async {
+      await store.addValidation(
+        const Validation(recording: 'r1', validator: 'spk-00000b', verdict: Verdict.bad, correctedText: 'ꤊꤢꤧ'),
+      );
+      await store.withdraw('spk-00000b');
+
+      for (final opened in [store, await CollectionStore.open(root)]) {
+        expect(opened.recordings.single.text, 'ꤊꤢ');
+        expect(opened.recordings.single.textStatus, TextStatus.transcribed);
+        expect(opened.checkedRecordings.single.text, 'ꤊꤢ');
+        expect(opened.checkedRecordings.single.textStatus, TextStatus.transcribed);
+      }
+    });
+
+    test('leaves no ok of theirs in the recording', () async {
+      await store.addValidation(
+        const Validation(recording: 'r1', validator: 'spk-00000b', verdict: Verdict.ok, correctedText: null),
+      );
+      await store.withdraw('spk-00000b');
+
+      for (final opened in [store, await CollectionStore.open(root)]) {
+        expect(opened.recordings.single.textStatus, TextStatus.transcribed);
+        expect(opened.checkedRecordings.single.textStatus, TextStatus.transcribed);
+      }
     });
   });
 

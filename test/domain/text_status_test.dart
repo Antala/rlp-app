@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
 import 'package:rlp_app/domain/recording.dart';
+import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/domain/text_status_rules.dart';
 import 'package:rlp_app/domain/validation.dart';
 
@@ -19,8 +20,16 @@ Recording recording({String text = 'ꤊꤢ', TextStatus status = TextStatus.tran
   appVersion: '1.0.0',
 );
 
-Validation validation(Verdict verdict, [String? corrected]) =>
-    Validation(recording: 'r1', validator: 'spk-000002', verdict: verdict, correctedText: corrected);
+Validation validation(Verdict verdict, [String? corrected, String validator = 'spk-000002']) =>
+    Validation(recording: 'r1', validator: validator, verdict: verdict, correctedText: corrected);
+
+Speaker speaker(String id) => Speaker(
+  id: id,
+  variety: 'kyu',
+  scopes: const {ConsentScope.training},
+  hasConsentAudio: false,
+  consentedOn: CalendarDate(2026, 12, 14),
+);
 
 void main() {
   group('statusForSavedText', () {
@@ -66,6 +75,51 @@ void main() {
     test('a blank correction counts as no correction', () {
       final original = recording();
       expect(applyValidation(original, validation(Verdict.bad, ' ')), original);
+    });
+  });
+
+  group('applyChecks', () {
+    final speakers = {
+      for (final id in ['spk-000001', 'spk-000002', 'spk-000003']) id: speaker(id),
+    };
+
+    test('leaves a recording nobody checked as it is', () {
+      expect(applyChecks([recording()], [], speakers), [recording()]);
+    });
+
+    test('applies the latest check of a recording', () {
+      final checked = applyChecks(
+        [recording()],
+        [validation(Verdict.ok, 'ꤊꤢꤧ'), validation(Verdict.bad, 'ꤋꤢ', 'spk-000003')],
+        speakers,
+      );
+      expect(checked.single.text, 'ꤋꤢ');
+      expect(checked.single.textStatus, TextStatus.validated);
+    });
+
+    test('skips checks by a withdrawn or unknown checker', () {
+      final withdrawn = {...speakers, 'spk-000003': speaker('spk-000003').withdraw()};
+      final checked = applyChecks(
+        [recording()],
+        [
+          validation(Verdict.ok, 'ꤊꤢꤧ'),
+          validation(Verdict.ok, 'ꤋꤢ', 'spk-000003'),
+          validation(Verdict.ok, 'ꤌꤢ', 'spk-999999'),
+        ],
+        withdrawn,
+      );
+      expect(checked.single.text, 'ꤊꤢꤧ');
+    });
+
+    test('leaves the text and status alone when only a withdrawn checker said ok', () {
+      final withdrawn = {...speakers, 'spk-000002': speaker('spk-000002').withdraw()};
+      expect(applyChecks([recording()], [validation(Verdict.ok)], withdrawn), [recording()]);
+    });
+
+    test('applies a check only to the recording it names', () {
+      final other = Recording.fromJson({...recording().toJson(), 'id': 'r2'});
+      final checked = applyChecks([other, recording()], [validation(Verdict.ok, 'ꤊꤢꤧ')], speakers);
+      expect(checked.map((recording) => recording.text), ['ꤊꤢ', 'ꤊꤢꤧ']);
     });
   });
 }

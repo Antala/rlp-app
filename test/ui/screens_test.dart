@@ -20,6 +20,7 @@ import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/record_cue.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
+import 'package:rlp_app/domain/validation.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
 import 'package:rlp_app/domain/upload_item.dart';
 import 'package:rlp_app/l10n/app_localizations.dart';
@@ -484,6 +485,29 @@ void main() {
     expect(tester.widget<Badge>(find.descendant(of: doctor, matching: find.byType(Badge))).isLabelVisible, isFalse);
   });
 
+  testWidgets('phrasebook shows a check\'s correction until its checker withdraws', (tester) async {
+    await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook, ConsentScope.training}));
+    await register(tester, speaker('spk-bbbbbb', scopes: {ConsentScope.training}));
+    await addRecording(tester, recording('r1', 'spk-aaaaaa', text: 'ꤊꤢ'));
+    await tester.runAsync(
+      () => services.store.addValidation(
+        const Validation(recording: 'r1', validator: 'spk-bbbbbb', verdict: Verdict.bad, correctedText: 'ꤊꤢꤧ'),
+      ),
+    );
+
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+    await tester.enterText(find.byType(SearchBar), 'see a doctor');
+    await tester.pump();
+    expect(find.text('ꤊꤢꤧ'), findsOneWidget);
+
+    await tester.runAsync(() => services.store.withdraw('spk-bbbbbb'));
+    await tester.pumpWidget(app(const PhrasebookScreen()));
+    await tester.enterText(find.byType(SearchBar), 'see a doctor');
+    await tester.pump();
+    expect(find.text('ꤊꤢ'), findsOneWidget);
+    expect(find.text('ꤊꤢꤧ'), findsNothing);
+  });
+
   testWidgets('after choosing a speaker, record shows only their count and badges', (tester) async {
     await register(tester, speaker('spk-aaaaaa'));
     await register(tester, speaker('spk-bbbbbb'));
@@ -647,7 +671,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Nothing to check.'), findsOneWidget);
-    expect(services.store.recordings.single.text, 'ꤊꤢꤧ');
+    expect(services.store.checkedRecordings.single.text, 'ꤊꤢꤧ');
     expect(services.store.validations.single.validator, 'spk-bbbbbb');
   });
 

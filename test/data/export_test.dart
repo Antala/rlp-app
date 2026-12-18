@@ -128,7 +128,8 @@ void main() {
     expect(manifest.single['audio'], 'audio/r1.wav');
     expect(manifest.single['sample_rate'], 16000);
     expect(manifest.single['recorded_on'], '2026-12-14');
-    expect(manifest.single['text_status'], 'validated');
+    expect(manifest.single['text'], '');
+    expect(manifest.single['text_status'], 'none');
   });
 
   test('speakers lines carry exactly the speaker fields and list the withdrawn', () async {

@@ -60,6 +60,10 @@ class CollectionStore {
   List<Recording> get recordings => List.unmodifiable(_recordings);
   List<Validation> get validations => List.unmodifiable(_validations);
 
+  /// The recordings with their checks applied, for showing and checking;
+  /// [recordings] holds each as its speaker saved it.
+  List<Recording> get checkedRecordings => applyChecks(_recordings, _validations, speakersById);
+
   Map<String, Speaker> get speakersById => {for (final speaker in _speakers) speaker.id: speaker};
 
   Speaker? speaker(String id) => speakersById[id];
@@ -117,9 +121,9 @@ class CollectionStore {
     _recordings.add(recording);
   }
 
-  /// Recordings that [validatorId] may still check: none unless they may
-  /// check others, and then not their own, not yet checked by them, and from
-  /// speakers who allowed training.
+  /// Recordings that [validatorId] may still check, with their checks
+  /// applied: none unless they may check others, and then not their own, not
+  /// yet checked by them, and from speakers who allowed training.
   List<Recording> recordingsToValidate(String validatorId) {
     final speakers = speakersById;
     if (!mayCheck(speakers[validatorId])) return const [];
@@ -129,7 +133,7 @@ class CollectionStore {
         if (validation.validator == validatorId) validation.recording,
     };
     return [
-      for (final recording in _recordings)
+      for (final recording in checkedRecordings)
         if (recording.speaker != validatorId &&
             !checked.contains(recording.id) &&
             mayValidate(speakers[recording.speaker]))
@@ -137,7 +141,7 @@ class CollectionStore {
     ];
   }
 
-  /// Records [validation] and applies any correction to its recording.
+  /// Records [validation], leaving its recording as its speaker saved it.
   ///
   /// Throws [ConsentException] unless its checker may check others and the
   /// speaker checked allowed it.
@@ -157,10 +161,8 @@ class CollectionStore {
     if (!mayValidate(speaker(_recordings[index].speaker))) {
       throw ConsentException('${_recordings[index].speaker} did not allow their recordings to be checked');
     }
-    _recordings[index] = applyValidation(_recordings[index], validation);
+    await _saveValidations([..._validations, validation]);
     _validations.add(validation);
-    await _saveRecordings(_recordings);
-    await _saveValidations(_validations);
   }
 
   /// Withdraws [speakerId]: marks them withdrawn, then deletes their

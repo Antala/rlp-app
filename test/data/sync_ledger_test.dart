@@ -123,7 +123,7 @@ void main() {
     expect(reopened.server, server);
   });
 
-  test('a corrected recording is pending again, and its audio is not', () async {
+  test('a correction leaves the recording and its audio acknowledged', () async {
     await collect();
     await acknowledgeAll();
     await store.registerSpeaker(speaker('spk-999999'));
@@ -131,7 +131,7 @@ void main() {
       const Validation(recording: clip, validator: 'spk-999999', verdict: Verdict.bad, correctedText: 'other words'),
     );
 
-    expect(pending(), ['speakers/spk-999999', 'recordings/$clip', 'validations/$clip/spk-999999']);
+    expect(pending(), ['speakers/spk-999999', 'validations/$clip/spk-999999']);
   });
 
   test('a withdrawal is pending even after the speaker was acknowledged', () async {

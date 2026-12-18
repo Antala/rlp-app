@@ -289,7 +289,7 @@ class ReadingPickerScreen extends StatelessWidget {
     final texts = readingTexts(
       pack: services.pack,
       script: script,
-      recordings: services.store.recordings,
+      recordings: services.store.checkedRecordings,
       speakers: services.store.speakersById,
     );
     return Scaffold(
