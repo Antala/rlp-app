@@ -97,6 +97,16 @@ void main() {
       expect(checked.single.textStatus, TextStatus.validated);
     });
 
+    test('an ok after a correction confirms the correction', () {
+      final checked = applyChecks(
+        [recording()],
+        [validation(Verdict.bad, 'ꤊꤢꤧ'), validation(Verdict.ok, null, 'spk-000003')],
+        speakers,
+      );
+      expect(checked.single.text, 'ꤊꤢꤧ');
+      expect(checked.single.textStatus, TextStatus.validated);
+    });
+
     test('skips checks by a withdrawn or unknown checker', () {
       final withdrawn = {...speakers, 'spk-000003': speaker('spk-000003').withdraw()};
       final checked = applyChecks(
