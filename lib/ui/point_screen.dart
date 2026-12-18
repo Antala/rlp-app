@@ -119,7 +119,7 @@ class _PointedScreen extends StatelessWidget {
     final script = services.script.value;
     final recordings = phrasebookRecordings(
       promptId: prompt.id,
-      recordings: services.store.recordings,
+      recordings: services.store.checkedRecordings,
       speakers: services.store.speakersById,
     );
     final text = phraseText(prompt, script, recordings);

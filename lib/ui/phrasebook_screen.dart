@@ -34,7 +34,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
           prompt: prompt,
           recordings: phrasebookRecordings(
             promptId: prompt.id,
-            recordings: services.store.recordings,
+            recordings: services.store.checkedRecordings,
             speakers: speakers,
           ),
         ),
