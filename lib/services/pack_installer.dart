@@ -51,7 +51,7 @@ class PackAlreadyInstalledException implements Exception {
 }
 
 /// A pack whose id is installed but does not open, from another address or from one that cannot be read,
-/// so that only its own address may replace it.
+/// so that only [PackInstaller.replace] may replace it.
 class PackInstalledElsewhereException implements Exception {
   PackInstalledElsewhereException(this.pack);
 
@@ -109,10 +109,7 @@ class PackInstaller {
     final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
     try {
-      final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
-      final pack = LanguagePack.parse(_decodeManifest(manifest));
-      final existing = await _installed(pack.id);
-      if (existing != null) throw PackAlreadyInstalledException(existing);
+      final (:manifest, :pack) = await _fetchUninstalled(client, address);
       await _requireReplaceable(pack, address);
       final destination = Directory('${packs.path}/${pack.id}');
       // Only a copy that does not open is replaced, and so none that a screen has open.
@@ -121,6 +118,36 @@ class PackInstaller {
     } finally {
       client.close(force: true);
     }
+  }
+
+  /// Installs the pack at [packUrl] as [install] does, in place of an installed copy of it that does not open,
+  /// whatever address that came from, and drops any update downloaded for that copy.
+  ///
+  /// The copy is kept on any failure.
+  Future<InstalledPack> replace(Uri packUrl) async {
+    final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
+    try {
+      final (:manifest, :pack) = await _fetchUninstalled(client, address);
+      // An update for the copy would otherwise take the replacement's place at the next start.
+      final update = Directory('${packs.path}/.next-${pack.id}');
+      if (await update.exists()) await update.delete(recursive: true);
+      final destination = Directory('${packs.path}/${pack.id}');
+      await _download(client, address, manifest, pack, into: destination);
+      return InstalledPack(pack: pack, source: address, directory: destination);
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Fetches and reads the `pack.json` at [address], failing with [PackAlreadyInstalledException] when its pack is
+  /// installed and opens.
+  Future<({List<int> manifest, LanguagePack pack})> _fetchUninstalled(HttpClient client, Uri address) async {
+    final manifest = await _fetch(client, address, 'pack.json', limit: packManifestLimit, silenceLimit: silenceLimit);
+    final pack = LanguagePack.parse(_decodeManifest(manifest));
+    final existing = await _installed(pack.id);
+    if (existing != null) throw PackAlreadyInstalledException(existing);
+    return (manifest: manifest, pack: pack);
   }
 
   /// Downloads a version of [installed] other than its own from the address it came from into

@@ -505,14 +505,26 @@
       }
     }
   },
-  "addLanguageInstalledElsewhere": "{language} is already installed, from another address.",
-  "@addLanguageInstalledElsewhere": {
+  "addLanguageReplaceTitle": "Replace {language}?",
+  "@addLanguageReplaceTitle": {
     "placeholders": {
       "language": {
         "type": "String"
       }
     }
   },
+  "addLanguageReplaceBody": "{language} on this phone no longer opens. Replace it with the one from {server}? Its recordings stay on the phone.",
+  "@addLanguageReplaceBody": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageReplace": "Replace",
   "consentExplanationFrom": "From {address}",
   "@consentExplanationFrom": {
     "placeholders": {

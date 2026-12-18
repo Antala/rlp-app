@@ -1189,11 +1189,23 @@ abstract class AppLocalizations {
   /// **'{language} is already installed, from {server}.'**
   String addLanguageAlreadyInstalled(String language, String server);
 
-  /// No description provided for @addLanguageInstalledElsewhere.
+  /// No description provided for @addLanguageReplaceTitle.
   ///
   /// In en, this message translates to:
-  /// **'{language} is already installed, from another address.'**
-  String addLanguageInstalledElsewhere(String language);
+  /// **'Replace {language}?'**
+  String addLanguageReplaceTitle(String language);
+
+  /// No description provided for @addLanguageReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} on this phone no longer opens. Replace it with the one from {server}? Its recordings stay on the phone.'**
+  String addLanguageReplaceBody(String language, String server);
+
+  /// No description provided for @addLanguageReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get addLanguageReplace;
 
   /// No description provided for @consentExplanationFrom.
   ///

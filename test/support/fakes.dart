@@ -197,6 +197,20 @@ class FakePackInstaller implements PackInstaller {
     return InstalledPack(pack: karenniPack(), source: packUrl, directory: karenniDirectory);
   }
 
+  /// Every address a pack was replaced from.
+  final replaced = <Uri>[];
+
+  /// Thrown in place of replacing a pack.
+  Object? replaceError;
+
+  @override
+  Future<InstalledPack> replace(Uri packUrl) async {
+    replaced.add(packUrl);
+    final error = replaceError;
+    if (error != null) throw error;
+    return InstalledPack(pack: karenniPack(), source: packUrl, directory: karenniDirectory);
+  }
+
   @override
   Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

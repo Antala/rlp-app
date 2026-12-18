@@ -165,10 +165,6 @@ void main() {
     'no pack there': (PackUnavailableException(404), 'Could not reach'),
     'a silent server': (TimeoutException('No data'), 'Could not reach'),
     'an invalid pack': (LanguagePackException('Prompt x names missing library picture y.jpg'), 'y.jpg'),
-    'a pack installed from another address that no longer opens': (
-      PackInstalledElsewhereException(karenniPack()),
-      'Karenni is already installed, from another address.',
-    ),
   };
   for (final MapEntry(key: what, value: (error, message)) in failures.entries) {
     testWidgets('$what is explained and opens nothing', (tester) async {
@@ -180,6 +176,44 @@ void main() {
       expect(opened, isEmpty);
     });
   }
+
+  group('a pack installed from another address that no longer opens', () {
+    Future<void> offerReplacement(WidgetTester tester) async {
+      installer.error = PackInstalledElsewhereException(karenniPack());
+      await showScreen(tester);
+      await paste(tester, '$packUrl');
+      expect(find.text('Replace Karenni?'), findsOneWidget);
+      expect(find.textContaining('from packs.example'), findsOneWidget);
+    }
+
+    testWidgets('is replaced and opened once confirmed', (tester) async {
+      await offerReplacement(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
+      await tester.pumpAndSettle();
+
+      expect(installer.replaced, [packUrl]);
+      expect(opened, ['karenni']);
+    });
+
+    testWidgets('is left as it was when cancelled', (tester) async {
+      await offerReplacement(tester);
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(installer.replaced, isEmpty);
+      expect(opened, isEmpty);
+    });
+
+    testWidgets('says why a replacement failed, and opens nothing', (tester) async {
+      installer.replaceError = PackFileRefusedException('fonts/x.ttf');
+      await offerReplacement(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('nothing was kept'), findsOneWidget);
+      expect(opened, isEmpty);
+    });
+  });
 
   testWidgets('text that is neither a link nor a join code is refused before anything is fetched', (tester) async {
     await showScreen(tester);

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_zxing/scanner.dart';
 
 import '../data/backend_link.dart';
+import '../data/installed_packs.dart';
 import '../domain/join_code.dart';
 import '../domain/language_pack.dart';
 import '../services/pack_installer.dart';
@@ -67,7 +68,7 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     }
     setState(() => _busy = true);
     try {
-      final packId = await _whileFetching(() => _install(address, joining: code != null));
+      final packId = await _install(address, joining: code != null, fetch: () => widget.installer.install(address));
       if (packId == null || !mounted) return;
       if (code != null && !await _join(packId, code)) return;
       await _whileFetching(() => widget.open(packId));
@@ -88,20 +89,25 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
     }
   }
 
-  /// Installs the pack at [address] and returns its id, or says why not and returns null.
+  /// Installs the pack at [address] with [fetch], showing the progress bar, and returns its id, or says why not
+  /// and returns null.
   ///
   /// When [joining], a pack already installed from [address] is used as it is.
-  Future<String?> _install(Uri address, {required bool joining}) async {
+  Future<String?> _install(
+    Uri address, {
+    required bool joining,
+    required Future<InstalledPack> Function() fetch,
+  }) async {
     final strings = context.strings;
     try {
-      return (await widget.installer.install(address)).pack.id;
+      return (await _whileFetching(fetch)).pack.id;
     } on PackAlreadyInstalledException catch (already) {
       final installed = already.installed;
       if (joining && installed.source == address) return installed.pack.id;
       _say(strings.addLanguageAlreadyInstalled(installed.pack.name, installed.source.host));
     } on PackInstalledElsewhereException catch (elsewhere) {
-      // TODO(#78): offer to remove the installed pack, once the app can remove one.
-      _say(strings.addLanguageInstalledElsewhere(elsewhere.pack.name));
+      if (!await _confirmReplace(elsewhere.pack.name, address)) return null;
+      return _install(address, joining: joining, fetch: () => widget.installer.replace(address));
     } on PackFormatTooNewException {
       _say(strings.addLanguageTooNew);
     } on LanguagePackException catch (invalid) {
@@ -122,6 +128,23 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       _say(strings.addLanguageUnreachable);
     }
     return null;
+  }
+
+  /// Asks whether to replace the installed copy of [language], which does not open, with the one at [address].
+  Future<bool> _confirmReplace(String language, Uri address) async {
+    final strings = context.strings;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(strings.addLanguageReplaceTitle(language)),
+        content: Text(strings.addLanguageReplaceBody(language, address.host)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(strings.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(strings.addLanguageReplace)),
+        ],
+      ),
+    );
+    return confirmed == true;
   }
 
   /// Joins the server [code] names under [packId] once confirmed, returning whether to open the pack: when it joined,
