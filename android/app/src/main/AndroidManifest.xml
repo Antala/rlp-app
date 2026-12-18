@@ -13,7 +13,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <!-- Recordings must not leave the phone through cloud backup. -->
     <application
-        android:label="RLP"
+        android:label="Words from Home"
         android:name="${applicationName}"
         android:allowBackup="false"
         android:fullBackupContent="false"
