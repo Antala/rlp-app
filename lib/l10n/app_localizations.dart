@@ -1207,6 +1207,12 @@ abstract class AppLocalizations {
   /// **'Replace'**
   String get addLanguageReplace;
 
+  /// No description provided for @addLanguageNotReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{server} now publishes {language}, a different language, so nothing was replaced.'**
+  String addLanguageNotReplaced(String server, String language);
+
   /// No description provided for @addLanguageReplaceOnlyFrom.
   ///
   /// In en, this message translates to:

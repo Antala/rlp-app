@@ -525,6 +525,17 @@
     }
   },
   "addLanguageReplace": "Replace",
+  "addLanguageNotReplaced": "{server} now publishes {language}, a different language, so nothing was replaced.",
+  "@addLanguageNotReplaced": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "addLanguageReplaceOnlyFrom": "{language} on this phone no longer opens. It can be replaced only from {server}, the server it has joined.",
   "@addLanguageReplaceOnlyFrom": {
     "placeholders": {

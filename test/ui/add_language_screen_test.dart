@@ -237,6 +237,21 @@ void main() {
       expect(opened, isEmpty);
     });
 
+    testWidgets('is not replaced by another language the server now publishes', (tester) async {
+      installer.replaceError = PackNotReplacedException(
+        LanguagePack.parse(karenniJson().replaceFirst('"karenni"', '"other"').replaceFirst('"Karenni"', '"Other"')),
+      );
+      await offerReplacement(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('rlp.example now publishes Other, a different language, so nothing was replaced.'),
+        findsOneWidget,
+      );
+      expect(opened, isEmpty);
+    });
+
     testWidgets('is not replaced from any other server, naming the one it has joined', (tester) async {
       installer.error = PackInstalledElsewhereException(karenniPack());
       joinedServer = Uri.parse('https://other.example');

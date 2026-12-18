@@ -667,6 +667,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addLanguageReplace => 'Replace';
 
   @override
+  String addLanguageNotReplaced(String server, String language) {
+    return '$server now publishes $language, a different language, so nothing was replaced.';
+  }
+
+  @override
   String addLanguageReplaceOnlyFrom(String language, String server) {
     return '$language on this phone no longer opens. It can be replaced only from $server, the server it has joined.';
   }

@@ -62,6 +62,17 @@ class PackInstalledElsewhereException implements Exception {
   String toString() => '${pack.name} is already installed, from another address';
 }
 
+/// A pack served in place of the one asked to be replaced.
+class PackNotReplacedException implements Exception {
+  PackNotReplacedException(this.pack);
+
+  /// The pack served.
+  final LanguagePack pack;
+
+  @override
+  String toString() => 'The address now serves ${pack.name}, not the language to replace';
+}
+
 /// Reads the address of a `pack.json` from text, failing with a [FormatException] unless it uses https.
 ///
 /// [allowLocalServer] also accepts plain http to `localhost` and `127.0.0.1`, for development builds.
@@ -123,15 +134,16 @@ class PackInstaller {
     }
   }
 
-  /// Installs the pack at [packUrl] as [install] does, in place of an installed copy of it that does not open,
+  /// Installs the pack at [packUrl] as [install] does, in place of the installed copy of [packId], which does not open,
   /// whatever address that came from, and drops any update downloaded for that copy.
   ///
-  /// The copy is kept on any failure.
-  Future<InstalledPack> replace(Uri packUrl) async {
+  /// Fails with [PackNotReplacedException] when [packUrl] serves another pack. The copy is kept on any failure.
+  Future<InstalledPack> replace(Uri packUrl, {required String packId}) async {
     final address = parsePackAddress('$packUrl', allowLocalServer: allowLocalServer);
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 30);
     try {
       final (:manifest, :pack) = await _fetchUninstalled(client, address);
+      if (pack.id != packId) throw PackNotReplacedException(pack);
       // An update for the copy would otherwise take the replacement's place at the next start.
       final update = Directory('${packs.path}/.next-${pack.id}');
       if (await update.exists()) await update.delete(recursive: true);

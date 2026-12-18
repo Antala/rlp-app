@@ -266,7 +266,7 @@ void main() {
       File('${broken.path}/$licence').writeAsStringSync('changed');
       installKarenni(Directory('${root.path}/update')).renameSync('${packs.path}/.next-karenni');
 
-      final installed = await installer().replace(server.url);
+      final installed = await installer().replace(server.url, packId: 'karenni');
 
       expect(installed.source, server.url);
       expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
@@ -278,16 +278,32 @@ void main() {
       File('${broken.path}/$licence').writeAsStringSync('changed');
       File('${broken.path}/$sourceFileName').writeAsStringSync('not json');
 
-      await installer().replace(server.url);
+      await installer().replace(server.url, packId: 'karenni');
 
       expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
+    });
+
+    test('refuses a pack other than the one it was asked to replace, and leaves both as they were', () async {
+      final broken = installKarenni(packs, source: Uri.parse('https://elsewhere.example/pack.json'));
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      installKarenni(Directory('${root.path}/update')).renameSync('${packs.path}/.next-karenni');
+
+      await expectLater(
+        installer().replace(server.url, packId: 'other'),
+        throwsA(isA<PackNotReplacedException>().having((error) => error.pack.id, 'id', 'karenni')),
+      );
+      expect(File('${broken.path}/$licence').readAsStringSync(), 'changed');
+      expect(held()..sort(), ['.next-karenni', 'karenni']);
     });
 
     test('refuses a pack whose installed copy opens, and leaves it as it was', () async {
       final elsewhere = Uri.parse('https://elsewhere.example/pack.json');
       installKarenni(packs, source: elsewhere);
 
-      await expectLater(installer().replace(server.url), throwsA(isA<PackAlreadyInstalledException>()));
+      await expectLater(
+        installer().replace(server.url, packId: 'karenni'),
+        throwsA(isA<PackAlreadyInstalledException>()),
+      );
       expect((await loadInstalledPacks(packs, library: library)).single.source, elsewhere);
     });
 
@@ -296,7 +312,7 @@ void main() {
       File('${broken.path}/$licence').writeAsStringSync('changed');
       File('${served.path}/$licence').writeAsStringSync('not as listed');
 
-      await expectLater(installer().replace(server.url), throwsA(isA<PackFileRefusedException>()));
+      await expectLater(installer().replace(server.url, packId: 'karenni'), throwsA(isA<PackFileRefusedException>()));
       expect(File('${broken.path}/$licence').readAsStringSync(), 'changed');
       expect(held(), ['karenni']);
     });

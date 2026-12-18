@@ -109,9 +109,10 @@ void main() {
     Widget home, {
     Future<void> Function(String packId)? switchPack,
     List<String> unreadablePacks = const [],
+    SecretStore? secrets,
   }) => ServicesScope(
     services: services,
-    secrets: MemorySecretStore(),
+    secrets: secrets ?? MemorySecretStore(),
     switchPack: switchPack ?? (_) async {},
     unreadablePacks: ValueNotifier(unreadablePacks),
     child: MaterialApp(
@@ -1342,6 +1343,49 @@ void main() {
 
     expect(link.joined.single.server, Uri.parse('https://rlp.example'));
     expect(link.disposed, isFalse);
+  });
+
+  group('a copy that no longer opens, added again from settings,', () {
+    Future<void> paste(WidgetTester tester, String text, {SecretStore? secrets}) async {
+      useTallView(tester);
+      await tester.pumpWidget(app(const HomeScreen(), secrets: secrets));
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add a language'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), text);
+      await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('is offered to be replaced from the server another language has joined', (tester) async {
+      final secrets = MemorySecretStore()
+        ..values['backend_server.other'] = 'https://other.example'
+        ..values['backend_token.other'] = 'rlpd_${'a' * 43}';
+      installer.error = PackInstalledElsewhereException(
+        LanguagePack.parse(karenniJson().replaceFirst('"karenni"', '"other"').replaceFirst('"Karenni"', '"Other"')),
+      );
+      await paste(tester, 'https://other.example/v1/pack/pack.json', secrets: secrets);
+
+      expect(find.text('Replace Other?'), findsOneWidget);
+    });
+
+    testWidgets('is offered to be replaced from the server the open language has joined', (tester) async {
+      link.status.value = LinkStatus.joined;
+      link.server = Uri.parse('https://rlp.example');
+      installer.error = PackInstalledElsewhereException(karenniPack());
+      await paste(tester, 'https://rlp.example/v1/pack/pack.json');
+
+      expect(find.text('Replace Karenni?'), findsOneWidget);
+    });
+
+    testWidgets('is refused from the server when its language has joined none', (tester) async {
+      installer.error = PackInstalledElsewhereException(karenniPack());
+      await paste(tester, 'https://rlp.example/v1/pack/pack.json');
+
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(find.textContaining('only from the address it came from'), findsOneWidget);
+    });
   });
 
   testWidgets('a language that fails to open is reported and settings stay open', (tester) async {

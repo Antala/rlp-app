@@ -204,7 +204,7 @@ class FakePackInstaller implements PackInstaller {
   Object? replaceError;
 
   @override
-  Future<InstalledPack> replace(Uri packUrl) async {
+  Future<InstalledPack> replace(Uri packUrl, {required String packId}) async {
     replaced.add(packUrl);
     final error = replaceError;
     if (error != null) throw error;

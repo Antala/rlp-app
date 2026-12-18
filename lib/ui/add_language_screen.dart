@@ -124,8 +124,14 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       } else if (packAddressOn(server) != address) {
         _say(strings.addLanguageReplaceOnlyFrom(name, server.host));
       } else if (await _confirmReplace(name, address)) {
-        return _install(address, joining: joining, fetch: () => widget.installer.replace(address));
+        return _install(
+          address,
+          joining: joining,
+          fetch: () => widget.installer.replace(address, packId: elsewhere.pack.id),
+        );
       }
+    } on PackNotReplacedException catch (other) {
+      _say(strings.addLanguageNotReplaced(address.host, other.pack.name));
     } on PackFormatTooNewException {
       _say(strings.addLanguageTooNew);
     } on LanguagePackException catch (invalid) {

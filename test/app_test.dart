@@ -400,10 +400,14 @@ void main() {
       return installer;
     }
 
-    testWidgets('is offered to be replaced from the server its language has joined', (tester) async {
+    testWidgets('is replaced from the server its language has joined, and opened', (tester) async {
       join('karenni');
-      await paste(tester, 'https://karenni.example/v1/pack/pack.json');
-      expect(find.text('Replace Karenni?'), findsOneWidget);
+      final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
+      await settleUntil(tester, () => find.byType(HomeScreen).evaluate().isNotEmpty);
+
+      expect(installer.replaced, [Uri.parse('https://karenni.example/v1/pack/pack.json')]);
+      expect(ServicesScope.of(tester.element(find.byType(HomeScreen))).pack.id, 'karenni');
       await closeApp(tester);
     });
 
