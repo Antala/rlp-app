@@ -317,6 +317,7 @@ void main() {
       expect(store.validations, isEmpty);
       expect(store.checkedRecordings.single.text, 'ꤊꤢ');
       expect(store.checkedRecordings.single.textStatus, TextStatus.transcribed);
+      expect(store.recordingsToValidate('spk-00000b').map((recording) => recording.id), ['r1']);
     });
 
     test('keeps an ok given to a later correction by a checker still registered', () async {
