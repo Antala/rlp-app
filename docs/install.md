@@ -10,13 +10,13 @@ TODO: the app is not yet in Google Play or the App Store (issue Antala/rlp-app#1
 
 ### Android
 
-A developer runs this in a checkout of this repository:
+A developer with the upload key set up, as the README's Android release signing describes, runs this in a checkout of this repository:
 
 ```sh
 flutter build apk --release
 ```
 
-The file is `build/app/outputs/flutter-apk/app-release.apk`. It is signed with a development key, so it is for testing only.
+The file is `build/app/outputs/flutter-apk/app-release.apk`. Google Play signs its builds with a different key, so a phone with this build cannot update to the Play one: upload or export everything before uninstalling it.
 
 On each phone, which needs Android 7.0 or later:
 
