@@ -16,7 +16,13 @@ import 'common.dart';
 ///
 /// A join code installs the server's own pack, then joins that server under it.
 class AddLanguageScreen extends StatefulWidget {
-  const AddLanguageScreen({super.key, required this.installer, required this.join, required this.open});
+  const AddLanguageScreen({
+    super.key,
+    required this.installer,
+    required this.join,
+    required this.open,
+    required this.joinedServer,
+  });
 
   final PackInstaller installer;
 
@@ -25,6 +31,9 @@ class AddLanguageScreen extends StatefulWidget {
 
   /// Opens the pack installed or joined.
   final Future<void> Function(String packId) open;
+
+  /// The server [packId] has joined, or null when it has joined none.
+  final Future<Uri?> Function(String packId) joinedServer;
 
   @override
   State<AddLanguageScreen> createState() => _AddLanguageScreenState();
@@ -106,8 +115,17 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
       if (joining && installed.source == address) return installed.pack.id;
       _say(strings.addLanguageAlreadyInstalled(installed.pack.name, installed.source.host));
     } on PackInstalledElsewhereException catch (elsewhere) {
-      if (!await _confirmReplace(elsewhere.pack.name, address)) return null;
-      return _install(address, joining: joining, fetch: () => widget.installer.replace(address));
+      final name = elsewhere.pack.name;
+      // TODO(#78): the community decides whether a language that has joined no server, or another address than
+      // its server's, may replace a copy whose speakers heard another consent explanation.
+      final server = await widget.joinedServer(elsewhere.pack.id);
+      if (server == null) {
+        _say(strings.addLanguageReplaceNotJoined(name));
+      } else if (packAddressOn(server) != address) {
+        _say(strings.addLanguageReplaceOnlyFrom(name, server.host));
+      } else if (await _confirmReplace(name, address)) {
+        return _install(address, joining: joining, fetch: () => widget.installer.replace(address));
+      }
     } on PackFormatTooNewException {
       _say(strings.addLanguageTooNew);
     } on LanguagePackException catch (invalid) {

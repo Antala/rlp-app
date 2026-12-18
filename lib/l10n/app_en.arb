@@ -525,6 +525,25 @@
     }
   },
   "addLanguageReplace": "Replace",
+  "addLanguageReplaceOnlyFrom": "{language} on this phone no longer opens. It can be replaced only from {server}, the server it has joined.",
+  "@addLanguageReplaceOnlyFrom": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "addLanguageReplaceNotJoined": "{language} on this phone no longer opens. It can be replaced only from the address it came from.",
+  "@addLanguageReplaceNotJoined": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "consentExplanationFrom": "From {address}",
   "@consentExplanationFrom": {
     "placeholders": {

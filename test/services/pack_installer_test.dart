@@ -273,6 +273,16 @@ void main() {
       expect(held(), ['karenni']);
     });
 
+    test('installs in place of a pack that no longer opens whose address cannot be read', () async {
+      final broken = installKarenni(packs, source: server.url);
+      File('${broken.path}/$licence').writeAsStringSync('changed');
+      File('${broken.path}/$sourceFileName').writeAsStringSync('not json');
+
+      await installer().replace(server.url);
+
+      expect((await loadInstalledPacks(packs, library: library)).single.source, server.url);
+    });
+
     test('refuses a pack whose installed copy opens, and leaves it as it was', () async {
       final elsewhere = Uri.parse('https://elsewhere.example/pack.json');
       installKarenni(packs, source: elsewhere);

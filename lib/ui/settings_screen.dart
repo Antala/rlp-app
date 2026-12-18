@@ -120,10 +120,21 @@ void _addLanguage(BuildContext context) {
           await switchPack(packId);
           navigator.popUntil((route) => route.isFirst);
         },
+        joinedServer: (packId) async {
+          if (packId == services.pack.id) return _joinedServerOf(services.link);
+          final link = await BackendLink.open(secrets, packId: packId);
+          try {
+            return _joinedServerOf(link);
+          } finally {
+            link.dispose();
+          }
+        },
       ),
     ),
   );
 }
+
+Uri? _joinedServerOf(BackendLink link) => link.status.value == LinkStatus.joined ? link.server : null;
 
 class _PackChooser extends StatelessWidget {
   const _PackChooser({required this.packs, required this.selected});

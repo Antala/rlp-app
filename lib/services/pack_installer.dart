@@ -78,7 +78,10 @@ Uri parsePackAddress(String text, {bool allowLocalServer = false}) {
 }
 
 /// The address of the pack published by the server [code] joins.
-Uri packAddressOf(JoinCode code) => code.server.replace(path: '${code.server.path}/v1/pack/pack.json');
+Uri packAddressOf(JoinCode code) => packAddressOn(code.server);
+
+/// The address of the pack [server] publishes.
+Uri packAddressOn(Uri server) => server.replace(path: '${server.path}/v1/pack/pack.json');
 
 /// The id and name of a pack a server publishes.
 typedef PublishedPack = ({String id, String name});

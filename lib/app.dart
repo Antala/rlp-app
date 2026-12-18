@@ -222,6 +222,14 @@ class _AddLanguageAppState extends State<AddLanguageApp> {
           }
         },
         open: _open,
+        joinedServer: (packId) async {
+          final link = await BackendLink.open(widget.secrets, packId: packId);
+          try {
+            return link.status.value == LinkStatus.joined ? link.server : null;
+          } finally {
+            link.dispose();
+          }
+        },
       ),
     );
   }

@@ -20,6 +20,7 @@ void main() {
   late FakeBackendLink link;
   late List<String> linksOpened;
   late List<String> opened;
+  Uri? joinedServer;
 
   const code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const joinText = '{"rlp":1,"url":"https://rlp.example/base","code":"$code"}';
@@ -30,6 +31,7 @@ void main() {
     link = FakeBackendLink();
     linksOpened = [];
     opened = [];
+    joinedServer = null;
   });
 
   Future<void> showScreen(WidgetTester tester) => tester.pumpWidget(
@@ -46,6 +48,7 @@ void main() {
           await link.join(code);
         },
         open: (packId) async => opened.add(packId),
+        joinedServer: (packId) async => joinedServer,
       ),
     ),
   );
@@ -178,20 +181,40 @@ void main() {
   }
 
   group('a pack installed from another address that no longer opens', () {
-    Future<void> offerReplacement(WidgetTester tester) async {
+    final server = Uri.parse('https://rlp.example/base');
+    final serverPack = Uri.parse('https://rlp.example/base/v1/pack/pack.json');
+
+    Future<void> offerReplacement(WidgetTester tester, {String? text}) async {
       installer.error = PackInstalledElsewhereException(karenniPack());
+      joinedServer = server;
       await showScreen(tester);
-      await paste(tester, '$packUrl');
+      await paste(tester, text ?? '$serverPack');
       expect(find.text('Replace Karenni?'), findsOneWidget);
-      expect(find.textContaining('from packs.example'), findsOneWidget);
+      expect(find.textContaining('from rlp.example'), findsOneWidget);
     }
 
-    testWidgets('is replaced and opened once confirmed', (tester) async {
+    testWidgets('is replaced from the server its language has joined, and opened, once confirmed', (tester) async {
       await offerReplacement(tester);
       await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
       await tester.pumpAndSettle();
 
-      expect(installer.replaced, [packUrl]);
+      expect(installer.replaced, [serverPack]);
+      expect(opened, ['karenni']);
+    });
+
+    testWidgets('is replaced from the join code of the server it has joined, which is not joined again', (
+      tester,
+    ) async {
+      link.status.value = LinkStatus.joined;
+      link.server = server;
+      await offerReplacement(tester, text: joinText);
+      await tester.tap(find.widgetWithText(FilledButton, 'Replace'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Join'));
+      await tester.pumpAndSettle();
+
+      expect(installer.replaced, [serverPack]);
+      expect(link.joined, isEmpty);
       expect(opened, ['karenni']);
     });
 
@@ -211,6 +234,29 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('nothing was kept'), findsOneWidget);
+      expect(opened, isEmpty);
+    });
+
+    testWidgets('is not replaced from any other server, naming the one it has joined', (tester) async {
+      installer.error = PackInstalledElsewhereException(karenniPack());
+      joinedServer = Uri.parse('https://other.example');
+      await showScreen(tester);
+      await paste(tester, '$serverPack');
+
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(find.textContaining('only from other.example'), findsOneWidget);
+      expect(installer.replaced, isEmpty);
+      expect(opened, isEmpty);
+    });
+
+    testWidgets('is not replaced when its language has joined no server', (tester) async {
+      installer.error = PackInstalledElsewhereException(karenniPack());
+      await showScreen(tester);
+      await paste(tester, '$serverPack');
+
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(find.textContaining('only from the address it came from'), findsOneWidget);
+      expect(installer.replaced, isEmpty);
       expect(opened, isEmpty);
     });
   });
