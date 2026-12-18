@@ -37,6 +37,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           else
             Text(services.pack.name, style: theme.textTheme.bodyLarge),
           const SizedBox(height: 8),
+          // TODO(#78): offer to remove a language once the community decides what happens to its recordings and join.
           OutlinedButton.icon(
             icon: const Icon(Icons.add),
             label: Text(strings.addLanguageTitle),

@@ -132,6 +132,7 @@ class _AddLanguageScreenState extends State<AddLanguageScreen> {
 
   /// Asks whether to replace the installed copy of [language], which does not open, with the one at [address].
   Future<bool> _confirmReplace(String language, Uri address) async {
+    if (!mounted) return false;
     final strings = context.strings;
     final confirmed = await showDialog<bool>(
       context: context,
