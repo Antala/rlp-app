@@ -6,7 +6,7 @@
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
-	<!-- What a joined phone uploads to its community's server, for speakers who agreed to training or sharing. Other purposes: training speech and translation tools. -->
+	<!-- Declare what a joined phone uploads to its community's server: the phone's access token, and the speakers who agreed to training or sharing. The Other purpose is training speech and translation tools. -->
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
 		<dict>
@@ -45,6 +45,7 @@
 			<key>NSPrivacyCollectedDataTypePurposes</key>
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+				<string>NSPrivacyCollectedDataTypePurposeOther</string>
 			</array>
 		</dict>
 		<dict>
