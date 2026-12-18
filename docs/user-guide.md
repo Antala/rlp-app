@@ -186,7 +186,7 @@ The withdrawn speaker stays in the list as "Withdrawn", so their number is never
 
 - **Script:** the writing system for text in the language. For Karenni it is Kayah Li, Latin or Myanmar.
 - **Country:** where you are. Some phrases only make sense in one country, so they appear only when that country is chosen.
-- **Language:** the language in use. With more than one installed, choose it here. **Add a language** installs another, as [Add a language](#add-a-language) explains.
+- **Language:** the language in use. With more than one installed, choose it here. **Add a language** installs another, as [Add a language](#add-a-language) explains. **Download language updates on mobile data** lets new versions of a language download on mobile data too; it is off at first.
 
 ### Where the explanation came from
 
@@ -248,7 +248,9 @@ The phone checks every file it downloads, and keeps nothing of a language that d
 
 A language on the phone that still opens is not replaced. If its copy is damaged, adding it again from the address it came from replaces it, as long as the phone can still read that address. A damaged copy can also be replaced from the server the language has joined, by its join code or its language link, after the phone asks first. Any other address is refused. Its recordings stay on the phone.
 
-When the community changes a language, the phone gets the new version by itself, only from the address the language came from. It downloads it when the app starts with the phone online, and puts it in place the next time the app starts, saying, for example, "Karenni was updated to version 2026-12-20". Recordings are kept, even of a phrase the new version leaves out, and each speaker keeps the consent explanation they heard.
+When the community changes a language, the phone gets the new version by itself, only from the address the language came from. It downloads it when the app starts with the phone on Wi-Fi, and puts it in place the next time the app starts, saying, for example, "Karenni was updated to version 2026-12-20". Recordings are kept, even of a phrase the new version leaves out, and each speaker keeps the consent explanation they heard.
+
+On mobile data, in Low Data Mode, or on a hotspot or Wi-Fi the phone knows to have a data limit, the phone waits for other Wi-Fi before downloading a new version. To download on mobile data too, turn on **Download language updates on mobile data** in Settings, Language. Adding a language and downloading a speech model work on any network.
 
 ## Uploads
 

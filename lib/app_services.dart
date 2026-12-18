@@ -218,6 +218,14 @@ class AppServices {
     await _settings.save(settingsFile);
   }
 
+  /// Whether language updates may download on a metered network, such as mobile data.
+  bool get updateOnMobileData => _settings.updateOnMobileData;
+
+  Future<void> chooseUpdateOnMobileData(bool allowed) async {
+    _settings = _settings.copyWith(updateOnMobileData: allowed);
+    await _settings.save(settingsFile);
+  }
+
   /// Remembers [id] as the pack to open at the next start.
   Future<void> rememberPack(String id) async {
     _settings = _settings.copyWith(packId: id);

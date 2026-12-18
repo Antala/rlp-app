@@ -43,6 +43,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
             label: Text(strings.addLanguageTitle),
             onPressed: () => _addLanguage(context),
           ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(strings.updateOnMobileData),
+            subtitle: Text(strings.updateOnMobileDataHint),
+            value: services.updateOnMobileData,
+            onChanged: (allowed) async {
+              await services.chooseUpdateOnMobileData(allowed);
+              if (!mounted) return;
+              setState(() {});
+            },
+          ),
           const SizedBox(height: 24),
           Text(strings.scriptHeading, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),

@@ -525,6 +525,8 @@
     }
   },
   "addLanguageReplace": "Replace",
+  "updateOnMobileData": "Download language updates on mobile data",
+  "updateOnMobileDataHint": "When off, new versions of a language download only on Wi-Fi without a data limit.",
   "addLanguageNotReplaced": "{server} now publishes {language}, a different language, so nothing was replaced.",
   "@addLanguageNotReplaced": {
     "placeholders": {

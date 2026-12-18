@@ -1207,6 +1207,18 @@ abstract class AppLocalizations {
   /// **'Replace'**
   String get addLanguageReplace;
 
+  /// No description provided for @updateOnMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download language updates on mobile data'**
+  String get updateOnMobileData;
+
+  /// No description provided for @updateOnMobileDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, new versions of a language download only on Wi-Fi without a data limit.'**
+  String get updateOnMobileDataHint;
+
   /// No description provided for @addLanguageNotReplaced.
   ///
   /// In en, this message translates to:

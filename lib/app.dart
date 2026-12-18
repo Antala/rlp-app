@@ -9,6 +9,7 @@ import 'data/installed_packs.dart';
 import 'data/serial_queue.dart';
 import 'l10n/app_localizations.dart';
 import 'services/background_uploads.dart';
+import 'services/network_cost.dart';
 import 'services/pack_installer.dart';
 import 'ui/add_language_screen.dart';
 import 'ui/common.dart';
@@ -22,7 +23,11 @@ class RlpApp extends StatefulWidget {
     this.secrets = const KeychainSecretStore(),
     this.load = AppServices.load,
     this.updated = const [],
+    this.metered = isNetworkMetered,
   });
+
+  /// Whether the phone's network is metered, so that updates wait for another unless allowed.
+  final Future<bool> Function() metered;
 
   final AppServices services;
 
@@ -60,8 +65,10 @@ class _RlpAppState extends State<RlpApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_checkForUpdates()));
   }
 
-  /// Downloads any update to an installed pack, to take its place at the next start.
+  /// Downloads any update to an installed pack, to take its place at the next start, unless the network is metered
+  /// and the volunteer has not allowed mobile data.
   Future<void> _checkForUpdates() async {
+    if (!_services.updateOnMobileData && await widget.metered()) return;
     try {
       await _services.installer.updateInstalled();
     } on Exception {

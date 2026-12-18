@@ -667,6 +667,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addLanguageReplace => 'Replace';
 
   @override
+  String get updateOnMobileData => 'Download language updates on mobile data';
+
+  @override
+  String get updateOnMobileDataHint =>
+      'When off, new versions of a language download only on Wi-Fi without a data limit.';
+
+  @override
   String addLanguageNotReplaced(String server, String language) {
     return '$server now publishes $language, a different language, so nothing was replaced.';
   }
