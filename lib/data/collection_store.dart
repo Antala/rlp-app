@@ -187,9 +187,10 @@ class CollectionStore {
     await _deleteIfPresent(consentAudioFile(speakerId));
   }
 
-  /// Drops recordings whose speaker is withdrawn or unknown, and every
-  /// validation touching them or made by such a speaker. Returns the ids of
-  /// the dropped recordings.
+  /// Drops recordings whose speaker is withdrawn or unknown, every
+  /// validation touching them or made by such a speaker, and every ok given
+  /// to a correction that speaker made. Returns the ids of the dropped
+  /// recordings.
   Future<Set<String>> _dropWithdrawnContributions() async {
     final current = {
       for (final speaker in _speakers)
@@ -200,9 +201,13 @@ class CollectionStore {
         if (!current.contains(recording.speaker)) recording.id,
     };
     final validationCount = _validations.length;
+    final dropped = _oksOfDroppedCorrections(current);
     _recordings.removeWhere((recording) => removed.contains(recording.id));
     _validations.removeWhere(
-      (validation) => !current.contains(validation.validator) || removed.contains(validation.recording),
+      (validation) =>
+          !current.contains(validation.validator) ||
+          removed.contains(validation.recording) ||
+          dropped.contains(validation),
     );
     if (removed.isEmpty && _validations.length == validationCount) {
       return removed;
@@ -210,6 +215,26 @@ class CollectionStore {
     await _saveRecordings(_recordings);
     await _saveValidations(_validations);
     return removed;
+  }
+
+  /// The oks that confirm a correction by a checker not in [current]: each ok
+  /// after such a correction, up to the next correction by a current checker.
+  Set<Validation> _oksOfDroppedCorrections(Set<String> current) {
+    final confirming = <String>{};
+    final oks = <Validation>{};
+    for (final validation in _validations) {
+      final correction = validation.correctedText?.trim().isNotEmpty ?? false;
+      if (correction) {
+        if (current.contains(validation.validator)) {
+          confirming.remove(validation.recording);
+        } else {
+          confirming.add(validation.recording);
+        }
+      } else if (validation.verdict == Verdict.ok && confirming.contains(validation.recording)) {
+        oks.add(validation);
+      }
+    }
+    return oks;
   }
 
   /// Deletes audio and consent audio the lists do not refer to, and list

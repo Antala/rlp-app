@@ -304,6 +304,40 @@ void main() {
       }
     });
 
+    test('takes with them the oks given to their correction', () async {
+      await store.registerSpeaker(speaker('spk-00000c'));
+      await store.addValidation(
+        const Validation(recording: 'r1', validator: 'spk-00000c', verdict: Verdict.bad, correctedText: 'ꤊꤢꤧ'),
+      );
+      await store.addValidation(
+        const Validation(recording: 'r1', validator: 'spk-00000b', verdict: Verdict.ok, correctedText: null),
+      );
+      await store.withdraw('spk-00000c');
+
+      expect(store.validations, isEmpty);
+      expect(store.checkedRecordings.single.text, 'ꤊꤢ');
+      expect(store.checkedRecordings.single.textStatus, TextStatus.transcribed);
+    });
+
+    test('keeps an ok given to a later correction by a checker still registered', () async {
+      await store.registerSpeaker(speaker('spk-00000c'));
+      await store.registerSpeaker(speaker('spk-00000d'));
+      const kept = [
+        Validation(recording: 'r1', validator: 'spk-00000d', verdict: Verdict.bad, correctedText: 'ꤋꤢ'),
+        Validation(recording: 'r1', validator: 'spk-00000b', verdict: Verdict.ok, correctedText: null),
+      ];
+      await store.addValidation(
+        const Validation(recording: 'r1', validator: 'spk-00000c', verdict: Verdict.bad, correctedText: 'ꤊꤢꤧ'),
+      );
+      for (final validation in kept) {
+        await store.addValidation(validation);
+      }
+      await store.withdraw('spk-00000c');
+
+      expect(store.validations, kept);
+      expect(store.checkedRecordings.single.text, 'ꤋꤢ');
+    });
+
     test('leaves no ok of theirs in the recording', () async {
       await store.addValidation(
         const Validation(recording: 'r1', validator: 'spk-00000b', verdict: Verdict.ok, correctedText: null),
