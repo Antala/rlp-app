@@ -10,6 +10,7 @@ import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
 import 'package:rlp_app/data/installed_packs.dart';
+import 'package:rlp_app/services/pack_installer.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/language_pack.dart';
@@ -387,6 +388,31 @@ void main() {
     expect(installer.requested, [Uri.parse('https://rlp.example/v1/pack/pack.json')]);
     expect(find.text('Join rlp.example?'), findsOneWidget);
     await closeApp(tester);
+  });
+
+  group('with no language open, a copy that no longer opens', () {
+    Future<FakePackInstaller> paste(WidgetTester tester, String text) async {
+      final installer = FakePackInstaller()..error = PackInstalledElsewhereException(karenniPack());
+      await tester.pumpWidget(AddLanguageApp(installer: installer, secrets: secrets, load: load));
+      await tester.enterText(find.byType(TextField), text);
+      await tester.tap(find.widgetWithText(FilledButton, 'Add'));
+      await tester.pumpAndSettle();
+      return installer;
+    }
+
+    testWidgets('is offered to be replaced from the server its language has joined', (tester) async {
+      join('karenni');
+      await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      expect(find.text('Replace Karenni?'), findsOneWidget);
+      await closeApp(tester);
+    });
+
+    testWidgets('is not offered to be replaced when its language has joined no server', (tester) async {
+      final installer = await paste(tester, 'https://karenni.example/v1/pack/pack.json');
+      expect(find.text('Replace Karenni?'), findsNothing);
+      expect(installer.replaced, isEmpty);
+      await closeApp(tester);
+    });
   });
 
   testWidgets('a joined pack whose recordings cannot be read is named to the screens', (tester) async {
