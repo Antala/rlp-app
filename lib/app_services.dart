@@ -13,6 +13,7 @@ import 'data/installed_packs.dart';
 import 'data/speaker_picture_store.dart';
 import 'data/sync_ledger.dart';
 import 'domain/calendar_date.dart';
+import 'domain/consent_policy.dart';
 import 'domain/language_pack.dart';
 import 'domain/picture_library.dart';
 import 'domain/speaker.dart';
@@ -140,6 +141,11 @@ class AppServices {
     } on FileSystemException {
       // The next start-up keeps the pictures.
     }
+    try {
+      await services.forgetUnallowedSpeakers();
+    } on FileSystemException {
+      // Record and Check forget them when opened.
+    }
     return services;
   }
 
@@ -232,6 +238,42 @@ class AppServices {
     await _settings.save(settingsFile);
   }
 
+  /// The speaker last chosen to record in the open pack, or null when none was or [mayRecord] no longer allows them.
+  Speaker? get rememberedRecorder => _allowed(_settings.recorders[pack.id], mayRecord);
+
+  /// The speaker last chosen to check in the open pack, or null when none was or [mayCheck] no longer allows them.
+  Speaker? get rememberedChecker => _allowed(_settings.checkers[pack.id], mayCheck);
+
+  /// Remembers [speakerId] as the speaker last chosen to record in the open pack.
+  Future<void> rememberRecorder(String speakerId) async {
+    _settings = _settings.copyWith(recorders: {..._settings.recorders, pack.id: speakerId});
+    await _settings.save(settingsFile);
+  }
+
+  /// Remembers [speakerId] as the speaker last chosen to check in the open pack.
+  Future<void> rememberChecker(String speakerId) async {
+    _settings = _settings.copyWith(checkers: {..._settings.checkers, pack.id: speakerId});
+    await _settings.save(settingsFile);
+  }
+
+  /// Forgets the open pack's remembered speaker and checker where [mayRecord] or [mayCheck] no longer allows them.
+  Future<void> forgetUnallowedSpeakers() async {
+    final recorders = {..._settings.recorders};
+    final checkers = {..._settings.checkers};
+    if (rememberedRecorder == null) recorders.remove(pack.id);
+    if (rememberedChecker == null) checkers.remove(pack.id);
+    if (recorders.length == _settings.recorders.length && checkers.length == _settings.checkers.length) return;
+
+    _settings = _settings.copyWith(recorders: recorders, checkers: checkers);
+    await _settings.save(settingsFile);
+  }
+
+  Speaker? _allowed(String? speakerId, bool Function(Speaker?) allows) {
+    if (speakerId == null) return null;
+    final speaker = store.speaker(speakerId);
+    return allows(speaker) ? speaker : null;
+  }
+
   /// The first installed model, with the transcriber that runs it, or null.
   ({AsrModelInfo model, Transcriber transcriber})? get installedTranscriber {
     for (final model in pack.asrModels) {
@@ -274,9 +316,12 @@ class AppServices {
     }
   }
 
-  /// Withdraws [speakerId] on the phone, as [withdrawOnPhone] does.
-  Future<void> withdraw(String speakerId) =>
-      withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
+  /// Withdraws [speakerId] on the phone, as [withdrawOnPhone] does, and forgets them as the speaker or checker
+  /// last chosen.
+  Future<void> withdraw(String speakerId) async {
+    await withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
+    await forgetUnallowedSpeakers();
+  }
 
   /// Writes an export zip and hands it to the share sheet, deleting it once
   /// the sheet closes, whether or not it was shared.

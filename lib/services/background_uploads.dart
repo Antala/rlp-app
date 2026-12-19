@@ -58,6 +58,7 @@ class BackgroundUploads {
         unreadable.add(packId);
         continue;
       }
+      // A speaker withdrawn here stays in settings.json until this pack opens, as the open language owns that file.
       Future<void> withdraw(String speakerId) =>
           withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
       uploaders.add(Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect)..start());

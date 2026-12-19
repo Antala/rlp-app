@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +25,31 @@ void main() {
     expect(settings.updateOnMobileData, isTrue);
     expect(settings.script, 'Latn');
     expect(settings.region, 'AU');
+  });
+
+  test('reads back the speaker and checker remembered for each pack', () async {
+    final file = File('${root.path}/settings.json');
+    await const AppSettings(
+      recorders: {'karenni': 'spk-0a1b2c', 'madeup': 'spk-3d4e5f'},
+      checkers: {'karenni': 'spk-6a7b8c'},
+    ).save(file);
+    final settings = await AppSettings.load(file);
+    expect(settings.recorders, {'karenni': 'spk-0a1b2c', 'madeup': 'spk-3d4e5f'});
+    expect(settings.checkers, {'karenni': 'spk-6a7b8c'});
+  });
+
+  test('keeps only the speaker number for each remembered choice', () async {
+    final file = File('${root.path}/settings.json');
+    await const AppSettings(packId: 'karenni', recorders: {'karenni': 'spk-0a1b2c'}).save(file);
+    final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    expect(json['recorders'], {'karenni': 'spk-0a1b2c'});
+    expect(json['checkers'], isEmpty);
+  });
+
+  test('remembers no speaker before one is chosen', () async {
+    final settings = await AppSettings.load(File('${root.path}/settings.json'));
+    expect(settings.recorders, isEmpty);
+    expect(settings.checkers, isEmpty);
   });
 
   test('ignores a damaged file', () async {
