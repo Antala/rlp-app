@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../domain/consent_policy.dart';
@@ -57,9 +59,11 @@ class _ValidateQueueState extends State<_ValidateQueue> {
   }
 
   Future<void> _judge(Recording recording, Verdict verdict) async {
+    final services = context.services;
     final corrected = _correction.text.trim();
     setState(() => _saving = true);
-    await context.services.store.addValidation(
+    unawaited(services.player.stop());
+    await services.store.addValidation(
       Validation(
         recording: recording.id,
         validator: widget.validator.id,
@@ -105,7 +109,9 @@ class _ValidateQueueState extends State<_ValidateQueue> {
                 if (recording.english != null)
                   Text(recording.english!, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
                 const SizedBox(height: 16),
-                Center(child: PlayButton(path: services.store.audioFile(recording.id).path, size: 72)),
+                Center(
+                  child: PlayButton(path: services.store.audioFile(recording.id).path, size: 72, playOnShow: true),
+                ),
                 const SizedBox(height: 16),
                 if (recording.text.isNotEmpty)
                   ScriptText(recording.text, script: recording.script, style: theme.textTheme.headlineMedium),

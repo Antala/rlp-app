@@ -94,6 +94,7 @@ void main() {
       settings: const AppSettings(),
       link: link = FakeBackendLink(),
       recorder: recorder = SilentRecorder(),
+      player: PathPlayer(),
       sharer: sharer = CopyingSharer(Directory('${root.path}/temporary')),
       connect: (credentials) {
         connections++;
@@ -2198,6 +2199,145 @@ void main() {
       );
       expect(reopened!.chosen[changed], rooster);
       semantics.dispose();
+    });
+  });
+
+  group('Playing', () {
+    late HeldPlayer player;
+
+    setUp(() {
+      player = HeldPlayer();
+      services = AppServices(
+        packs: services.packs,
+        installed: services.installed,
+        installer: installer,
+        store: services.store,
+        ledger: services.ledger,
+        pictures: services.pictures,
+        models: services.models,
+        scratch: services.scratch,
+        settingsFile: services.settingsFile,
+        settings: const AppSettings(),
+        link: link,
+        recorder: recorder,
+        player: player,
+      );
+    });
+
+    String audioOf(String id) => services.store.audioFile(id).path;
+
+    Future<void> judge(WidgetTester tester, String verdict) async {
+      await tester.runAsync(() async {
+        await tester.tap(find.widgetWithText(FilledButton, verdict));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      });
+      await tester.pump();
+      await tester.pump();
+    }
+
+    Future<void> openCheck(WidgetTester tester) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb'));
+      await addRecording(tester, recording('r1', 'spk-aaaaaa', text: 'ꤊꤢ'));
+      await addRecording(tester, recording('r2', 'spk-aaaaaa', text: 'ꤊꤢꤧ'));
+      await addRecording(tester, recording('r3', 'spk-aaaaaa', text: 'ꤊ'));
+      await openOverBlank(tester, const ValidateStartScreen());
+      await tester.tap(find.text('spk-bbbbbb'));
+      await tester.pump();
+      await tester.pump();
+    }
+
+    testWidgets('a clip stops when its screen is closed', (tester) async {
+      await openOverBlank(tester, Scaffold(body: PlayButton(path: '/made-up.wav')));
+      await tester.tap(find.byTooltip('Play'));
+      await tester.pump();
+      expect(player.isPlaying, isTrue);
+
+      navigator(tester).pop();
+      await tester.pumpAndSettle();
+      expect(player.isPlaying, isFalse);
+    });
+
+    testWidgets('a clip plays on when its button scrolls out of view', (tester) async {
+      await tester.pumpWidget(
+        app(
+          Scaffold(
+            body: ListView(
+              children: [
+                PlayButton(path: '/made-up.wav'),
+                for (var row = 0; row < 40; row++) SizedBox(height: 100, child: Text('row $row')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byTooltip('Play'));
+      await tester.pump();
+
+      await tester.drag(find.byType(ListView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(find.byType(PlayButton), findsNothing);
+      expect(player.isPlaying, isTrue);
+    });
+
+    testWidgets('checking plays the first recording without a tap, showing Stop while it plays', (tester) async {
+      await openCheck(tester);
+
+      expect(player.played, [audioOf('r1')]);
+      expect(find.byTooltip('Stop'), findsOneWidget);
+    });
+
+    testWidgets('after Good, and after Bad, checking plays the next recording without a tap', (tester) async {
+      await openCheck(tester);
+
+      await judge(tester, 'Good');
+      expect(player.played, [audioOf('r1'), audioOf('r2')]);
+      expect(player.isPlaying, isTrue);
+
+      await judge(tester, 'Bad');
+      expect(player.played, [audioOf('r1'), audioOf('r2'), audioOf('r3')]);
+      expect(player.isPlaying, isTrue);
+    });
+
+    testWidgets('judging the last recording while it plays stops it', (tester) async {
+      await openCheck(tester);
+      await judge(tester, 'Good');
+      await judge(tester, 'Good');
+      expect(player.isPlaying, isTrue);
+
+      await judge(tester, 'Good');
+      expect(find.text('Nothing to check.'), findsOneWidget);
+      expect(player.isPlaying, isFalse);
+    });
+
+    testWidgets('tapping Play after a recording has played plays it again', (tester) async {
+      await openCheck(tester);
+      player.finish();
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Play'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Play'));
+      await tester.pump();
+
+      expect(player.played, [audioOf('r1'), audioOf('r1')]);
+      expect(find.byTooltip('Stop'), findsOneWidget);
+    });
+
+    testWidgets('leaving checking while a recording plays stops it', (tester) async {
+      await openCheck(tester);
+      expect(player.isPlaying, isTrue);
+
+      navigator(tester).pop();
+      await tester.pumpAndSettle();
+
+      expect(player.isPlaying, isFalse);
+    });
+
+    testWidgets('a play button plays nothing until tapped', (tester) async {
+      await tester.pumpWidget(app(Scaffold(body: PlayButton(path: '/made-up.wav'))));
+      await tester.pump();
+      expect(player.played, isEmpty);
+      expect(find.byTooltip('Play'), findsOneWidget);
     });
   });
 }

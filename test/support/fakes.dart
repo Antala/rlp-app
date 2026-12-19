@@ -231,3 +231,36 @@ class PathPlayer implements ClipPlayer {
   @override
   Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
+
+/// A player whose clip plays until it is stopped or [finish] ends it, and
+/// which records the paths it is asked to play.
+class HeldPlayer implements ClipPlayer {
+  final played = <String>[];
+  Completer<void>? _clip;
+
+  bool get isPlaying => _clip != null;
+
+  @override
+  Future<void> play(String path) {
+    _end();
+    played.add(path);
+    return (_clip = Completer<void>()).future;
+  }
+
+  /// Ends the clip as if it had played to the end.
+  void finish() => _end();
+
+  @override
+  Future<void> stop() async => _end();
+
+  void _end() {
+    _clip?.complete();
+    _clip = null;
+  }
+
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}

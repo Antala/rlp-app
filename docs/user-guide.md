@@ -164,7 +164,7 @@ The speaker talks about anything they like. Record, type what they said if you c
 A speaker who agreed to training or sharing listens to recordings made by other people, and says whether they are good. Speakers who agreed only to the phrasebook are not listed, because their checks would never leave the phone.
 
 1. Open **Check** and tap the number of the person checking.
-2. Tap play to listen.
+2. Listen. Each recording plays as soon as it appears. Tap play to hear it again, or stop to cut it short.
 3. If the text is wrong or missing, type the correct text. This is optional.
 4. Tap **Good** or **Bad**. The next recording appears.
 

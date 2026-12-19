@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -162,17 +164,41 @@ class BigTile extends StatelessWidget {
 
 /// Plays one file through the shared player, showing stop while it plays.
 class PlayButton extends StatefulWidget {
-  PlayButton({super.key, required String path, this.size = 48}) : _play = ((player) => player.play(path));
+  PlayButton({super.key, required String path, this.size = 48, this.playOnShow = false})
+    : _play = ((player) => player.play(path));
 
   final Future<void> Function(ClipPlayer player) _play;
   final double size;
+
+  /// Whether the clip plays as soon as the button is first shown, without a tap.
+  final bool playOnShow;
 
   @override
   State<PlayButton> createState() => _PlayButtonState();
 }
 
 class _PlayButtonState extends State<PlayButton> {
-  var _playing = false;
+  /// The player this button's clip is playing on; null when it is not playing.
+  ClipPlayer? _playingOn;
+
+  bool get _playing => _playingOn != null;
+
+  ModalRoute<Object?>? _route;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.playOnShow) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_toggle());
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _route = ModalRoute.of(context);
+  }
 
   Future<void> _toggle() async {
     final player = context.services.player;
@@ -180,14 +206,21 @@ class _PlayButtonState extends State<PlayButton> {
       await player.stop();
       return;
     }
-    setState(() => _playing = true);
+    setState(() => _playingOn = player);
     try {
       await widget._play(player);
     } finally {
       if (mounted) {
-        setState(() => _playing = false);
+        setState(() => _playingOn = null);
       }
     }
+  }
+
+  @override
+  void dispose() {
+    // Stop the clip once its screen has closed, but not when the button only scrolls out of view.
+    if (_route?.isActive != true) unawaited(_playingOn?.stop());
+    super.dispose();
   }
 
   @override
