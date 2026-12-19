@@ -38,7 +38,7 @@ Below them, once this language has joined a server, a line says whether its reco
 
 They are kept off home only so that home stays simple. Nothing is locked: the app has no accounts or codes, and anyone holding the phone can open them.
 
-The back arrow at the top left of every screen returns you here.
+The back arrow at the top left of every screen returns you to the screen before it.
 
 ## Find a phrase in the Phrasebook
 

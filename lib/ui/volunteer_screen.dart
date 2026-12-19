@@ -6,7 +6,7 @@ import 'settings_screen.dart';
 import 'speakers_screen.dart';
 import 'uploads_screen.dart';
 
-/// Lists the volunteers' tools, kept off home so that it stays simple; nothing here is locked.
+/// Lists the volunteers' tools. Nothing here is locked.
 class VolunteerScreen extends StatelessWidget {
   const VolunteerScreen({super.key});
 
