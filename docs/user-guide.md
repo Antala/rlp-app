@@ -172,7 +172,7 @@ A speaker who agreed to training or sharing listens to recordings made by other 
 
 Check remembers the last person who checked in each language, as Record does, and starts with them chosen. To change who is checking, tap their number at the top right. Someone who has withdrawn, or who can no longer check, is forgotten, and Check asks again.
 
-The number at the top right shows how many recordings are left. Nobody checks their own recordings. Only recordings from speakers who agreed to training appear here.
+The number beside the clipboard icon, below the checker's number, shows how many recordings are left. Nobody checks their own recordings. Only recordings from speakers who agreed to training appear here.
 
 ## Speakers and withdrawal
 
