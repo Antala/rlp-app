@@ -58,9 +58,7 @@ class BackgroundUploads {
         unreadable.add(packId);
         continue;
       }
-      // TODO(follow-up to Antala/rlp-app#98, issue to raise): forget the speaker in settings.json at once, once
-      // one writer owns that file; until then the open language's AppServices would overwrite the change, so it
-      // waits for this pack to open.
+      // A speaker withdrawn here stays in settings.json until this pack opens, as the open language owns that file.
       Future<void> withdraw(String speakerId) =>
           withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
       uploaders.add(Uploader(store: store, ledger: ledger, link: link, withdraw: withdraw, connect: connect)..start());
