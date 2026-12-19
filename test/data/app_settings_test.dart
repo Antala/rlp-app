@@ -27,28 +27,36 @@ void main() {
     expect(settings.region, 'AU');
   });
 
-  test('reads back the speaker and checker remembered for each pack', () async {
+  test('reads back the checker remembered for each pack', () async {
     final file = File('${root.path}/settings.json');
-    await const AppSettings(
-      recorders: {'karenni': 'spk-0a1b2c', 'madeup': 'spk-3d4e5f'},
-      checkers: {'karenni': 'spk-6a7b8c'},
-    ).save(file);
+    await const AppSettings(checkers: {'karenni': 'spk-6a7b8c', 'madeup': 'spk-3d4e5f'}).save(file);
     final settings = await AppSettings.load(file);
-    expect(settings.recorders, {'karenni': 'spk-0a1b2c', 'madeup': 'spk-3d4e5f'});
-    expect(settings.checkers, {'karenni': 'spk-6a7b8c'});
+    expect(settings.checkers, {'karenni': 'spk-6a7b8c', 'madeup': 'spk-3d4e5f'});
   });
 
-  test('keeps only the speaker number for each remembered choice', () async {
+  test('keeps only the speaker number for each remembered checker', () async {
     final file = File('${root.path}/settings.json');
-    await const AppSettings(packId: 'karenni', recorders: {'karenni': 'spk-0a1b2c'}).save(file);
+    await const AppSettings(packId: 'karenni', checkers: {'karenni': 'spk-0a1b2c'}).save(file);
     final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-    expect(json['recorders'], {'karenni': 'spk-0a1b2c'});
-    expect(json['checkers'], isEmpty);
+    expect(json['checkers'], {'karenni': 'spk-0a1b2c'});
   });
 
-  test('remembers no speaker before one is chosen', () async {
+  test('holds no speaker chosen to record, and drops one a file names', () async {
+    final file = File('${root.path}/settings.json')
+      ..writeAsStringSync(
+        jsonEncode({
+          'pack': 'karenni',
+          'recorders': {'karenni': 'spk-0a1b2c'},
+        }),
+      );
+    await (await AppSettings.load(file)).save(file);
+    final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    expect(json.keys, unorderedEquals(['pack', 'script', 'region', 'update_on_mobile_data', 'checkers']));
+    expect(file.readAsStringSync(), isNot(contains('spk-0a1b2c')));
+  });
+
+  test('remembers no checker before one is chosen', () async {
     final settings = await AppSettings.load(File('${root.path}/settings.json'));
-    expect(settings.recorders, isEmpty);
     expect(settings.checkers, isEmpty);
   });
 

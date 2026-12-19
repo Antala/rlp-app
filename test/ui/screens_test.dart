@@ -286,7 +286,7 @@ void main() {
     expect(services.region.value, 'AU');
     expect((await tester.runAsync(() => AppSettings.load(services.settingsFile)))!.region, 'AU');
 
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-00aa11'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-00aa11'), onChangeSpeaker: () {})));
     await tester.pumpAndSettle();
     await tester.dragUntilVisible(find.text('Ring the test line AU'), find.byType(ListView), const Offset(0, -3000));
     expect(find.text('Ring the test line NZ'), findsNothing);
@@ -335,7 +335,7 @@ void main() {
     for (final screen in [
       const PhrasebookScreen(),
       const PointScreen(),
-      PromptPickerScreen(speaker: speaker('spk-00aa11')),
+      PromptPickerScreen(speaker: speaker('spk-00aa11'), onChangeSpeaker: () {}),
     ]) {
       await tester.pumpWidget(app(screen));
       expect(find.text('Nothing matches'), findsNothing);
@@ -355,7 +355,7 @@ void main() {
   });
 
   testWidgets('the record list searches and filters by topic', (tester) async {
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-00aa11'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-00aa11'), onChangeSpeaker: () {})));
     await tester.enterText(find.byType(SearchBar), 'child sick');
     await tester.pump();
     expect(find.text('My child is sick'), findsOneWidget);
@@ -776,7 +776,7 @@ void main() {
     await addRecording(tester, recording('r1', 'spk-aaaaaa'));
     await addRecording(tester, recording('r2', 'spk-aaaaaa'));
     await addRecording(tester, recording('r3', 'spk-bbbbbb').copyWith(promptId: 'need-ambulance'));
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
 
     expect(find.text('1 of 653 items recorded'), findsOneWidget);
     expect(tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value, 1 / 653);
@@ -789,9 +789,9 @@ void main() {
     await addRecording(tester, recording('r2', 'spk-bbbbbb'));
     await tester.runAsync(() => services.store.withdraw('spk-aaaaaa'));
 
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     expect(find.text('0 of 653 items recorded'), findsOneWidget);
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-bbbbbb'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-bbbbbb'), onChangeSpeaker: () {})));
     expect(find.text('1 of 653 items recorded'), findsOneWidget);
   });
 
@@ -802,7 +802,7 @@ void main() {
     for (final (index, id) in ids.indexed) {
       await addRecording(tester, recording('r$index', 'spk-aaaaaa').copyWith(promptId: id));
     }
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     expect(find.text('9 of 653 items recorded'), findsOneWidget);
     await tester.enterText(find.byType(SearchBar), 'need ambulance');
     await tester.pump();
@@ -893,7 +893,7 @@ void main() {
     for (final (index, prompt) in prompts.where((prompt) => prompt.id != 'need-ambulance').indexed) {
       await addRecording(tester, recording('a$index', 'spk-aaaaaa').copyWith(promptId: prompt.id));
     }
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.enterText(find.byType(SearchBar), 'need ambulance');
     await tester.pump();
     await tester.tap(find.text('I need an ambulance'));
@@ -941,7 +941,7 @@ void main() {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
     await addRecording(tester, recording('r1', 'spk-aaaaaa').copyWith(promptId: 'good-evening'));
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.tap(find.text('Good morning'));
     await tester.pumpAndSettle();
 
@@ -953,7 +953,7 @@ void main() {
   testWidgets('the next phrase comes from the list as its search narrows it', (tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.enterText(find.byType(SearchBar), 'doctor');
     await tester.pump();
     await tester.tap(find.text('I need to see a doctor'));
@@ -973,7 +973,7 @@ void main() {
       for (final prompt in pack.promptsIn(services.region.value))
         if (prompt.topic == 'health') prompt,
     ];
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Health'));
     await tester.tap(find.widgetWithText(ChoiceChip, 'Health'));
     await tester.pump();
@@ -989,7 +989,7 @@ void main() {
   testWidgets('saving the last unrecorded phrase in the list returns to the list', (tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.enterText(find.byType(SearchBar), 'need ambulance');
     await tester.pump();
     await tester.tap(find.text('I need an ambulance'));
@@ -1005,7 +1005,7 @@ void main() {
   testWidgets('back to list leaves the recording screen without saving', (tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.tap(find.text('Good morning'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Record'));
@@ -1030,7 +1030,7 @@ void main() {
     for (final (index, id) in ids.indexed) {
       await addRecording(tester, recording('r$index', 'spk-aaaaaa').copyWith(promptId: id));
     }
-    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'), onChangeSpeaker: () {})));
     await tester.tap(find.text('Good morning'));
     await tester.pumpAndSettle();
 
@@ -1146,6 +1146,7 @@ void main() {
         RecordClipScreen(
           speaker: speaker('spk-aaaaaa'),
           cue: const RecordCue(mode: RecordingMode.free),
+          onChangeSpeaker: () {},
         ),
       );
 
@@ -1169,6 +1170,7 @@ void main() {
         RecordClipScreen(
           speaker: speaker('spk-aaaaaa'),
           cue: const RecordCue(mode: RecordingMode.free),
+          onChangeSpeaker: () {},
         ),
       );
       final gate = recorder.startGate = Completer<void>();
@@ -1342,7 +1344,7 @@ void main() {
     testWidgets('a withdrawn speaker is chosen in neither record nor check, and is forgotten', (tester) async {
       await register(tester, speaker('spk-aaaaaa'));
       await tester.runAsync(() async {
-        await services.rememberRecorder('spk-aaaaaa');
+        services.rememberRecorder('spk-aaaaaa');
         await services.rememberChecker('spk-aaaaaa');
         await services.store.withdraw('spk-aaaaaa');
       });
@@ -1350,7 +1352,7 @@ void main() {
       await openOverBlank(tester, const RecordStartScreen());
       await settleFiles(tester);
       expect(find.text('Who is speaking?'), findsOneWidget);
-      expect((await savedSettings(tester)).recorders, isEmpty);
+      expect(services.rememberedRecorder, isNull);
 
       await openOverBlank(tester, const ValidateStartScreen());
       await settleFiles(tester);
@@ -1361,7 +1363,7 @@ void main() {
     testWidgets('a checker mayCheck no longer allows is not chosen in check, and is forgotten', (tester) async {
       await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));
       await tester.runAsync(() async {
-        await services.rememberRecorder('spk-aaaaaa');
+        services.rememberRecorder('spk-aaaaaa');
         await services.rememberChecker('spk-aaaaaa');
       });
 
@@ -1377,7 +1379,7 @@ void main() {
     testWidgets('withdrawing from the speakers screen forgets the speaker at once', (tester) async {
       await register(tester, speaker('spk-0abc01'));
       await tester.runAsync(() async {
-        await services.rememberRecorder('spk-0abc01');
+        services.rememberRecorder('spk-0abc01');
         await services.rememberChecker('spk-0abc01');
       });
       await tester.pumpWidget(app(const SpeakersScreen()));
@@ -1394,9 +1396,121 @@ void main() {
         () => tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.person_remove).first).onPressed != null,
       );
 
-      final saved = await savedSettings(tester);
-      expect(saved.recorders, isEmpty);
-      expect(saved.checkers, isEmpty);
+      expect(services.rememberedRecorder, isNull);
+      expect((await savedSettings(tester)).checkers, isEmpty);
+    });
+
+    testWidgets('the clip screen shows the speaker large, and tapping them returns to the picker', (tester) async {
+      useTallView(tester);
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb'));
+      await openOverBlank(tester, const RecordStartScreen());
+      await tester.tap(find.text('spk-aaaaaa'));
+      await settleFiles(tester);
+      await tester.tap(find.text('Free speech'));
+      await tester.pumpAndSettle();
+
+      final change = find.byTooltip('Change speaker');
+      final badge = find.descendant(of: change, matching: find.byType(SpeakerBadge));
+      expect(tester.widget<SpeakerBadge>(badge).radius, greaterThanOrEqualTo(40));
+      final number = tester.widget<Text>(find.descendant(of: change, matching: find.text('spk-aaaaaa')));
+      expect(number.style!.fontSize, greaterThanOrEqualTo(28));
+
+      await tester.tap(change);
+      await tester.pumpAndSettle();
+      expect(find.byType(RecordClipScreen), findsNothing);
+      expect(find.text('Who is speaking?'), findsOneWidget);
+    });
+
+    testWidgets('changing speaker from a phrase leaves the phrase list too', (tester) async {
+      useTallView(tester);
+      await register(tester, speaker('spk-aaaaaa'));
+      await openOverBlank(tester, const RecordStartScreen());
+      await tester.tap(find.text('spk-aaaaaa'));
+      await settleFiles(tester);
+      await tester.tap(find.text('Say a phrase'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ListTile).first);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Change speaker'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PromptPickerScreen), findsNothing);
+      expect(find.text('Who is speaking?'), findsOneWidget);
+    });
+
+    group('after the app has been out of sight', () {
+      var now = DateTime(2026, 12, 19, 10);
+
+      Future<void> awayFor(WidgetTester tester, Duration away) async {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        now = now.add(away);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> start(WidgetTester tester) async {
+        await register(tester, speaker('spk-aaaaaa'));
+        await tester.runAsync(() async {
+          services.rememberRecorder('spk-aaaaaa');
+          await services.rememberChecker('spk-aaaaaa');
+        });
+        await tester.pumpWidget(RlpApp(services: services, now: () => now));
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('for 30 minutes, record asks who is speaking, and check keeps its checker', (tester) async {
+        await start(tester);
+
+        await awayFor(tester, const Duration(minutes: 30));
+
+        expect(services.rememberedRecorder, isNull);
+        expect(services.rememberedChecker?.id, 'spk-aaaaaa');
+        await tester.tap(find.text('Record'));
+        await tester.pumpAndSettle();
+        expect(find.text('Who is speaking?'), findsOneWidget);
+      });
+
+      testWidgets('for 30 minutes while recording, the app comes back asking who is speaking', (tester) async {
+        useTallView(tester);
+        await start(tester);
+        await tester.tap(find.text('Record'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Free speech'));
+        await tester.pumpAndSettle();
+
+        await awayFor(tester, const Duration(minutes: 30));
+
+        expect(find.byType(RecordClipScreen), findsNothing);
+        expect(find.text('Who is speaking?'), findsOneWidget);
+      });
+
+      testWidgets('for less, record keeps the speaker', (tester) async {
+        await start(tester);
+
+        await awayFor(tester, const Duration(minutes: 29));
+
+        expect(services.rememberedRecorder?.id, 'spk-aaaaaa');
+        await tester.tap(find.text('Record'));
+        await tester.pumpAndSettle();
+        expect(find.text('What will they record?'), findsOneWidget);
+      });
+
+      testWidgets('the settings hold no time or date', (tester) async {
+        await start(tester);
+
+        await awayFor(tester, const Duration(minutes: 29));
+        await awayFor(tester, const Duration(hours: 2));
+
+        final text = (await tester.runAsync(() => services.settingsFile.readAsString()))!;
+        final json = jsonDecode(text) as Map<String, dynamic>;
+        expect(json.keys, unorderedEquals(['pack', 'script', 'region', 'update_on_mobile_data', 'checkers']));
+        expect(text, isNot(contains(RegExp(r'\d{4}-\d{2}|\d{2}:\d{2}|20\d{8}'))));
+      });
     });
   });
 
@@ -1560,6 +1674,7 @@ void main() {
         RecordClipScreen(
           speaker: speaker('spk-aaaaaa'),
           cue: const RecordCue(mode: RecordingMode.free),
+          onChangeSpeaker: () {},
         ),
       ),
     );
@@ -2169,7 +2284,7 @@ void main() {
       await tester.tap(find.text('Free speech'));
       await tester.pumpAndSettle();
       expect(find.byType(RecordClipScreen), findsOneWidget);
-      expect(find.descendant(of: find.byType(AppBar).last, matching: badge('Bird, Dark blue')), findsOneWidget);
+      expect(find.descendant(of: find.byTooltip('Change speaker'), matching: badge('Bird, Dark blue')), findsOneWidget);
       semantics.dispose();
     });
 

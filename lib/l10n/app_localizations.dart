@@ -415,6 +415,12 @@ abstract class AppLocalizations {
   /// **'Who is speaking?'**
   String get chooseSpeaker;
 
+  /// No description provided for @changeSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Change speaker'**
+  String get changeSpeaker;
+
   /// No description provided for @chooseValidator.
   ///
   /// In en, this message translates to:

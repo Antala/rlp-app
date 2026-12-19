@@ -7,6 +7,7 @@ import 'app_services.dart';
 import 'data/backend_link.dart';
 import 'data/installed_packs.dart';
 import 'data/serial_queue.dart';
+import 'domain/break_watch.dart';
 import 'l10n/app_localizations.dart';
 import 'services/background_uploads.dart';
 import 'services/network_cost.dart';
@@ -24,6 +25,7 @@ class RlpApp extends StatefulWidget {
     this.load = AppServices.load,
     this.updated = const [],
     this.metered = isNetworkMetered,
+    this.now = DateTime.now,
   });
 
   /// Whether the phone's network is metered, so that updates wait for another unless allowed.
@@ -40,6 +42,9 @@ class RlpApp extends StatefulWidget {
   /// Opens the services for another pack, as [AppServices.load] does.
   final Future<AppServices> Function({String? packId}) load;
 
+  /// The current time, to tell how long the app was out of sight.
+  final DateTime Function() now;
+
   @override
   State<RlpApp> createState() => _RlpAppState();
 }
@@ -47,6 +52,7 @@ class RlpApp extends StatefulWidget {
 class _RlpAppState extends State<RlpApp> {
   late AppServices _services = widget.services;
   late final AppLifecycleListener _lifecycle;
+  late final _break = BreakWatch(now: widget.now);
   late Future<BackgroundUploads> _others;
   final _switches = SerialQueue();
   final _unreadable = ValueNotifier<List<String>>(const []);
@@ -55,6 +61,11 @@ class _RlpAppState extends State<RlpApp> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
+      onHide: _break.left,
+      // Forget who was recording after a break, as the phone may have passed to someone else.
+      onShow: () {
+        if (_break.cameBack()) _services.forgetRecorder();
+      },
       onResume: () {
         _services.uploader.uploadSoon();
         unawaited(_others.then((others) => others.uploadSoon()));
