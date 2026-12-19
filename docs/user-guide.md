@@ -120,9 +120,7 @@ Every recording works the same way:
 
 ### Say a phrase
 
-TODO: retake the recording screenshots on the Simulator, as they do not yet show Back to list or the speaker above the microphone.
-
-<img src="images/record-phrase-list.png" alt="List of English phrases to say" width="300"> <img src="images/record-phrase-recording.png" alt="Recording a phrase, with the time left" width="300"> <img src="images/record-phrase-recorded.png" alt="A recorded phrase ready to save" width="300">
+<img src="images/record-phrase-list.png" alt="List of English phrases to say, with a tick on one already recorded" width="300"> <img src="images/record-phrase-recording.png" alt="Recording a phrase, with the speaker above the microphone and the time left" width="300"> <img src="images/record-phrase-recorded.png" alt="A recorded phrase ready to save" width="300">
 
 The speaker sees an English phrase and says it in their language.
 
@@ -256,7 +254,7 @@ The app checks every file before installing it, and deletes one that does not ma
 
 ## Add a language
 
-TODO: a screenshot of Add a language, taken on the Simulator as the others are.
+<img src="images/add-language.png" alt="Add a language, with Scan code and a box for the link or join code" width="300">
 
 The app opens to **Add a language** when it has none, and **Volunteers and settings**, Settings, Language, **Add a language** adds another.
 

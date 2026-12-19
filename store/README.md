@@ -43,8 +43,6 @@ adb shell wm size reset && adb shell wm density reset
 
 Both stores reject a screenshot with an alpha channel: write them with `-alpha off PNG24:`.
 
-TODO: retake `01-home.png` in `iphone-6.9/` and `ipad-13/`, which still show the eight-button home.
-
 ## App Review notes
 
 The app opens with no language and asks for one, so each submission's review notes give a language link for the reviewer to paste on Add a language. TODO(community): the Karenni pack's lasting address, once chosen (see `packs/karenni/README.md`).
