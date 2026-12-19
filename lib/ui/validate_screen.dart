@@ -19,7 +19,19 @@ class ValidateStartScreen extends StatefulWidget {
 }
 
 class _ValidateStartScreenState extends State<ValidateStartScreen> {
-  Speaker? _validator;
+  late Speaker? _validator = _recall();
+
+  /// The speaker last chosen here, forgetting one no longer allowed.
+  Speaker? _recall() {
+    final services = context.services;
+    unawaited(services.forgetUnallowedSpeakers());
+    return services.rememberedChecker;
+  }
+
+  Future<void> _choose(Speaker validator) async {
+    setState(() => _validator = validator);
+    await context.services.rememberChecker(validator.id);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,21 +40,18 @@ class _ValidateStartScreenState extends State<ValidateStartScreen> {
     if (validator == null) {
       return Scaffold(
         appBar: AppBar(title: Text(strings.homeValidate)),
-        body: SpeakerPicker(
-          title: strings.chooseValidator,
-          offers: mayCheck,
-          onPicked: (picked) => setState(() => _validator = picked),
-        ),
+        body: SpeakerPicker(title: strings.chooseValidator, offers: mayCheck, onPicked: _choose),
       );
     }
-    return _ValidateQueue(validator: validator);
+    return _ValidateQueue(validator: validator, onChangeValidator: () => setState(() => _validator = null));
   }
 }
 
 class _ValidateQueue extends StatefulWidget {
-  const _ValidateQueue({required this.validator});
+  const _ValidateQueue({required this.validator, required this.onChangeValidator});
 
   final Speaker validator;
+  final VoidCallback onChangeValidator;
 
   @override
   State<_ValidateQueue> createState() => _ValidateQueueState();
@@ -89,9 +98,10 @@ class _ValidateQueueState extends State<_ValidateQueue> {
       appBar: AppBar(
         title: Text(strings.homeValidate),
         actions: [
-          Chip(
+          ActionChip(
             avatar: SpeakerBadge(speakerId: widget.validator.id, radius: 12),
             label: Text(widget.validator.id),
+            onPressed: widget.onChangeValidator,
           ),
           const SizedBox(width: 8),
         ],

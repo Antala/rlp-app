@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../domain/language_pack.dart';
@@ -22,7 +24,19 @@ class RecordStartScreen extends StatefulWidget {
 }
 
 class _RecordStartScreenState extends State<RecordStartScreen> {
-  Speaker? _speaker;
+  late Speaker? _speaker = _recall();
+
+  /// The speaker last chosen here, forgetting one no longer allowed.
+  Speaker? _recall() {
+    final services = context.services;
+    unawaited(services.forgetUnallowedSpeakers());
+    return services.rememberedRecorder;
+  }
+
+  Future<void> _choose(Speaker speaker) async {
+    setState(() => _speaker = speaker);
+    await context.services.rememberRecorder(speaker.id);
+  }
 
   Future<void> _open(Widget screen) async {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -36,7 +50,7 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
     if (speaker == null) {
       return Scaffold(
         appBar: AppBar(title: Text(strings.homeRecord)),
-        body: SpeakerPicker(title: strings.chooseSpeaker, onPicked: (picked) => setState(() => _speaker = picked)),
+        body: SpeakerPicker(title: strings.chooseSpeaker, onPicked: _choose),
       );
     }
     final recorded = _recordedBy(context, speaker.id).length;

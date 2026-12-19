@@ -1278,6 +1278,128 @@ void main() {
     expect(find.byType(RegisterSpeakerScreen, skipOffstage: false), findsNothing);
   });
 
+  group('the speaker and checker last chosen', () {
+    Future<AppSettings> savedSettings(WidgetTester tester) async =>
+        (await tester.runAsync(() => AppSettings.load(services.settingsFile)))!;
+
+    Future<void> leaveAndReturn(WidgetTester tester, Widget screen) async {
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      unawaited(navigator(tester).push(MaterialPageRoute<void>(builder: (_) => screen)));
+      await tester.pumpAndSettle();
+    }
+
+    Finder chipFor(String id) => find.widgetWithText(ActionChip, id);
+
+    testWidgets('start record with the speaker chosen, with their picture, and one tap returns to the picker', (
+      tester,
+    ) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb'));
+      await openOverBlank(tester, const RecordStartScreen());
+      await tester.tap(find.text('spk-aaaaaa'));
+      await settleFiles(tester);
+
+      await leaveAndReturn(tester, const RecordStartScreen());
+
+      expect(find.text('What will they record?'), findsOneWidget);
+      expect(chipFor('spk-aaaaaa'), findsOneWidget);
+      expect(find.descendant(of: chipFor('spk-aaaaaa'), matching: find.byType(SpeakerBadge)), findsOneWidget);
+      await tester.tap(chipFor('spk-aaaaaa'));
+      await tester.pumpAndSettle();
+      expect(find.text('Who is speaking?'), findsOneWidget);
+    });
+
+    testWidgets('start check with the checker chosen, with their picture, and one tap returns to the picker', (
+      tester,
+    ) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb'));
+      await openOverBlank(tester, const ValidateStartScreen());
+      await tester.tap(find.text('spk-bbbbbb'));
+      await settleFiles(tester);
+
+      await leaveAndReturn(tester, const ValidateStartScreen());
+
+      expect(find.text('Who is checking?'), findsNothing);
+      expect(chipFor('spk-bbbbbb'), findsOneWidget);
+      expect(find.descendant(of: chipFor('spk-bbbbbb'), matching: find.byType(SpeakerBadge)), findsOneWidget);
+      await tester.tap(chipFor('spk-bbbbbb'));
+      await tester.pumpAndSettle();
+      expect(find.text('Who is checking?'), findsOneWidget);
+    });
+
+    testWidgets('are kept apart: the checker is not the speaker offered in record', (tester) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb'));
+      await tester.runAsync(() => services.rememberChecker('spk-bbbbbb'));
+
+      await openOverBlank(tester, const RecordStartScreen());
+
+      expect(find.text('Who is speaking?'), findsOneWidget);
+    });
+
+    testWidgets('a withdrawn speaker is chosen in neither record nor check, and is forgotten', (tester) async {
+      await register(tester, speaker('spk-aaaaaa'));
+      await tester.runAsync(() async {
+        await services.rememberRecorder('spk-aaaaaa');
+        await services.rememberChecker('spk-aaaaaa');
+        await services.store.withdraw('spk-aaaaaa');
+      });
+
+      await openOverBlank(tester, const RecordStartScreen());
+      await settleFiles(tester);
+      expect(find.text('Who is speaking?'), findsOneWidget);
+      expect((await savedSettings(tester)).recorders, isEmpty);
+
+      await openOverBlank(tester, const ValidateStartScreen());
+      await settleFiles(tester);
+      expect(find.text('Who is checking?'), findsOneWidget);
+      expect((await savedSettings(tester)).checkers, isEmpty);
+    });
+
+    testWidgets('a checker mayCheck no longer allows is not chosen in check, and is forgotten', (tester) async {
+      await register(tester, speaker('spk-aaaaaa', scopes: {ConsentScope.phrasebook}));
+      await tester.runAsync(() async {
+        await services.rememberRecorder('spk-aaaaaa');
+        await services.rememberChecker('spk-aaaaaa');
+      });
+
+      await openOverBlank(tester, const ValidateStartScreen());
+      await settleFiles(tester);
+      expect(find.text('Who is checking?'), findsOneWidget);
+      expect((await savedSettings(tester)).checkers, isEmpty);
+
+      await openOverBlank(tester, const RecordStartScreen());
+      expect(chipFor('spk-aaaaaa'), findsOneWidget);
+    });
+
+    testWidgets('withdrawing from the speakers screen forgets the speaker at once', (tester) async {
+      await register(tester, speaker('spk-0abc01'));
+      await tester.runAsync(() async {
+        await services.rememberRecorder('spk-0abc01');
+        await services.rememberChecker('spk-0abc01');
+      });
+      await tester.pumpWidget(app(const SpeakersScreen()));
+
+      await tester.tap(find.byTooltip('Withdraw a speaker'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '0ABC01');
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Withdraw'));
+      await tester.pump();
+      await settleUntil(
+        tester,
+        () => tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.person_remove).first).onPressed != null,
+      );
+
+      final saved = await savedSettings(tester);
+      expect(saved.recorders, isEmpty);
+      expect(saved.checkers, isEmpty);
+    });
+  });
+
   testWidgets('a speaker registered from recording becomes the one being recorded', (tester) async {
     useTallView(tester);
     await openOverBlank(tester, const RecordStartScreen());

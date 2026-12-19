@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -6,9 +7,11 @@ import 'package:rlp_app/app_services.dart';
 import 'package:rlp_app/data/app_settings.dart';
 import 'package:rlp_app/data/backend_link.dart';
 import 'package:rlp_app/data/collection_store.dart';
+import 'package:rlp_app/data/installed_packs.dart';
 import 'package:rlp_app/data/speaker_picture_store.dart';
 import 'package:rlp_app/data/sync_ledger.dart';
 import 'package:rlp_app/domain/calendar_date.dart';
+import 'package:rlp_app/domain/language_pack.dart';
 import 'package:rlp_app/domain/recording.dart';
 import 'package:rlp_app/domain/speaker.dart';
 import 'package:rlp_app/domain/speaker_picture.dart';
@@ -40,8 +43,10 @@ void main() {
     Connect connect = SyncClient.new,
     ClipRecorder? recorder,
     ClipPlayer? player,
+    AppSettings settings = const AppSettings(),
+    InstalledPack? installed,
   }) async {
-    final installed = karenniInstalled();
+    installed ??= karenniInstalled();
     final store = await CollectionStore.open(Directory('${root.path}/collection'));
     return AppServices(
       packs: [installed.pack],
@@ -56,7 +61,7 @@ void main() {
       models: ModelStore(Directory('${root.path}/models')),
       scratch: await ScratchSpace.open(Directory('${root.path}/temporary')),
       settingsFile: File('${root.path}/settings.json'),
-      settings: const AppSettings(),
+      settings: settings,
       link: link ?? FakeBackendLink(),
       connect: connect,
       recorder: recorder,
@@ -136,6 +141,96 @@ void main() {
 
     expect(services.pictures.chosen, {'spk-3d4e5f': fish});
     expect(File('${services.store.root.path}/pictures.json').readAsStringSync(), isNot(contains('spk-0a1b2c')));
+  });
+
+  /// Karenni under another pack id, sharing its files.
+  InstalledPack anotherLanguage() {
+    final json = jsonDecode(karenniJson()) as Map<String, dynamic>..['id'] = 'madeup';
+    return InstalledPack(
+      pack: LanguagePack.parse(jsonEncode(json)),
+      source: karenniSource,
+      directory: karenniDirectory,
+    );
+  }
+
+  Future<AppSettings> savedSettings() => AppSettings.load(File('${root.path}/settings.json'));
+
+  test('the speaker and checker chosen are remembered after a restart, in their own language only', () async {
+    final services = await open();
+    await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await services.store.registerSpeaker(madeUp('spk-3d4e5f'));
+
+    await services.rememberRecorder('spk-0a1b2c');
+    await services.rememberChecker('spk-3d4e5f');
+
+    final restarted = await open(settings: await savedSettings());
+    expect(restarted.rememberedRecorder?.id, 'spk-0a1b2c');
+    expect(restarted.rememberedChecker?.id, 'spk-3d4e5f');
+
+    final other = await open(settings: await savedSettings(), installed: anotherLanguage());
+    expect(other.rememberedRecorder, isNull);
+    expect(other.rememberedChecker, isNull);
+  });
+
+  test('withdrawing forgets the speaker as the one recording and the one checking', () async {
+    final services = await open();
+    await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await services.rememberRecorder('spk-0a1b2c');
+    await services.rememberChecker('spk-0a1b2c');
+
+    await services.withdraw('spk-0a1b2c');
+
+    final saved = await savedSettings();
+    expect(saved.recorders, isEmpty);
+    expect(saved.checkers, isEmpty);
+    expect(File('${root.path}/settings.json').readAsStringSync(), isNot(contains('spk-0a1b2c')));
+  });
+
+  test('withdrawing one speaker keeps another remembered', () async {
+    final services = await open();
+    await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await services.store.registerSpeaker(madeUp('spk-3d4e5f'));
+    await services.rememberRecorder('spk-0a1b2c');
+    await services.rememberChecker('spk-3d4e5f');
+
+    await services.withdraw('spk-0a1b2c');
+
+    expect(services.rememberedRecorder, isNull);
+    expect(services.rememberedChecker?.id, 'spk-3d4e5f');
+  });
+
+  test('a speaker withdrawn while their language was not open is forgotten when it opens', () async {
+    final services = await open();
+    await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await services.rememberRecorder('spk-0a1b2c');
+    await services.rememberChecker('spk-0a1b2c');
+    await services.store.withdraw('spk-0a1b2c');
+
+    await services.forgetUnallowedSpeakers();
+
+    final saved = await savedSettings();
+    expect(saved.recorders, isEmpty);
+    expect(saved.checkers, isEmpty);
+  });
+
+  test('a withdrawn speaker is not remembered, nor a checker mayCheck does not allow', () async {
+    final services = await open(
+      settings: const AppSettings(recorders: {'karenni': 'spk-0a1b2c'}, checkers: {'karenni': 'spk-3d4e5f'}),
+    );
+    await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await services.store.registerSpeaker(
+      Speaker(
+        id: 'spk-3d4e5f',
+        variety: 'kyu',
+        scopes: {ConsentScope.phrasebook},
+        hasConsentAudio: false,
+        consentedOn: CalendarDate(2026, 12, 14),
+      ),
+    );
+    await services.store.withdraw('spk-0a1b2c');
+
+    expect(services.rememberedRecorder, isNull);
+    expect(services.rememberedChecker, isNull);
   });
 
   test('a withdrawn speaker has no picture, and every current one has their own', () async {
@@ -302,6 +397,27 @@ void main() {
     addTearDown(services.dispose);
 
     expect(services.pictures.chosen.keys, ['spk-0a1b2c']);
+  });
+
+  test('starting forgets a remembered speaker who has since withdrawn', () async {
+    fakePlatform();
+    installForLoad();
+    final store = await CollectionStore.open(loadedCollection());
+    await store.registerSpeaker(madeUp('spk-0a1b2c'));
+    await store.registerSpeaker(madeUp('spk-3d4e5f'));
+    await store.withdraw('spk-0a1b2c');
+    final settingsFile = File('${supportDirectory().path}/settings.json');
+    await const AppSettings(
+      recorders: {'karenni': 'spk-0a1b2c', 'madeup': 'spk-0a1b2c'},
+      checkers: {'karenni': 'spk-3d4e5f'},
+    ).save(settingsFile);
+
+    final services = await AppServices.load();
+    addTearDown(services.dispose);
+
+    final saved = await AppSettings.load(settingsFile);
+    expect(saved.recorders, {'madeup': 'spk-0a1b2c'});
+    expect(saved.checkers, {'karenni': 'spk-3d4e5f'});
   });
 
   test('starting keeps the picture shown to every current speaker who has not chosen one, in one write', () async {
