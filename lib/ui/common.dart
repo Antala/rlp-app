@@ -164,10 +164,14 @@ class BigTile extends StatelessWidget {
 
 /// Plays one file through the shared player, showing stop while it plays.
 class PlayButton extends StatefulWidget {
-  PlayButton({super.key, required String path, this.size = 48}) : _play = ((player) => player.play(path));
+  PlayButton({super.key, required String path, this.size = 48, this.playOnShow = false})
+    : _play = ((player) => player.play(path));
 
   final Future<void> Function(ClipPlayer player) _play;
   final double size;
+
+  /// Whether the clip plays as soon as the button is first shown, without a tap.
+  final bool playOnShow;
 
   @override
   State<PlayButton> createState() => _PlayButtonState();
@@ -178,6 +182,15 @@ class _PlayButtonState extends State<PlayButton> {
   ClipPlayer? _playingOn;
 
   bool get _playing => _playingOn != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.playOnShow) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_toggle());
+    });
+  }
 
   Future<void> _toggle() async {
     final player = context.services.player;

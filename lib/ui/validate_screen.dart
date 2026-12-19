@@ -105,7 +105,9 @@ class _ValidateQueueState extends State<_ValidateQueue> {
                 if (recording.english != null)
                   Text(recording.english!, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
                 const SizedBox(height: 16),
-                Center(child: PlayButton(path: services.store.audioFile(recording.id).path, size: 72)),
+                Center(
+                  child: PlayButton(path: services.store.audioFile(recording.id).path, size: 72, playOnShow: true),
+                ),
                 const SizedBox(height: 16),
                 if (recording.text.isNotEmpty)
                   ScriptText(recording.text, script: recording.script, style: theme.textTheme.headlineMedium),
