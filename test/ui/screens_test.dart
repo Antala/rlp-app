@@ -691,10 +691,8 @@ void main() {
     expect(find.text('ꤊꤢ'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'ꤊꤢꤧ');
-    await tester.runAsync(() async {
-      await tester.tap(find.widgetWithText(FilledButton, 'Good'));
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
+    await tester.runAsync(() => tester.tap(find.widgetWithText(FilledButton, 'Good')));
+    await settleUntil(tester, () => services.store.validations.isNotEmpty);
     await tester.pump();
 
     expect(find.text('Nothing to check.'), findsOneWidget);
@@ -2464,10 +2462,9 @@ void main() {
     String audioOf(String id) => services.store.audioFile(id).path;
 
     Future<void> judge(WidgetTester tester, String verdict) async {
-      await tester.runAsync(() async {
-        await tester.tap(find.widgetWithText(FilledButton, verdict));
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
+      final judged = services.store.validations.length + 1;
+      await tester.runAsync(() => tester.tap(find.widgetWithText(FilledButton, verdict)));
+      await settleUntil(tester, () => services.store.validations.length == judged);
       await tester.pump();
       await tester.pump();
     }
