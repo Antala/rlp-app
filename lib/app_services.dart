@@ -319,11 +319,8 @@ class AppServices {
   /// Withdraws [speakerId] on the phone, as [withdrawOnPhone] does, and forgets them as the speaker or checker
   /// last chosen.
   Future<void> withdraw(String speakerId) async {
-    try {
-      await withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
-    } finally {
-      await forgetUnallowedSpeakers();
-    }
+    await withdrawOnPhone(speakerId, store: store, scratch: scratch, pictures: pictures, ledger: ledger);
+    await forgetUnallowedSpeakers();
   }
 
   /// Writes an export zip and hands it to the share sheet, deleting it once
