@@ -2455,6 +2455,17 @@ void main() {
       expect(player.isPlaying, isFalse);
     });
 
+    testWidgets('changing the checker while a recording plays stops it', (tester) async {
+      await openCheck(tester);
+      expect(player.isPlaying, isTrue);
+
+      await tester.tap(find.widgetWithText(ActionChip, 'spk-bbbbbb'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Who is checking?'), findsOneWidget);
+      expect(player.isPlaying, isFalse);
+    });
+
     testWidgets('a play button plays nothing until tapped', (tester) async {
       await tester.pumpWidget(app(Scaffold(body: PlayButton(path: '/made-up.wav'))));
       await tester.pump();

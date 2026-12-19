@@ -43,7 +43,12 @@ class _ValidateStartScreenState extends State<ValidateStartScreen> {
         body: SpeakerPicker(title: strings.chooseValidator, offers: mayCheck, onPicked: _choose),
       );
     }
-    return _ValidateQueue(validator: validator, onChangeValidator: () => setState(() => _validator = null));
+    return _ValidateQueue(validator: validator, onChangeValidator: _changeValidator);
+  }
+
+  void _changeValidator() {
+    unawaited(context.services.player.stop());
+    setState(() => _validator = null);
   }
 }
 
