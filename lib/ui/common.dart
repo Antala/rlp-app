@@ -183,6 +183,8 @@ class _PlayButtonState extends State<PlayButton> {
 
   bool get _playing => _playingOn != null;
 
+  ModalRoute<Object?>? _route;
+
   @override
   void initState() {
     super.initState();
@@ -190,6 +192,12 @@ class _PlayButtonState extends State<PlayButton> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_toggle());
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _route = ModalRoute.of(context);
   }
 
   Future<void> _toggle() async {
@@ -210,8 +218,8 @@ class _PlayButtonState extends State<PlayButton> {
 
   @override
   void dispose() {
-    // Stop the clip, so that it does not play on after its screen has gone.
-    unawaited(_playingOn?.stop());
+    // Stop the clip once its screen has closed, but not when the button only scrolls out of view.
+    if (_route?.isActive != true) unawaited(_playingOn?.stop());
     super.dispose();
   }
 

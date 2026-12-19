@@ -2247,14 +2247,37 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('a clip stops when its play button goes away', (tester) async {
-      await tester.pumpWidget(app(Scaffold(body: PlayButton(path: '/made-up.wav'))));
+    testWidgets('a clip stops when its screen is closed', (tester) async {
+      await openOverBlank(tester, Scaffold(body: PlayButton(path: '/made-up.wav')));
       await tester.tap(find.byTooltip('Play'));
       await tester.pump();
       expect(player.isPlaying, isTrue);
 
-      await tester.pumpWidget(app(const SizedBox()));
+      navigator(tester).pop();
+      await tester.pumpAndSettle();
       expect(player.isPlaying, isFalse);
+    });
+
+    testWidgets('a clip plays on when its button scrolls out of view', (tester) async {
+      await tester.pumpWidget(
+        app(
+          Scaffold(
+            body: ListView(
+              children: [
+                PlayButton(path: '/made-up.wav'),
+                for (var row = 0; row < 40; row++) SizedBox(height: 100, child: Text('row $row')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byTooltip('Play'));
+      await tester.pump();
+
+      await tester.drag(find.byType(ListView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(find.byType(PlayButton), findsNothing);
+      expect(player.isPlaying, isTrue);
     });
 
     testWidgets('checking plays the first recording without a tap, showing Stop while it plays', (tester) async {
