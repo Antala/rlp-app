@@ -835,6 +835,36 @@ abstract class AppLocalizations {
   /// **'Uploads'**
   String get homeUploads;
 
+  /// No description provided for @homeVolunteers.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteers and settings'**
+  String get homeVolunteers;
+
+  /// No description provided for @homeUploadsAllSent.
+  ///
+  /// In en, this message translates to:
+  /// **'All sent'**
+  String get homeUploadsAllSent;
+
+  /// No description provided for @homeUploadsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting to upload'**
+  String homeUploadsWaiting(int count);
+
+  /// No description provided for @homeUploadsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} refused by the server'**
+  String homeUploadsRefused(int count);
+
+  /// No description provided for @homeUploadsRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'The server stopped this phone uploading'**
+  String get homeUploadsRevoked;
+
   /// No description provided for @uploadsWaiting.
   ///
   /// In en, this message translates to:

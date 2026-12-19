@@ -55,7 +55,7 @@ void main() {
         await recordFreeSpeech(tester, speaker, 'made-up words two');
       }
 
-      await open(tester, 'Uploads');
+      await openVolunteerTool(tester, 'Uploads');
       await waitFor(
         tester,
         () => find.text('4 uploaded').evaluate().isNotEmpty && pendingUploads(store, services.ledger).isEmpty,
@@ -101,7 +101,7 @@ void main() {
       await waitFor(tester, () => store.validations.any((validation) => validation.validator == d));
       await home(tester);
       await waitForUploads(tester, services);
-      await open(tester, 'Uploads');
+      await openVolunteerTool(tester, 'Uploads');
       expect(find.text('5 uploaded'), findsOneWidget);
       expect(find.text('0 refused'), findsOneWidget);
       expect(find.text('1 stays on this phone'), findsOneWidget);
@@ -122,7 +122,7 @@ void main() {
       await tell(host, 'phone-withdrew', '');
 
       final rejoinText = await awaitHost(tester, host, 'rejoin');
-      await open(tester, 'Settings');
+      await openVolunteerTool(tester, 'Settings');
       await tapVisible(tester, find.widgetWithText(OutlinedButton, 'Leave'));
       await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
       await waitFor(tester, () => services.link.status.value == LinkStatus.notJoined);
@@ -191,7 +191,7 @@ Future<AppServices> startApp(WidgetTester tester) async {
 
 /// Joins by pasting [joinText] in Settings and confirming, then returns home.
 Future<void> join(WidgetTester tester, AppServices services, String joinText) async {
-  await open(tester, 'Settings');
+  await openVolunteerTool(tester, 'Settings');
   await tapVisible(tester, find.text('Paste code'));
   await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), joinText);
   await tester.tap(find.text('Join'));
@@ -203,7 +203,7 @@ Future<void> join(WidgetTester tester, AppServices services, String joinText) as
 
 /// Withdraws [speaker] from the Speakers list, leaving the list open.
 Future<void> withdrawOnPhone(WidgetTester tester, CollectionStore store, String speaker) async {
-  await open(tester, 'Speakers');
+  await openVolunteerTool(tester, 'Speakers');
   await tester.tap(find.descendant(of: find.widgetWithText(ListTile, speaker), matching: find.byTooltip('Withdraw')));
   await settle(tester);
   await tester.tap(find.widgetWithText(FilledButton, 'Withdraw'));
@@ -257,7 +257,7 @@ Future<String> registerSpeaker(
   WidgetTester tester, {
   String scope = 'Used to train speech and translation tools',
 }) async {
-  await open(tester, 'Speakers');
+  await openVolunteerTool(tester, 'Speakers');
   await tester.tap(find.text('New speaker'));
   await settle(tester);
   final id = tester.widget<SelectableText>(find.byType(SelectableText)).data!;
@@ -291,6 +291,11 @@ Future<void> recordClip(WidgetTester tester) async {
 }
 
 Future<void> open(WidgetTester tester, String area) => tapVisible(tester, find.text(area));
+
+Future<void> openVolunteerTool(WidgetTester tester, String tool) async {
+  await open(tester, 'Volunteers and settings');
+  await tapVisible(tester, find.text(tool));
+}
 
 /// Returns to the home screen, clearing any message that would cover its bottom row.
 Future<void> home(WidgetTester tester) async {

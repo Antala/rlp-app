@@ -18,20 +18,27 @@ The pictures show the Karenni language. Every speaker number and recording in th
 
 ## Home
 
-<img src="images/home.png" alt="Home screen with eight large buttons" width="300">
+<img src="images/home.png" alt="Home screen with four large buttons and Volunteers and settings below them" width="300">
 
-Home has a button for each task. The name at the top is the language.
+Home has a large button for each task a speaker does. The name at the top is the language.
 
 - **Phrasebook:** find a phrase and play it.
-- **Point:** show a picture when words fail.
+- **Point:** show a picture when words fail. It appears only when the language has pictures.
 - **Record:** record a speaker.
 - **Check:** listen to other people's recordings and mark them.
+
+Below them, once this language has joined a server, a line says whether its recordings have reached it: **All sent**, how many are waiting to upload, how many the server refused, or that the server stopped this phone uploading. It counts only recordings that may upload, so the recordings of phrasebook-only speakers, which stay on this phone, are not in it, and neither are withdrawals: **All sent** does not mean a withdrawal has reached the server. Tap it to open [Uploads](#uploads). A language that has not joined a server shows nothing there.
+
+**Volunteers and settings**, at the bottom, opens the volunteers' tools:
+
 - **Speakers:** register speakers, and withdraw them.
 - **Export:** make a zip for the community's data keeper (the data steward on the server's dashboard).
 - **Uploads:** see what the server has.
 - **Settings:** language, script, country, server and speech model.
 
-The back arrow at the top left of every screen returns you here.
+They are kept off home only so that home stays simple. Nothing is locked: the app has no accounts or codes, and anyone holding the phone can open them.
+
+The back arrow at the top left of every screen returns you to the screen before it.
 
 ## Find a phrase in the Phrasebook
 
@@ -67,7 +74,7 @@ If the screen says **Placeholder explanation: not for real use**, the community 
 
 <img src="images/register-speaker.png" alt="Registering a speaker: the placeholder warning, the speaker number, the language and the consent explanation" width="300"> <img src="images/speaker-number.png" alt="The new speaker number, with a picture and colour to choose" width="300">
 
-1. Open **Speakers** and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking. A speaker registered from Check who agrees only to the phrasebook is saved, but cannot check, so Check asks again who is checking.
+1. Open **Volunteers and settings**, then **Speakers**, and tap **New speaker**. You can also tap New speaker when Record or Check asks who is speaking. A speaker registered from Check who agrees only to the phrasebook is saved, but cannot check, so Check asks again who is checking.
 2. The app makes a new speaker number, such as `spk-960509`. It is random and says nothing about the person.
 3. Under "Which language do they speak?", tap the speaker's language. Choose Other or Not sure if none fits.
 4. Under "Play or read this to the speaker", tap play to play the explanation, or read it to them. Answer their questions.
@@ -167,7 +174,7 @@ The number at the top right shows how many recordings are left. Nobody checks th
 
 <img src="images/speakers.png" alt="List of speakers with their choices shown as icons" width="300">
 
-**Speakers** lists every speaker by number and picture, with their language and the day they registered. To change a speaker's picture, tap it, then choose a colour and a picture and tap **Done**. A withdrawn speaker has no picture. The three icons are the three choices: phrasebook, training, and shared outside the project. A faint icon means they did not agree to it.
+**Speakers**, under **Volunteers and settings**, lists every speaker by number and picture, with their language and the day they registered. To change a speaker's picture, tap it, then choose a colour and a picture and tap **Done**. A withdrawn speaker has no picture. The three icons are the three choices: phrasebook, training, and shared outside the project. A faint icon means they did not agree to it.
 
 ### Withdraw a speaker
 
@@ -175,7 +182,7 @@ A speaker can withdraw at any time, without giving a reason.
 
 <img src="images/withdraw-confirm.png" alt="Confirming a speaker's withdrawal" width="300"> <img src="images/speakers-withdrawn.png" alt="The speaker now shows as withdrawn" width="300">
 
-1. Open **Speakers**.
+1. Open **Volunteers and settings**, then **Speakers**.
 2. Tap the person icon with a minus at the end of the speaker's row, check the number is right, and tap **Withdraw**.
 3. Or, if the speaker gives you their number, tap the same icon at the top right, type the six characters after `spk-`, and tap **Next**. Check the number is right, and tap **Withdraw**.
 
@@ -186,6 +193,8 @@ The withdrawn speaker stays in the list as "Withdrawn", so their number is never
 ## Settings
 
 <img src="images/settings.png" alt="Settings with script, country, server and speech model" width="300">
+
+Open **Settings** from **Volunteers and settings** on home.
 
 ### Script and country
 
@@ -261,7 +270,7 @@ On mobile data, in Low Data Mode, or on a hotspot or Wi-Fi the phone knows to ha
 
 <img src="images/uploads-not-joined.png" alt="Uploads before joining, with recordings waiting" width="300"> <img src="images/uploads.png" alt="Uploads after joining, with recordings uploaded" width="300">
 
-**Uploads** shows what the server holds of each recording, with the speaker's number and picture. The first picture is before the phone joined a server. The second is after.
+**Uploads**, under **Volunteers and settings** or from the upload status on home, shows what the server holds of each recording, with the speaker's number and picture. The first picture is before the phone joined a server. The second is after.
 
 - **Waiting:** it will be sent next time the phone is online and joined.
 - **Uploaded:** the server has it.
@@ -278,7 +287,7 @@ If Uploads says another language's recordings cannot be read, nothing of that la
 
 An export is a zip file of the recordings on this phone whose speakers allowed training or sharing, for the community's data keeper.
 
-1. Open **Export**. It shows how many recordings and speakers the zip will hold.
+1. Open **Volunteers and settings**, then **Export**. It shows how many recordings and speakers the zip will hold.
 2. Tap **Export zip**.
 3. Choose where to send it, such as Save to Files.
 

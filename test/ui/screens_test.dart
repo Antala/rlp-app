@@ -126,10 +126,13 @@ void main() {
     ),
   );
 
-  testWidgets('home offers the eight areas', (tester) async {
+  testWidgets('home offers the phrasebook, point, record and check, and no volunteer tools', (tester) async {
     await tester.pumpWidget(app(const HomeScreen()));
-    for (final label in ['Phrasebook', 'Point', 'Record', 'Check', 'Speakers', 'Export', 'Uploads', 'Settings']) {
+    for (final label in ['Phrasebook', 'Point', 'Record', 'Check']) {
       expect(find.text(label), findsOneWidget);
+    }
+    for (final label in ['Speakers', 'Export', 'Uploads', 'Settings']) {
+      expect(find.text(label), findsNothing);
     }
   });
 
@@ -411,6 +414,29 @@ void main() {
 
   Future<void> register(WidgetTester tester, Speaker speaker) =>
       tester.runAsync(() => services.store.registerSpeaker(speaker));
+
+  Future<void> openVolunteerTool(WidgetTester tester, String label) async {
+    await tester.tap(find.text('Volunteers and settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('home\'s volunteer entry opens speakers, export, uploads and settings', (tester) async {
+    final screens = {
+      'Speakers': SpeakersScreen,
+      'Export': ExportScreen,
+      'Uploads': UploadsScreen,
+      'Settings': SettingsScreen,
+    };
+    for (final MapEntry(key: label, value: screen) in screens.entries) {
+      useTallView(tester);
+      await tester.pumpWidget(app(const HomeScreen()));
+      await openVolunteerTool(tester, label);
+      expect(find.byType(screen), findsOneWidget, reason: label);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('point shows a picture for every phrase that has one', (tester) async {
     await tester.pumpWidget(app(const PointScreen()));
@@ -1477,7 +1503,7 @@ void main() {
     useTallView(tester);
     final requested = <String>[];
     await tester.pumpWidget(app(const HomeScreen(), switchPack: (id) async => requested.add(id)));
-    await tester.tap(find.text('Settings'));
+    await openVolunteerTool(tester, 'Settings');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add a language'));
     await tester.pumpAndSettle();
@@ -1497,7 +1523,7 @@ void main() {
   ) async {
     useTallView(tester);
     await tester.pumpWidget(app(const HomeScreen(), switchPack: (id) async {}));
-    await tester.tap(find.text('Settings'));
+    await openVolunteerTool(tester, 'Settings');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add a language'));
     await tester.pumpAndSettle();
@@ -1519,7 +1545,7 @@ void main() {
     Future<void> paste(WidgetTester tester, String text, {SecretStore? secrets}) async {
       useTallView(tester);
       await tester.pumpWidget(app(const HomeScreen(), secrets: secrets));
-      await tester.tap(find.text('Settings'));
+      await openVolunteerTool(tester, 'Settings');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Add a language'));
       await tester.pumpAndSettle();
@@ -1819,10 +1845,73 @@ void main() {
       ..server = Uri.parse('https://rlp.example')
       ..status.value = LinkStatus.joined;
 
-    testWidgets('home opens uploads', (tester) async {
-      useTallView(tester);
+    testWidgets('home shows no upload status when the language has not joined a server', (tester) async {
+      await collect(tester);
       await tester.pumpWidget(app(const HomeScreen()));
-      await tester.tap(find.text('Uploads'));
+
+      expect(find.byKey(const ValueKey('upload-status')), findsNothing);
+    });
+
+    String uploadStatus(WidgetTester tester) => tester
+        .widgetList<Text>(find.descendant(of: find.byKey(const ValueKey('upload-status')), matching: find.byType(Text)))
+        .single
+        .data!;
+
+    testWidgets('home says all is sent once the server holds every recording that may upload', (tester) async {
+      join();
+      await register(tester, speaker('spk-aaaaaa'));
+      await register(tester, speaker('spk-bbbbbb', scopes: {ConsentScope.phrasebook}));
+      await addRecording(tester, recording('r1', 'spk-aaaaaa'));
+      await addRecording(tester, recording('r2', 'spk-bbbbbb'));
+      await tester.runAsync(() async {
+        final r1 = services.store.recordings.first;
+        await services.ledger.acknowledge(RecordingUpload(r1));
+        await services.ledger.acknowledge(RecordingAudioUpload(r1));
+      });
+      await tester.pumpWidget(app(const HomeScreen()));
+
+      expect(uploadStatus(tester), 'All sent');
+    });
+
+    testWidgets('home counts the recordings waiting, and follows the ledger', (tester) async {
+      join();
+      await register(tester, speaker('spk-aaaaaa'));
+      await addRecording(tester, recording('r1', 'spk-aaaaaa'));
+      await addRecording(tester, recording('r2', 'spk-aaaaaa'));
+      await tester.pumpWidget(app(const HomeScreen()));
+      expect(uploadStatus(tester), '2 waiting to upload');
+
+      await tester.runAsync(() async {
+        final r1 = services.store.recordings.first;
+        await services.ledger.acknowledge(RecordingUpload(r1));
+        await services.ledger.acknowledge(RecordingAudioUpload(r1));
+      });
+      await tester.pump();
+      expect(uploadStatus(tester), '1 waiting to upload');
+    });
+
+    testWidgets('home shows a refused recording as a problem', (tester) async {
+      join();
+      await collect(tester);
+      await tester.pumpWidget(app(const HomeScreen()));
+
+      expect(uploadStatus(tester), '1 refused by the server');
+    });
+
+    testWidgets('home shows a revoked server link as a problem', (tester) async {
+      link
+        ..server = Uri.parse('https://rlp.example')
+        ..status.value = LinkStatus.revoked;
+      await tester.pumpWidget(app(const HomeScreen()));
+
+      expect(uploadStatus(tester), 'The server stopped this phone uploading');
+    });
+
+    testWidgets('home\'s upload status opens uploads', (tester) async {
+      useTallView(tester);
+      join();
+      await tester.pumpWidget(app(const HomeScreen()));
+      await tester.tap(find.byKey(const ValueKey('upload-status')));
       await tester.pumpAndSettle();
       expect(find.byType(UploadsScreen), findsOneWidget);
     });

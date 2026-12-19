@@ -452,6 +452,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeUploads => 'Uploads';
 
   @override
+  String get homeVolunteers => 'Volunteers and settings';
+
+  @override
+  String get homeUploadsAllSent => 'All sent';
+
+  @override
+  String homeUploadsWaiting(int count) {
+    return '$count waiting to upload';
+  }
+
+  @override
+  String homeUploadsRefused(int count) {
+    return '$count refused by the server';
+  }
+
+  @override
+  String get homeUploadsRevoked => 'The server stopped this phone uploading';
+
+  @override
   String uploadsWaiting(int count) {
     return '$count waiting';
   }
