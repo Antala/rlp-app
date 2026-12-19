@@ -106,7 +106,7 @@ Every recording works the same way:
 - Tap stop when they finish.
 - Tap play to listen back. Tap the red button to record again.
 - If you can, type what they said in the language, or tap **Transcribe** if a speech model is installed. This is optional, and must be done before you save.
-- Tap **Save**. The screen closes, so the text cannot be added afterwards.
+- Tap **Save**. The recording is kept as it is, so the text cannot be added afterwards.
 
 ### Say a phrase
 
@@ -116,6 +116,9 @@ The speaker sees an English phrase and says it in their language.
 
 1. Find the phrase by topic or Search, and tap it.
 2. Record, type what they said if you can, and save, as above.
+3. The next phrase opens by itself, ready to record. It is the next one in the list that this speaker has not recorded, keeping the topic and Search you chose. When every phrase in the list is recorded, the list comes back.
+
+To stop, tap **Back to list**, or the back arrow at the top. Nothing is saved unless you tapped Save.
 
 A green tick in the list marks a phrase this speaker has already recorded.
 

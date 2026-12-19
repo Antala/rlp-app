@@ -16,3 +16,10 @@ List<int> milestonesFor(int total) => [..._milestones.where((milestone) => miles
 /// [total] prompts recorded; null when none.
 int? milestoneBetween({required int before, required int after, required int total}) =>
     milestonesFor(total).where((milestone) => before < milestone && after >= milestone).lastOrNull;
+
+/// The first id in [shown] after [after], wrapping round to the start, that is
+/// not in [recorded]; null when every one is.
+String? nextUnrecorded(List<String> shown, {required String after, required Set<String> recorded}) {
+  final start = shown.indexOf(after) + 1;
+  return [...shown.skip(start), ...shown.take(start)].where((id) => !recorded.contains(id)).firstOrNull;
+}

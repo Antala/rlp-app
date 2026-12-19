@@ -206,19 +206,47 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
 
   Set<String> _recorded() => _recordedBy(context, widget.speaker.id);
 
+  /// The prompts the list shows, narrowed by its topic and search.
+  List<Prompt> _shown() {
+    final services = context.services;
+    final script = services.script.value;
+    return [
+      for (final prompt in services.pack.promptsIn(services.region.value))
+        if ((_topic == null || prompt.topic == _topic) && matchesSearch(prompt, prompt.textIn(script), _query)) prompt,
+    ];
+  }
+
+  /// Records [prompt], then each next phrase the list shows that this speaker
+  /// has not recorded, until one is left unsaved or none is left.
   Future<void> _record(Prompt prompt) async {
+    final saved = await _recordOne(prompt);
+    if (!saved || !mounted) return;
+    final shown = _shown();
+    final nextId = nextUnrecorded([for (final each in shown) each.id], after: prompt.id, recorded: _recorded());
+    if (nextId == null) return;
+    await _record(shown.firstWhere((each) => each.id == nextId));
+  }
+
+  /// Records [prompt] and celebrates any milestone the save crosses; true once it is saved.
+  Future<bool> _recordOne(Prompt prompt) async {
     final before = _recorded().length;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
         builder: (_) => RecordClipScreen(
           speaker: widget.speaker,
           cue: RecordCue(mode: RecordingMode.phrase, english: prompt.english, promptId: prompt.id),
+          offersBackToList: true,
         ),
       ),
     );
-    if (!mounted) return;
+    if (!mounted) return false;
     setState(() {});
+    await _celebrateFrom(before);
+    return saved ?? false;
+  }
 
+  /// Celebrates the milestone, if any, that this speaker crossed since having recorded [before] prompts.
+  Future<void> _celebrateFrom(int before) async {
     final total = context.services.pack.promptsIn(context.services.region.value).length;
     final milestone = milestoneBetween(before: before, after: _recorded().length, total: total);
     if (milestone == null) return;
@@ -234,11 +262,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     final services = context.services;
     final said = _recorded();
     final total = services.pack.promptsIn(services.region.value).length;
-    final script = services.script.value;
-    final prompts = [
-      for (final prompt in services.pack.promptsIn(services.region.value))
-        if ((_topic == null || prompt.topic == _topic) && matchesSearch(prompt, prompt.textIn(script), _query)) prompt,
-    ];
+    final prompts = _shown();
     return Scaffold(
       appBar: AppBar(title: Text(context.strings.modePhrase)),
       body: Column(

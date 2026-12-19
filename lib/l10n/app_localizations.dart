@@ -511,6 +511,12 @@ abstract class AppLocalizations {
   /// **'Saved'**
   String get saved;
 
+  /// No description provided for @backToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to list'**
+  String get backToList;
+
   /// No description provided for @saveFailed.
   ///
   /// In en, this message translates to:

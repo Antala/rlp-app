@@ -13,11 +13,16 @@ import 'common.dart';
 import 'speaker_badge.dart';
 
 /// Shows the cue, records one clip, takes optional text and saves it.
+///
+/// Pops with true once the clip is saved, and with null when left unsaved.
 class RecordClipScreen extends StatefulWidget {
-  const RecordClipScreen({super.key, required this.speaker, required this.cue});
+  const RecordClipScreen({super.key, required this.speaker, required this.cue, this.offersBackToList = false});
 
   final Speaker speaker;
   final RecordCue cue;
+
+  /// Whether to show a button that leaves for the list without saving.
+  final bool offersBackToList;
 
   @override
   State<RecordClipScreen> createState() => _RecordClipScreenState();
@@ -85,7 +90,7 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
     _clip = null;
     if (!mounted) return;
     context.showMessage(strings.saved);
-    Navigator.pop(context);
+    Navigator.pop(context, true);
   }
 
   @override
@@ -152,6 +157,14 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
             label: Text(strings.save),
             onPressed: _clip != null && !_busy ? _save : null,
           ),
+          if (widget.offersBackToList) ...[
+            const SizedBox(height: 8),
+            TextButton.icon(
+              icon: const Icon(Icons.list),
+              label: Text(strings.backToList),
+              onPressed: _busy ? null : () => Navigator.pop(context),
+            ),
+          ],
         ],
       ),
     );
