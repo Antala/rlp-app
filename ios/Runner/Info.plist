@@ -11,6 +11,8 @@
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Records speakers who have given consent, to build a phrasebook and speech tools for their language.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Words from Home never opens your photos. The code scanner and file picker it is built with can, so Apple requires this explanation.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
