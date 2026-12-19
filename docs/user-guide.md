@@ -18,7 +18,7 @@ The pictures show the Karenni language. Every speaker number and recording in th
 
 ## Home
 
-<img src="images/home.png" alt="Home screen with four large buttons, the upload status and Volunteers and settings" width="300">
+<img src="images/home.png" alt="Home screen with four large buttons and Volunteers and settings below them" width="300">
 
 Home has a large button for each task a speaker does. The name at the top is the language.
 
