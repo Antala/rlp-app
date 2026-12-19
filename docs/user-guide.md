@@ -258,7 +258,7 @@ The app checks every file before installing it, and deletes one that does not ma
 
 TODO: a screenshot of Add a language, taken on the Simulator as the others are.
 
-The app opens to **Add a language** when it has none, and Settings, Language, **Add a language** adds another.
+The app opens to **Add a language** when it has none, and **Volunteers and settings**, Settings, Language, **Add a language** adds another.
 
 - **Scan code:** point the camera at a server's join code. The phone installs that server's language and then asks to join the server.
 - **Paste:** paste a language link or the text under a join code, then tap **Add**.
