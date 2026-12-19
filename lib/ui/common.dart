@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -172,7 +174,10 @@ class PlayButton extends StatefulWidget {
 }
 
 class _PlayButtonState extends State<PlayButton> {
-  var _playing = false;
+  /// The player this button's clip is playing on; null when it is not playing.
+  ClipPlayer? _playingOn;
+
+  bool get _playing => _playingOn != null;
 
   Future<void> _toggle() async {
     final player = context.services.player;
@@ -180,14 +185,21 @@ class _PlayButtonState extends State<PlayButton> {
       await player.stop();
       return;
     }
-    setState(() => _playing = true);
+    setState(() => _playingOn = player);
     try {
       await widget._play(player);
     } finally {
       if (mounted) {
-        setState(() => _playing = false);
+        setState(() => _playingOn = null);
       }
     }
+  }
+
+  @override
+  void dispose() {
+    // Stop the clip, so that it does not play on after its screen has gone.
+    unawaited(_playingOn?.stop());
+    super.dispose();
   }
 
   @override

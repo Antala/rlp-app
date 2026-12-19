@@ -2200,4 +2200,37 @@ void main() {
       semantics.dispose();
     });
   });
+
+  group('Playing', () {
+    late HeldPlayer player;
+
+    setUp(() {
+      player = HeldPlayer();
+      services = AppServices(
+        packs: services.packs,
+        installed: services.installed,
+        installer: installer,
+        store: services.store,
+        ledger: services.ledger,
+        pictures: services.pictures,
+        models: services.models,
+        scratch: services.scratch,
+        settingsFile: services.settingsFile,
+        settings: const AppSettings(),
+        link: link,
+        recorder: recorder,
+        player: player,
+      );
+    });
+
+    testWidgets('a clip stops when its play button goes away', (tester) async {
+      await tester.pumpWidget(app(Scaffold(body: PlayButton(path: '/made-up.wav'))));
+      await tester.tap(find.byTooltip('Play'));
+      await tester.pump();
+      expect(player.isPlaying, isTrue);
+
+      await tester.pumpWidget(app(const SizedBox()));
+      expect(player.isPlaying, isFalse);
+    });
+  });
 }
