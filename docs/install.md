@@ -47,14 +47,14 @@ The phone downloads the pack and checks every file against the size and checksum
 
 Once installed, the language works with no connection. The server or website the pack comes from sees the phone's internet address when it downloads it, and again each time the app starts, when the phone asks it for a newer version; the phone sends nothing else.
 
-To add another language later: Settings, Language, Add a language.
+To add another language later: Volunteers and settings, Settings, Language, Add a language.
 
 ## 3. Join the server
 
 The phone must join the server run by the data holder the consent explanation names. A phone that has not joined uploads nothing; everything stays on it until it is exported by hand. A phone with more than one language joins a server separately for each; each join is a device on the dashboard.
 
 1. **The operator makes a code.** On the dashboard, Devices: enter a label such as "Phone 3" (never a person's name) and choose Make a join code. The page shows a QR code and the text under it. The code works once, within an hour.
-2. **On the phone:** on Add a language for a new phone, or Settings, Server, for a phone that already has the language: Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, paste the text instead: into the box on Add a language and choose Add, or on Settings, Server, choose Paste code.
+2. **On the phone:** on Add a language for a new phone, or Volunteers and settings, Settings, Server, for a phone that already has the language: Scan code, and point the camera at the QR code. The first time, the phone asks to use the camera; allow it. If scanning is awkward, paste the text instead: into the box on Add a language and choose Add, or on Settings, Server, choose Paste code.
 3. **Check the server's name.** The phone asks "Join *server*?". Join only if the name is the server you expect. The phone then checks the server collects the language chosen in Settings, and refuses to join one that collects another.
 4. Settings now says Joined, with the server's name.
 
@@ -71,7 +71,7 @@ The phone uploads when the app opens, when it comes back to the front and after 
 
 ## Moving, losing or retiring a phone
 
-- **Leaving:** Settings, Server, Leave. The phone stops uploading the chosen language's recordings and the server forgets that access. Recordings stay on the phone.
+- **Leaving:** Volunteers and settings, Settings, Server, Leave. The phone stops uploading the chosen language's recordings and the server forgets that access. Recordings stay on the phone.
 - **Rejoining the same phone:** ask the operator for a rejoin code for that device (dashboard, Devices). An ordinary join code makes the phone a new device, and the server then refuses its earlier speakers. The same applies when Settings says the server revoked this phone's access after the operator restored a backup: ask for a rejoin code.
 - **A lost phone:** each language it joined is a separate device, so the operator of each server it joined revokes that device on the dashboard at once. What it uploaded stays on those servers; what it had not uploaded is lost with it.
 - **Withdrawals:** a speaker who withdraws is withdrawn on the phone (Speakers), or by the privacy officer on the dashboard. A withdrawal on the phone reaches the server next time the phone is online. One by the privacy officer reaches the phone the next time it sends something for that speaker, such as a new recording. A phrasebook-only speaker was never uploaded, so they are withdrawn on the phone.
