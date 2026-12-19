@@ -2299,6 +2299,17 @@ void main() {
       expect(player.isPlaying, isTrue);
     });
 
+    testWidgets('judging the last recording while it plays stops it', (tester) async {
+      await openCheck(tester);
+      await judge(tester, 'Good');
+      await judge(tester, 'Good');
+      expect(player.isPlaying, isTrue);
+
+      await judge(tester, 'Good');
+      expect(find.text('Nothing to check.'), findsOneWidget);
+      expect(player.isPlaying, isFalse);
+    });
+
     testWidgets('tapping Play after a recording has played plays it again', (tester) async {
       await openCheck(tester);
       player.finish();

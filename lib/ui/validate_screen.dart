@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../domain/consent_policy.dart';
@@ -57,9 +59,11 @@ class _ValidateQueueState extends State<_ValidateQueue> {
   }
 
   Future<void> _judge(Recording recording, Verdict verdict) async {
+    final services = context.services;
     final corrected = _correction.text.trim();
     setState(() => _saving = true);
-    await context.services.store.addValidation(
+    unawaited(services.player.stop());
+    await services.store.addValidation(
       Validation(
         recording: recording.id,
         validator: widget.validator.id,
