@@ -42,7 +42,10 @@ void main() {
 
   test('gives distinct ids across many draws', () {
     final generator = SpeakerIdGenerator();
-    final ids = {for (var i = 0; i < 200; i++) generator.next()};
+    final ids = <String>{};
+    for (var i = 0; i < 200; i++) {
+      ids.add(generator.next(taken: ids));
+    }
     expect(ids.length, 200);
   });
 
