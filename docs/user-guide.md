@@ -27,7 +27,7 @@ Home has a large button for each task a speaker does. The name at the top is the
 - **Record:** record a speaker.
 - **Check:** listen to other people's recordings and mark them.
 
-Below them, once this language has joined a server, a line says whether its recordings have reached it: **All sent**, how many are waiting to upload, how many the server refused, or that the server stopped this phone uploading. Tap it to open [Uploads](#uploads). A language that has not joined a server shows nothing there.
+Below them, once this language has joined a server, a line says whether its recordings have reached it: **All sent**, how many are waiting to upload, how many the server refused, or that the server stopped this phone uploading. It counts only recordings that may upload, so the recordings of phrasebook-only speakers, which stay on this phone, are not in it, and neither are withdrawals: **All sent** does not mean a withdrawal has reached the server. Tap it to open [Uploads](#uploads). A language that has not joined a server shows nothing there.
 
 **Volunteers and settings**, at the bottom, opens the volunteers' tools:
 
