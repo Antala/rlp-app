@@ -359,6 +359,25 @@
   "serverLeaveBody": "This phone stops uploading this language's recordings. To join again as this phone, ask the operator for a rejoin code.",
   "serverLeftUnconfirmed": "Left, but the server could not be reached. Ask its operator to revoke this phone.",
   "homeUploads": "Uploads",
+  "homeVolunteers": "Volunteers and settings",
+  "homeUploadsAllSent": "All sent",
+  "homeUploadsWaiting": "{count} waiting to upload",
+  "@homeUploadsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeUploadsRefused": "{count} refused by the server",
+  "@homeUploadsRefused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeUploadsRevoked": "The server stopped this phone uploading",
   "uploadsWaiting": "{count} waiting",
   "@uploadsWaiting": {
     "placeholders": {
