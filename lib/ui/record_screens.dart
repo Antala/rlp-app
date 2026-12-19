@@ -216,15 +216,20 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
     ];
   }
 
-  /// Records [prompt], then each next phrase the list shows that this speaker
+  /// Records [first], then each next phrase the list shows that this speaker
   /// has not recorded, until one is left unsaved or none is left.
-  Future<void> _record(Prompt prompt) async {
-    final saved = await _recordOne(prompt);
-    if (!saved || !mounted) return;
+  Future<void> _record(Prompt first) async {
+    Prompt? prompt = first;
+    while (prompt != null && await _recordOne(prompt) && mounted) {
+      prompt = _nextAfter(prompt);
+    }
+  }
+
+  /// The next prompt the list shows after [prompt] that this speaker has not recorded; null when none is left.
+  Prompt? _nextAfter(Prompt prompt) {
     final shown = _shown();
     final nextId = nextUnrecorded([for (final each in shown) each.id], after: prompt.id, recorded: _recorded());
-    if (nextId == null) return;
-    await _record(shown.firstWhere((each) => each.id == nextId));
+    return shown.where((each) => each.id == nextId).firstOrNull;
   }
 
   /// Records [prompt] and celebrates any milestone the save crosses; true once it is saved.

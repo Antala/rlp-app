@@ -923,12 +923,10 @@ void main() {
     expect(promptOnScreen(tester), 'goodbye');
   });
 
-  testWidgets('the next phrase comes from the list as its topic and search narrow it', (tester) async {
+  testWidgets('the next phrase comes from the list as its search narrows it', (tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));
     await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
-    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Health'));
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Health'));
     await tester.enterText(find.byType(SearchBar), 'doctor');
     await tester.pump();
     await tester.tap(find.text('I need to see a doctor'));
@@ -937,6 +935,28 @@ void main() {
     await recordAndSave(tester);
 
     expect(promptOnScreen(tester), 'gp-appointment');
+  });
+
+  testWidgets('the next phrase comes from the list as its topic narrows it, from the top after the last', (
+    tester,
+  ) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    final health = [
+      for (final prompt in pack.promptsIn(services.region.value))
+        if (prompt.topic == 'health') prompt,
+    ];
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Health'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Health'));
+    await tester.pump();
+    await tester.scrollUntilVisible(find.text(health.last.english), 300, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text(health.last.english));
+    await tester.pumpAndSettle();
+
+    await recordAndSave(tester);
+
+    expect(promptOnScreen(tester), health.first.id);
   });
 
   testWidgets('saving the last unrecorded phrase in the list returns to the list', (tester) async {
@@ -972,6 +992,7 @@ void main() {
 
     expect(promptOnScreen(tester), isNull);
     expect(services.store.recordings, isEmpty);
+    expect(services.scratch.clips.listSync(), isEmpty);
     expect(find.byIcon(Icons.check_circle), findsNothing);
   });
 
