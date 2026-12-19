@@ -892,6 +892,135 @@ void main() {
     expect(find.byKey(const ValueKey('confetti')), findsNothing);
   });
 
+  /// The prompt the recording screen shows; null when it is closed.
+  String? promptOnScreen(WidgetTester tester) {
+    final screens = find.byType(RecordClipScreen);
+    if (screens.evaluate().isEmpty) return null;
+    return tester.widget<RecordClipScreen>(screens).cue.promptId;
+  }
+
+  Future<void> recordAndSave(WidgetTester tester) async {
+    final before = services.store.recordings.length;
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleUntil(tester, () => services.store.recordings.length == before + 1);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('saving a phrase opens the next one the speaker has not recorded', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    await addRecording(tester, recording('r1', 'spk-aaaaaa').copyWith(promptId: 'good-evening'));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.tap(find.text('Good morning'));
+    await tester.pumpAndSettle();
+
+    await recordAndSave(tester);
+
+    expect(promptOnScreen(tester), 'goodbye');
+  });
+
+  testWidgets('the next phrase comes from the list as its search narrows it', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.enterText(find.byType(SearchBar), 'doctor');
+    await tester.pump();
+    await tester.tap(find.text('I need to see a doctor'));
+    await tester.pumpAndSettle();
+
+    await recordAndSave(tester);
+
+    expect(promptOnScreen(tester), 'gp-appointment');
+  });
+
+  testWidgets('the next phrase comes from the list as its topic narrows it, from the top after the last', (
+    tester,
+  ) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    final health = [
+      for (final prompt in pack.promptsIn(services.region.value))
+        if (prompt.topic == 'health') prompt,
+    ];
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Health'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Health'));
+    await tester.pump();
+    await tester.scrollUntilVisible(find.text(health.last.english), 300, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text(health.last.english));
+    await tester.pumpAndSettle();
+
+    await recordAndSave(tester);
+
+    expect(promptOnScreen(tester), health.first.id);
+  });
+
+  testWidgets('saving the last unrecorded phrase in the list returns to the list', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.enterText(find.byType(SearchBar), 'need ambulance');
+    await tester.pump();
+    await tester.tap(find.text('I need an ambulance'));
+    await tester.pumpAndSettle();
+
+    await recordAndSave(tester);
+
+    expect(promptOnScreen(tester), isNull);
+    expect(find.byType(PromptPickerScreen), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
+
+  testWidgets('back to list leaves the recording screen without saving', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.tap(find.text('Good morning'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+
+    await tester.tap(find.text('Back to list'));
+    await settleFiles(tester);
+    await tester.pumpAndSettle();
+
+    expect(promptOnScreen(tester), isNull);
+    expect(services.store.recordings, isEmpty);
+    expect(services.scratch.clips.listSync(), isEmpty);
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+  });
+
+  testWidgets('a save that crosses a milestone celebrates, then opens the next phrase', (tester) async {
+    useTallView(tester);
+    await register(tester, speaker('spk-aaaaaa'));
+    final ids = pack.prompts.map((prompt) => prompt.id).skip(1).take(9);
+    for (final (index, id) in ids.indexed) {
+      await addRecording(tester, recording('r$index', 'spk-aaaaaa').copyWith(promptId: id));
+    }
+    await tester.pumpWidget(app(PromptPickerScreen(speaker: speaker('spk-aaaaaa'))));
+    await tester.tap(find.text('Good morning'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Record'));
+    await settleFiles(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await settleFiles(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await settleUntil(tester, () => services.store.recordings.length == 10);
+    await tester.pump(const Duration(milliseconds: 750));
+
+    expect(find.text('You have recorded 10 items. Thank you!'), findsOneWidget);
+    await tester.tap(find.text('Keep going'));
+    await tester.pumpAndSettle();
+    expect(promptOnScreen(tester), pack.prompts[10].id);
+  });
+
   testWidgets('a recorded phrase is saved with its typed text', (tester) async {
     useTallView(tester);
     await register(tester, speaker('spk-aaaaaa'));

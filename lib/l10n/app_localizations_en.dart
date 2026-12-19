@@ -250,6 +250,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saved => 'Saved';
 
   @override
+  String get backToList => 'Back to list';
+
+  @override
   String saveFailed(String error) {
     return 'Could not save: $error';
   }

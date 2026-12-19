@@ -81,4 +81,23 @@ void main() {
       expect(milestonesFor(0), isEmpty);
     });
   });
+  group('nextUnrecorded', () {
+    const shown = ['a', 'b', 'c', 'd'];
+
+    test('is the first one after the current that is not recorded', () {
+      expect(nextUnrecorded(shown, after: 'a', recorded: {'a', 'b'}), 'c');
+    });
+
+    test('wraps round to the start of the list', () {
+      expect(nextUnrecorded(shown, after: 'c', recorded: {'c', 'd'}), 'a');
+    });
+
+    test('is null when every one is recorded', () {
+      expect(nextUnrecorded(shown, after: 'b', recorded: shown.toSet()), isNull);
+    });
+
+    test('starts at the top when the current one is not shown', () {
+      expect(nextUnrecorded(shown, after: 'z', recorded: {'z', 'a'}), 'b');
+    });
+  });
 }
