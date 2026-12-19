@@ -16,10 +16,19 @@ import 'speaker_badge.dart';
 ///
 /// Pops with true once the clip is saved, and with null when left unsaved.
 class RecordClipScreen extends StatefulWidget {
-  const RecordClipScreen({super.key, required this.speaker, required this.cue, this.offersBackToList = false});
+  const RecordClipScreen({
+    super.key,
+    required this.speaker,
+    required this.cue,
+    required this.onChangeSpeaker,
+    this.offersBackToList = false,
+  });
 
   final Speaker speaker;
   final RecordCue cue;
+
+  /// Called when the speaker is tapped, to choose someone else.
+  final VoidCallback onChangeSpeaker;
 
   /// Whether to show a button that leaves for the list without saving.
   final bool offersBackToList;
@@ -102,16 +111,7 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
     final installed = services.installedTranscriber;
     final cue = widget.cue;
     return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8,
-          children: [
-            SpeakerBadge(speakerId: widget.speaker.id, radius: 16),
-            Text(widget.speaker.id),
-          ],
-        ),
-      ),
+      appBar: AppBar(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -119,6 +119,27 @@ class _RecordClipScreenState extends State<RecordClipScreen> {
             Text(cue.english!, style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
           if (cue.text != null) ScriptText(cue.text!, script: script, style: theme.textTheme.displaySmall),
           const SizedBox(height: 24),
+          Center(
+            child: Tooltip(
+              message: strings.changeSpeaker,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: _busy ? null : widget.onChangeSpeaker,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 16,
+                    children: [
+                      SpeakerBadge(speakerId: widget.speaker.id, radius: 40),
+                      Text(widget.speaker.id, style: theme.textTheme.headlineLarge),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           ClipRecorderPanel(
             onChanged: (clip) => setState(() {
               _clip = clip;

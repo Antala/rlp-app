@@ -192,6 +192,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseSpeaker => 'Who is speaking?';
 
   @override
+  String get changeSpeaker => 'Change speaker';
+
+  @override
   String get chooseValidator => 'Who is checking?';
 
   @override

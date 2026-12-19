@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app_services.dart';
 import '../domain/language_pack.dart';
 import '../domain/phrase_text.dart';
 import '../domain/prompt_search.dart';
@@ -25,22 +26,47 @@ class RecordStartScreen extends StatefulWidget {
 
 class _RecordStartScreenState extends State<RecordStartScreen> {
   late Speaker? _speaker = _recall();
+  late AppServices _services;
 
-  /// The speaker last chosen here, forgetting one no longer allowed.
+  /// The speaker last chosen here, forgetting one no longer allowed, and asking again whenever they are forgotten.
   Speaker? _recall() {
-    final services = context.services;
-    unawaited(services.forgetUnallowedSpeakers());
-    return services.rememberedRecorder;
+    _services = context.services;
+    unawaited(_services.forgetUnallowedSpeakers());
+    _services.recorderChanges.addListener(_askIfForgotten);
+    return _services.rememberedRecorder;
   }
 
-  Future<void> _choose(Speaker speaker) async {
+  @override
+  void dispose() {
+    _services.recorderChanges.removeListener(_askIfForgotten);
+    super.dispose();
+  }
+
+  void _askIfForgotten() {
+    if (_services.rememberedRecorder == null) _askWhoIsSpeaking();
+  }
+
+  void _choose(Speaker speaker) {
+    context.services.rememberRecorder(speaker.id);
     setState(() => _speaker = speaker);
-    await context.services.rememberRecorder(speaker.id);
   }
 
   Future<void> _open(Widget screen) async {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
     if (mounted) setState(() {});
+  }
+
+  void _changeSpeaker() {
+    _services.forgetRecorder();
+    _askWhoIsSpeaking();
+  }
+
+  /// Closes every screen opened from here and asks who is speaking.
+  void _askWhoIsSpeaking() {
+    if (_speaker == null) return;
+    final here = ModalRoute.of(context);
+    Navigator.of(context).popUntil((route) => route == here);
+    setState(() => _speaker = null);
   }
 
   @override
@@ -56,9 +82,21 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
     final recorded = _recordedBy(context, speaker.id).length;
     final total = context.services.pack.promptsIn(context.services.region.value).length;
     final modes = [
-      (Icons.translate, strings.modePhrase, () => _open(PromptPickerScreen(speaker: speaker))),
-      (Icons.chrome_reader_mode, strings.modeRead, () => _open(ReadingPickerScreen(speaker: speaker))),
-      (Icons.edit_note, strings.modeTranslate, () => _open(TranslateEntryScreen(speaker: speaker))),
+      (
+        Icons.translate,
+        strings.modePhrase,
+        () => _open(PromptPickerScreen(speaker: speaker, onChangeSpeaker: _changeSpeaker)),
+      ),
+      (
+        Icons.chrome_reader_mode,
+        strings.modeRead,
+        () => _open(ReadingPickerScreen(speaker: speaker, onChangeSpeaker: _changeSpeaker)),
+      ),
+      (
+        Icons.edit_note,
+        strings.modeTranslate,
+        () => _open(TranslateEntryScreen(speaker: speaker, onChangeSpeaker: _changeSpeaker)),
+      ),
       (
         Icons.record_voice_over,
         strings.modeFree,
@@ -66,6 +104,7 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
           RecordClipScreen(
             speaker: speaker,
             cue: const RecordCue(mode: RecordingMode.free),
+            onChangeSpeaker: _changeSpeaker,
           ),
         ),
       ),
@@ -77,7 +116,7 @@ class _RecordStartScreenState extends State<RecordStartScreen> {
           ActionChip(
             avatar: SpeakerBadge(speakerId: speaker.id, radius: 12),
             label: Text(speaker.id),
-            onPressed: () => setState(() => _speaker = null),
+            onPressed: _changeSpeaker,
           ),
           const SizedBox(width: 8),
         ],
@@ -206,9 +245,12 @@ class _Badge extends StatelessWidget {
 
 /// Lists the pack's English prompts, ticking those this speaker has said.
 class PromptPickerScreen extends StatefulWidget {
-  const PromptPickerScreen({super.key, required this.speaker});
+  const PromptPickerScreen({super.key, required this.speaker, required this.onChangeSpeaker});
 
   final Speaker speaker;
+
+  /// Called when the speaker is tapped on a recording screen opened from here.
+  final VoidCallback onChangeSpeaker;
 
   @override
   State<PromptPickerScreen> createState() => _PromptPickerScreenState();
@@ -255,6 +297,7 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
           speaker: widget.speaker,
           cue: RecordCue(mode: RecordingMode.phrase, english: prompt.english, promptId: prompt.id),
           offersBackToList: true,
+          onChangeSpeaker: widget.onChangeSpeaker,
         ),
       ),
     );
@@ -321,9 +364,12 @@ class _PromptPickerScreenState extends State<PromptPickerScreen> {
 
 /// Lists texts in the chosen script for the speaker to read aloud.
 class ReadingPickerScreen extends StatelessWidget {
-  const ReadingPickerScreen({super.key, required this.speaker});
+  const ReadingPickerScreen({super.key, required this.speaker, required this.onChangeSpeaker});
 
   final Speaker speaker;
+
+  /// Called when the speaker is tapped on a recording screen opened from here.
+  final VoidCallback onChangeSpeaker;
 
   @override
   Widget build(BuildContext context) {
@@ -358,6 +404,7 @@ class ReadingPickerScreen extends StatelessWidget {
                           promptId: text.promptId,
                           text: text.text,
                         ),
+                        onChangeSpeaker: onChangeSpeaker,
                       ),
                     ),
                   ),
@@ -370,9 +417,12 @@ class ReadingPickerScreen extends StatelessWidget {
 
 /// Takes an English sentence that is not in the pack, for the speaker to say.
 class TranslateEntryScreen extends StatefulWidget {
-  const TranslateEntryScreen({super.key, required this.speaker});
+  const TranslateEntryScreen({super.key, required this.speaker, required this.onChangeSpeaker});
 
   final Speaker speaker;
+
+  /// Called when the speaker is tapped on the recording screen opened from here.
+  final VoidCallback onChangeSpeaker;
 
   @override
   State<TranslateEntryScreen> createState() => _TranslateEntryScreenState();
@@ -395,6 +445,7 @@ class _TranslateEntryScreenState extends State<TranslateEntryScreen> {
         builder: (_) => RecordClipScreen(
           speaker: widget.speaker,
           cue: RecordCue(mode: RecordingMode.translate, english: english),
+          onChangeSpeaker: widget.onChangeSpeaker,
         ),
       ),
     );

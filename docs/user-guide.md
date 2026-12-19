@@ -107,10 +107,11 @@ The top shows how many of the phrases and pictures this speaker has recorded. A 
 
 To change speaker, tap the speaker number at the top right.
 
-Record remembers the last speaker chosen for each language, even after the app restarts, and starts with them chosen next time. Tap their number at the top right if someone else is speaking. A speaker who has withdrawn is forgotten, and Record asks again.
+While you keep recording, Record remembers the speaker chosen and starts with them chosen next time. Tap their number at the top right if someone else is speaking. Record forgets them, and asks again, when the app has been out of sight for 30 minutes or more, when it starts afresh or you switch language, and when the speaker withdraws. The app keeps no time or date to do this.
 
 Every recording works the same way:
 
+- Check the speaker's picture and number above the microphone. If someone else is speaking, tap them to choose who is.
 - Tap the red microphone to start. A bar shows how much time is left. A recording can be up to 30 seconds.
 - Tap stop when they finish.
 - Tap play to listen back. Tap the red button to record again.
@@ -119,7 +120,7 @@ Every recording works the same way:
 
 ### Say a phrase
 
-TODO: retake the recording screenshots on the Simulator, as they do not yet show Back to list.
+TODO: retake the recording screenshots on the Simulator, as they do not yet show Back to list or the speaker above the microphone.
 
 <img src="images/record-phrase-list.png" alt="List of English phrases to say" width="300"> <img src="images/record-phrase-recording.png" alt="Recording a phrase, with the time left" width="300"> <img src="images/record-phrase-recorded.png" alt="A recorded phrase ready to save" width="300">
 
@@ -170,7 +171,7 @@ A speaker who agreed to training or sharing listens to recordings made by other 
 3. If the text is wrong or missing, type the correct text. This is optional.
 4. Tap **Good** or **Bad**. The next recording appears.
 
-Check remembers the last person who checked in each language, as Record does, and starts with them chosen. To change who is checking, tap their number at the top right. Someone who has withdrawn, or who can no longer check, is forgotten, and Check asks again.
+Check remembers the last person who checked in each language, even after the app restarts, and starts with them chosen. To change who is checking, tap their number at the top right. Someone who has withdrawn, or who can no longer check, is forgotten, and Check asks again.
 
 The number beside the clipboard icon, below the checker's number, shows how many recordings are left. Nobody checks their own recordings. Only recordings from speakers who agreed to training appear here.
 

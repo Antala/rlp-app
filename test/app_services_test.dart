@@ -155,34 +155,38 @@ void main() {
 
   Future<AppSettings> savedSettings() => AppSettings.load(File('${root.path}/settings.json'));
 
-  test('the speaker and checker chosen are remembered after a restart, in their own language only', () async {
-    final services = await open();
-    await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
-    await services.store.registerSpeaker(madeUp('spk-3d4e5f'));
+  test(
+    'the checker chosen is remembered after a restart, in their own language only, and the speaker is not',
+    () async {
+      final services = await open();
+      await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+      await services.store.registerSpeaker(madeUp('spk-3d4e5f'));
 
-    await services.rememberRecorder('spk-0a1b2c');
-    await services.rememberChecker('spk-3d4e5f');
+      services.rememberRecorder('spk-0a1b2c');
+      await services.rememberChecker('spk-3d4e5f');
+      expect(services.rememberedRecorder?.id, 'spk-0a1b2c');
 
-    final restarted = await open(settings: await savedSettings());
-    expect(restarted.rememberedRecorder?.id, 'spk-0a1b2c');
-    expect(restarted.rememberedChecker?.id, 'spk-3d4e5f');
+      final restarted = await open(settings: await savedSettings());
+      expect(restarted.rememberedRecorder, isNull);
+      expect(restarted.rememberedChecker?.id, 'spk-3d4e5f');
+      expect(File('${root.path}/settings.json').readAsStringSync(), isNot(contains('spk-0a1b2c')));
 
-    final other = await open(settings: await savedSettings(), installed: anotherLanguage());
-    expect(other.rememberedRecorder, isNull);
-    expect(other.rememberedChecker, isNull);
-  });
+      final other = await open(settings: await savedSettings(), installed: anotherLanguage());
+      expect(other.rememberedRecorder, isNull);
+      expect(other.rememberedChecker, isNull);
+    },
+  );
 
   test('withdrawing forgets the speaker as the one recording and the one checking', () async {
     final services = await open();
     await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
-    await services.rememberRecorder('spk-0a1b2c');
+    services.rememberRecorder('spk-0a1b2c');
     await services.rememberChecker('spk-0a1b2c');
 
     await services.withdraw('spk-0a1b2c');
 
-    final saved = await savedSettings();
-    expect(saved.recorders, isEmpty);
-    expect(saved.checkers, isEmpty);
+    expect(services.rememberedRecorder, isNull);
+    expect((await savedSettings()).checkers, isEmpty);
     expect(File('${root.path}/settings.json').readAsStringSync(), isNot(contains('spk-0a1b2c')));
   });
 
@@ -190,7 +194,7 @@ void main() {
     final services = await open();
     await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
     await services.store.registerSpeaker(madeUp('spk-3d4e5f'));
-    await services.rememberRecorder('spk-0a1b2c');
+    services.rememberRecorder('spk-0a1b2c');
     await services.rememberChecker('spk-3d4e5f');
 
     await services.withdraw('spk-0a1b2c');
@@ -202,22 +206,20 @@ void main() {
   test('a speaker withdrawn while their language was not open is forgotten when it opens', () async {
     final services = await open();
     await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
-    await services.rememberRecorder('spk-0a1b2c');
+    services.rememberRecorder('spk-0a1b2c');
     await services.rememberChecker('spk-0a1b2c');
     await services.store.withdraw('spk-0a1b2c');
 
     await services.forgetUnallowedSpeakers();
 
-    final saved = await savedSettings();
-    expect(saved.recorders, isEmpty);
-    expect(saved.checkers, isEmpty);
+    expect(services.rememberedRecorder, isNull);
+    expect((await savedSettings()).checkers, isEmpty);
   });
 
   test('a withdrawn speaker is not remembered, nor a checker mayCheck does not allow', () async {
-    final services = await open(
-      settings: const AppSettings(recorders: {'karenni': 'spk-0a1b2c'}, checkers: {'karenni': 'spk-3d4e5f'}),
-    );
+    final services = await open(settings: const AppSettings(checkers: {'karenni': 'spk-3d4e5f'}));
     await services.store.registerSpeaker(madeUp('spk-0a1b2c'));
+    services.rememberRecorder('spk-0a1b2c');
     await services.store.registerSpeaker(
       Speaker(
         id: 'spk-3d4e5f',
@@ -399,7 +401,7 @@ void main() {
     expect(services.pictures.chosen.keys, ['spk-0a1b2c']);
   });
 
-  test('starting forgets a remembered speaker who has since withdrawn', () async {
+  test('starting forgets the speaker chosen to record, and a checker who has since withdrawn', () async {
     fakePlatform();
     installForLoad();
     final store = await CollectionStore.open(loadedCollection());
@@ -407,17 +409,21 @@ void main() {
     await store.registerSpeaker(madeUp('spk-3d4e5f'));
     await store.withdraw('spk-0a1b2c');
     final settingsFile = File('${supportDirectory().path}/settings.json');
-    await const AppSettings(
-      recorders: {'karenni': 'spk-0a1b2c', 'madeup': 'spk-0a1b2c'},
-      checkers: {'karenni': 'spk-3d4e5f'},
-    ).save(settingsFile);
+    settingsFile.writeAsStringSync(
+      jsonEncode({
+        'recorders': {'karenni': 'spk-3d4e5f', 'madeup': 'spk-0a1b2c'},
+        'checkers': {'karenni': 'spk-0a1b2c', 'madeup': 'spk-3d4e5f'},
+      }),
+    );
 
     final services = await AppServices.load();
     addTearDown(services.dispose);
 
-    final saved = await AppSettings.load(settingsFile);
-    expect(saved.recorders, {'madeup': 'spk-0a1b2c'});
-    expect(saved.checkers, {'karenni': 'spk-3d4e5f'});
+    expect(services.rememberedRecorder, isNull);
+    expect(services.rememberedChecker, isNull);
+    final saved = jsonDecode(settingsFile.readAsStringSync()) as Map<String, dynamic>;
+    expect(saved, isNot(contains('recorders')));
+    expect(saved['checkers'], {'madeup': 'spk-3d4e5f'});
   });
 
   test('starting keeps the picture shown to every current speaker who has not chosen one, in one write', () async {
@@ -529,11 +535,15 @@ void main() {
       text == null ? copy.writeAsBytesSync(entry.readAsBytesSync()) : copy.writeAsStringSync(text);
     }
 
+    await first.rememberPack('karenni');
+
     final services = await AppServices.load(packId: 'second');
     addTearDown(services.dispose);
 
     expect(services.pack.id, 'second');
     expect(services.packs.map((pack) => pack.id), ['karenni', 'second']);
+    final saved = await AppSettings.load(File('${supportDirectory().path}/settings.json'));
+    expect(saved.packId, 'karenni', reason: 'the pack opens at the next start only once remembered');
   });
 
   test('an existing Karenni collection opens byte for byte unchanged once Karenni is installed', () async {

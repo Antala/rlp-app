@@ -142,6 +142,8 @@ class AppServices {
       // The next start-up keeps the pictures.
     }
     try {
+      // Rewrite the settings so that the file names no speaker chosen to record.
+      await settings.save(settingsFile);
       await services.forgetUnallowedSpeakers();
     } on FileSystemException {
       // Record and Check forget them when opened.
@@ -189,6 +191,7 @@ class AppServices {
   final Connect connect;
   final File settingsFile;
   AppSettings _settings;
+  final _recorderId = ValueNotifier<String?>(null);
 
   /// The script text is shown and typed in.
   final ValueNotifier<String> script;
@@ -238,17 +241,21 @@ class AppServices {
     await _settings.save(settingsFile);
   }
 
-  /// The speaker last chosen to record in the open pack, or null when none was or [mayRecord] no longer allows them.
-  Speaker? get rememberedRecorder => _allowed(_settings.recorders[pack.id], mayRecord);
+  /// The speaker last chosen to record in the open pack since it opened, or null when none was, [forgetRecorder]
+  /// has been called since, or [mayRecord] no longer allows them.
+  Speaker? get rememberedRecorder => _allowed(_recorderId.value, mayRecord);
+
+  /// Notifies when the speaker last chosen to record is chosen or forgotten.
+  Listenable get recorderChanges => _recorderId;
 
   /// The speaker last chosen to check in the open pack, or null when none was or [mayCheck] no longer allows them.
   Speaker? get rememberedChecker => _allowed(_settings.checkers[pack.id], mayCheck);
 
-  /// Remembers [speakerId] as the speaker last chosen to record in the open pack.
-  Future<void> rememberRecorder(String speakerId) async {
-    _settings = _settings.copyWith(recorders: {..._settings.recorders, pack.id: speakerId});
-    await _settings.save(settingsFile);
-  }
+  /// Remembers [speakerId] as the speaker last chosen to record in the open pack, until it closes.
+  void rememberRecorder(String speakerId) => _recorderId.value = speakerId;
+
+  /// Forgets the speaker last chosen to record, so that Record asks who is speaking.
+  void forgetRecorder() => _recorderId.value = null;
 
   /// Remembers [speakerId] as the speaker last chosen to check in the open pack.
   Future<void> rememberChecker(String speakerId) async {
@@ -258,13 +265,12 @@ class AppServices {
 
   /// Forgets the open pack's remembered speaker and checker where [mayRecord] or [mayCheck] no longer allows them.
   Future<void> forgetUnallowedSpeakers() async {
-    final recorders = {..._settings.recorders};
+    if (rememberedRecorder == null) forgetRecorder();
     final checkers = {..._settings.checkers};
-    if (rememberedRecorder == null) recorders.remove(pack.id);
     if (rememberedChecker == null) checkers.remove(pack.id);
-    if (recorders.length == _settings.recorders.length && checkers.length == _settings.checkers.length) return;
+    if (checkers.length == _settings.checkers.length) return;
 
-    _settings = _settings.copyWith(recorders: recorders, checkers: checkers);
+    _settings = _settings.copyWith(checkers: checkers);
     await _settings.save(settingsFile);
   }
 

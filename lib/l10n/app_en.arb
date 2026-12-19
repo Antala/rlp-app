@@ -123,6 +123,7 @@
   "invalidSpeakerNumber": "That is not a speaker number",
   "unknownSpeaker": "No speaker has that number",
   "chooseSpeaker": "Who is speaking?",
+  "changeSpeaker": "Change speaker",
   "chooseValidator": "Who is checking?",
   "chooseMode": "What will they record?",
   "modePhrase": "Say a phrase",
